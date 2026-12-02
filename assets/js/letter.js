@@ -55,7 +55,7 @@
       return;
     }
     if (!L) { L = R ? buildLetter(R, { jobTitle: R.targetJob.title, company: '', adText: '' }, LETTERS[R.level][0].id) : blankLetter(R?.level || 'intermediaire'); ctx.setL(L); }
-    const legacy = "Votre recherche d'un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre votre entreprise.";
+    const legacy = "Votre recherche d\u0027un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c\u0027est avec intérêt que je souhaite rejoindre votre entreprise."; // ancien texte exact, à reconnaître tel quel
     const li = (L.paragraphs || []).indexOf(legacy);
     if (li >= 0) L.paragraphs[li] = `Le poste de ${(L.target.jobTitle || '').trim() || R?.targetJob?.title || '…'} au sein de ${(L.target.company || '').trim() || 'votre entreprise'} correspond pleinement à mon parcours et à mes ambitions. C’est avec intérêt que je souhaite rejoindre votre équipe.`;
     const level = LETTERS[L.level] ? L.level : 'intermediaire';
@@ -76,7 +76,7 @@
  <button class="btn ghost" id="addp">+ Ajouter un paragraphe</button>
  </form>
  <div class="row" style="margin-top:14px"><button class="btn primary" id="ldl">Télécharger en PDF</button><button class="btn ghost" id="saveL">Enregistrer</button></div><p id="saveLMsg" aria-live="polite"></p>
- <p class="hint">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p></div>
+ <p class="hint">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p></div>
  <div class="previewwrap"><p class="hint cv-cap">Aperçu de la lettre</p><div class="pv"><div class="pvin" id="lpv"></div></div></div></div>`;
     const pv = () => { $('#lpv').innerHTML = letterHtml(L, R); scale(); ctx.setL(L); };
     pv();

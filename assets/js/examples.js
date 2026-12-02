@@ -58,7 +58,7 @@ function gallery(kind,level){
  const list=(kind==='cv'?CV:LETTERS).filter(x=>!level||level==='all'||x.level===level);
  return `<div class="row ex-filters" role="group" aria-label="Filtrer par niveau">${FILTERS.map(([k,l])=>`<button type="button" class="chip ${(level||'all')===k?'on':''}" data-ex-filter="${k}" aria-pressed="${(level||'all')===k}">${l}</button>`).join('')}</div><div class="ws-grid ex-grid">${list.map(ex=>card(kind,ex)).join('')}</div>`;}
 function galleryPage(kind,level){
- return `<div class="ex-head"><div><h1 class="cv-h">${kind==='cv'?'Exemples de CV':'Exemples de lettres de motivation'}</h1><p class="hint">Les personnes et les entreprises sont fictives. Choisissez un exemple : il s’ouvre prérempli, prêt à être adapté à votre parcours.</p></div><button class="btn ghost" type="button" data-ex-back>← Retour</button></div><div id="exg">${gallery(kind,level||'all')}</div><div id="exconfirm" aria-live="polite"></div>`;}
+ return `<div class="ex-head"><div><h1 class="cv-h">${kind==='cv'?'Exemples de CV':'Exemples de lettres de motivation'}</h1><p class="hint">Les personnes et les entreprises sont fictives. Choisissez un exemple : il s’ouvre prérempli, prêt à être adapté à votre parcours.</p></div><button class="btn ghost" type="button" data-ex-back>← Retour</button></div><div id="exg">${gallery(kind,level||'all')}</div><div id="exconfirm" aria-live="polite"></div>`;}
 function scale(app){requestAnimationFrame(()=>app.querySelectorAll('.ex-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))}
 function bind(app,kind,ctx,back){
  scale(app);

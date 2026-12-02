@@ -9,7 +9,7 @@ const SECTION_ORDER={debutant:['summary','skills','qualities','education','exper
 const STEPS={debutant:['identity','target','summary','skills','education','experiences','languages','licence','interests'],
  intermediaire:['identity','target','experiences','skills','education','summary','languages','licence','interests'],
  confirme:['identity','target','summary','achievements','experiences','skills','education','languages','licence','interests']};
-const STEP_TITLES={identity:'Vos coordonnées',target:'Le métier visé',summary:'Votre présentation',achievements:'Vos réalisations clés',experiences:'Vos expériences',skills:'Compétences et qualités',education:'Votre formation',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d\'intérêt'};
+const STEP_TITLES={identity:'Vos coordonnées',target:'Le métier visé',summary:'Votre présentation',achievements:'Vos réalisations clés',experiences:'Vos expériences',skills:'Compétences et qualités',education:'Votre formation',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d’intérêt'};
 const emptyResume=level=>({schemaVersion:1,level,templateId:'',identity:{firstName:'',lastName:'',email:'',phone:'',city:'',photoDataUrl:'',showPhoto:false},
  targetJob:{jobId:'',title:''},summary:'',experiences:[],achievements:[],education:[],skills:[],qualities:[],languages:[],drivingLicence:[],mobility:'',interests:[]});
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -37,7 +37,7 @@ function sectionHtml(key,r){
   case 'qualities':return r.qualities.length?`<section>${h('Qualités')}<div class="tags">${r.qualities.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:'';
   case 'languages':{const x=r.languages.filter(l=>l.name);return x.length?`<section>${h('Langues')}<ul>${x.map(l=>`<li>${esc(l.name)}${l.level?' : '+esc(l.level):''}</li>`).join('')}</ul></section>`:''}
   case 'licence':return (r.drivingLicence.length||r.mobility)?`<section>${h('Permis et mobilité')}${r.drivingLicence.length?`<div>Permis ${r.drivingLicence.map(esc).join(', ')}</div>`:''}${r.mobility?`<div>${esc(r.mobility)}</div>`:''}</section>`:'';
-  case 'interests':return r.interests.length?`<section>${h('Centres d\'intérêt')}<div>${r.interests.map(esc).join(' · ')}</div></section>`:'';
+  case 'interests':return r.interests.length?`<section>${h('Centres d’intérêt')}<div>${r.interests.map(esc).join(' · ')}</div></section>`:'';
  }return'';
 }
 function cvHtml(r,t){
@@ -77,6 +77,7 @@ function show(m){mode=m;render0()}
 function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.preventDefault();if(b.dataset.mode==='wizard')stepIdx=0;show(b.dataset.mode)}}
 function render0(){
  R=ctx.getR();app.onclick=modeClick;
+ if(R){const t=x=>typeof x==='string'?x.replace(/(\p{L})\u0027(\p{L})/gu,'$1’$2'):x;R.skills=(R.skills||[]).map(t);R.qualities=(R.qualities||[]).map(t)}
  if(!R&&mode!=='examples')mode='level';
  if(mode==='examples'&&window.XMS_EXAMPLES){app.innerHTML=head()+XMS_EXAMPLES.galleryPage('cv',R?.level);XMS_EXAMPLES.bind(app,'cv',ctx,()=>show(R?'wizard':'level'));return}
  if(mode==='template')return viewTemplate();
@@ -85,12 +86,12 @@ function render0(){
 }
 function viewLevel(){
  const cur=R?.level;
- app.innerHTML=head()+`<h1 class="cv-h">Quel est votre niveau ?</h1><p class="lead">Choisissez directement, ou répondez à deux questions et on vous conseille.</p>
+ app.innerHTML=head()+`<h1 class="cv-h">Quel est votre niveau ?</h1><p class="lead">Choisissez directement, ou répondez à deux questions et on vous conseille.</p>
  <div class="grid3" role="group" aria-label="Niveaux">${Object.entries(LEVELS).map(([k,v])=>`<button class="choice" data-level="${k}" aria-pressed="${cur===k}"><strong>${v.name}</strong>${v.desc}</button>`).join('')}</div>
  <div class="card" style="margin-top:22px"><h2>Je ne sais pas</h2>
- <label>Avez-vous déjà travaillé (emploi, stage long, alternance) ?</label>
+ <label>Avez-vous déjà travaillé (emploi, stage long, alternance) ?</label>
  <div class="row"><button class="chip" data-worked="1">Oui</button><button class="chip" data-worked="0">Non, jamais</button></div>
- <div id="years" hidden><label for="yrs">Combien d'années d'expérience au total ?</label><input id="yrs" type="number" min="0" max="50" inputmode="numeric" style="max-width:160px"></div>
+ <div id="years" hidden><label for="yrs">Combien d’années d’expérience au total ?</label><input id="yrs" type="number" min="0" max="50" inputmode="numeric" style="max-width:160px"></div>
  <div id="sugg" aria-live="polite"></div></div>`;
  app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>chooseLevel(b.dataset.level));
  let worked=null;
@@ -105,33 +106,33 @@ function chooseLevel(lv){
  R.templateId=TEMPLATES.some(t=>t.id===requested&&t.level===lv)?requested:TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;show('wizard');
 }
 function field(path,label,type='text',extra=''){const v=getP(R,path)??'';return `<label for="f-${path}">${label}</label><input id="f-${path}" type="${type}" data-bind="${path}" value="${esc(v)}" ${extra}>`}
-function aiAssistMarkup(target){return `<div class="ai-box"><label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" style="width:20px;height:20px;margin-top:3px"> <span>J’autorise l’envoi de ce texte uniquement à l’assistant IA pour le reformuler.</span></label><p class="hint">Le texte choisi est transmis à Netlify AI Gateway et OpenAI. Il peut contenir des informations personnelles : retirez celles que vous ne souhaitez pas partager. L’usage est facultatif et peut consommer les crédits du site.</p><div class="row"><button class="btn" type="button" data-ai="${target}">Améliorer avec l’IA</button><span class="hint" aria-live="polite"></span></div></div>`}
+function aiAssistMarkup(target){return `<div class="ai-box"><label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" style="width:20px;height:20px;margin-top:3px"> <span>J’autorise l’envoi de ce texte uniquement à l’assistant IA pour le reformuler.</span></label><p class="hint">Le texte choisi est transmis à Netlify AI Gateway et OpenAI. Il peut contenir des informations personnelles : retirez celles que vous ne souhaitez pas partager. L’usage est facultatif et peut consommer les crédits du site.</p><div class="row"><button class="btn" type="button" data-ai="${target}">Améliorer avec l’IA</button><span class="hint" aria-live="polite"></span></div></div>`}
 function stepBody(s){
  const job=getJob(R.targetJob.jobId);
  switch(s){
  case 'identity':return `<div class="two">${field('identity.firstName','Prénom','text','autocomplete="given-name"')}${field('identity.lastName','Nom','text','autocomplete="family-name"')}${field('identity.email','E-mail','email','autocomplete="email"')}${field('identity.phone','Téléphone','tel','autocomplete="tel"')}</div>${field('identity.city','Ville','text','autocomplete="address-level2"')}
   <label class="row" style="font-weight:500"><input type="checkbox" id="showPhoto" ${R.identity.showPhoto?'checked':''} style="width:20px;height:20px"> Ajouter une photo <span class="hint">(facultatif)</span></label>
   <div id="photoBox" ${R.identity.showPhoto?'':'hidden'}><input type="file" id="photo" accept="image/*" aria-label="Choisir une photo"> ${R.identity.photoDataUrl?'<span class="hint">Photo ajoutée.</span>':''}</div>`;
- case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
-  <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c\'est très bien aussi.</p>'}`;
- case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d\'expérience en logistique, je souhaite évoluer vers un poste de chef d\'équipe.'}">${esc(R.summary)}</textarea>${aiAssistMarkup('summary')}`;
+ case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
+  <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c’est très bien aussi.</p>'}`;
+ case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d’expérience en logistique, je souhaite évoluer vers un poste de chef d’équipe.'}">${esc(R.summary)}</textarea>${aiAssistMarkup('summary')}`;
  case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
- case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d\'été, bénévolat, babysitting… tout compte.</p>':''}
-  ${R.experiences.map((e,i)=>{const sug=REPHRASINGS.filter(rp=>e.missions.join(' ').toLowerCase().includes(rp.from));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
+ case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d’été, bénévolat, babysitting… tout compte.</p>':''}
+  ${R.experiences.map((e,i)=>{const ap=x=>x.replace(/’/g,"\u0027");const sug=REPHRASINGS.filter(rp=>ap(e.missions.join(' ').toLowerCase()).includes(ap(rp.from)));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
   <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>${aiAssistMarkup(`mission:${i}`)}
-  ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
+  ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
   ${job?`<div class="chips">${job.missions.filter(m=>!e.missions.includes(m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
   <button class="btn ghost" data-delxp="${i}">Supprimer cette expérience</button></div>`}).join('')}
   <button class="btn" id="addxp">+ Ajouter une expérience</button>`;
  case 'education':return `${R.education.map((e,i)=>`<div class="item"><div class="two">${field(`education.${i}.title`,'Diplôme ou formation')}${field(`education.${i}.school`,'Établissement')}${field(`education.${i}.year`,'Année','text','inputmode="numeric"')}</div><button class="btn ghost" data-deled="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="added">+ Ajouter une formation</button>`;
  case 'skills':{const pool=[...new Set([...(job?job.skills:[]),...R.skills])];
-  return `<h3>Ce que vous savez faire</h3>${job?'':'<p class="hint">Choisissez un métier à l\'étape précédente pour avoir des suggestions.</p>'}
+  return `<h3>Ce que vous savez faire</h3>${job?'':'<p class="hint">Choisissez un métier à l’étape précédente pour avoir des suggestions.</p>'}
   <div class="chips">${pool.map(s=>`<label class="chip ${R.skills.includes(s)?'on':''}"><input type="checkbox" data-skill="${esc(s)}" ${R.skills.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>
   <div class="row" style="margin-top:10px"><input type="text" id="newskill" placeholder="Ajouter une compétence" style="max-width:320px" aria-label="Ajouter une compétence"><button class="btn" id="addskill">Ajouter</button></div>
   <h3 style="margin-top:22px">Vos qualités <span class="hint">(3 à 5 conseillées)</span></h3>
   <div class="chips">${QUALITIES.map(s=>`<label class="chip ${R.qualities.includes(s)?'on':''}"><input type="checkbox" data-qual="${esc(s)}" ${R.qualities.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`}
  case 'languages':return `${R.languages.map((l,i)=>`<div class="two item">${field(`languages.${i}.name`,'Langue')}<div><label for="lv${i}">Niveau</label><select id="lv${i}" data-bind="languages.${i}.level">${['','Notions','Je me débrouille','Courant','Langue maternelle'].map(o=>`<option ${l.level===o?'selected':''}>${o}</option>`).join('')}</select></div><button class="btn ghost" data-dellang="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="addlang">+ Ajouter une langue</button>`;
- case 'licence':return `<label>Permis</label><div class="chips">${['B','A','C','CE','D','BE'].map(p=>`<label class="chip ${R.drivingLicence.includes(p)?'on':''}"><input type="checkbox" data-lic="${p}" ${R.drivingLicence.includes(p)?'checked':''}>Permis ${p}</label>`).join('')}</div>${field('mobility','Mobilité <span class="hint">(ex. : véhiculé(e), prêt(e) à déménager)</span>')}`;
+ case 'licence':return `<label>Permis</label><div class="chips">${['B','A','C','CE','D','BE'].map(p=>`<label class="chip ${R.drivingLicence.includes(p)?'on':''}"><input type="checkbox" data-lic="${p}" ${R.drivingLicence.includes(p)?'checked':''}>Permis ${p}</label>`).join('')}</div>${field('mobility','Mobilité <span class="hint">(ex. : véhiculé(e), prêt(e) à déménager)</span>')}`;
  case 'interests':return `<label for="int">Vos loisirs <span class="hint">séparés par des virgules</span></label><input id="int" type="text" data-csv="interests" value="${esc(R.interests.join(', '))}" placeholder="Football en club, cuisine, bénévolat aux Restos du cœur">`;
  }
 }
@@ -175,11 +176,11 @@ function bindWizard(s){
    try{const {data,error}=await sb.auth.getSession();if(error||!data.session?.access_token)throw new Error('Session expirée. Reconnectez-vous.');
     const response=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${data.session.access_token}`},body:JSON.stringify({mode:mission===null?'summary':'mission',text})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Assistant temporairement indisponible.');
     if(mission===null){R.summary=result.text;field.value=result.text}else{R.experiences[mission].missions=result.text.split('\n').map(x=>x.trim()).filter(Boolean);field.value=R.experiences[mission].missions.join('\n')}
-    persist();refreshPreview();consent.checked=false;status.textContent='Proposition ajoutée : relisez-la et modifiez-la si besoin.';
+    persist();refreshPreview();consent.checked=false;status.textContent='Proposition ajoutée : relisez-la et modifiez-la si besoin.';
    }catch(error){status.textContent=error.message||'La reformulation a échoué.'}finally{b.disabled=false;b.textContent=label}return}
   if(d.addm){R.experiences[+d.addm].missions.push(d.v);changed(true)}
   if(d.addach){if(!R.achievements.includes(d.addach))R.achievements.push(d.addach);changed(true)}
-  if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),to));changed(true)}
+  if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[\u0027’]/g,"[\u0027’]"),'i'),to));changed(true)}
   if(d.delxp){R.experiences.splice(+d.delxp,1);changed(true)}
   if(d.deled){R.education.splice(+d.deled,1);changed(true)}
   if(d.dellang){R.languages.splice(+d.dellang,1);changed(true)}
@@ -209,13 +210,13 @@ function viewTemplate(){
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <button class="btn link" type="button" data-mode="wizard">Modifier mon CV</button></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
  <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger en PDF</button><button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><a class="btn ghost" href="#espace-lettres">Faire ma lettre</a></div>
  <p id="saveMsg" aria-live="polite"></p>
- <p class="hint">Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l'aperçu pour obtenir le PDF.</p>
+ <p class="hint">Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l’aperçu pour obtenir le PDF.</p>
  </div><div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
  $('#pv').innerHTML=html.replace(' fixed','');scalePreview();
  app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{R.templateId=b.dataset.tpl;persist();viewTemplate()});
  $('#dl').onclick=()=>ctx.print(html);
  $('#saveCv').onclick=async()=>{
-  const m=$('#saveMsg');m.textContent='Enregistrement…';const ok=await ctx.save();m.innerHTML=ok?'<span class="okmsg" style="display:inline-block;margin:0">CV enregistré dans votre espace de travail.</span>':'<span class="note" style="display:inline-block;margin:0">Échec de l\'enregistrement. Votre CV reste sur cet appareil, réessayez.</span>'};
+  const m=$('#saveMsg');m.textContent='Enregistrement…';const ok=await ctx.save();m.innerHTML=ok?'<span class="okmsg" style="display:inline-block;margin:0">CV enregistré dans votre espace de travail.</span>':'<span class="note" style="display:inline-block;margin:0">Échec de l’enregistrement. Votre CV reste sur cet appareil, réessayez.</span>'};
 }
 
 function mount(c){
