@@ -171,7 +171,7 @@ function viewCareerQuiz(){
  const draw=()=>{
   const done=answers.filter(x=>x!==null).length;
   if(result){const scores={};Object.keys(CAREER_DIMENSIONS).forEach(k=>scores[k]=0);answers.forEach((choice,i)=>Object.entries(CAREER_QUESTIONS[i].options[choice][1]).forEach(([k,v])=>scores[k]+=v));
-   const ranked=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]).slice(0,3);
+   const ranked=Object.keys(scores).filter(key=>scores[key]>0).sort((a,b)=>scores[b]-scores[a]).slice(0,3);
    app.innerHTML=`<section class="career-page"><div class="career-heading"><div class="eyebrow">Votre bilan métier</div><h1>Vos pistes à explorer</h1><p>Vos réponses font ressortir des préférences. Elles peuvent vous aider à choisir une première direction.</p></div><div class="career-results">${ranked.map((key,i)=>{const d=CAREER_DIMENSIONS[key],jobs=JOBS.filter(j=>d.families.includes(j.family)).slice(0,4);return `<article class="career-result-card"><span class="career-rank">Piste ${i+1}</span><h2>${esc(d.title)}</h2><p>Un univers à découvrir selon vos réponses.</p><div class="career-jobs">${jobs.map(j=>`<span>${esc(j.label)}</span>`).join('')}</div></article>`}).join('')}</div><p class="career-disclaimer">Ce bilan est un outil d’exploration, pas un test d’orientation ni une décision définitive. Pensez aussi à vos expériences, formations, contraintes et envies du moment.</p><div class="row career-actions"><button class="btn" id="careerRestart">Recommencer</button><a class="btn primary" href="${user?'#niveau':'#inscription'}">Créer mon CV <span aria-hidden="true">→</span></a></div></section>`;
    $('#careerRestart').onclick=()=>{answers=Array(CAREER_QUESTIONS.length).fill(null);result=false;draw()};return;
   }
