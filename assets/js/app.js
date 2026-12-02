@@ -117,6 +117,7 @@ function viewHome(){
    <p class="landing-lead">Créez un CV clair et une lettre de motivation soignée, avec un guide simple à chaque étape. Gardez vos documents dans votre espace et retrouvez-les quand vous en avez besoin.</p>
    <div class="landing-actions"><a class="btn primary landing-primary" href="${next}" id="homeCreate">${user?'Créer mon CV':'Créer mon compte gratuitement'} <span aria-hidden="true">→</span></a>${user?'<a class="btn landing-secondary" href="#tableau">Mon espace</a>':'<a class="btn landing-secondary" href="#connexion">J’ai déjà un compte</a>'}</div>
    <div class="landing-assurance"><span><i>✓</i> Simple, pas à pas</span><span><i>✓</i> Export PDF prêt à envoyer</span></div>
+   <a class="landing-company-link" href="#entreprises">Vous avez déjà un métier en tête ? Trouvez des entreprises près de chez vous <span aria-hidden="true">→</span></a>
   </div>
   <div class="landing-art" aria-label="Aperçu d’un CV professionnel">
    <div class="art-glow"></div><div class="resume-preview"><div class="resume-head"><div class="resume-avatar">SM</div><div><b>Sophie Martin</b><span>Chargée de communication</span></div><div class="resume-mark">X.</div></div>
@@ -180,6 +181,21 @@ function viewCareerQuiz(){
   $('#careerSubmit').onclick=()=>{if(done===CAREER_QUESTIONS.length){result=true;draw();window.scrollTo(0,0)}};
  };
  draw();
+}
+const COMPANY_SECTORS=[['all','Tous les secteurs',[]],['vente','Commerce et vente',['vente']],['restauration','Restauration et hôtellerie',['restauration']],['care','Aide et santé',['aide-personne','sante']],['btp','Bâtiment et travaux',['btp']],['proprete','Entretien et propreté',['proprete']],['logistique','Logistique et transport',['logistique']],['administratif','Administratif et gestion',['administratif']],['informatique','Informatique et numérique',['informatique']]];
+function viewCompanies(){
+ const sectorOptions=COMPANY_SECTORS.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
+ app.innerHTML=`<section class="company-page"><div class="career-heading"><div class="eyebrow">Votre recherche locale</div><h1>Trouvez des entreprises par métier et localisation</h1><p>Choisissez un secteur, précisez le métier recherché et indiquez une ville ou un code postal pour repérer des employeurs à explorer.</p></div><form class="company-search card" id="companySearchForm"><div class="company-fields"><div><label for="companySector">Secteur d’activité</label><select id="companySector">${sectorOptions}</select></div><div><label for="companyProfession">Métier ou profession</label><input id="companyProfession" name="profession" list="companyJobSuggestions" placeholder="Ex. vendeuse, mécanicien…" required><datalist id="companyJobSuggestions">${JOBS.map(j=>`<option value="${esc(j.label)}">`).join('')}</datalist></div><div><label for="companyLocation">Ville, département ou code postal</label><input id="companyLocation" name="location" placeholder="Ex. Lyon, 69000" autocomplete="address-level2" required></div></div><button class="btn primary" type="submit">Rechercher des entreprises <span aria-hidden="true">→</span></button><p class="company-privacy">La recherche s’ouvre sur Google Maps ou Google. Les termes que vous saisissez leur sont transmis uniquement si vous cliquez sur l’un des résultats proposés.</p></form><section class="company-results" id="companySearchResults" aria-live="polite" hidden></section><div class="company-guidance"><h2>Quelques conseils pour votre recherche</h2><ul><li>Essayez plusieurs intitulés proches : « vendeur », « conseiller clientèle », « employé commercial ».</li><li>Élargissez la zone à un département ou à une ville voisine si nécessaire.</li><li>Vérifiez sur le site de l’entreprise qu’elle recrute avant d’envoyer votre CV.</li></ul><p>Les résultats sont des pistes d’entreprises, pas des offres d’emploi vérifiées.</p></div></section>`;
+ const form=$('#companySearchForm');
+ form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;
+  const sector=COMPANY_SECTORS.find(x=>x[0]===$('#companySector').value)||COMPANY_SECTORS[0];
+  const profession=$('#companyProfession').value.trim(),location=$('#companyLocation').value.trim();
+  const query=[profession,sector[0]==='all'?'entreprise':sector[1],location].filter(Boolean).join(' ');
+  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
+  const web='https://www.google.com/search?q='+encodeURIComponent(`${query} entreprises`);
+  const result=$('#companySearchResults');result.hidden=false;result.innerHTML=`<div class="company-results-head"><div><div class="eyebrow">Recherche prête</div><h2>Entreprises correspondant à vos critères</h2><p>Requête : <strong>${esc(query)}</strong></p></div></div><div class="company-result-actions"><a class="btn primary" href="${maps}" target="_blank" rel="noopener noreferrer">Voir sur Google Maps <span aria-hidden="true">↗</span></a><a class="btn" href="${web}" target="_blank" rel="noopener noreferrer">Chercher sur le Web <span aria-hidden="true">↗</span></a></div><p class="hint">Google affiche les établissements disponibles pour cette recherche et cette zone. Vérifiez leurs coordonnées et leurs recrutements directement auprès d’eux.</p>`;
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
 }
 function viewLevel(){
  const cur=R?.level;
@@ -352,7 +368,7 @@ function viewLegal(which){
  <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L'adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données de compte sont hébergées dans l'Union européenne.</p>
  <p>Si vous choisissez la sauvegarde Google Drive, XMS.CREAT crée et lit uniquement ses fichiers avec votre autorisation. L’aide IA est facultative : elle transmet le seul texte choisi à Netlify AI Gateway et OpenAI après votre accord. N’y envoyez pas de données sensibles; les appels peuvent consommer les crédits du site.</p>
  <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez exporter vos données ou supprimer votre compte et les données associées. Vous pouvez révoquer l’accès Drive depuis votre compte Google.</p>
- <p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
+ <p>Les recherches d'entreprises sont ouvertes sur Google Maps ou Google uniquement lorsque vous cliquez sur un lien de résultat. Les termes recherchés (métier, secteur et localisation) sont alors transmis à Google. XMS.CREAT ne les enregistre pas.</p><p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
  <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
  :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
  if($('#wipe'))$('#wipe').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}R=null;L=null;$('#wiped').innerHTML='<div class="okmsg">Vos données ont été effacées.</div>'};
@@ -459,7 +475,7 @@ async function viewDashboard(){
   <section class="dashboard-welcome"><div><div class="eyebrow">Mon espace</div><h1>${name?'Bonjour '+esc(name):'Bienvenue dans votre espace'}</h1><p>Retrouvez vos candidatures et continuez là où vous en étiez.</p></div><div class="dashboard-actions"><a class="btn dashboard-examples" href="#exemples">Voir des exemples</a><a class="btn" href="#lettre">Créer une lettre</a><a class="btn primary" href="#niveau" id="newcv">+ Nouveau CV</a></div></section>
   <section class="dashboard-metrics" aria-label="Résumé de votre espace"><article><span class="metric-icon">CV</span><div><b>${resumes.length}</b><span>${resumes.length===1?'CV enregistré':'CV enregistrés'}</span></div></article><article><span class="metric-icon letter-icon">LM</span><div><b>${letters.length}</b><span>${letters.length===1?'lettre enregistrée':'lettres enregistrées'}</span></div></article><article><span class="metric-icon recent-icon">↻</span><div><b>${allDates.length?d(allDates[0]):'—'}</b><span>Dernière activité</span></div></article></section>
   ${!resumes.length&&!letters.length?`<section class="dashboard-empty"><div class="empty-mark">✦</div><div><h2>Votre espace est prêt</h2><p>Créez votre premier CV ou parcourez les exemples pour choisir un style qui vous plaît.</p><div class="row"><a class="btn primary" href="#niveau" id="first">Créer mon premier CV</a><a class="btn" href="#exemples">Explorer les exemples</a></div></div></section>`:''}
-  <section class="dashboard-shortcuts"><a class="dashboard-shortcut" href="#exemples"><span class="shortcut-symbol">✦</span><span><b>Besoin d’inspiration ?</b><small>Parcourez des exemples concrets et trouvez une mise en page.</small></span><i aria-hidden="true">→</i></a><a class="dashboard-shortcut" href="#compte"><span class="shortcut-symbol shortcut-account">↗</span><span><b>Vos données, à portée de main</b><small>Exportez vos documents ou gérez les sauvegardes de votre compte.</small></span><i aria-hidden="true">→</i></a></section>
+  <section class="dashboard-shortcuts"><a class="dashboard-shortcut" href="#exemples"><span class="shortcut-symbol">✦</span><span><b>Besoin d’inspiration ?</b><small>Parcourez des exemples concrets et trouvez une mise en page.</small></span><i aria-hidden="true">→</i></a><a class="dashboard-shortcut" href="#entreprises"><span class="shortcut-symbol">⌕</span><span><b>Repérer des employeurs</b><small>Recherchez des entreprises par secteur, métier et ville.</small></span><i aria-hidden="true">→</i></a><a class="dashboard-shortcut" href="#compte"><span class="shortcut-symbol shortcut-account">↗</span><span><b>Vos données, à portée de main</b><small>Exportez vos documents ou gérez les sauvegardes de votre compte.</small></span><i aria-hidden="true">→</i></a></section>
   <div class="dashboard-documents"><section class="dashboard-section"><header><div><h2>Mes CV</h2><p>Vos profils et candidatures enregistrés</p></div><span class="section-count">${resumes.length}</span></header>${list(resumes,'cv')||'<p class="dashboard-no-docs">Aucun CV pour le moment.</p>'}</section>
    <section class="dashboard-section"><header><div><h2>Mes lettres</h2><p>Vos lettres de motivation enregistrées</p></div><span class="section-count">${letters.length}</span></header>${list(letters,'lettre')||'<p class="dashboard-no-docs">Aucune lettre pour le moment.</p>'}</section></div>
   <p class="dashboard-footnote"><a href="#compte">Mon compte et mes réglages</a> · Les brouillons sont conservés sur cet appareil jusqu’à leur enregistrement.</p>
@@ -544,15 +560,15 @@ renderNav();
 
 function route(){
  const h=(location.hash||'#accueil').slice(1);
- if(!user&&!['accueil','connexion','inscription','recuperation','confidentialite','mentions','fonctionnalites','comment-ca-marche','exemples','bilan'].includes(h)){
+ if(!user&&!['accueil','connexion','inscription','recuperation','confidentialite','mentions','fonctionnalites','comment-ca-marche','exemples','bilan','entreprises'].includes(h)){
   afterLogin='#'+h;
   if(h!=='connexion'){location.hash='#connexion';return}
  }
  if(h!=='tableau')app.onclick=null;
- app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription','bilan'].includes(h));
+ app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription','bilan','entreprises'].includes(h));
  const fl=flash;flash='';
  document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,bilan:viewCareerQuiz,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
  if(h==='fonctionnalites'||h==='comment-ca-marche')requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth',block:'start'}));else window.scrollTo(0,0);
 }
