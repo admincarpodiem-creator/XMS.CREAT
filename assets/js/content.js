@@ -70,7 +70,7 @@ const LETTERS = {
    "Reconnu(e) pour les qualités suivantes : {qualites}, je souhaite mettre mon expertise au service de vos projets.",
    "Je me tiens à votre disposition pour en discuter lors d'un entretien. Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."]},
   {id:'c2',name:'Résultats',paragraphs:[
-   "Votre recherche d'un(e) {poste} correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre {entreprise}.",
+   "Le poste de {poste} au sein de {entreprise} correspond pleinement à mon parcours et à mes ambitions. C'est avec intérêt que je souhaite rejoindre votre équipe.",
    "En tant que {experienceCle}, j'ai piloté des missions variées et contribué à l'amélioration des résultats de mon équipe.",
    "Mes qualités — {qualites} — me permettront de m'intégrer rapidement et d'apporter une vraie valeur ajoutée.",
    "Je serais heureux(se) de vous exposer ma vision lors d'un entretien. Veuillez agréer, Madame, Monsieur, mes salutations distinguées."]}]};

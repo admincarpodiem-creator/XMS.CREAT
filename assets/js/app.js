@@ -90,7 +90,7 @@ function keyExperience(r){
 function buildLetter(r,target,templateId){
  const tpls=LETTERS[r.level];const t=tpls.find(x=>x.id===templateId)||tpls[0];
  const xp=keyExperience(r);
- const vals={poste:target.jobTitle.trim()||r.targetJob.title||'ce poste',entreprise:target.company.trim()||'votre entreprise',experienceCle:xp,
+ const vals={poste:target.jobTitle.trim()||r.targetJob.title||'…',entreprise:target.company.trim()||'votre entreprise',experienceCle:xp,
   qualites:joinQualities(r.qualities)||'sérieux, motivation et envie d\'apprendre',prenom:r.identity.firstName,nom:r.identity.lastName};
  const paragraphs=t.paragraphs.filter(p=>!(p.includes('{experienceCle}')&&!xp)).map(p=>p.replace(/\{(\w+)\}/g,(m,k)=>vals[k]??''));
  return {schemaVersion:1,level:r.level,target:{...target},templateId:t.id,paragraphs};
