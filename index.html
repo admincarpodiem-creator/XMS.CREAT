@@ -140,16 +140,16 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--m
 </header>
 <main id="app" tabindex="-1"></main>
 <footer>
-  <p>XMS.CREAT — vos informations restent sur cet appareil : rien n'est envoyé sur Internet. <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales</a></p>
+  <p>XMS.CREAT — vos brouillons restent sur cet appareil jusqu’à leur enregistrement dans votre espace. <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales</a></p>
 </footer>
 <div id="print-area"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
-/* Connexion Supabase (région UE). Laisser vide pour désactiver les comptes. */
-const SB_URL='';
-const SB_KEY='';
+/* URL et clé publishable Supabase. Cette clé est publique par conception. */
+const SB_URL='https://nuovivnmfngkghbwhoqr.supabase.co';
+const SB_KEY='sb_publishable_fLaD6dHj3xl1iIT52cd9Tw_WrfHM256';
 /* =================== CONTENU =================== */
 const J = (id,label,family,skills,missions,ach)=>({id,label,family,skills,missions,achievementsExamples:ach});
 const JOBS = [
@@ -349,8 +349,8 @@ function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.
 function viewHome(){
  app.innerHTML=`<div class="hero"><div><h1>Créez votre CV en quelques minutes</h1>
  <p class="lead">XMS.CREAT vous guide pas à pas, que vous cherchiez un premier emploi ou que vous ayez déjà une longue carrière. CV et lettre de motivation en PDF, prêts à envoyer.</p>
- <div class="row" style="margin-top:18px"><a class="btn primary" href="#niveau">Commencer sans compte</a>${R?'<a class="btn" href="#assistant">Reprendre mon CV</a>':''}</div>
- <p class="hint" style="margin-top:14px">Gratuit. Vos informations restent sur cet appareil.</p></div>
+ <div class="row" style="margin-top:18px"><a class="btn primary" href="#niveau">Créer mon CV</a>${R?'<a class="btn" href="#assistant">Reprendre mon CV</a>':''}</div>
+ <p class="hint" style="margin-top:14px">Gratuit. Enregistrez vos CV dans votre espace pour les retrouver.</p></div>
  <div class="heropic" aria-hidden="true"><div class="sheet s2" style="left:30%;top:20px;transform:rotate(5deg)"><div class="h"></div><b></b><b style="width:60%"></b><b></b><b style="width:70%"></b><b></b><b style="width:50%"></b></div>
  <div class="sheet" style="left:4%;top:0;transform:rotate(-4deg)"><div class="h"></div><b style="width:55%"></b><b></b><b style="width:80%"></b><b></b><b style="width:65%"></b><b></b><b style="width:40%"></b></div></div></div>
  <div class="grid3">${Object.entries(LEVELS).map(([k,v])=>`<div class="card"><h3>${v.name}</h3><p style="margin:0;color:var(--muted)">${v.desc}</p></div>`).join('')}</div>`;
@@ -506,11 +506,10 @@ function viewLetter(){
 }
 function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
- <p>XMS.CREAT fonctionne entièrement dans votre navigateur. Les informations que vous saisissez (CV, lettre, photo) sont enregistrées uniquement sur cet appareil, dans la mémoire de votre navigateur, pour que vous puissiez reprendre plus tard.</p>
- <p>Sans compte, aucune donnée n'est envoyée à un serveur.</p>
- <h2>Si vous créez un compte</h2>
- <p>Seuls votre e-mail, votre prénom et les CV et lettres que vous choisissez d'enregistrer sont conservés, chez notre hébergeur de données Supabase, sur des serveurs situés dans l'Union européenne (Paris). Personne d'autre que vous ne peut les consulter. Votre photo n'est envoyée que si elle fait partie d'un CV que vous enregistrez.</p>
- <p>Depuis « Mon compte », vous pouvez à tout moment télécharger toutes vos données ou supprimer votre compte : tout est alors effacé définitivement.</p>
+ <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
+ <h2>Connexion et données enregistrées</h2>
+ <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L'adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données sont hébergées dans l'Union européenne.</p>
+ <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez télécharger vos données ou supprimer votre compte et les données associées.</p>
  <p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
  <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
  :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
@@ -534,10 +533,6 @@ async function saveLetter(){
  const {data,error}=await q;if(error||!data)return false;
  L.remoteId=data.id;save(LKEY,L);return true;
 }
-async function attachDraftToAccount(){
- if(!R||R.remoteId)return null;
- const ok=await saveResume();return ok?R.remoteId:null; /* en cas d'échec, le brouillon reste sur l'appareil */
-}
 function viewLogin(){
  if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
  if(user){location.hash=afterLogin||'#tableau';return}
@@ -549,21 +544,25 @@ function viewLogin(){
  ${mode==='signup'?'<label for="fn">Prénom</label><input id="fn" type="text" autocomplete="given-name">':''}
  <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
  <label for="pw">Mot de passe <span class="hint">(8 caractères minimum)</span></label><input id="pw" type="password" autocomplete="${mode==='signup'?'new-password':'current-password'}" minlength="8" required>
- ${mode==='signup'?'<label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:3px"> <span>J\'accepte que mes CV et lettres soient conservés sur mon compte, comme expliqué dans la <a href="#confidentialite">politique de confidentialité</a>.</span></label>':''}
+ <label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:3px"> <span>J\'ai lu la <a href="#confidentialite">politique de confidentialité</a> et j\'accepte l\'enregistrement des CV et lettres que je choisis de conserver.</span></label>
  <div id="authMsg" aria-live="polite"></div>
  <div class="row" style="margin-top:16px"><button class="btn primary" type="submit">${mode==='signup'?'Créer mon compte':'Me connecter'}</button>
- <button class="btn ghost" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></div></form>
+ <button class="btn" type="button" id="google">Continuer avec Google</button></div>
+ <button class="btn ghost" style="margin-top:8px" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></form>
  <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
   const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
   $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
   const redirect=location.origin+location.pathname+'#tableau';
+  $('#google').onclick=async()=>{if(!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour continuer.');
+   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
+   if(error)msg('Connexion Google indisponible. Vérifiez que le fournisseur Google est activé dans Supabase.')};
   $('#magic').onclick=async()=>{const em=$('#em').value.trim();if(!em)return msg('Indiquez votre e-mail.');
-   if(mode==='signup'&&!$('#consent').checked)return msg('Cochez la case d\'accord pour créer votre compte.');
-   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect}});error?msg('Envoi impossible. Vérifiez votre e-mail.'):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)};
+   if(mode==='signup'&&!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour créer votre compte.');
+   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect,shouldCreateUser:mode==='signup'}});error?msg('Envoi impossible. Vérifiez votre e-mail et la configuration SMTP.'):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)};
   $('#auth').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
    if(!em||pw.length<8)return msg('Indiquez votre e-mail et un mot de passe de 8 caractères minimum.');
    if(mode==='signup'){
-    if(!$('#consent').checked)return msg('Cochez la case d\'accord pour créer votre compte.');
+    if(!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour créer votre compte.');
     const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
     if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible. Réessayez.');
     if(!data.session)return msg('Compte créé ! Confirmez votre adresse en cliquant sur le lien reçu par e-mail.',true);
@@ -582,7 +581,7 @@ async function viewDashboard(){
  const list=(rows,kind)=>rows.map(r=>`<div class="item row" style="justify-content:space-between" data-id="${esc(r.id)}" data-kind="${kind}">
   <div><strong data-title>${esc(r.title)}</strong><div class="hint">${kind==='cv'?esc(LEVELS[r.level]?.name||'')+' · ':''}modifié le ${d(r.updated_at)}</div></div>
   <div class="row"><button class="btn" data-act="open">Ouvrir</button><button class="btn ghost" data-act="dup">Dupliquer</button><button class="btn ghost" data-act="ren">Renommer</button><button class="btn ghost" data-act="del">Supprimer</button></div></div>`).join('');
- const name=user.user_metadata?.first_name;
+ const name=user.user_metadata?.first_name||user.user_metadata?.full_name||user.user_metadata?.name;
  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:34px">${name?'Bonjour '+esc(name):'Mon espace'}</h1><a class="btn" href="#compte">Mon compte</a></div>
  ${!a.data.length&&!b.data.length?`<div class="card"><h2>Bienvenue !</h2><p>Vous n'avez pas encore de CV enregistré.</p><a class="btn primary" href="#niveau" id="first">Créer mon premier CV</a></div>`:''}
  <h2 style="margin-top:20px">Mes CV</h2>${list(a.data,'cv')||'<p class="hint">Aucun CV pour l\'instant.</p>'}
@@ -621,13 +620,17 @@ function viewAccount(){
 function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;renderNav();
-  if(!was&&user){setTimeout(async()=>{await attachDraftToAccount();const h=(location.hash||'').slice(1);if(h==='connexion'||ev==='SIGNED_IN'&&isAccountView(h)){location.hash=afterLogin||'#tableau';afterLogin=null;route()}},0)}
+  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(h==='connexion'||ev==='SIGNED_IN'&&isAccountView(h)){location.hash=afterLogin||'#tableau';afterLogin=null;route()}},0)}
   if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
 }
 renderNav();
 
 function route(){
  const h=(location.hash||'#accueil').slice(1);
+ if(!user&&!['connexion','confidentialite','mentions'].includes(h)){
+  afterLogin='#'+h;
+  if(h!=='connexion'){location.hash='#connexion';return}
+ }
  if(h!=='tableau')app.onclick=null;
  const fl=flash;flash='';
  document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
