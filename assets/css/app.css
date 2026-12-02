@@ -180,3 +180,19 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 .card{border-color:var(--line);border-radius:12px}
 footer a{color:inherit}
 @media(max-width:720px){nav.main a{margin:0 6px;font-size:13px}}
+/* ---------- Page publique ---------- */
+.pub{max-width:1100px;margin:0 auto}
+.pub-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.pub-copy h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;max-width:17ch;margin:0 0 18px}
+.pub-lead{font-size:18px;color:var(--muted);max-width:48ch;margin:0 0 26px}
+.btn.big{min-height:50px;padding:0 24px;font-size:16px}
+.pub-trust{font-size:14px;color:var(--muted);margin:16px 0 0}
+.pub-art{position:relative;height:clamp(260px,32vw,380px)}
+.pub-sheet{position:absolute;width:54%;aspect-ratio:210/297;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px -28px rgba(22,33,58,.55);padding:8% 9%;display:flex;flex-direction:column;gap:6%}
+.pub-sheet i{display:block;height:6px;border-radius:3px;background:#ebe8e3}.pub-sheet i.h{height:12px;width:62%;background:var(--ink)}.pub-sheet i.m{width:80%}.pub-sheet i.s{width:55%}
+.pub-sheet.a{left:0;top:9%;transform:rotate(-4deg)}.pub-sheet.b{left:23%;top:0;z-index:2}.pub-sheet.b i.h{background:var(--acc)}.pub-sheet.c{right:0;top:13%;transform:rotate(4deg)}
+.pub-args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);padding:32px 0;border-top:1px solid var(--line)}
+.pub-args h2{font-size:17px;margin:0 0 6px}.pub-args p{margin:0;color:var(--muted)}
+.pub-steps{padding:32px 0 24px;border-top:1px solid var(--line)}
+.pub-steps h2{font-size:24px;margin:0 0 12px}.pub-steps ol{margin:0 0 24px;padding-left:22px;display:grid;gap:8px;font-size:17px}
+@media(max-width:760px){.pub-hero{grid-template-columns:minmax(0,1fr)}.pub-art{height:240px;max-width:380px}.pub-args{grid-template-columns:minmax(0,1fr)}}
