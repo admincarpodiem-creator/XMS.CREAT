@@ -223,3 +223,9 @@ footer a{color:inherit}
 .choice{border:1px solid var(--line);border-radius:12px}.choice[aria-pressed=true]{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
 .chip{border:1px solid var(--line);border-radius:999px}.chip.on{border-color:var(--acc);background:var(--soft)}
 @media(max-width:900px){.previewwrap{position:static}}
+/* ---------- Exemples ---------- */
+.ex-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}.ex-head p{margin:0;max-width:60ch}
+.ex-filters{margin:0 0 20px}
+.ex-card{display:flex;flex-direction:column;gap:8px}.ex-card .btn{align-self:flex-start;min-height:38px;font-size:14px}
+.ex-thumb{cursor:default}
+.ex-confirm{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff}

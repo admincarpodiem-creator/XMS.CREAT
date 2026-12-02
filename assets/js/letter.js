@@ -46,6 +46,7 @@
   }
 
   function view() {
+    app.onclick = null;
     const R = ctx.getR();
     let L = ctx.getL();
     if (mode === 'examples' && window.XMS_EXAMPLES) {

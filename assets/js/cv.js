@@ -74,8 +74,9 @@ const $=s=>document.querySelector(s);
 const persist=()=>{ctx.setR(R);ctx.persist()};
 const head=()=>XMS_LAYOUT.subTabs('espace-cv');
 function show(m){mode=m;render0()}
+function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.preventDefault();if(b.dataset.mode==='wizard')stepIdx=0;show(b.dataset.mode)}}
 function render0(){
- R=ctx.getR();
+ R=ctx.getR();app.onclick=modeClick;
  if(!R&&mode!=='examples')mode='level';
  if(mode==='examples'&&window.XMS_EXAMPLES){app.innerHTML=head()+XMS_EXAMPLES.galleryPage('cv',R?.level);XMS_EXAMPLES.bind(app,'cv',ctx,()=>show(R?'wizard':'level'));return}
  if(mode==='template')return viewTemplate();
@@ -219,7 +220,6 @@ function viewTemplate(){
 
 function mount(c){
  ctx=c;app=c.app;
- app.onclick=ev=>{const b=ev.target.closest('[data-mode]');if(b){ev.preventDefault();if(b.dataset.mode==='wizard')stepIdx=0;show(b.dataset.mode)}};
  render0();window.scrollTo(0,0);
 }
 const setMode=m=>{mode=m;stepIdx=0};
