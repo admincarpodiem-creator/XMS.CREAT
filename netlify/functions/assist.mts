@@ -9,7 +9,7 @@ const json = (body: Record<string, unknown>, status = 200) => new Response(JSON.
 export default async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Méthode non autorisée." }, 405);
   const origin = req.headers.get("origin");
-  if (origin && origin !== new URL(req.url).origin) return json({ error: "Origine non autorisée." }, 403);
+  if (!origin || origin !== new URL(req.url).origin) return json({ error: "Origine non autorisée." }, 403);
 
   const accessToken = req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!accessToken) return json({ error: "Connectez-vous pour utiliser l’assistant." }, 401);

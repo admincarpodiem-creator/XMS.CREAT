@@ -49,6 +49,7 @@ Le projet utilise Supabase dans la région UE. Appliquer les migrations dans l�
 
 1. `supabase/migrations/0001_init.sql` crée les tables, les politiques RLS et les fonctions d’authentification.
 2. `supabase/migrations/0002_authenticated_data_api_grants.sql` accorde les privilèges Data API au rôle connecté; les politiques RLS continuent à limiter les lignes au propriétaire.
+3. `supabase/migrations/0003_profiles_grants_and_hardening.sql` permet à chacun de lire et modifier son profil, et retire `TRUNCATE`, `REFERENCES` et `TRIGGER` aux rôles du navigateur.
 
 Dans **Authentication → URL Configuration**, l’URL du site est `https://xms-creat.netlify.app`. Autoriser aussi `https://xms-creat.netlify.app/**` et les URL locales requises pour le développement.
 
@@ -70,7 +71,7 @@ La clé `sb_publishable_...` dans `assets/js/config.js` est publique et peut êt
 
 ## Déploiement
 
-Netlify publie la racine du dépôt depuis `main`. Chaque commit sur cette branche déclenche une publication automatique. `netlify.toml` définit les en-têtes HTTP.
+Netlify publie la racine du dépôt depuis `main`. Chaque commit sur cette branche déclenche une publication automatique. `netlify.toml` définit les en-têtes HTTP, dont la politique de sécurité du contenu (CSP). Tout nouveau service externe (script, police, API) doit y être ajouté, sinon le navigateur le bloquera.
 
 ## Configuration et limites
 
