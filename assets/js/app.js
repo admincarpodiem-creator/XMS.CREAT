@@ -24,30 +24,7 @@ const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
 const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 
 /* =================== RENDU CV =================== */
-function joinQualities(q){q=q.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1));return q.length<2?q.join(''):q.slice(0,-1).join(', ')+' et '+q[q.length-1]}
-function keyExperience(r){
- const xp=r.experiences.find(e=>e.title);const ed=r.education.find(e=>e.title);
- const xpPhrase=e=>(r.level==='debutant'?'mon expérience de ':'')+e.title.toLowerCase()+(e.employer?' chez '+e.employer:'');
- if(r.level==='debutant'){if(ed)return 'ma formation « '+ed.title+' »'+(ed.school?' ('+ed.school+')':'');if(xp)return xpPhrase(xp);return''}
- if(xp)return xpPhrase(xp);return'';
-}
-function buildLetter(r,target,templateId){
- const tpls=LETTERS[r.level];const t=tpls.find(x=>x.id===templateId)||tpls[0];
- const xp=keyExperience(r);
- const vals={poste:target.jobTitle.trim()||r.targetJob.title||'…',entreprise:target.company.trim()||'votre entreprise',experienceCle:xp,
-  qualites:joinQualities(r.qualities)||'sérieux, motivation et envie d\'apprendre',prenom:r.identity.firstName,nom:r.identity.lastName};
- const paragraphs=t.paragraphs.filter(p=>!(p.includes('{experienceCle}')&&!xp)).map(p=>p.replace(/\{(\w+)\}/g,(m,k)=>vals[k]??''));
- return {schemaVersion:1,level:r.level,target:{...target},templateId:t.id,paragraphs};
-}
-function letterHtml(l,r){
- const id=r.identity;const today=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
- return `<div class="page fixed"><div class="letter"><div class="from"><strong>${esc(id.firstName+' '+id.lastName)}</strong><br>${[id.city,id.phone,id.email].filter(Boolean).map(esc).join('<br>')}</div>
- <div class="to">${l.target.company?`<strong>${esc(l.target.company)}</strong><br>`:''}À l'attention du service recrutement</div>
- <div class="date">${id.city?'À '+esc(id.city)+', l':'L'}e ${today}</div>
- <div class="obj">Objet : candidature au poste de ${esc(l.target.jobTitle||r.targetJob.title||'…')}</div>
- <p>Madame, Monsieur,</p>${l.paragraphs.filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}
- <div class="sign">${esc(id.firstName+' '+id.lastName)}</div></div></div>`;
-}
+const {buildLetter,letterHtml}=XMS_LETTER;
 
 /* =================== PDF (impression) =================== */
 function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.print()},60)}
@@ -142,36 +119,7 @@ function viewCompanies(){
  };
 }
 function viewCvTab(){XMS_CV.mount({app,getR:()=>R,setR:v=>{R=v},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
-function viewLetter(){
- if(!R){location.hash='#niveau';return}
- const tpls=LETTERS[R.level];
- if(!L||L.level!==R.level)L=buildLetter(R,{jobTitle:R.targetJob.title,company:'',adText:''},tpls[0].id);
- const legacyAutoParagraph="Votre recherche d'un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre votre entreprise.";
- const legacyIndex=L.paragraphs?.indexOf(legacyAutoParagraph);
- if(legacyIndex>=0)L.paragraphs[legacyIndex]=`Le poste de ${L.target.jobTitle.trim()||R.targetJob.title||'…'} au sein de ${L.target.company.trim()||'votre entreprise'} correspond pleinement à mon parcours et à mes ambitions. C'est avec intérêt que je souhaite rejoindre votre équipe.`;
- app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Votre lettre de motivation</h1>
- <form class="card" id="lf" novalidate>
- <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
- <label for="la">Texte de l'annonce <span class="hint">(facultatif, pour vous aider à adapter)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText||'')}</textarea>
- <label>Modèle de lettre</label><div class="chips">${tpls.map(t=>`<button class="chip ${t.id===L.templateId?'on':''}" data-lt="${t.id}" aria-pressed="${t.id===L.templateId}">${esc(t.name)}</button>`).join('')}</div>
- <button class="btn" id="regen" style="margin-top:12px">Remplir avec mon CV</button>
- <h3 style="margin-top:20px">Vos paragraphes <span class="hint">modifiez librement</span></h3>
- ${L.paragraphs.map((p,i)=>`<label class="sr" for="p${i}">Paragraphe ${i+1}</label><textarea id="p${i}" data-p="${i}" style="margin-bottom:10px">${esc(p)}</textarea>`).join('')}
- </form>
- <div class="row" style="margin-top:14px"><button class="btn primary" id="ldl">Télécharger la lettre en PDF</button><a class="btn" href="#modele">← Mon CV</a>${sb?`<button class="btn" id="saveL">${user?'Enregistrer dans mon espace':'Créer un compte pour la retrouver'}</button>`:''}</div><div id="saveLMsg" aria-live="polite"></div>
- <p class="hint">Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p></div>
- <div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
- const pv=()=>{$('#pv').innerHTML=letterHtml(L,R);scalePreview();save(LKEY,L)};pv();
- const target=()=>({jobTitle:$('#lj').value,company:$('#lc').value,adText:$('#la').value});
- const f=$('#lf');f.onsubmit=e=>e.preventDefault();
- f.addEventListener('input',e=>{if(e.target.dataset.p!==undefined)L.paragraphs[+e.target.dataset.p]=e.target.value;else L.target=target();pv()});
- f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
-  if(b.dataset.lt){L=buildLetter(R,target(),b.dataset.lt);viewLetter()}
-  if(b.id==='regen'){L=buildLetter(R,target(),L.templateId);viewLetter()}});
- $('#ldl').onclick=()=>printPage(letterHtml(L,R));
- if($('#saveL'))$('#saveL').onclick=async()=>{if(!user){afterLogin='#lettre';location.hash='#connexion';return}
-  const m=$('#saveLMsg');m.textContent='Enregistrement…';const ok=await saveLetter();m.innerHTML=ok?'<div class="okmsg">Lettre enregistrée dans votre espace.</div>':'<div class="note">Échec de l\'enregistrement. Réessayez.</div>'};
-}
+function viewLetterTab(){XMS_LETTER.mount({app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
 function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
  <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
@@ -283,11 +231,11 @@ async function viewWorkspace(){
  scaleThumbs();
  app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
   if(act==='new-cv'){XMS_CV.setMode('level');R=null;try{localStorage.removeItem(KEY)}catch(e){}stepIdx=0;location.hash='#espace-cv';return}
-  if(act==='new-letter'){L=null;try{localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-lettres';return}
+  if(act==='new-letter'){XMS_LETTER.setMode('edit');L=null;try{localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-lettres';return}
   const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
   if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
    if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;XMS_CV.setMode('template');location.hash='#espace-cv'}
-   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}location.hash='#espace-lettres'}}
+   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'}}
   if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewWorkspace()}
   if(act==='ren'){const t=it.querySelector('[data-title]');actions.innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
   if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v.slice(0,120)}).eq('id',id);viewWorkspace()}
@@ -371,7 +319,7 @@ function route(){
  app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription','bilan','entreprises'].includes(h));
  const fl=flash;flash='';
  renderNav();
- ({accueil:viewHome,'espace-cv':viewCvTab,niveau:viewCvTab,assistant:viewCvTab,modele:viewCvTab,lettre:viewLetter,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewWorkspace,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
+ ({accueil:viewHome,'espace-cv':viewCvTab,niveau:viewCvTab,assistant:viewCvTab,modele:viewCvTab,'espace-lettres':viewLetterTab,lettre:viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewWorkspace,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
  if(h==='fonctionnalites'||h==='comment-ca-marche')requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth',block:'start'}));else window.scrollTo(0,0);
 }

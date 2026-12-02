@@ -1,0 +1,110 @@
+/* Onglet Lettres de l'espace de travail : rédaction et aperçu de la lettre de motivation. */
+(() => {
+  const { LETTERS, LEVELS } = window.XMS_DATA;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = s => document.querySelector(s);
+
+  /* ---------- Contenu ---------- */
+  function joinQualities(q) { q = q.slice(0, 3).map(x => x.charAt(0).toLowerCase() + x.slice(1)); return q.length < 2 ? q.join('') : q.slice(0, -1).join(', ') + ' et ' + q[q.length - 1]; }
+  function keyExperience(r) {
+    const xp = r.experiences.find(e => e.title), ed = r.education.find(e => e.title);
+    const xpPhrase = e => (r.level === 'debutant' ? 'mon expérience de ' : '') + e.title.toLowerCase() + (e.employer ? ' chez ' + e.employer : '');
+    if (r.level === 'debutant') { if (ed) return 'ma formation « ' + ed.title + ' »' + (ed.school ? ' (' + ed.school + ')' : ''); if (xp) return xpPhrase(xp); return ''; }
+    return xp ? xpPhrase(xp) : '';
+  }
+  function buildLetter(r, target, templateId) {
+    const tpls = LETTERS[r.level], t = tpls.find(x => x.id === templateId) || tpls[0];
+    const xp = keyExperience(r);
+    const vals = {
+      poste: (target.jobTitle || '').trim() || r.targetJob.title || '…', entreprise: (target.company || '').trim() || 'votre entreprise', experienceCle: xp,
+      qualites: joinQualities(r.qualities) || 'sérieux, motivation et envie d’apprendre', prenom: r.identity.firstName, nom: r.identity.lastName
+    };
+    const paragraphs = t.paragraphs.filter(p => !(p.includes('{experienceCle}') && !xp)).map(p => p.replace(/\{(\w+)\}/g, (m, k) => vals[k] ?? ''));
+    return { schemaVersion: 1, level: r.level, target: { ...target }, templateId: t.id, paragraphs };
+  }
+  function letterHtml(l, r) {
+    const id = r?.identity || l.sender || {};
+    const name = [id.firstName, id.lastName].filter(Boolean).join(' ');
+    const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const job = l.target?.jobTitle || r?.targetJob?.title || '…';
+    return `<div class="page fixed"><div class="letter"><div class="from"><strong>${esc(name)}</strong><br>${[id.city, id.phone, id.email].filter(Boolean).map(esc).join('<br>')}</div>
+ <div class="to">${l.target?.company ? `<strong>${esc(l.target.company)}</strong><br>` : ''}À l’attention du service recrutement</div>
+ <div class="date">${id.city ? 'À ' + esc(id.city) + ', l' : 'L'}e ${today}</div>
+ <div class="obj">Objet : candidature au poste de ${esc(job)}</div>
+ <p>Madame, Monsieur,</p>${(l.paragraphs || []).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join('')}
+ <div class="sign">${esc(name)}</div></div></div>`;
+  }
+
+  /* ---------- Éditeur ---------- */
+  let ctx = null, app = null, mode = 'edit';
+  const blankLetter = level => ({ schemaVersion: 1, level, target: { jobTitle: '', company: '', adText: '' }, templateId: LETTERS[level][0].id, paragraphs: ['', '', ''], sender: { firstName: '', lastName: '', city: '', phone: '', email: '' } });
+
+  function scale() {
+    const pv = $('#lpv'); if (!pv) return; const p = pv.firstElementChild; if (!p) return;
+    const sc = Math.min(1, (pv.parentElement.clientWidth - 24) / p.offsetWidth);
+    pv.style.transform = `scale(${sc})`; pv.style.width = p.offsetWidth + 'px'; pv.parentElement.style.height = p.offsetHeight * sc + 24 + 'px';
+  }
+
+  function view() {
+    const R = ctx.getR();
+    let L = ctx.getL();
+    if (mode === 'examples' && window.XMS_EXAMPLES) {
+      app.innerHTML = XMS_LAYOUT.subTabs('espace-lettres') + XMS_EXAMPLES.galleryPage('letter', L?.level || R?.level);
+      XMS_EXAMPLES.bind(app, 'letter', ctx, () => { mode = 'edit'; view(); });
+      return;
+    }
+    if (!L) { L = R ? buildLetter(R, { jobTitle: R.targetJob.title, company: '', adText: '' }, LETTERS[R.level][0].id) : blankLetter(R?.level || 'intermediaire'); ctx.setL(L); }
+    const legacy = "Votre recherche d'un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre votre entreprise.";
+    const li = (L.paragraphs || []).indexOf(legacy);
+    if (li >= 0) L.paragraphs[li] = `Le poste de ${(L.target.jobTitle || '').trim() || R?.targetJob?.title || '…'} au sein de ${(L.target.company || '').trim() || 'votre entreprise'} correspond pleinement à mon parcours et à mes ambitions. C’est avec intérêt que je souhaite rejoindre votre équipe.`;
+    const level = LETTERS[L.level] ? L.level : 'intermediaire';
+    const tpls = LETTERS[level];
+    const s = L.sender || {};
+    const senderFields = R ? '' : `<p class="hint">Vos coordonnées <span>(reprises automatiquement si vous avez un CV)</span></p><div class="two">${[['firstName', 'Prénom', 'given-name'], ['lastName', 'Nom', 'family-name'], ['city', 'Ville', 'address-level2'], ['phone', 'Téléphone', 'tel'], ['email', 'E-mail', 'email']].map(([k, label, ac]) => `<div><label for="ls-${k}">${label}</label><input id="ls-${k}" type="text" data-sender="${k}" autocomplete="${ac}" value="${esc(s[k] || '')}"></div>`).join('')}</div>`;
+    app.innerHTML = `${XMS_LAYOUT.subTabs('espace-lettres')}<div class="studio"><div>
+ <div class="row cv-meta"><span>Lettre de motivation · ${esc(LEVELS[level].name)}</span><button class="btn link" type="button" id="lex">Partir d’un exemple</button></div>
+ <h1 class="cv-h">Votre lettre de motivation</h1>
+ <form class="card" id="lf" novalidate>
+ ${senderFields}
+ <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
+ <label for="la">Texte de l’annonce <span class="hint">(facultatif, pour vous aider à adapter la lettre)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText || '')}</textarea>
+ <label>Modèle de lettre</label><div class="chips">${tpls.map(t => `<button class="chip ${t.id === L.templateId ? 'on' : ''}" data-lt="${t.id}" aria-pressed="${t.id === L.templateId}">${esc(t.name)}</button>`).join('')}</div>
+ <button class="btn ghost" id="regen" style="margin-top:12px" ${R ? '' : 'disabled title="Créez d’abord votre CV"'}>Remplir avec mon CV</button>
+ <h2 class="ws-title">Vos paragraphes <span class="hint">modifiez-les librement</span></h2>
+ ${L.paragraphs.map((p, i) => `<label class="sr" for="p${i}">Paragraphe ${i + 1}</label><textarea id="p${i}" data-p="${i}" style="margin-bottom:10px">${esc(p)}</textarea>`).join('')}
+ <button class="btn ghost" id="addp">+ Ajouter un paragraphe</button>
+ </form>
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="ldl">Télécharger en PDF</button><button class="btn ghost" id="saveL">Enregistrer</button></div><p id="saveLMsg" aria-live="polite"></p>
+ <p class="hint">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p></div>
+ <div class="previewwrap"><p class="hint cv-cap">Aperçu de la lettre</p><div class="pv"><div class="pvin" id="lpv"></div></div></div></div>`;
+    const pv = () => { $('#lpv').innerHTML = letterHtml(L, R); scale(); ctx.setL(L); };
+    pv();
+    const target = () => ({ jobTitle: $('#lj').value, company: $('#lc').value, adText: $('#la').value });
+    const f = $('#lf'); f.onsubmit = e => e.preventDefault();
+    f.addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset.p !== undefined) L.paragraphs[+el.dataset.p] = el.value;
+      else if (el.dataset.sender) { L.sender = { ...(L.sender || {}), [el.dataset.sender]: el.value }; }
+      else L.target = target();
+      pv();
+    });
+    f.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; e.preventDefault();
+      if (b.dataset.lt) { if (R) L = buildLetter(R, target(), b.dataset.lt); else L.templateId = b.dataset.lt; ctx.setL(L); view(); }
+      if (b.id === 'regen' && R) { L = buildLetter(R, target(), L.templateId); ctx.setL(L); view(); }
+      if (b.id === 'addp') { L.paragraphs.push(''); ctx.setL(L); view(); }
+    });
+    $('#lex').onclick = () => { mode = 'examples'; view(); window.scrollTo(0, 0); };
+    $('#ldl').onclick = () => ctx.print(letterHtml(L, R));
+    $('#saveL').onclick = async () => {
+      const m = $('#saveLMsg'); m.textContent = 'Enregistrement…';
+      const ok = await ctx.save();
+      m.innerHTML = ok ? '<span class="okmsg">Lettre enregistrée dans votre espace de travail.</span>' : '<span class="note">Échec de l’enregistrement. Réessayez.</span>';
+    };
+  }
+
+  function mount(c) { ctx = c; app = c.app; app.onclick = null; view(); window.scrollTo(0, 0); }
+  const setMode = m => { mode = m; };
+
+  window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale });
+})();
