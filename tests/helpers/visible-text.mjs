@@ -33,7 +33,7 @@ export function textSegments(src) {
     if (g.q !== '`') inTag = false;
   }
   const technical = /\\r\\n|charset=|Content-Type|multipart|application\/|https?:\/\/|=\s*$/;
-  return out.filter(x => { const t = src.slice(x.start, x.end); return /\p{L}{2,}/u.test(t) && /\s/.test(t) && !technical.test(t); });
+  return out.filter(x => { const t = src.slice(x.start, x.end); return /\p{L}{2,}/u.test(t) && (/\s/.test(t) || /\p{L}\\?'\p{L}/u.test(t)) && !technical.test(t); });
 }
 
 const NB = ' ', NNB = ' ';

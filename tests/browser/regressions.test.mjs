@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openSite, wait } from './harness.mjs';
+
+const letterRow = (id, extra = {}) => ({ id, title: 'Lettre Vendeur — ACME', updated_at: '2026-01-02', resume_id: null, content: { schemaVersion: 1, level: 'debutant', target: { jobTitle: 'Vendeur', company: 'ACME', adText: '' }, templateId: 'd1', paragraphs: ['Ancien paragraphe ACME'], ...extra } });
+const cvRow = (id, title, first) => ({ id, title, level: 'intermediaire', template_id: 'int-B', updated_at: '2026-01-01', content: { schemaVersion: 1, level: 'intermediaire', templateId: 'int-B', identity: { firstName: first, lastName: 'Dupont', email: '', phone: '', city: 'Lyon', photoDataUrl: '', showPhoto: false }, targetJob: { jobId: '', title: 'Comptable' }, summary: '', experiences: [], achievements: [], education: [], skills: [], qualities: [], languages: [], drivingLicence: [], mobility: '', interests: [] } });
+
+test('quitter l’espace pendant son chargement : l’écran suit l’adresse', async () => {
+  const s = await openSite({ delay: 400 });
+  try {
+    await s.go('#espace', 100);
+    await s.page.evaluate(() => { location.hash = '#bilan'; });
+    await wait(900);
+    assert.equal(await s.page.evaluate(() => location.hash), '#bilan');
+    assert.ok(!(await s.page.evaluate(() => document.querySelector('#app').innerText)).includes('Bonjour'));
+  } finally { await s.browser.close(); }
+});
+
+test('Nouveau CV ne réutilise pas la lettre ouverte avant', async () => {
+  const s = await openSite({ db: { resumes: [], cover_letters: [letterRow('l1')] } });
+  try {
+    await s.go('#espace');
+    await s.page.click('[data-id=l1] .doc-actions [data-act=open]'); await wait(400);
+    await s.go('#espace');
+    await s.page.click('.ws-head [data-act=new-cv]'); await wait(300);
+    await s.page.click('[data-level=debutant]'); await wait(200);
+    await s.page.evaluate(() => { location.hash = '#espace-lettres'; }); await wait(400);
+    assert.notEqual(await s.page.inputValue('#p0'), 'Ancien paragraphe ACME');
+    await s.page.click('#saveL'); await wait(300);
+    const rows = await s.page.evaluate(() => __DB.cover_letters.map(l => l.content.paragraphs[0]));
+    assert.ok(rows.includes('Ancien paragraphe ACME'), 'la lettre enregistrée n’a pas été écrasée');
+    assert.equal(rows.length, 2);
+  } finally { await s.browser.close(); }
+});
+
+test('lettre sans CV : ses propres coordonnées, sans rattachement à un autre CV', async () => {
+  const s = await openSite({ db: { resumes: [cvRow('r1', 'CV Jean', 'Jean')], cover_letters: [letterRow('l1', { sender: { firstName: 'Marie', lastName: 'Sender', city: '' } })] } });
+  try {
+    await s.go('#espace');
+    await s.page.click('[data-id=r1] .doc-actions [data-act=open]'); await wait(400);
+    await s.go('#espace');
+    await s.page.click('[data-id=l1] .doc-actions [data-act=open]'); await wait(400);
+    const pv = await s.page.evaluate(() => document.querySelector('#lpv').innerText);
+    assert.ok(pv.includes('Marie Sender')); assert.ok(!pv.includes('Jean'));
+    await s.page.click('#saveL'); await wait(300);
+    assert.equal(await s.page.evaluate(() => __DB.cover_letters.find(l => l.id === 'l1').resume_id), null);
+  } finally { await s.browser.close(); }
+});
+
+test('Nouvelle lettre est vierge même si un CV est ouvert', async () => {
+  const s = await openSite({ db: { resumes: [cvRow('r1', 'CV Jean', 'Jean')], cover_letters: [] } });
+  try {
+    await s.go('#espace');
+    await s.page.click('[data-id=r1] .doc-actions [data-act=open]'); await wait(400);
+    await s.go('#espace');
+    await s.page.click('.ws-head [data-act=new-letter]'); await wait(400);
+    assert.equal(await s.page.inputValue('#p0'), '');
+  } finally { await s.browser.close(); }
+});
+
+test('lien d’e-mail expiré : page de connexion avec un message', async () => {
+  const s = await openSite({ session: false });
+  try {
+    await s.go('#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired', 600);
+    const text = await s.page.evaluate(() => document.querySelector('#app').innerText);
+    assert.match(text, /invalide ou expiré/);
+    assert.ok(!(await s.page.evaluate(() => location.hash)).includes('error'));
+  } finally { await s.browser.close(); }
+});
+
+test('connecté qui recharge l’accueil : envoyé vers l’espace de travail', async () => {
+  const s = await openSite({ authDelay: 150 });
+  try {
+    await s.go('#accueil', 800);
+    assert.equal(await s.page.evaluate(() => location.hash), '#espace');
+  } finally { await s.browser.close(); }
+});
+
+test('renommer deux documents : chacun garde son nouveau titre', async () => {
+  const s = await openSite({ db: { resumes: [cvRow('a', 'A', 'X'), cvRow('b', 'B', 'Y')], cover_letters: [] } });
+  try {
+    await s.go('#espace');
+    await s.page.click('[data-id=a] [data-act=ren]'); await s.page.click('[data-id=b] [data-act=ren]');
+    await s.page.fill('[data-id=b] input', 'NEWB'); await s.page.click('[data-id=b] [data-act=renok]'); await wait(300);
+    assert.deepEqual(await s.page.evaluate(() => __DB.resumes.map(r => r.title).sort()), ['A', 'NEWB']);
+  } finally { await s.browser.close(); }
+});
+
+test('brouillon existant : reprise à l’étape, modèle conservé', async () => {
+  const s = await openSite({ db: { resumes: [], cover_letters: [] } });
+  try {
+    await s.go('#accueil', 100);
+    await s.page.evaluate(r => localStorage.setItem('xms.creat.draft', JSON.stringify(r)), { ...cvRow('x', 't', 'Zoé').content, templateId: 'int-C' });
+    await s.page.goto('http://xms.test/#assistant'); await s.page.reload(); await wait(800); // vrai rechargement : le brouillon est relu
+    assert.equal(await s.page.evaluate(() => location.hash), '#espace-cv');
+    assert.ok(await s.page.$('#stepForm'), 'éditeur ouvert sur une étape');
+    assert.equal(await s.page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).templateId), 'int-C');
+  } finally { await s.browser.close(); }
+});
+
+test('choix du niveau : lien vers les exemples de CV', async () => {
+  const s = await openSite();
+  try {
+    await s.go('#espace');
+    await s.page.click('.ws-head [data-act=new-cv]'); await wait(300);
+    assert.ok(await s.page.$('[data-mode=examples]'));
+  } finally { await s.browser.close(); }
+});

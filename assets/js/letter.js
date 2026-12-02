@@ -47,14 +47,16 @@
 
   function view() {
     app.onclick = null;
-    const R = ctx.getR();
+    const CV = ctx.getR();
     let L = ctx.getL();
     if (mode === 'examples' && window.XMS_EXAMPLES) {
       app.innerHTML = XMS_LAYOUT.subTabs('espace-lettres') + XMS_EXAMPLES.galleryPage('letter', L?.level || R?.level);
       XMS_EXAMPLES.bind(app, 'letter', ctx, () => { mode = 'edit'; view(); });
       return;
     }
-    if (!L) { L = R ? buildLetter(R, { jobTitle: R.targetJob.title, company: '', adText: '' }, LETTERS[R.level][0].id) : blankLetter(R?.level || 'intermediaire'); ctx.setL(L); }
+    if (!L) { L = CV ? { ...buildLetter(CV, { jobTitle: CV.targetJob.title, company: '', adText: '' }, LETTERS[CV.level][0].id), fromCv: true } : blankLetter('intermediaire'); ctx.setL(L); }
+    if (L.fromCv === undefined) L.fromCv = !L.sender; // brouillon d’avant la refonte : construit à partir du CV
+    const R = L.fromCv ? CV : null; // le CV ne sert qu’aux lettres construites à partir de lui
     const legacy = "Votre recherche d\u0027un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c\u0027est avec intérêt que je souhaite rejoindre votre entreprise."; // ancien texte exact, à reconnaître tel quel
     const li = (L.paragraphs || []).indexOf(legacy);
     if (li >= 0) L.paragraphs[li] = `Le poste de ${(L.target.jobTitle || '').trim() || R?.targetJob?.title || '…'} au sein de ${(L.target.company || '').trim() || 'votre entreprise'} correspond pleinement à mon parcours et à mes ambitions. C’est avec intérêt que je souhaite rejoindre votre équipe.`;
@@ -70,7 +72,7 @@
  <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
  <label for="la">Texte de l’annonce <span class="hint">(facultatif, pour vous aider à adapter la lettre)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText || '')}</textarea>
  <label>Modèle de lettre</label><div class="chips">${tpls.map(t => `<button class="chip ${t.id === L.templateId ? 'on' : ''}" data-lt="${t.id}" aria-pressed="${t.id === L.templateId}">${esc(t.name)}</button>`).join('')}</div>
- <button class="btn ghost" id="regen" style="margin-top:12px" ${R ? '' : 'disabled title="Créez d’abord votre CV"'}>Remplir avec mon CV</button>
+ <button class="btn ghost" id="regen" style="margin-top:12px" ${CV ? '' : 'disabled title="Créez d’abord votre CV"'}>Remplir avec mon CV</button>
  <h2 class="ws-title">Vos paragraphes <span class="hint">modifiez-les librement</span></h2>
  ${L.paragraphs.map((p, i) => `<label class="sr" for="p${i}">Paragraphe ${i + 1}</label><textarea id="p${i}" data-p="${i}" style="margin-bottom:10px">${esc(p)}</textarea>`).join('')}
  <button class="btn ghost" id="addp">+ Ajouter un paragraphe</button>
@@ -91,8 +93,8 @@
     });
     f.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; e.preventDefault();
-      if (b.dataset.lt) { if (R) L = buildLetter(R, target(), b.dataset.lt); else L.templateId = b.dataset.lt; ctx.setL(L); view(); }
-      if (b.id === 'regen' && R) { L = buildLetter(R, target(), L.templateId); ctx.setL(L); view(); }
+      if (b.dataset.lt) { if (R) L = { ...buildLetter(R, target(), b.dataset.lt), fromCv: true, remoteId: L.remoteId }; else L.templateId = b.dataset.lt; ctx.setL(L); view(); }
+      if (b.id === 'regen' && CV) { L = { ...buildLetter(CV, target(), L.templateId), fromCv: true, remoteId: L.remoteId }; ctx.setL(L); view(); }
       if (b.id === 'addp') { L.paragraphs.push(''); ctx.setL(L); view(); }
     });
     $('#lex').onclick = () => { mode = 'examples'; view(); window.scrollTo(0, 0); };
@@ -107,5 +109,5 @@
   function mount(c) { ctx = c; app = c.app; app.onclick = null; view(); window.scrollTo(0, 0); }
   const setMode = m => { mode = m; };
 
-  window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale });
+  window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale, blankLetter });
 })();

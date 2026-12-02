@@ -37,7 +37,7 @@ const JOBS = [
 const QUALITIES = ['Ponctuel(le)','Sérieux(se)','Motivé(e)','Souriant(e)','Organisé(e)','Autonome','Rigoureux(se)','Patient(e)','Curieux(se)','Dynamique','Adaptable','Fiable','À l’écoute','Esprit d’équipe','Polyvalent(e)','Calme','Persévérant(e)','Créatif(ve)','Discret(ète)','Bienveillant(e)','Réactif(ve)','Honnête'];
 const REPHRASINGS = [
  {from:"j’ai fait",to:"j’ai réalisé"},{from:"je faisais",to:"je réalisais"},{from:"je m’occupais de",to:"chargé(e) de"},
- {from:"j'aidais",to:"j'accompagnais"},{from:"j’ai aidé",to:"j’ai accompagné"},{from:"je rangeais",to:"j'organisais"},
+ {from:"j’aidais",to:"j’accompagnais"},{from:"j’ai aidé",to:"j’ai accompagné"},{from:"je rangeais",to:"j’organisais"},
  {from:"je nettoyais",to:"j’assurais l’entretien de"},{from:"je vendais",to:"je conseillais et vendais"},{from:"je parlais aux clients",to:"j’accueillais et conseillais les clients"},
  {from:"des trucs",to:"des tâches"},{from:"un peu de tout",to:"des missions variées"}];
 const LETTERS = {

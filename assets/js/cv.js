@@ -31,7 +31,7 @@ function sectionHtml(key,r){
   case 'summary':return r.summary.trim()?`<section>${h(r.level==='debutant'?'Profil':'Présentation')}<p style="margin:0">${esc(r.summary)}</p></section>`:'';
   case 'achievements':{const a=r.achievements.filter(x=>x.trim());return a.length?`<section>${h('Réalisations clés')}<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
   case 'experiences':{const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
-   return `<section>${h(r.level==='debutant'?'Expériences (stages, jobs, bénévolat)':'Expérience professionnelle')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}${e.employer?' — '+esc(e.employer):''}</div><div class="m">${[e.city,[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd\'hui':'')].filter(Boolean).join(' – ')].filter(Boolean).map(esc).join(' · ')}</div>${e.missions.length?`<ul>${e.missions.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}
+   return `<section>${h(r.level==='debutant'?'Expériences (stages, jobs, bénévolat)':'Expérience professionnelle')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}${e.employer?' — '+esc(e.employer):''}</div><div class="m">${[e.city,[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd’hui':'')].filter(Boolean).join(' – ')].filter(Boolean).map(esc).join(' · ')}</div>${e.missions.length?`<ul>${e.missions.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}
   case 'education':{const x=r.education.filter(e=>e.title);return x.length?`<section>${h('Formation')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}</div><div class="m">${[e.school,e.year].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</section>`:''}
   case 'skills':return r.skills.length?`<section>${h('Compétences')}<ul>${r.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:'';
   case 'qualities':return r.qualities.length?`<section>${h('Qualités')}<div class="tags">${r.qualities.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:'';
@@ -69,7 +69,7 @@ function measure(html){
 const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&t.level===r.level)||TEMPLATES.find(t=>t.level===r.level);
 
 /* ---------- Éditeur ---------- */
-let ctx=null,app=null,R=null,stepIdx=0,mode='level';
+let ctx=null,app=null,R=null,stepIdx=0,mode='auto';
 const $=s=>document.querySelector(s);
 const persist=()=>{ctx.setR(R);ctx.persist()};
 const head=()=>XMS_LAYOUT.subTabs('espace-cv');
@@ -78,6 +78,7 @@ function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.prevent
 function render0(){
  R=ctx.getR();app.onclick=modeClick;
  if(R){const t=x=>typeof x==='string'?x.replace(/(\p{L})\u0027(\p{L})/gu,'$1’$2'):x;R.skills=(R.skills||[]).map(t);R.qualities=(R.qualities||[]).map(t)}
+ if(mode==='auto')mode=R?'wizard':'level';
  if(!R&&mode!=='examples')mode='level';
  if(mode==='examples'&&window.XMS_EXAMPLES){app.innerHTML=head()+XMS_EXAMPLES.galleryPage('cv',R?.level);XMS_EXAMPLES.bind(app,'cv',ctx,()=>show(R?'wizard':'level'));return}
  if(mode==='template')return viewTemplate();
@@ -87,6 +88,7 @@ function render0(){
 function viewLevel(){
  const cur=R?.level;
  app.innerHTML=head()+`<h1 class="cv-h">Quel est votre niveau ?</h1><p class="lead">Choisissez directement, ou répondez à deux questions et on vous conseille.</p>
+ <p><button class="btn link" type="button" data-mode="examples">Ou partir d’un exemple de CV</button></p>
  <div class="grid3" role="group" aria-label="Niveaux">${Object.entries(LEVELS).map(([k,v])=>`<button class="choice" data-level="${k}" aria-pressed="${cur===k}"><strong>${v.name}</strong>${v.desc}</button>`).join('')}</div>
  <div class="card" style="margin-top:22px"><h2>Je ne sais pas</h2>
  <label>Avez-vous déjà travaillé (emploi, stage long, alternance) ?</label>
@@ -101,9 +103,10 @@ function viewLevel(){
  $('#yrs').oninput=show;
 }
 function chooseLevel(lv){
+ const keep=R&&R.level===lv&&TEMPLATES.some(t=>t.id===R.templateId&&t.level===lv);
  if(!R){R=emptyResume(lv);ctx.setR(R)}else R.level=lv;
  let requested='';try{requested=sessionStorage.getItem('xms-pending-example-template')||'';sessionStorage.removeItem('xms-pending-example-template')}catch(e){}
- R.templateId=TEMPLATES.some(t=>t.id===requested&&t.level===lv)?requested:TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;show('wizard');
+ if(!keep)R.templateId=TEMPLATES.some(t=>t.id===requested&&t.level===lv)?requested:TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;show('wizard');
 }
 function field(path,label,type='text',extra=''){const v=getP(R,path)??'';return `<label for="f-${path}">${label}</label><input id="f-${path}" type="${type}" data-bind="${path}" value="${esc(v)}" ${extra}>`}
 function aiAssistMarkup(target){return `<div class="ai-box"><label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" style="width:20px;height:20px;margin-top:3px"> <span>J’autorise l’envoi de ce texte uniquement à l’assistant IA pour le reformuler.</span></label><p class="hint">Le texte choisi est transmis à Netlify AI Gateway et OpenAI. Il peut contenir des informations personnelles : retirez celles que vous ne souhaitez pas partager. L’usage est facultatif et peut consommer les crédits du site.</p><div class="row"><button class="btn" type="button" data-ai="${target}">Améliorer avec l’IA</button><span class="hint" aria-live="polite"></span></div></div>`}

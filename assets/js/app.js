@@ -67,7 +67,7 @@ function viewCompanies(){
   result.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
 }
-function viewCvTab(){XMS_CV.mount({app,getR:()=>R,setR:v=>{R=v},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
+function viewCvTab(){XMS_CV.mount({app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
 function viewLetterTab(){XMS_LETTER.mount({app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
 function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
@@ -83,7 +83,7 @@ function viewLegal(which){
 }
 /* =================== COMPTES (Supabase) =================== */
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
-let user=null,afterLogin=null,flash='',recoveringPassword=false;
+let user=null,afterLogin=null,flash='',recoveringPassword=false,renderGen=0;
 async function saveResume(){
  if(!sb||!user||!R)return false;
  const row={title:R.title||(R.targetJob.title?'CV '+R.targetJob.title:'Mon CV'),level:R.level,template_id:tplFor(R).id,content:R};
@@ -93,7 +93,7 @@ async function saveResume(){
 }
 async function saveLetter(){
  if(!sb||!user||!L)return false;
- const row={title:'Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:''),job_title:L.target.jobTitle,company:L.target.company,resume_id:R?.remoteId||null,content:L};
+ const row={title:'Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:''),job_title:L.target.jobTitle,company:L.target.company,resume_id:L.fromCv?(R?.remoteId||null):null,content:L};
  const q=L.remoteId?sb.from('cover_letters').update(row).eq('id',L.remoteId).select().single():sb.from('cover_letters').insert(row).select().single();
  const {data,error}=await q;if(error||!data)return false;
  L.remoteId=data.id;save(LKEY,L);return true;
@@ -168,8 +168,10 @@ function viewPasswordRecovery(){
 }
 async function viewWorkspace(){
  if(!sb||!user){afterLogin='#espace';location.hash='#connexion';return}
+ const gen=renderGen;
  app.innerHTML='<div class="wrap"><p>Chargement…</p></div>';
  const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at,content').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at,content').order('updated_at',{ascending:false})]);
+ if(gen!==renderGen)return; // l’utilisateur est parti ailleurs pendant le chargement
  if(a.error||b.error){app.innerHTML='<div class="wrap"><div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div></div>';return}
  const resumes=a.data||[],letters=b.data||[],thumbs={};
  for(const r of resumes){try{const c={...r.content,templateId:r.template_id||r.content?.templateId};thumbs[r.id]=XMS_CV.cvHtml(c,XMS_CV.tplFor(c))}catch(e){}}
@@ -178,15 +180,15 @@ async function viewWorkspace(){
  app.innerHTML=XMS_VIEWS.workspace({name,resumes,letters,thumbs});
  scaleThumbs();
  app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
-  if(act==='new-cv'){XMS_CV.setMode('level');R=null;try{localStorage.removeItem(KEY)}catch(e){}location.hash='#espace-cv';return}
-  if(act==='new-letter'){XMS_LETTER.setMode('edit');L=null;try{localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-lettres';return}
+  if(act==='new-cv'){XMS_CV.setMode('level');R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-cv';return}
+  if(act==='new-letter'){XMS_LETTER.setMode('edit');L=XMS_LETTER.blankLetter('intermediaire');save(LKEY,L);location.hash='#espace-lettres';return}
   const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
   if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
    if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;XMS_CV.setMode('template');location.hash='#espace-cv'}
-   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'}}
+   else{L={...data.content,remoteId:data.id,fromCv:false};if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist();L.fromCv=true}}save(LKEY,L);XMS_LETTER.setMode('edit');location.hash='#espace-lettres'}}
   if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewWorkspace()}
-  if(act==='ren'){const t=it.querySelector('[data-title]');actions.innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
-  if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v.slice(0,120)}).eq('id',id);viewWorkspace()}
+  if(act==='ren'){const t=it.querySelector('[data-title]');const rid='rn-'+id.replace(/[^\w-]/g,'');actions.innerHTML=`<label class="sr" for="${rid}">Nouveau nom</label><input id="${rid}" type="text" value="${esc(t.textContent)}"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;it.querySelector('input').focus()}
+  if(act==='renok'){const v=it.querySelector('input').value.trim();if(v)await sb.from(table).update({title:v.slice(0,120)}).eq('id',id);viewWorkspace()}
   if(act==='cancel')viewWorkspace();
   if(act==='del'){actions.innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
   if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='letter'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewWorkspace()}};
@@ -252,7 +254,7 @@ function viewAccount(){
 function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({loggedIn:!!user,current:(location.hash||'#accueil').slice(1)})}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
-  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#espace';afterLogin=null;route()}},0)}
+  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}const dest=next||'#espace';afterLogin=null;if(location.hash!==dest)location.hash=dest;else route()}else route()},0)}
   if(was&&!user)route()});
 }
 renderNav();
@@ -260,8 +262,10 @@ renderNav();
 const VIEWS={accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,
  confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery};
 function route(){
- const raw=location.hash||'';
- if(/access_token=|error_description=|type=recovery/.test(raw))return; // jetons Supabase dans l'adresse : laissés au client d'authentification
+ renderGen++;
+ let raw=location.hash||'';
+ if(/access_token=|type=recovery/.test(raw))return;
+ if(/error_description=/.test(raw)){flash='Ce lien est invalide ou expiré. Connectez-vous ou demandez un nouveau lien.';history.replaceState(null,'',location.pathname+'#connexion');raw='#connexion'} // jetons Supabase dans l'adresse : laissés au client d'authentification
  const r=XMS_ROUTES.resolve(raw,!!user);
  if(r.after){afterLogin=r.after;try{sessionStorage.setItem('xms-auth-return',r.after)}catch(e){}}
  if(r.redirect&&r.redirect!==raw){location.hash=r.redirect;return}
