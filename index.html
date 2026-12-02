@@ -40,7 +40,7 @@ p.lead{font-size:18px;color:var(--muted);max-width:60ch}
 .choice strong{display:block;font-size:19px;margin-bottom:4px}
 label{display:block;font-weight:600;margin:14px 0 6px}
 .hint{font-weight:400;color:var(--muted);font-size:14px}
-input[type=text],input[type=email],input[type=tel],input[type=number],input[type=month],textarea,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1.5px solid #b9b4ad;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=month],textarea,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1.5px solid #b9b4ad;border-radius:10px;background:#fff;color:var(--ink)}
 textarea{min-height:96px;resize:vertical}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -552,24 +552,42 @@ function viewLogin(){
  <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
   const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
   $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
-  const redirect=location.origin+location.pathname+'#tableau';
-  $('#google').onclick=async()=>{if(!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour continuer.');
-   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
-   if(error)msg('Connexion Google indisponible. Vérifiez que le fournisseur Google est activé dans Supabase.')};
+  // Keep the callback URL free of fragments: Supabase uses the URL fragment
+  // to return OAuth/email tokens. Store the intended app route separately.
+  const redirect=location.origin+location.pathname;
+  const rememberReturn=()=>{try{sessionStorage.setItem('xms-auth-return',afterLogin||'#tableau')}catch(e){}};
+  const setBusy=(button,busy,label)=>{button.disabled=busy;button.textContent=busy?'Connexion…':label};
+  $('#google').onclick=async()=>{
+   if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour continuer avec Google.');
+   const button=$('#google'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{const {data,error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
+    if(error)msg('Google : '+error.message);else if(!data?.url)msg('Google n’a pas renvoyé de lien de connexion. Réessayez.');
+   }catch(error){msg('Google : '+(error?.message||'connexion impossible. Vérifiez votre connexion internet.'))}
+   finally{setBusy(button,false,label)}
+  };
   $('#magic').onclick=async()=>{const em=$('#em').value.trim();if(!em)return msg('Indiquez votre e-mail.');
-   if(mode==='signup'&&!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour créer votre compte.');
-   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect,shouldCreateUser:mode==='signup'}});error?msg('Envoi impossible. Vérifiez votre e-mail et la configuration SMTP.'):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)};
+   if(mode==='signup'&&!$('#consent').checked)return msg('Cochez la case de confidentialité pour créer votre compte.');
+   const button=$('#magic'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect,shouldCreateUser:mode==='signup'}});
+    error?msg('E-mail : '+error.message):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)
+   }catch(error){msg('E-mail : '+(error?.message||'envoi impossible. Vérifiez votre connexion.'))}
+   finally{setBusy(button,false,label)}
+  };
   $('#auth').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
    if(!em||pw.length<8)return msg('Indiquez votre e-mail et un mot de passe de 8 caractères minimum.');
-   if(mode==='signup'){
-    if(!$('#consent').checked)return msg('Lisez et acceptez la politique de confidentialité pour créer votre compte.');
-    const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
-    if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible. Réessayez.');
-    if(!data.session)return msg('Compte créé ! Confirmez votre adresse en cliquant sur le lien reçu par e-mail.',true);
-   }else{
-    const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
-    if(error)return msg('E-mail ou mot de passe incorrect.');
-   }};
+   const button=$('#auth button[type=submit]'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{if(mode==='signup'){
+     if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour créer votre compte.');
+     const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
+     if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible : '+error.message);
+     if(!data.session)return msg('Compte créé. Confirmez votre adresse avec le lien reçu par e-mail. Si le message n’arrive pas, l’envoi e-mail du site doit être configuré; essayez Google en attendant.',true);
+    }else{
+     const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+     if(error)return msg('Connexion impossible : '+error.message);
+    }
+   }catch(error){msg('Authentification impossible : '+(error?.message||'erreur réseau. Réessayez.'))}
+   finally{setBusy(button,false,label)}
+  };
  };draw();
 }
 async function viewDashboard(){
@@ -620,7 +638,7 @@ function viewAccount(){
 function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;renderNav();
-  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(h==='connexion'||ev==='SIGNED_IN'&&isAccountView(h)){location.hash=afterLogin||'#tableau';afterLogin=null;route()}},0)}
+  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#tableau';afterLogin=null;route()}},0)}
   if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
 }
 renderNav();
@@ -647,3 +665,4 @@ window.__xms={suggestLevel,searchJobs,buildLetter,cvHtml,measure,emptyResume,TEM
 </script>
 </body>
 </html>
+
