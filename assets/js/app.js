@@ -139,6 +139,7 @@ function chooseLevel(lv){
  R.templateId=TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;location.hash='#assistant';
 }
 function field(path,label,type='text',extra=''){const v=getP(R,path)??'';return `<label for="f-${path}">${label}</label><input id="f-${path}" type="${type}" data-bind="${path}" value="${esc(v)}" ${extra}>`}
+function aiAssistMarkup(target){return `<div class="ai-box"><label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" style="width:20px;height:20px;margin-top:3px"> <span>J’autorise l’envoi de ce texte uniquement à l’assistant IA pour le reformuler.</span></label><p class="hint">Le texte choisi est transmis à Netlify AI Gateway et OpenAI. Il peut contenir des informations personnelles : retirez celles que vous ne souhaitez pas partager. L’usage est facultatif et peut consommer les crédits du site.</p><div class="row"><button class="btn" type="button" data-ai="${target}">Améliorer avec l’IA</button><span class="hint" aria-live="polite"></span></div></div>`}
 function stepBody(s){
  const job=getJob(R.targetJob.jobId);
  switch(s){
@@ -147,11 +148,11 @@ function stepBody(s){
   <div id="photoBox" ${R.identity.showPhoto?'':'hidden'}><input type="file" id="photo" accept="image/*" aria-label="Choisir une photo"> ${R.identity.photoDataUrl?'<span class="hint">Photo ajoutée.</span>':''}</div>`;
  case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
   <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c\'est très bien aussi.</p>'}`;
- case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d\'expérience en logistique, je souhaite évoluer vers un poste de chef d\'équipe.'}">${esc(R.summary)}</textarea>`;
+ case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d\'expérience en logistique, je souhaite évoluer vers un poste de chef d\'équipe.'}">${esc(R.summary)}</textarea>${aiAssistMarkup('summary')}`;
  case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
  case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d\'été, bénévolat, babysitting… tout compte.</p>':''}
   ${R.experiences.map((e,i)=>{const sug=REPHRASINGS.filter(rp=>e.missions.join(' ').toLowerCase().includes(rp.from));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
-  <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>
+  <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>${aiAssistMarkup(`mission:${i}`)}
   ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
   ${job?`<div class="chips">${job.missions.filter(m=>!e.missions.includes(m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
   <button class="btn ghost" data-delxp="${i}">Supprimer cette expérience</button></div>`}).join('')}
@@ -199,7 +200,17 @@ function bindWizard(s){
   if(el.dataset.lic)tog(R.drivingLicence,el.dataset.lic);
   if(el.dataset.bind&&el.tagName==='SELECT'){setP(R,el.dataset.bind,el.value);changed()}
   if(el.dataset.lines)changed(true);});
- f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=b.dataset;
+ f.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=b.dataset;
+  if(d.ai){const box=b.closest('.ai-box'),consent=box?.querySelector('input[type=checkbox]'),status=box?.querySelector('[aria-live]');if(!consent?.checked){if(status)status.textContent='Cochez l’autorisation avant l’envoi.';return}
+   const mission=d.ai.startsWith('mission:')?Number(d.ai.split(':')[1]):null;const field=mission===null?$('#sum'):document.querySelector(`#m${mission}`);const text=field?.value.trim();if(!text){status.textContent='Ajoutez d’abord un texte à reformuler.';return}
+   if(text.length>2000){status.textContent='Limitez ce texte à 2 000 caractères.';return}
+   if(!sb||!user){status.textContent='Connectez-vous pour utiliser cet outil.';return}
+   const label=b.textContent;b.disabled=true;b.textContent='Reformulation…';status.textContent='';
+   try{const {data,error}=await sb.auth.getSession();if(error||!data.session?.access_token)throw new Error('Session expirée. Reconnectez-vous.');
+    const response=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${data.session.access_token}`},body:JSON.stringify({mode:mission===null?'summary':'mission',text})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Assistant temporairement indisponible.');
+    if(mission===null){R.summary=result.text;field.value=result.text}else{R.experiences[mission].missions=result.text.split('\n').map(x=>x.trim()).filter(Boolean);field.value=R.experiences[mission].missions.join('\n')}
+    persist();refreshPreview();consent.checked=false;status.textContent='Proposition ajoutée : relisez-la et modifiez-la si besoin.';
+   }catch(error){status.textContent=error.message||'La reformulation a échoué.'}finally{b.disabled=false;b.textContent=label}return}
   if(d.addm){R.experiences[+d.addm].missions.push(d.v);changed(true)}
   if(d.addach){if(!R.achievements.includes(d.addach))R.achievements.push(d.addach);changed(true)}
   if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),to));changed(true)}
@@ -227,7 +238,7 @@ function viewTemplate(){
  const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
  const html=cvHtml(R,t);const pages=measure(html);const tooLong=pages>t.maxPages;
  app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Choisissez votre modèle</h1>
- <p class="lead">3 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
+ <p class="lead">4 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
  <div class="tplpick" role="group" aria-label="Modèles">${list.map(x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}"><span class="sw" style="background:linear-gradient(90deg,${x.c1} ${x.layout==='A'?'32%':'100%'},${x.c2} 0)"></span>${esc(x.name)}</button>`).join('')}</div>
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <a href="#assistant">Modifier mon CV</a></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
  <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger le PDF</button><a class="btn" href="#assistant">Modifier mon CV</a><a class="btn" href="#lettre">Faire ma lettre →</a></div>
@@ -271,8 +282,9 @@ function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
  <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
  <h2>Connexion et données enregistrées</h2>
- <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L'adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données sont hébergées dans l'Union européenne.</p>
- <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez télécharger vos données ou supprimer votre compte et les données associées.</p>
+ <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L'adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données de compte sont hébergées dans l'Union européenne.</p>
+ <p>Si vous choisissez la sauvegarde Google Drive, XMS.CREAT crée et lit uniquement ses fichiers avec votre autorisation. L’aide IA est facultative : elle transmet le seul texte choisi à Netlify AI Gateway et OpenAI après votre accord. N’y envoyez pas de données sensibles; les appels peuvent consommer les crédits du site.</p>
+ <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez exporter vos données ou supprimer votre compte et les données associées. Vous pouvez révoquer l’accès Drive depuis votre compte Google.</p>
  <p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
  <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
  :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
@@ -280,8 +292,8 @@ function viewLegal(which){
 }
 /* =================== COMPTES (Supabase) =================== */
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
-let user=null,afterLogin=null,flash='';
-const isAccountView=h=>['connexion','tableau','compte'].includes(h);
+let user=null,afterLogin=null,flash='',recoveringPassword=false;
+const isAccountView=h=>['connexion','tableau','compte','recuperation'].includes(h);
 async function saveResume(){
  if(!sb||!user||!R)return false;
  const row={title:R.title||(R.targetJob.title?'CV '+R.targetJob.title:'Mon CV'),level:R.level,template_id:tplFor(R).id,content:R};
@@ -312,6 +324,7 @@ function viewLogin(){
  <div class="row" style="margin-top:16px"><button class="btn primary" type="submit">${mode==='signup'?'Créer mon compte':'Me connecter'}</button>
  <button class="btn" type="button" id="google">Continuer avec Google</button></div>
  <button class="btn ghost" style="margin-top:8px" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></form>
+ <div id="authActions" class="row" style="margin-top:6px">${mode==='signin'?'<button class="btn ghost" type="button" id="forgot">Mot de passe oublié ?</button>':''}</div>
  <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
   const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
   $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
@@ -336,6 +349,8 @@ function viewLogin(){
    }catch(error){msg('E-mail : '+(error?.message||'envoi impossible. Vérifiez votre connexion.'))}
    finally{setBusy(button,false,label)}
   };
+  if($('#forgot'))$('#forgot').onclick=async()=>{const em=$('#em').value.trim();if(!em)return msg('Indiquez d’abord votre e-mail.');const button=$('#forgot'),label=button.textContent;setBusy(button,true,label);
+   try{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect});error?msg('Envoi impossible : '+error.message):msg('Si un compte existe pour cette adresse, un lien de réinitialisation vient d’être envoyé.',true)}catch(error){msg(error.message||'Envoi impossible. Vérifiez la configuration e-mail du site.')}finally{setBusy(button,false,label)}};
   $('#auth').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
    if(!em||pw.length<8)return msg('Indiquez votre e-mail et un mot de passe de 8 caractères minimum.');
    const button=$('#auth button[type=submit]'),label=button.textContent;setBusy(button,true,label);rememberReturn();
@@ -343,7 +358,8 @@ function viewLogin(){
      if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour créer votre compte.');
      const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
      if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible : '+error.message);
-     if(!data.session)return msg('Compte créé. Confirmez votre adresse avec le lien reçu par e-mail. Si le message n’arrive pas, l’envoi e-mail du site doit être configuré; essayez Google en attendant.',true);
+     if(!data.session){msg('Compte créé. Confirmez votre adresse avec le lien reçu par e-mail. Vérifiez aussi vos courriers indésirables. Si rien n’arrive, l’envoi e-mail doit être configuré dans Supabase.',true);
+      const again=document.createElement('button');again.className='btn ghost';again.type='button';again.textContent='Renvoyer le lien de confirmation';$('#authActions').append(again);again.onclick=async()=>{again.disabled=true;const {error}=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:redirect}});msg(error?'Nouvel envoi impossible : '+error.message:'Si l’adresse est en attente de confirmation, un nouveau lien vient d’être envoyé.',!error);again.disabled=false};return}
     }else{
      const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
      if(error)return msg('Connexion impossible : '+error.message);
@@ -352,6 +368,13 @@ function viewLogin(){
    finally{setBusy(button,false,label)}
   };
  };draw();
+}
+function viewPasswordRecovery(){
+ if(!user){app.innerHTML='<div class="card"><p class="note">Le lien de réinitialisation est invalide ou expiré. Demandez-en un nouveau depuis la page de connexion.</p><a class="btn" href="#connexion">Retour à la connexion</a></div>';return}
+ app.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto"><h1 style="font-size:30px">Choisir un nouveau mot de passe</h1><form id="newPassword"><label for="newPw">Nouveau mot de passe <span class="hint">(8 caractères minimum)</span></label><input id="newPw" type="password" minlength="8" autocomplete="new-password" required><div id="recoverMsg" aria-live="polite"></div><button class="btn primary" type="submit">Enregistrer</button></form></div>`;
+ $('#newPassword').onsubmit=async e=>{e.preventDefault();const password=$('#newPw').value;if(password.length<8){$('#recoverMsg').innerHTML='<div class="note">Utilisez au moins 8 caractères.</div>';return}const button=e.submitter;button.disabled=true;
+  const {error}=await sb.auth.updateUser({password});if(error){$('#recoverMsg').innerHTML=`<div class="note">${esc(error.message)}</div>`;button.disabled=false;return}
+  recoveringPassword=false;$('#recoverMsg').innerHTML='<div class="okmsg">Mot de passe mis à jour.</div>';setTimeout(()=>{location.hash='#tableau'},700)};
 }
 async function viewDashboard(){
  if(!sb||!user){afterLogin='#tableau';location.hash='#connexion';return}
@@ -381,26 +404,66 @@ async function viewDashboard(){
   if(act==='del'){it.querySelector('.row').innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
   if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='lettre'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewDashboard()}};
 }
+let driveAccessToken=null;
+async function getDriveAccessToken(){
+ if(!window.google?.accounts?.oauth2)throw new Error('Google Drive n’est pas encore chargé. Rechargez la page.');
+ const clientId=window.XMS_CONFIG.googleDriveClientId;if(!clientId)throw new Error('L’identifiant Google Drive n’est pas configuré.');
+ return await new Promise((resolve,reject)=>{const client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:response=>{if(response.error||!response.access_token){reject(new Error(response.error_description||'Autorisation Google refusée.'));return}driveAccessToken=response.access_token;resolve(driveAccessToken)}});client.requestAccessToken({prompt:''})});
+}
+async function accountBackup(){
+ const [a,b]=await Promise.all([sb.from('resumes').select('*'),sb.from('cover_letters').select('*')]);if(a.error||b.error)throw new Error('Impossible de lire vos CV et lettres.');
+ return {schemaVersion:1,exportedAt:new Date().toISOString(),email:user.email,resumes:a.data||[],coverLetters:b.data||[]};
+}
+async function saveBackupToDrive(){
+ const token=await getDriveAccessToken(),backup=await accountBackup(),date=new Date().toISOString().replace(/[:.]/g,'-');
+ const boundary='xms_creat_'+crypto.randomUUID().replace(/-/g,'');const metadata={name:`XMS.CREAT-sauvegarde-${date}.json`,mimeType:'application/json'};
+ const body=`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(backup)}\r\n--${boundary}--`;
+ const response=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':`multipart/related; boundary=${boundary}`},body});
+ if(!response.ok){const detail=await response.json().catch(()=>({}));throw new Error(detail.error?.message||'Google Drive n’a pas enregistré la sauvegarde.');}return await response.json();
+}
+async function restoreBackupFromDrive(){
+ const token=await getDriveAccessToken(),query=encodeURIComponent("name contains 'XMS.CREAT-sauvegarde-' and trashed=false");
+ const found=await fetch(`https://www.googleapis.com/drive/v3/files?q=${query}&orderBy=createdTime%20desc&pageSize=1&fields=files(id,name,createdTime)`,{headers:{Authorization:`Bearer ${token}`}});
+ const listing=await found.json().catch(()=>({}));if(!found.ok)throw new Error(listing.error?.message||'Impossible de chercher une sauvegarde dans Drive.');
+ const file=listing.files?.[0];if(!file)throw new Error('Aucune sauvegarde XMS.CREAT trouvée dans le Drive autorisé.');
+ const downloaded=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`,{headers:{Authorization:`Bearer ${token}`}});if(!downloaded.ok)throw new Error('Impossible de télécharger cette sauvegarde.');
+ const backup=await downloaded.json();if(backup.schemaVersion!==1||!Array.isArray(backup.resumes)||!Array.isArray(backup.coverLetters))throw new Error('Ce fichier ne ressemble pas à une sauvegarde XMS.CREAT.');
+ const ids=new Map();let importedResumes=0,importedLetters=0;
+ for(const old of backup.resumes){if(!old||!['debutant','intermediaire','confirme'].includes(old.level)||!old.content)continue;
+  const {data,error}=await sb.from('resumes').insert({title:String(old.title||'CV restauré').slice(0,120),level:old.level,template_id:String(old.template_id||''),content:old.content}).select('id').single();
+  if(error)throw new Error('Import interrompu sur un CV; les éléments déjà copiés restent dans votre espace.');ids.set(old.id,data.id);importedResumes++;
+ }
+ for(const old of backup.coverLetters){if(!old?.content)continue;
+  const {error}=await sb.from('cover_letters').insert({title:String(old.title||'Lettre restaurée').slice(0,120),job_title:old.job_title||null,company:old.company||null,resume_id:ids.get(old.resume_id)||null,content:old.content});
+  if(error)throw new Error('Import interrompu sur une lettre; les éléments déjà copiés restent dans votre espace.');importedLetters++;
+ }
+ return {name:file.name,importedResumes,importedLetters};
+}
 function viewAccount(){
  if(!sb||!user){afterLogin='#compte';location.hash='#connexion';return}
  app.onclick=null;
  app.innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:32px">Mon compte</h1><p>Connecté(e) avec <strong>${esc(user.email)}</strong>.</p>
  <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#tableau">← Mon espace</a></div>
- <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez une copie de tous vos CV et lettres.</p><button class="btn" id="exp">Exporter mes données</button>
+ <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez ou sauvegardez une copie de tous vos CV et lettres. La restauration ajoute des copies à votre espace.</p><div class="row"><button class="btn" id="exp">Exporter mes données</button><button class="btn" id="driveSave">Sauvegarder sur Google Drive</button><button class="btn" id="driveRestore">Restaurer la dernière sauvegarde Drive</button></div>
+ <label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="driveConsent" style="width:20px;height:20px;margin-top:3px"><span>J’autorise XMS.CREAT à créer et lire ses propres fichiers de sauvegarde sur mon Google Drive. Je peux retirer cet accès dans mon compte Google.</span></label><div id="driveMsg" aria-live="polite"></div>
  <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV et lettres seront supprimés définitivement.</p>
  <label for="conf">Pour confirmer, tapez <strong>SUPPRIMER</strong></label><input id="conf" type="text" autocomplete="off" style="max-width:240px">
  <div class="row" style="margin-top:10px"><button class="btn" id="delacc" disabled>Supprimer mon compte</button></div><div id="accMsg" aria-live="polite"></div></div>`;
- $('#out').onclick=async()=>{await sb.auth.signOut();R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#accueil'};
+ $('#out').onclick=async()=>{if(driveAccessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(driveAccessToken,()=>{});driveAccessToken=null;await sb.auth.signOut();R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#accueil'};
  $('#exp').onclick=async()=>{const [a,b]=await Promise.all([sb.from('resumes').select('*'),sb.from('cover_letters').select('*')]);
   const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),email:user.email,resumes:a.data||[],coverLetters:b.data||[]},null,2)],{type:'application/json'});
   const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download='xms-creat-mes-donnees.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ const driveAction=async(action)=>{const msg=$('#driveMsg');if(!$('#driveConsent').checked){msg.innerHTML='<div class="note">Cochez l’autorisation Drive avant de continuer.</div>';return}
+  msg.textContent='Connexion à Google Drive…';try{const result=await action();msg.innerHTML=`<div class="okmsg">${esc(result.message)}</div>`}catch(error){msg.innerHTML=`<div class="note">${esc(error.message||'Opération Drive impossible.')}</div>`}};
+ $('#driveSave').onclick=()=>driveAction(async()=>{const file=await saveBackupToDrive();return {message:`Sauvegarde créée sur Drive : ${file.name}.`}});
+ $('#driveRestore').onclick=()=>driveAction(async()=>{if(!confirm('La dernière sauvegarde sera ajoutée à vos documents actuels sous forme de copies. Continuer ?'))throw new Error('Restauration annulée.');const result=await restoreBackupFromDrive();return {message:`${result.name} : ${result.importedResumes} CV et ${result.importedLetters} lettres ajoutés.`}});
  $('#conf').oninput=e=>{$('#delacc').disabled=e.target.value.trim()!=='SUPPRIMER'};
  $('#delacc').onclick=async()=>{const {error}=await sb.rpc('delete_my_account');if(error){$('#accMsg').innerHTML='<div class="note">Suppression impossible. Réessayez.</div>';return}
   R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
 }
 function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
 if(sb){
- sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;renderNav();
+ sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
   if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#tableau';afterLogin=null;route()}},0)}
   if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
 }
@@ -408,14 +471,14 @@ renderNav();
 
 function route(){
  const h=(location.hash||'#accueil').slice(1);
- if(!user&&!['connexion','confidentialite','mentions'].includes(h)){
+ if(!user&&!['connexion','recuperation','confidentialite','mentions'].includes(h)){
   afterLogin='#'+h;
   if(h!=='connexion'){location.hash='#connexion';return}
  }
  if(h!=='tableau')app.onclick=null;
  const fl=flash;flash='';
  document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,tableau:viewDashboard,compte:viewAccount}[h]||viewHome)();
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount}[h]||viewHome)();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
  window.scrollTo(0,0);
 }

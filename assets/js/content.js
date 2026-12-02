@@ -78,12 +78,15 @@ const TEMPLATES = [
  {id:'deb-A',level:'debutant',name:'Lumière',layout:'A',c1:'#e5533d',c2:'#fde3dd',cls:'airy',maxPages:1},
  {id:'deb-B',level:'debutant',name:'Lagon',layout:'B',c1:'#0f8b8d',c2:'#d7f0ef',cls:'airy',maxPages:1},
  {id:'deb-C',level:'debutant',name:'Prune',layout:'B',c1:'#7b3fa0',c2:'#efe3f6',cls:'',maxPages:1},
+ {id:'deb-D',level:'debutant',name:'Matin',layout:'C',c1:'#315b7d',c2:'#e5edf3',cls:'airy',maxPages:1},
  {id:'int-A',level:'intermediaire',name:'Équilibre',layout:'A',c1:'#1f4e79',c2:'#dde8f3',cls:'',maxPages:1},
  {id:'int-B',level:'intermediaire',name:'Forêt',layout:'B',c1:'#2d6a4f',c2:'#dcefe5',cls:'',maxPages:1},
  {id:'int-C',level:'intermediaire',name:'Ardoise',layout:'C',c1:'#37474f',c2:'#e3e7e9',cls:'',maxPages:1},
+ {id:'int-D',level:'intermediaire',name:'Terracotta',layout:'A',c1:'#a34f36',c2:'#f3e5de',cls:'',maxPages:1},
  {id:'con-A',level:'confirme',name:'Classique',layout:'C',c1:'#16213a',c2:'#e4e6ec',cls:'serif dense',maxPages:2},
  {id:'con-B',level:'confirme',name:'Direction',layout:'A',c1:'#2b2d42',c2:'#e6e6ec',cls:'dense',maxPages:2},
- {id:'con-C',level:'confirme',name:'Bordeaux',layout:'C',c1:'#7a1f2b',c2:'#f2e2e4',cls:'dense',maxPages:2}];
+ {id:'con-C',level:'confirme',name:'Bordeaux',layout:'C',c1:'#7a1f2b',c2:'#f2e2e4',cls:'dense',maxPages:2},
+ {id:'con-D',level:'confirme',name:'Impact',layout:'B',c1:'#243b53',c2:'#e4ebf1',cls:'dense',maxPages:2}];
 const LEVELS = {debutant:{name:'Débutant',desc:'Premier emploi, études, stages ou petits boulots. CV d\'une page, mis en avant : vos qualités et votre formation.'},
  intermediaire:{name:'Intermédiaire',desc:'2 à 7 ans d\'expérience. CV d\'une page, mis en avant : vos expériences et compétences.'},
  confirme:{name:'Confirmé',desc:'8 ans d\'expérience ou plus. CV d\'une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};return {JOBS, QUALITIES, REPHRASINGS, LETTERS, TEMPLATES, LEVELS};

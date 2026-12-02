@@ -42,6 +42,7 @@ textarea{min-height:96px;resize:vertical}
 .progress i{display:block;height:100%;background:var(--acc)}
 .note{background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:12px 0}
 .okmsg{background:#e3f3ea;border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:12px 0}
+.ai-box{background:#f5f2ee;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
 .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfbf9}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 @media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
