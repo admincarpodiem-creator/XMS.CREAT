@@ -1,0 +1,21 @@
+/* En-tête du site et onglets de l'espace de travail. */
+(() => {
+  const link = (href, label, active, cls = '') =>
+    `<a href="${href}"${cls ? ` class="${cls}"` : ''}${active ? ' aria-current="page"' : ''}>${label}</a>`;
+
+  function header({ loggedIn, current }) {
+    const logo = `<a class="logo" href="${loggedIn ? '#espace' : '#accueil'}" aria-label="XMS.CREAT, accueil">XMS<span>.</span>CREAT</a>`;
+    if (!loggedIn) {
+      return `${logo}<div class="top-actions">${link('#connexion', 'Se connecter', current === 'connexion', 'btn ghost')}${link('#inscription', 'Créer un compte', current === 'inscription', 'btn primary')}</div>`;
+    }
+    const inSpace = String(current || '').startsWith('espace');
+    return `${logo}<nav class="main" aria-label="Navigation principale">${link('#espace', 'Espace de travail', inSpace)}${link('#bilan', 'Bilan métier', current === 'bilan')}${link('#entreprises', 'Entreprises', current === 'entreprises')}</nav><div class="top-actions">${link('#compte', 'Mon compte', current === 'compte', 'btn ghost')}</div>`;
+  }
+
+  function subTabs(current) {
+    const tabs = [['espace', 'Vue d’ensemble'], ['espace-cv', 'CV'], ['espace-lettres', 'Lettres']];
+    return `<nav class="sub" aria-label="Espace de travail">${tabs.map(([id, label]) => link('#' + id, label, id === current)).join('')}</nav>`;
+  }
+
+  window.XMS_LAYOUT = Object.freeze({ header, subTabs });
+})();
