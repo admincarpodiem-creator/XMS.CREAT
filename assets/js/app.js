@@ -1,0 +1,428 @@
+(() => {
+/* Configuration publique et catalogues chargés avant ce fichier. */
+const {supabaseUrl:SB_URL, supabasePublishableKey:SB_KEY}=window.XMS_CONFIG;
+const {JOBS,QUALITIES,REPHRASINGS,LETTERS,TEMPLATES,LEVELS}=window.XMS_DATA;
+/* =================== DOMAINE =================== */
+const suggestLevel=(hasWorked,years)=>!hasWorked||years<2?'debutant':years<8?'intermediaire':'confirme';
+const SECTION_ORDER={debutant:['summary','skills','qualities','education','experiences','languages','licence','interests'],
+ intermediaire:['experiences','skills','education','summary','qualities','languages','licence','interests'],
+ confirme:['summary','achievements','experiences','skills','education','qualities','languages','licence','interests']};
+const STEPS={debutant:['identity','target','summary','skills','education','experiences','languages','licence','interests'],
+ intermediaire:['identity','target','experiences','skills','education','summary','languages','licence','interests'],
+ confirme:['identity','target','summary','achievements','experiences','skills','education','languages','licence','interests']};
+const STEP_TITLES={identity:'Vos coordonnées',target:'Le métier visé',summary:'Votre présentation',achievements:'Vos réalisations clés',experiences:'Vos expériences',skills:'Compétences et qualités',education:'Votre formation',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d\'intérêt'};
+const emptyResume=level=>({schemaVersion:1,level,templateId:'',identity:{firstName:'',lastName:'',email:'',phone:'',city:'',photoDataUrl:'',showPhoto:false},
+ targetJob:{jobId:'',title:''},summary:'',experiences:[],achievements:[],education:[],skills:[],qualities:[],languages:[],drivingLicence:[],mobility:'',interests:[]});
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const searchJobs=q=>{const n=norm(q);if(!n)return[];const w=n.split(' ');return JOBS.filter(j=>{const l=norm(j.label+' '+j.family);return w.every(x=>l.includes(x))}).slice(0,8)};
+const getJob=id=>JOBS.find(j=>j.id===id);
+
+/* =================== BROUILLON LOCAL =================== */
+const KEY='xms.creat.draft',LKEY='xms.creat.letter';
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&v.schemaVersion===1?v:null}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let R=load(KEY);
+let L=load(LKEY);
+let stepIdx=0;
+const persist=()=>save(KEY,R);
+
+/* =================== OUTILS =================== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const k=p.split('.');const last=k.pop();const t=k.reduce((a,x)=>a[x],o);t[last]=v};
+const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
+const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* =================== RENDU CV =================== */
+function sectionHtml(key,r){
+ const h=t=>`<h4>${t}</h4>`;
+ switch(key){
+  case 'summary':return r.summary.trim()?`<section>${h(r.level==='debutant'?'Profil':'Présentation')}<p style="margin:0">${esc(r.summary)}</p></section>`:'';
+  case 'achievements':{const a=r.achievements.filter(x=>x.trim());return a.length?`<section>${h('Réalisations clés')}<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+  case 'experiences':{const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
+   return `<section>${h(r.level==='debutant'?'Expériences (stages, jobs, bénévolat)':'Expérience professionnelle')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}${e.employer?' — '+esc(e.employer):''}</div><div class="m">${[e.city,[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd\'hui':'')].filter(Boolean).join(' – ')].filter(Boolean).map(esc).join(' · ')}</div>${e.missions.length?`<ul>${e.missions.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}
+  case 'education':{const x=r.education.filter(e=>e.title);return x.length?`<section>${h('Formation')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}</div><div class="m">${[e.school,e.year].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</section>`:''}
+  case 'skills':return r.skills.length?`<section>${h('Compétences')}<ul>${r.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:'';
+  case 'qualities':return r.qualities.length?`<section>${h('Qualités')}<div class="tags">${r.qualities.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:'';
+  case 'languages':{const x=r.languages.filter(l=>l.name);return x.length?`<section>${h('Langues')}<ul>${x.map(l=>`<li>${esc(l.name)}${l.level?' : '+esc(l.level):''}</li>`).join('')}</ul></section>`:''}
+  case 'licence':return (r.drivingLicence.length||r.mobility)?`<section>${h('Permis et mobilité')}${r.drivingLicence.length?`<div>Permis ${r.drivingLicence.map(esc).join(', ')}</div>`:''}${r.mobility?`<div>${esc(r.mobility)}</div>`:''}</section>`:'';
+  case 'interests':return r.interests.length?`<section>${h('Centres d\'intérêt')}<div>${r.interests.map(esc).join(' · ')}</div></section>`:'';
+ }return'';
+}
+function cvHtml(r,t){
+ const id=r.identity,name=esc((id.firstName+' '+id.lastName).trim()||'Prénom Nom'),job=esc(r.targetJob.title);
+ const contact=[id.phone,id.email,id.city].filter(Boolean).map(esc);
+ const photo=id.showPhoto&&id.photoDataUrl?`<img class="photo" src="${id.photoDataUrl}" alt="">`:'';
+ const order=SECTION_ORDER[r.level];
+ const SIDE=['skills','qualities','languages','licence','interests'];
+ const style=`--c1:${t.c1};--c2:${t.c2}`;
+ const fixed=t.maxPages===1?' fixed':'';
+ if(t.layout==='A'){
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  return `<div class="page${fixed}"><div class="cv L-A ${t.cls}" style="${style}"><div class="side">${photo?photo+'<div style="height:5mm"></div>':''}<p class="name" style="font-size:18pt">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact" style="margin:6mm 0">${contact.map(c=>`<div>${c}</div>`).join('')}</div>${side}</div><div class="mainc">${main}</div></div></div>`;
+ }
+ if(t.layout==='B'){
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  return `<div class="page${fixed}"><div class="cv L-B ${t.cls}" style="${style}"><div class="band"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div><div class="body"><div>${main}</div><div>${side}</div></div></div></div>`;
+ }
+ return `<div class="page${fixed}"><div class="cv L-C ${t.cls}" style="${style}"><div class="head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div>${order.map(k=>sectionHtml(k,r)).join('')}</div></div>`;
+}
+function measure(html){
+ const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0';box.innerHTML=html.replace(' fixed','');
+ document.body.appendChild(box);const p=box.firstElementChild;const mm=p.offsetWidth/210;
+ const cv=p.firstElementChild;const h=Math.max(cv.scrollHeight,p.scrollHeight);box.remove();
+ return Math.max(1,Math.ceil(h/(297*mm)-0.01));
+}
+const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&t.level===r.level)||TEMPLATES.find(t=>t.level===r.level);
+
+/* =================== LETTRE =================== */
+function joinQualities(q){q=q.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1));return q.length<2?q.join(''):q.slice(0,-1).join(', ')+' et '+q[q.length-1]}
+function keyExperience(r){
+ const xp=r.experiences.find(e=>e.title);const ed=r.education.find(e=>e.title);
+ const xpPhrase=e=>(r.level==='debutant'?'mon expérience de ':'')+e.title.toLowerCase()+(e.employer?' chez '+e.employer:'');
+ if(r.level==='debutant'){if(ed)return 'ma formation « '+ed.title+' »'+(ed.school?' ('+ed.school+')':'');if(xp)return xpPhrase(xp);return''}
+ if(xp)return xpPhrase(xp);return'';
+}
+function buildLetter(r,target,templateId){
+ const tpls=LETTERS[r.level];const t=tpls.find(x=>x.id===templateId)||tpls[0];
+ const xp=keyExperience(r);
+ const vals={poste:target.jobTitle.trim()||r.targetJob.title||'ce poste',entreprise:target.company.trim()||'votre entreprise',experienceCle:xp,
+  qualites:joinQualities(r.qualities)||'sérieux, motivation et envie d\'apprendre',prenom:r.identity.firstName,nom:r.identity.lastName};
+ const paragraphs=t.paragraphs.filter(p=>!(p.includes('{experienceCle}')&&!xp)).map(p=>p.replace(/\{(\w+)\}/g,(m,k)=>vals[k]??''));
+ return {schemaVersion:1,level:r.level,target:{...target},templateId:t.id,paragraphs};
+}
+function letterHtml(l,r){
+ const id=r.identity;const today=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ return `<div class="page fixed"><div class="letter"><div class="from"><strong>${esc(id.firstName+' '+id.lastName)}</strong><br>${[id.city,id.phone,id.email].filter(Boolean).map(esc).join('<br>')}</div>
+ <div class="to">${l.target.company?`<strong>${esc(l.target.company)}</strong><br>`:''}À l'attention du service recrutement</div>
+ <div class="date">${id.city?'À '+esc(id.city)+', l':'L'}e ${today}</div>
+ <div class="obj">Objet : candidature au poste de ${esc(l.target.jobTitle||r.targetJob.title||'…')}</div>
+ <p>Madame, Monsieur,</p>${l.paragraphs.filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}
+ <div class="sign">${esc(id.firstName+' '+id.lastName)}</div></div></div>`;
+}
+
+/* =================== PDF (impression) =================== */
+function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.print()},60)}
+
+/* =================== VUES =================== */
+function viewHome(){
+ app.innerHTML=`<div class="hero"><div><h1>Créez votre CV en quelques minutes</h1>
+ <p class="lead">XMS.CREAT vous guide pas à pas, que vous cherchiez un premier emploi ou que vous ayez déjà une longue carrière. CV et lettre de motivation en PDF, prêts à envoyer.</p>
+ <div class="row" style="margin-top:18px"><a class="btn primary" href="#niveau">Créer mon CV</a>${R?'<a class="btn" href="#assistant">Reprendre mon CV</a>':''}</div>
+ <p class="hint" style="margin-top:14px">Gratuit. Enregistrez vos CV dans votre espace pour les retrouver.</p></div>
+ <div class="heropic" aria-hidden="true"><div class="sheet s2" style="left:30%;top:20px;transform:rotate(5deg)"><div class="h"></div><b></b><b style="width:60%"></b><b></b><b style="width:70%"></b><b></b><b style="width:50%"></b></div>
+ <div class="sheet" style="left:4%;top:0;transform:rotate(-4deg)"><div class="h"></div><b style="width:55%"></b><b></b><b style="width:80%"></b><b></b><b style="width:65%"></b><b></b><b style="width:40%"></b></div></div></div>
+ <div class="grid3">${Object.entries(LEVELS).map(([k,v])=>`<div class="card"><h3>${v.name}</h3><p style="margin:0;color:var(--muted)">${v.desc}</p></div>`).join('')}</div>`;
+}
+function viewLevel(){
+ const cur=R?.level;
+ app.innerHTML=`<h1>Quel est votre niveau ?</h1><p class="lead">Choisissez directement, ou répondez à deux questions et on vous conseille.</p>
+ <div class="grid3" role="group" aria-label="Niveaux">${Object.entries(LEVELS).map(([k,v])=>`<button class="choice" data-level="${k}" aria-pressed="${cur===k}"><strong>${v.name}</strong>${v.desc}</button>`).join('')}</div>
+ <div class="card" style="margin-top:22px"><h2>Je ne sais pas</h2>
+ <label>Avez-vous déjà travaillé (emploi, stage long, alternance) ?</label>
+ <div class="row"><button class="chip" data-worked="1">Oui</button><button class="chip" data-worked="0">Non, jamais</button></div>
+ <div id="years" hidden><label for="yrs">Combien d'années d'expérience au total ?</label><input id="yrs" type="number" min="0" max="50" inputmode="numeric" style="max-width:160px"></div>
+ <div id="sugg" aria-live="polite"></div></div>`;
+ app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>chooseLevel(b.dataset.level));
+ let worked=null;
+ const show=()=>{const y=+($('#yrs').value||0);if(worked===null)return;const lv=suggestLevel(worked,y);
+  $('#sugg').innerHTML=`<div class="okmsg">Nous vous conseillons le niveau <strong>${LEVELS[lv].name}</strong>. <button class="btn primary" id="takeS" style="margin-left:8px">Continuer en ${LEVELS[lv].name}</button></div>`;$('#takeS').onclick=()=>chooseLevel(lv)};
+ app.querySelectorAll('[data-worked]').forEach(b=>b.onclick=()=>{worked=b.dataset.worked==='1';app.querySelectorAll('[data-worked]').forEach(x=>x.classList.toggle('on',x===b));$('#years').hidden=!worked;show()});
+ $('#yrs').oninput=show;
+}
+function chooseLevel(lv){
+ if(!R)R=emptyResume(lv);else R.level=lv;
+ R.templateId=TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;location.hash='#assistant';
+}
+function field(path,label,type='text',extra=''){const v=getP(R,path)??'';return `<label for="f-${path}">${label}</label><input id="f-${path}" type="${type}" data-bind="${path}" value="${esc(v)}" ${extra}>`}
+function stepBody(s){
+ const job=getJob(R.targetJob.jobId);
+ switch(s){
+ case 'identity':return `<div class="two">${field('identity.firstName','Prénom','text','autocomplete="given-name"')}${field('identity.lastName','Nom','text','autocomplete="family-name"')}${field('identity.email','E-mail','email','autocomplete="email"')}${field('identity.phone','Téléphone','tel','autocomplete="tel"')}</div>${field('identity.city','Ville','text','autocomplete="address-level2"')}
+  <label class="row" style="font-weight:500"><input type="checkbox" id="showPhoto" ${R.identity.showPhoto?'checked':''} style="width:20px;height:20px"> Ajouter une photo <span class="hint">(facultatif)</span></label>
+  <div id="photoBox" ${R.identity.showPhoto?'':'hidden'}><input type="file" id="photo" accept="image/*" aria-label="Choisir une photo"> ${R.identity.photoDataUrl?'<span class="hint">Photo ajoutée.</span>':''}</div>`;
+ case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
+  <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c\'est très bien aussi.</p>'}`;
+ case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d\'expérience en logistique, je souhaite évoluer vers un poste de chef d\'équipe.'}">${esc(R.summary)}</textarea>`;
+ case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
+ case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d\'été, bénévolat, babysitting… tout compte.</p>':''}
+  ${R.experiences.map((e,i)=>{const sug=REPHRASINGS.filter(rp=>e.missions.join(' ').toLowerCase().includes(rp.from));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
+  <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>
+  ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
+  ${job?`<div class="chips">${job.missions.filter(m=>!e.missions.includes(m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
+  <button class="btn ghost" data-delxp="${i}">Supprimer cette expérience</button></div>`}).join('')}
+  <button class="btn" id="addxp">+ Ajouter une expérience</button>`;
+ case 'education':return `${R.education.map((e,i)=>`<div class="item"><div class="two">${field(`education.${i}.title`,'Diplôme ou formation')}${field(`education.${i}.school`,'Établissement')}${field(`education.${i}.year`,'Année','text','inputmode="numeric"')}</div><button class="btn ghost" data-deled="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="added">+ Ajouter une formation</button>`;
+ case 'skills':{const pool=[...new Set([...(job?job.skills:[]),...R.skills])];
+  return `<h3>Ce que vous savez faire</h3>${job?'':'<p class="hint">Choisissez un métier à l\'étape précédente pour avoir des suggestions.</p>'}
+  <div class="chips">${pool.map(s=>`<label class="chip ${R.skills.includes(s)?'on':''}"><input type="checkbox" data-skill="${esc(s)}" ${R.skills.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><input type="text" id="newskill" placeholder="Ajouter une compétence" style="max-width:320px" aria-label="Ajouter une compétence"><button class="btn" id="addskill">Ajouter</button></div>
+  <h3 style="margin-top:22px">Vos qualités <span class="hint">(3 à 5 conseillées)</span></h3>
+  <div class="chips">${QUALITIES.map(s=>`<label class="chip ${R.qualities.includes(s)?'on':''}"><input type="checkbox" data-qual="${esc(s)}" ${R.qualities.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`}
+ case 'languages':return `${R.languages.map((l,i)=>`<div class="two item">${field(`languages.${i}.name`,'Langue')}<div><label for="lv${i}">Niveau</label><select id="lv${i}" data-bind="languages.${i}.level">${['','Notions','Je me débrouille','Courant','Langue maternelle'].map(o=>`<option ${l.level===o?'selected':''}>${o}</option>`).join('')}</select></div><button class="btn ghost" data-dellang="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="addlang">+ Ajouter une langue</button>`;
+ case 'licence':return `<label>Permis</label><div class="chips">${['B','A','C','CE','D','BE'].map(p=>`<label class="chip ${R.drivingLicence.includes(p)?'on':''}"><input type="checkbox" data-lic="${p}" ${R.drivingLicence.includes(p)?'checked':''}>Permis ${p}</label>`).join('')}</div>${field('mobility','Mobilité <span class="hint">(ex. : véhiculé(e), prêt(e) à déménager)</span>')}`;
+ case 'interests':return `<label for="int">Vos loisirs <span class="hint">séparés par des virgules</span></label><input id="int" type="text" data-csv="interests" value="${esc(R.interests.join(', '))}" placeholder="Football en club, cuisine, bénévolat aux Restos du cœur">`;
+ }
+}
+function viewWizard(){
+ if(!R){location.hash='#niveau';return}
+ const steps=STEPS[R.level];stepIdx=Math.min(stepIdx,steps.length-1);const s=steps[stepIdx];
+ const t=tplFor(R);
+ app.innerHTML=`<div class="studio"><div>
+  <div class="row" style="justify-content:space-between"><span>Niveau <strong>${LEVELS[R.level].name}</strong> · <a href="#niveau">changer</a></span><span aria-live="polite">Étape ${stepIdx+1} sur ${steps.length}</span></div>
+  <div class="progress" aria-hidden="true"><i style="width:${(stepIdx+1)/steps.length*100}%"></i></div>
+  <h1 style="font-size:30px">${STEP_TITLES[s]}</h1>
+  <form id="stepForm" class="card" novalidate>${stepBody(s)}</form>
+  <div class="row" style="margin-top:16px">${stepIdx>0?'<button class="btn" id="prev">← Retour</button>':''}
+  <button class="btn ghost" id="skip">Passer</button><button class="btn primary" id="next">${stepIdx===steps.length-1?'Choisir mon modèle →':'Suivant →'}</button></div>
+ </div><div class="previewwrap"><p class="hint" style="margin:0 0 6px">Aperçu en direct — modèle « ${esc(t.name)} »</p><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ bindWizard(s);refreshPreview();
+}
+function refreshPreview(){const pv=$('#pv');if(!pv)return;const t=tplFor(R);pv.innerHTML=cvHtml(R,t);scalePreview()}
+function scalePreview(){const pv=$('#pv');if(!pv)return;const p=pv.firstElementChild;if(!p)return;const w=pv.parentElement.clientWidth-24;const sc=Math.min(1,w/p.offsetWidth);pv.style.transform=`scale(${sc})`;pv.style.height=p.offsetHeight*sc+'px';pv.style.width=p.offsetWidth+'px';pv.parentElement.style.height=p.offsetHeight*sc+24+'px'}
+let pvTimer;
+const changed=(rerender)=>{persist();clearTimeout(pvTimer);pvTimer=setTimeout(refreshPreview,150);if(rerender)viewWizard()};
+function bindWizard(s){
+ const f=$('#stepForm');f.onsubmit=e=>e.preventDefault();
+ f.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.bind){setP(R,el.dataset.bind,el.value);changed()}
+  else if(el.dataset.lines){setP(R,el.dataset.lines,lines(el.value));changed()}
+  else if(el.dataset.csv){R[el.dataset.csv]=el.value.split(',').map(x=>x.trim()).filter(Boolean);changed()}});
+ f.addEventListener('change',e=>{const el=e.target;
+  const tog=(arr,v)=>{const i=arr.indexOf(v);el.checked?(i<0&&arr.push(v)):(i>=0&&arr.splice(i,1));el.closest('.chip')?.classList.toggle('on',el.checked);changed()};
+  if(el.dataset.skill)tog(R.skills,el.dataset.skill);
+  if(el.dataset.qual)tog(R.qualities,el.dataset.qual);
+  if(el.dataset.lic)tog(R.drivingLicence,el.dataset.lic);
+  if(el.dataset.bind&&el.tagName==='SELECT'){setP(R,el.dataset.bind,el.value);changed()}
+  if(el.dataset.lines)changed(true);});
+ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=b.dataset;
+  if(d.addm){R.experiences[+d.addm].missions.push(d.v);changed(true)}
+  if(d.addach){if(!R.achievements.includes(d.addach))R.achievements.push(d.addach);changed(true)}
+  if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),to));changed(true)}
+  if(d.delxp){R.experiences.splice(+d.delxp,1);changed(true)}
+  if(d.deled){R.education.splice(+d.deled,1);changed(true)}
+  if(d.dellang){R.languages.splice(+d.dellang,1);changed(true)}
+  if(d.job){const j=getJob(d.job);R.targetJob={jobId:j.id,title:j.label};changed(true)}
+  if(b.id==='addxp'){R.experiences.push({title:'',employer:'',city:'',start:'',end:'',missions:[]});changed(true)}
+  if(b.id==='added'){R.education.push({title:'',school:'',year:''});changed(true)}
+  if(b.id==='addlang'){R.languages.push({name:'',level:''});changed(true)}
+  if(b.id==='addskill'){const v=$('#newskill').value.trim();if(v&&!R.skills.includes(v))R.skills.push(v);changed(true)}});
+ if(s==='identity'){
+  $('#showPhoto').onchange=e=>{R.identity.showPhoto=e.target.checked;if(!e.target.checked)R.identity.photoDataUrl='';$('#photoBox').hidden=!e.target.checked;changed()};
+  $('#photo').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,400/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);R.identity.photoDataUrl=c.toDataURL('image/jpeg',.85);changed(true)};img.src=rd.result};rd.readAsDataURL(file)};
+ }
+ if(s==='target'){const q=$('#jobq');const res=$('#jobres');
+  const draw=()=>{res.innerHTML=searchJobs(q.value).map(j=>`<button class="chip" data-job="${j.id}">${esc(j.label)}</button>`).join('')};
+  q.oninput=()=>{R.targetJob={jobId:'',title:q.value};persist();clearTimeout(pvTimer);pvTimer=setTimeout(refreshPreview,150);draw()};draw()}
+ const steps=STEPS[R.level];
+ const go=d=>{stepIdx+=d;if(stepIdx>=steps.length){stepIdx=steps.length-1;location.hash='#modele';return}viewWizard();window.scrollTo(0,0);$('#stepForm input,#stepForm textarea')?.focus({preventScroll:true})};
+ $('#next').onclick=()=>go(1);$('#skip').onclick=()=>go(1);if($('#prev'))$('#prev').onclick=()=>go(-1);
+}
+function viewTemplate(){
+ if(!R){location.hash='#niveau';return}
+ const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
+ const html=cvHtml(R,t);const pages=measure(html);const tooLong=pages>t.maxPages;
+ app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Choisissez votre modèle</h1>
+ <p class="lead">3 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
+ <div class="tplpick" role="group" aria-label="Modèles">${list.map(x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}"><span class="sw" style="background:linear-gradient(90deg,${x.c1} ${x.layout==='A'?'32%':'100%'},${x.c2} 0)"></span>${esc(x.name)}</button>`).join('')}</div>
+ ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <a href="#assistant">Modifier mon CV</a></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger le PDF</button><a class="btn" href="#assistant">Modifier mon CV</a><a class="btn" href="#lettre">Faire ma lettre →</a></div>
+ ${sb?`<div class="row" style="margin-top:10px"><button class="btn" id="saveCv">${user?'Enregistrer dans mon espace':'Créer un compte pour retrouver mon CV'}</button><span id="saveMsg" aria-live="polite"></span></div>`:''}
+ <p class="hint">Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l'aperçu pour obtenir le PDF.</p>
+ </div><div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ $('#pv').innerHTML=html.replace(' fixed','');scalePreview();
+ app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{R.templateId=b.dataset.tpl;persist();viewTemplate()});
+ $('#dl').onclick=()=>printPage(html);
+ if($('#saveCv'))$('#saveCv').onclick=async()=>{if(!user){afterLogin='#modele';location.hash='#connexion';return}
+  const m=$('#saveMsg');m.textContent='Enregistrement…';const ok=await saveResume();m.innerHTML=ok?'<span class="okmsg" style="display:inline-block;margin:0">CV enregistré dans votre espace.</span>':'<span class="note" style="display:inline-block;margin:0">Échec de l\'enregistrement. Votre CV reste sur cet appareil, réessayez.</span>'};
+}
+function viewLetter(){
+ if(!R){location.hash='#niveau';return}
+ const tpls=LETTERS[R.level];
+ if(!L||L.level!==R.level)L=buildLetter(R,{jobTitle:R.targetJob.title,company:'',adText:''},tpls[0].id);
+ app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Votre lettre de motivation</h1>
+ <form class="card" id="lf" novalidate>
+ <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
+ <label for="la">Texte de l'annonce <span class="hint">(facultatif, pour vous aider à adapter)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText||'')}</textarea>
+ <label>Modèle de lettre</label><div class="chips">${tpls.map(t=>`<button class="chip ${t.id===L.templateId?'on':''}" data-lt="${t.id}" aria-pressed="${t.id===L.templateId}">${esc(t.name)}</button>`).join('')}</div>
+ <button class="btn" id="regen" style="margin-top:12px">Remplir avec mon CV</button>
+ <h3 style="margin-top:20px">Vos paragraphes <span class="hint">modifiez librement</span></h3>
+ ${L.paragraphs.map((p,i)=>`<label class="sr" for="p${i}">Paragraphe ${i+1}</label><textarea id="p${i}" data-p="${i}" style="margin-bottom:10px">${esc(p)}</textarea>`).join('')}
+ </form>
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="ldl">Télécharger la lettre en PDF</button><a class="btn" href="#modele">← Mon CV</a>${sb?`<button class="btn" id="saveL">${user?'Enregistrer dans mon espace':'Créer un compte pour la retrouver'}</button>`:''}</div><div id="saveLMsg" aria-live="polite"></div>
+ <p class="hint">Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p></div>
+ <div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ const pv=()=>{$('#pv').innerHTML=letterHtml(L,R);scalePreview();save(LKEY,L)};pv();
+ const target=()=>({jobTitle:$('#lj').value,company:$('#lc').value,adText:$('#la').value});
+ const f=$('#lf');f.onsubmit=e=>e.preventDefault();
+ f.addEventListener('input',e=>{if(e.target.dataset.p!==undefined)L.paragraphs[+e.target.dataset.p]=e.target.value;else L.target=target();pv()});
+ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  if(b.dataset.lt){L=buildLetter(R,target(),b.dataset.lt);viewLetter()}
+  if(b.id==='regen'){L=buildLetter(R,target(),L.templateId);viewLetter()}});
+ $('#ldl').onclick=()=>printPage(letterHtml(L,R));
+ if($('#saveL'))$('#saveL').onclick=async()=>{if(!user){afterLogin='#lettre';location.hash='#connexion';return}
+  const m=$('#saveLMsg');m.textContent='Enregistrement…';const ok=await saveLetter();m.innerHTML=ok?'<div class="okmsg">Lettre enregistrée dans votre espace.</div>':'<div class="note">Échec de l\'enregistrement. Réessayez.</div>'};
+}
+function viewLegal(which){
+ app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
+ <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
+ <h2>Connexion et données enregistrées</h2>
+ <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L'adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données sont hébergées dans l'Union européenne.</p>
+ <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez télécharger vos données ou supprimer votre compte et les données associées.</p>
+ <p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
+ <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
+ :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
+ if($('#wipe'))$('#wipe').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}R=null;L=null;$('#wiped').innerHTML='<div class="okmsg">Vos données ont été effacées.</div>'};
+}
+/* =================== COMPTES (Supabase) =================== */
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,afterLogin=null,flash='';
+const isAccountView=h=>['connexion','tableau','compte'].includes(h);
+async function saveResume(){
+ if(!sb||!user||!R)return false;
+ const row={title:R.title||(R.targetJob.title?'CV '+R.targetJob.title:'Mon CV'),level:R.level,template_id:tplFor(R).id,content:R};
+ const q=R.remoteId?sb.from('resumes').update(row).eq('id',R.remoteId).select().single():sb.from('resumes').insert(row).select().single();
+ const {data,error}=await q;if(error||!data)return false;
+ R.remoteId=data.id;R.title=data.title;persist();return true;
+}
+async function saveLetter(){
+ if(!sb||!user||!L)return false;
+ const row={title:'Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:''),job_title:L.target.jobTitle,company:L.target.company,resume_id:R?.remoteId||null,content:L};
+ const q=L.remoteId?sb.from('cover_letters').update(row).eq('id',L.remoteId).select().single():sb.from('cover_letters').insert(row).select().single();
+ const {data,error}=await q;if(error||!data)return false;
+ L.remoteId=data.id;save(LKEY,L);return true;
+}
+function viewLogin(){
+ if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
+ if(user){location.hash=afterLogin||'#tableau';return}
+ let mode='signup';
+ const draw=()=>{app.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto">
+ <h1 style="font-size:30px">${mode==='signup'?'Créer mon compte':'Me connecter'}</h1>
+ <p class="hint">${mode==='signup'?'Gratuit. Votre CV en cours sera rattaché à votre compte.':'Retrouvez vos CV et vos lettres.'}</p>
+ <form id="auth" novalidate>
+ ${mode==='signup'?'<label for="fn">Prénom</label><input id="fn" type="text" autocomplete="given-name">':''}
+ <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+ <label for="pw">Mot de passe <span class="hint">(8 caractères minimum)</span></label><input id="pw" type="password" autocomplete="${mode==='signup'?'new-password':'current-password'}" minlength="8" required>
+ <label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:3px"> <span>J\'ai lu la <a href="#confidentialite">politique de confidentialité</a> et j\'accepte l\'enregistrement des CV et lettres que je choisis de conserver.</span></label>
+ <div id="authMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:16px"><button class="btn primary" type="submit">${mode==='signup'?'Créer mon compte':'Me connecter'}</button>
+ <button class="btn" type="button" id="google">Continuer avec Google</button></div>
+ <button class="btn ghost" style="margin-top:8px" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></form>
+ <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
+  const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
+  $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
+  // Keep the callback URL free of fragments: Supabase uses the URL fragment
+  // to return OAuth/email tokens. Store the intended app route separately.
+  const redirect=location.origin+location.pathname;
+  const rememberReturn=()=>{try{sessionStorage.setItem('xms-auth-return',afterLogin||'#tableau')}catch(e){}};
+  const setBusy=(button,busy,label)=>{button.disabled=busy;button.textContent=busy?'Connexion…':label};
+  $('#google').onclick=async()=>{
+   if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour continuer avec Google.');
+   const button=$('#google'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{const {data,error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
+    if(error)msg('Google : '+error.message);else if(!data?.url)msg('Google n’a pas renvoyé de lien de connexion. Réessayez.');
+   }catch(error){msg('Google : '+(error?.message||'connexion impossible. Vérifiez votre connexion internet.'))}
+   finally{setBusy(button,false,label)}
+  };
+  $('#magic').onclick=async()=>{const em=$('#em').value.trim();if(!em)return msg('Indiquez votre e-mail.');
+   if(mode==='signup'&&!$('#consent').checked)return msg('Cochez la case de confidentialité pour créer votre compte.');
+   const button=$('#magic'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect,shouldCreateUser:mode==='signup'}});
+    error?msg('E-mail : '+error.message):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)
+   }catch(error){msg('E-mail : '+(error?.message||'envoi impossible. Vérifiez votre connexion.'))}
+   finally{setBusy(button,false,label)}
+  };
+  $('#auth').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+   if(!em||pw.length<8)return msg('Indiquez votre e-mail et un mot de passe de 8 caractères minimum.');
+   const button=$('#auth button[type=submit]'),label=button.textContent;setBusy(button,true,label);rememberReturn();
+   try{if(mode==='signup'){
+     if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour créer votre compte.');
+     const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
+     if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible : '+error.message);
+     if(!data.session)return msg('Compte créé. Confirmez votre adresse avec le lien reçu par e-mail. Si le message n’arrive pas, l’envoi e-mail du site doit être configuré; essayez Google en attendant.',true);
+    }else{
+     const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+     if(error)return msg('Connexion impossible : '+error.message);
+    }
+   }catch(error){msg('Authentification impossible : '+(error?.message||'erreur réseau. Réessayez.'))}
+   finally{setBusy(button,false,label)}
+  };
+ };draw();
+}
+async function viewDashboard(){
+ if(!sb||!user){afterLogin='#tableau';location.hash='#connexion';return}
+ app.innerHTML='<p>Chargement…</p>';
+ const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at').order('updated_at',{ascending:false})]);
+ if(a.error||b.error){app.innerHTML='<div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div>';return}
+ const d=s=>new Date(s).toLocaleDateString('fr-FR');
+ const list=(rows,kind)=>rows.map(r=>`<div class="item row" style="justify-content:space-between" data-id="${esc(r.id)}" data-kind="${kind}">
+  <div><strong data-title>${esc(r.title)}</strong><div class="hint">${kind==='cv'?esc(LEVELS[r.level]?.name||'')+' · ':''}modifié le ${d(r.updated_at)}</div></div>
+  <div class="row"><button class="btn" data-act="open">Ouvrir</button><button class="btn ghost" data-act="dup">Dupliquer</button><button class="btn ghost" data-act="ren">Renommer</button><button class="btn ghost" data-act="del">Supprimer</button></div></div>`).join('');
+ const name=user.user_metadata?.first_name||user.user_metadata?.full_name||user.user_metadata?.name;
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:34px">${name?'Bonjour '+esc(name):'Mon espace'}</h1><a class="btn" href="#compte">Mon compte</a></div>
+ ${!a.data.length&&!b.data.length?`<div class="card"><h2>Bienvenue !</h2><p>Vous n'avez pas encore de CV enregistré.</p><a class="btn primary" href="#niveau" id="first">Créer mon premier CV</a></div>`:''}
+ <h2 style="margin-top:20px">Mes CV</h2>${list(a.data,'cv')||'<p class="hint">Aucun CV pour l\'instant.</p>'}
+ <div class="row"><a class="btn primary" href="#niveau" id="newcv">+ Nouveau CV</a></div>
+ <h2 style="margin-top:28px">Mes lettres</h2>${list(b.data,'lettre')||'<p class="hint">Aucune lettre pour l\'instant.</p>'}`;
+ const startNew=()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}};
+ if($('#first'))$('#first').onclick=startNew;$('#newcv').onclick=startNew;
+ app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const it=btn.closest('[data-id]');const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const act=btn.dataset.act;
+  if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
+   if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;location.hash='#modele'}
+   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}location.hash='#lettre'}}
+  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewDashboard()}
+  if(act==='ren'){const t=it.querySelector('[data-title]');it.querySelector('.row').innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}" style="max-width:240px"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
+  if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v}).eq('id',id);viewDashboard()}
+  if(act==='cancel')viewDashboard();
+  if(act==='del'){it.querySelector('.row').innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
+  if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='lettre'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewDashboard()}};
+}
+function viewAccount(){
+ if(!sb||!user){afterLogin='#compte';location.hash='#connexion';return}
+ app.onclick=null;
+ app.innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:32px">Mon compte</h1><p>Connecté(e) avec <strong>${esc(user.email)}</strong>.</p>
+ <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#tableau">← Mon espace</a></div>
+ <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez une copie de tous vos CV et lettres.</p><button class="btn" id="exp">Exporter mes données</button>
+ <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV et lettres seront supprimés définitivement.</p>
+ <label for="conf">Pour confirmer, tapez <strong>SUPPRIMER</strong></label><input id="conf" type="text" autocomplete="off" style="max-width:240px">
+ <div class="row" style="margin-top:10px"><button class="btn" id="delacc" disabled>Supprimer mon compte</button></div><div id="accMsg" aria-live="polite"></div></div>`;
+ $('#out').onclick=async()=>{await sb.auth.signOut();R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#accueil'};
+ $('#exp').onclick=async()=>{const [a,b]=await Promise.all([sb.from('resumes').select('*'),sb.from('cover_letters').select('*')]);
+  const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),email:user.email,resumes:a.data||[],coverLetters:b.data||[]},null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download='xms-creat-mes-donnees.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $('#conf').oninput=e=>{$('#delacc').disabled=e.target.value.trim()!=='SUPPRIMER'};
+ $('#delacc').onclick=async()=>{const {error}=await sb.rpc('delete_my_account');if(error){$('#accMsg').innerHTML='<div class="note">Suppression impossible. Réessayez.</div>';return}
+  R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
+}
+function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
+if(sb){
+ sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;renderNav();
+  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#tableau';afterLogin=null;route()}},0)}
+  if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
+}
+renderNav();
+
+function route(){
+ const h=(location.hash||'#accueil').slice(1);
+ if(!user&&!['connexion','confidentialite','mentions'].includes(h)){
+  afterLogin='#'+h;
+  if(h!=='connexion'){location.hash='#connexion';return}
+ }
+ if(h!=='tableau')app.onclick=null;
+ const fl=flash;flash='';
+ document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,tableau:viewDashboard,compte:viewAccount}[h]||viewHome)();
+ if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',scalePreview);
+if(document.fonts)document.fonts.ready.then(scalePreview);
+route();
+window.__xms={suggestLevel,searchJobs,buildLetter,cvHtml,measure,emptyResume,TEMPLATES,get R(){return R},set R(v){R=v}};
+})();
+

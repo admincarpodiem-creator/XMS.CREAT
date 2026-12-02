@@ -1,0 +1,119 @@
+/* VOICE: simple, rassurant, pour tout le monde
+   IDEA: un atelier de papeterie — la feuille A4 est l'objet central
+   PICTURE: l'aperçu du CV, en grand, qui se remplit en direct
+   COLOUR and TYPE: encre bleu nuit, papier blanc, accent corail ; Inter
+   LAYOUT: une colonne calme sur téléphone, formulaire + aperçu côte à côte sur grand écran */
+:root{--bg:#f6f4f1;--ink:#16213a;--muted:#5a6275;--line:#dcd8d2;--card:#fff;--acc:#e5533d;--acc-ink:#fff;--soft:#fdeae6;--ok:#1d7a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--ink);color:#fff}
+.logo{font-weight:800;letter-spacing:.02em;font-size:20px;text-decoration:none}
+.logo span{color:#ff8b77}
+nav.main{display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav.main a[aria-current=page]{background:rgba(255,255,255,.14)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+p.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{border-color:transparent;background:transparent;text-decoration:underline}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.choice{display:block;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit;color:inherit}
+.choice:hover{border-color:var(--ink)}
+.choice[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.choice strong{display:block;font-size:19px;margin-bottom:4px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:14px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=month],textarea,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1.5px solid #b9b4ad;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.chip input{width:18px;height:18px;margin:0}
+.chip.on{border-color:var(--acc);background:var(--soft)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;background:var(--acc)}
+.note{background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:12px 0}
+.okmsg{background:#e3f3ea;border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfbf9}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.previewwrap{position:sticky;top:12px}
+.pv{background:#d9d5cf;border-radius:14px;padding:12px;overflow:hidden}
+.pvin{transform-origin:top left}
+.tplpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tplpick .choice{padding:12px;text-align:center}
+.sw{display:block;height:46px;border-radius:8px;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:20px 0 30px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.heropic{position:relative;height:360px}
+.sheet{position:absolute;background:#fff;border-radius:6px;box-shadow:0 18px 40px rgba(22,33,58,.18);width:62%;aspect-ratio:210/297}
+.sheet b{display:block;height:10px;border-radius:4px;background:#e4e1dc;margin:10px 12px}
+.sheet .h{height:44px;background:var(--ink);border-radius:6px 6px 0 0;margin:0}
+.sheet.s2 .h{background:var(--acc)}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--muted);font-size:14px;max-width:1240px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- Feuille A4 ---------- */
+.page{width:210mm;min-height:297mm;background:#fff;color:#1b1f2a;font-family:Inter,Arial,sans-serif;font-size:10pt;line-height:1.4;position:relative;overflow:hidden}
+.page.fixed{height:297mm}
+.page *{box-sizing:border-box}
+.cv h4{font-size:10.5pt;text-transform:none;margin:0 0 5px;padding-bottom:3px;border-bottom:1.5px solid var(--c1)}
+.cv section{margin-bottom:11px;break-inside:avoid}
+.cv ul{margin:3px 0 0;padding-left:15px}
+.cv li{margin:1px 0}
+.cv .xp{margin-bottom:7px;break-inside:avoid}
+.cv .xp .t{font-weight:700}
+.cv .xp .m{color:#555;font-size:9pt}
+.cv .name{font-size:22pt;font-weight:800;line-height:1.1;margin:0}
+.cv .job{font-size:12pt;font-weight:600;color:var(--c1);margin:3px 0 0}
+.cv .contact{font-size:9pt;margin-top:5px}
+.cv .photo{width:28mm;height:34mm;object-fit:cover;border-radius:4px}
+.cv .tags{display:flex;flex-wrap:wrap;gap:4px}
+.cv .tags span{background:var(--c2);padding:2px 7px;border-radius:10px;font-size:9pt}
+/* Layout A : colonne latérale */
+.cv.L-A{display:grid;grid-template-columns:64mm 1fr;min-height:297mm}
+.cv.L-A .side{background:var(--c1);color:#fff;padding:14mm 7mm}
+.cv.L-A .side h4{border-color:rgba(255,255,255,.6);color:#fff}
+.cv.L-A .side .tags span{background:rgba(255,255,255,.18)}
+.cv.L-A .side .job{color:#fff;opacity:.9}
+.cv.L-A .mainc{padding:14mm 10mm}
+/* Layout B : bandeau */
+.cv.L-B .band{background:var(--c1);color:#fff;padding:12mm 14mm 9mm;display:flex;gap:8mm;align-items:center;justify-content:space-between}
+.cv.L-B .band .job{color:#fff;opacity:.92}
+.cv.L-B .body{padding:9mm 14mm;display:grid;grid-template-columns:1fr 58mm;gap:9mm}
+/* Layout C : classique sobre */
+.cv.L-C{padding:15mm 17mm}
+.cv.L-C .head{display:flex;justify-content:space-between;gap:8mm;border-bottom:2px solid var(--c1);padding-bottom:6mm;margin-bottom:7mm}
+.cv.L-C h4{border:0;color:var(--c1);font-size:10pt;letter-spacing:.04em;text-transform:uppercase}
+.cv.serif{font-family:"Source Serif 4",Georgia,serif}
+.cv.dense{font-size:9.3pt;line-height:1.33}
+.cv.dense section{margin-bottom:8px}
+.cv.airy{font-size:10.5pt;line-height:1.5}
+.cv.airy section{margin-bottom:14px}
+/* Lettre */
+.letter{padding:20mm 22mm;font-size:11pt;line-height:1.55}
+.letter .from{margin-bottom:12mm}
+.letter .to{margin-left:auto;width:75mm;margin-bottom:10mm}
+.letter .date{text-align:right;margin-bottom:8mm}
+.letter .obj{font-weight:700;margin-bottom:8mm}
+.letter p{margin:0 0 4mm;text-align:justify}
+.letter .sign{margin-top:10mm;margin-left:auto;width:75mm}
+#print-area{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block}
+  .page{box-shadow:none}
+  .page.fixed{height:296.5mm}
+  .cv.L-A{min-height:296.5mm}
+}
+@media (prefers-reduced-motion:no-preference){.choice,.chip,.btn{transition:background .15s,border-color .15s}}
+
