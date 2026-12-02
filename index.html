@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMS.CREAT — CV et lettre de motivation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: simple, rassurant, pour tout le monde
+   IDEA: un atelier de papeterie — la feuille A4 est l'objet central
+   PICTURE: l'aperçu du CV, en grand, qui se remplit en direct
+   COLOUR and TYPE: encre bleu nuit, papier blanc, accent corail ; Inter
+   LAYOUT: une colonne calme sur téléphone, formulaire + aperçu côte à côte sur grand écran */
+:root{--bg:#f6f4f1;--ink:#16213a;--muted:#5a6275;--line:#dcd8d2;--card:#fff;--acc:#e5533d;--acc-ink:#fff;--soft:#fdeae6;--ok:#1d7a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--ink);color:#fff}
+.logo{font-weight:800;letter-spacing:.02em;font-size:20px;text-decoration:none}
+.logo span{color:#ff8b77}
+nav.main{display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav.main a[aria-current=page]{background:rgba(255,255,255,.14)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+p.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{border-color:transparent;background:transparent;text-decoration:underline}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.choice{display:block;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit;color:inherit}
+.choice:hover{border-color:var(--ink)}
+.choice[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.choice strong{display:block;font-size:19px;margin-bottom:4px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:14px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=month],textarea,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1.5px solid #b9b4ad;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.chip input{width:18px;height:18px;margin:0}
+.chip.on{border-color:var(--acc);background:var(--soft)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;background:var(--acc)}
+.note{background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:12px 0}
+.okmsg{background:#e3f3ea;border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfbf9}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.previewwrap{position:sticky;top:12px}
+.pv{background:#d9d5cf;border-radius:14px;padding:12px;overflow:hidden}
+.pvin{transform-origin:top left}
+.tplpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tplpick .choice{padding:12px;text-align:center}
+.sw{display:block;height:46px;border-radius:8px;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:20px 0 30px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.heropic{position:relative;height:360px}
+.sheet{position:absolute;background:#fff;border-radius:6px;box-shadow:0 18px 40px rgba(22,33,58,.18);width:62%;aspect-ratio:210/297}
+.sheet b{display:block;height:10px;border-radius:4px;background:#e4e1dc;margin:10px 12px}
+.sheet .h{height:44px;background:var(--ink);border-radius:6px 6px 0 0;margin:0}
+.sheet.s2 .h{background:var(--acc)}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--muted);font-size:14px;max-width:1240px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- Feuille A4 ---------- */
+.page{width:210mm;min-height:297mm;background:#fff;color:#1b1f2a;font-family:Inter,Arial,sans-serif;font-size:10pt;line-height:1.4;position:relative;overflow:hidden}
+.page.fixed{height:297mm}
+.page *{box-sizing:border-box}
+.cv h4{font-size:10.5pt;text-transform:none;margin:0 0 5px;padding-bottom:3px;border-bottom:1.5px solid var(--c1)}
+.cv section{margin-bottom:11px;break-inside:avoid}
+.cv ul{margin:3px 0 0;padding-left:15px}
+.cv li{margin:1px 0}
+.cv .xp{margin-bottom:7px;break-inside:avoid}
+.cv .xp .t{font-weight:700}
+.cv .xp .m{color:#555;font-size:9pt}
+.cv .name{font-size:22pt;font-weight:800;line-height:1.1;margin:0}
+.cv .job{font-size:12pt;font-weight:600;color:var(--c1);margin:3px 0 0}
+.cv .contact{font-size:9pt;margin-top:5px}
+.cv .photo{width:28mm;height:34mm;object-fit:cover;border-radius:4px}
+.cv .tags{display:flex;flex-wrap:wrap;gap:4px}
+.cv .tags span{background:var(--c2);padding:2px 7px;border-radius:10px;font-size:9pt}
+/* Layout A : colonne latérale */
+.cv.L-A{display:grid;grid-template-columns:64mm 1fr;min-height:297mm}
+.cv.L-A .side{background:var(--c1);color:#fff;padding:14mm 7mm}
+.cv.L-A .side h4{border-color:rgba(255,255,255,.6);color:#fff}
+.cv.L-A .side .tags span{background:rgba(255,255,255,.18)}
+.cv.L-A .side .job{color:#fff;opacity:.9}
+.cv.L-A .mainc{padding:14mm 10mm}
+/* Layout B : bandeau */
+.cv.L-B .band{background:var(--c1);color:#fff;padding:12mm 14mm 9mm;display:flex;gap:8mm;align-items:center;justify-content:space-between}
+.cv.L-B .band .job{color:#fff;opacity:.92}
+.cv.L-B .body{padding:9mm 14mm;display:grid;grid-template-columns:1fr 58mm;gap:9mm}
+/* Layout C : classique sobre */
+.cv.L-C{padding:15mm 17mm}
+.cv.L-C .head{display:flex;justify-content:space-between;gap:8mm;border-bottom:2px solid var(--c1);padding-bottom:6mm;margin-bottom:7mm}
+.cv.L-C h4{border:0;color:var(--c1);font-size:10pt;letter-spacing:.04em;text-transform:uppercase}
+.cv.serif{font-family:"Source Serif 4",Georgia,serif}
+.cv.dense{font-size:9.3pt;line-height:1.33}
+.cv.dense section{margin-bottom:8px}
+.cv.airy{font-size:10.5pt;line-height:1.5}
+.cv.airy section{margin-bottom:14px}
+/* Lettre */
+.letter{padding:20mm 22mm;font-size:11pt;line-height:1.55}
+.letter .from{margin-bottom:12mm}
+.letter .to{margin-left:auto;width:75mm;margin-bottom:10mm}
+.letter .date{text-align:right;margin-bottom:8mm}
+.letter .obj{font-weight:700;margin-bottom:8mm}
+.letter p{margin:0 0 4mm;text-align:justify}
+.letter .sign{margin-top:10mm;margin-left:auto;width:75mm}
+#print-area{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block}
+  .page{box-shadow:none}
+  .page.fixed{height:296.5mm}
+  .cv.L-A{min-height:296.5mm}
+}
+@media (prefers-reduced-motion:no-preference){.choice,.chip,.btn{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#accueil">XMS<span>.</span>CREAT</a>
+  <nav class="main" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#assistant">Mon CV</a>
+    <a href="#modele">Modèle et PDF</a>
+    <a href="#lettre">Ma lettre</a>
+    <a href="#tableau" id="navSpace" hidden>Mon espace</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <p>XMS.CREAT — vos informations restent sur cet appareil : rien n'est envoyé sur Internet. <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales</a></p>
+</footer>
+<div id="print-area"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+{
+/* Connexion Supabase (région UE). Laisser vide pour désactiver les comptes. */
+const SB_URL='';
+const SB_KEY='';
+/* =================== CONTENU =================== */
+const J = (id,label,family,skills,missions,ach)=>({id,label,family,skills,missions,achievementsExamples:ach});
+const JOBS = [
+ J('vendeur','Vendeur / Vendeuse','vente',['Accueil et conseil client','Encaissement','Mise en rayon','Gestion des stocks','Techniques de vente','Merchandising'],['Accueillir et conseiller les clients','Mettre en valeur les produits en rayon','Encaisser les achats','Participer aux inventaires','Réaliser des ventes additionnelles'],['Dépassement des objectifs de vente de 15 %','Formation de 3 nouveaux vendeurs']),
+ J('caissier','Caissier / Caissière','vente',['Encaissement','Gestion de caisse','Accueil client','Rendu de monnaie','Rigueur dans les comptes'],['Encaisser les achats des clients','Tenir et contrôler ma caisse','Renseigner les clients','Gérer les retours et échanges'],['Zéro écart de caisse sur 12 mois']),
+ J('conseiller-clientele','Conseiller / Conseillère clientèle','vente',['Écoute client','Traitement des réclamations','Outils informatiques (CRM)','Expression orale','Vente de services'],['Répondre aux appels et messages des clients','Trouver des solutions aux réclamations','Proposer des offres adaptées','Suivre les dossiers clients'],['Taux de satisfaction client de 95 %']),
+ J('employe-libre-service','Employé(e) de libre-service','vente',['Mise en rayon','Rotation des produits','Étiquetage','Réception des marchandises','Propreté du rayon'],['Réceptionner et ranger les marchandises','Remplir les rayons','Vérifier les dates de péremption','Renseigner les clients'],['Réorganisation d\'un rayon complet']),
+ J('serveur','Serveur / Serveuse','restauration',['Service en salle','Prise de commande','Conseil sur les plats','Encaissement','Travail en équipe','Hygiène'],['Accueillir et installer les clients','Prendre les commandes et servir','Dresser et débarrasser les tables','Encaisser les additions'],['Service de 80 couverts par soir']),
+ J('commis-cuisine','Commis de cuisine','restauration',['Préparations de base','Règles d\'hygiène (HACCP)','Découpe des légumes','Rangement des marchandises','Rapidité'],['Préparer les légumes et les ingrédients','Aider le cuisinier pendant le service','Nettoyer le poste de travail','Ranger les livraisons'],['Mise en place pour 120 couverts']),
+ J('cuisinier','Cuisinier / Cuisinière','restauration',['Cuisson et assaisonnement','Hygiène (HACCP)','Création de plats','Gestion des stocks','Organisation du service'],['Préparer les plats de la carte','Contrôler la qualité des produits','Gérer les commandes fournisseurs','Encadrer les commis'],['Création d\'une nouvelle carte de saison','Baisse du gaspillage de 20 %']),
+ J('plongeur','Plongeur / Plongeuse','restauration',['Nettoyage de la vaisselle','Hygiène','Rangement','Rapidité','Travail en équipe'],['Laver la vaisselle et les ustensiles','Nettoyer la cuisine','Ranger la vaisselle propre','Sortir les poubelles et trier les déchets'],['Respect total des contrôles d\'hygiène']),
+ J('employe-restauration-rapide','Équipier / Équipière en restauration rapide','restauration',['Préparation rapide','Encaissement','Accueil client','Hygiène','Travail en équipe'],['Préparer les commandes','Encaisser les clients','Nettoyer la salle et le comptoir','Réapprovisionner les postes'],['Élu équipier du mois']),
+ J('aide-domicile','Aide à domicile','aide-personne',['Entretien du logement','Aide aux repas','Courses','Écoute','Respect de l\'intimité'],['Entretenir le logement des personnes aidées','Préparer les repas','Faire les courses','Tenir compagnie et rassurer'],['Suivi régulier de 8 personnes']),
+ J('auxiliaire-vie','Auxiliaire de vie','aide-personne',['Aide à la toilette','Aide aux déplacements','Aide aux repas','Bienveillance','Transmission aux familles'],['Aider à la toilette et à l\'habillage','Accompagner les sorties et rendez-vous','Aider à la prise des repas','Informer la famille et l\'équipe'],['Accompagnement de personnes en fin de vie']),
+ J('garde-enfants','Garde d\'enfants','aide-personne',['Sécurité des enfants','Activités d\'éveil','Aide aux devoirs','Repas et hygiène','Patience'],['Aller chercher les enfants à l\'école','Préparer le goûter et le repas','Aider aux devoirs','Proposer des jeux et activités'],['Garde de 3 enfants pendant 2 ans']),
+ J('agent-entretien','Agent d\'entretien','proprete',['Nettoyage des locaux','Produits d\'entretien','Utilisation de machines','Tri des déchets','Autonomie'],['Nettoyer les bureaux et les parties communes','Vider les poubelles et trier les déchets','Utiliser une autolaveuse','Signaler les anomalies'],['Entretien de 2 000 m² de bureaux']),
+ J('macon','Maçon / Maçonne','btp',['Lecture de plans','Montage de murs','Coffrage et ferraillage','Pose de parpaings','Sécurité sur chantier'],['Monter des murs en parpaings et briques','Préparer le béton','Réaliser des fondations','Respecter les règles de sécurité'],['Construction de 6 maisons individuelles']),
+ J('electricien','Électricien / Électricienne','btp',['Lecture de schémas électriques','Pose de tableaux électriques','Câblage','Normes NF C 15-100','Habilitation électrique','Dépannage'],['Installer les réseaux électriques','Poser et raccorder les tableaux','Mettre aux normes des installations','Dépanner les clients'],['Rénovation électrique de 30 logements']),
+ J('plombier','Plombier / Plombière','btp',['Pose de sanitaires','Soudure','Lecture de plans','Dépannage','Chauffage'],['Installer les canalisations et sanitaires','Réparer les fuites','Poser des chauffe-eau','Conseiller les clients'],['Plus de 200 interventions de dépannage par an']),
+ J('peintre','Peintre en bâtiment','btp',['Préparation des supports','Peinture intérieure et extérieure','Pose de papier peint','Enduits','Finitions soignées'],['Préparer et protéger les surfaces','Appliquer enduits et peintures','Poser des revêtements muraux','Nettoyer le chantier'],['Rénovation complète d\'un immeuble de 12 logements']),
+ J('manoeuvre','Manœuvre / Ouvrier polyvalent','btp',['Port de charges','Nettoyage de chantier','Aide aux ouvriers','Sécurité','Ponctualité'],['Approvisionner les postes en matériaux','Préparer le mortier','Nettoyer et ranger le chantier','Aider les ouvriers qualifiés'],['Aucun accident en 2 ans de chantier']),
+ J('preparateur-commandes','Préparateur / Préparatrice de commandes','logistique',['Préparation de commandes','Lecteur code-barres','Conduite de transpalette','Emballage','Respect des délais'],['Préparer les commandes à partir des bons','Scanner et contrôler les produits','Emballer et étiqueter les colis','Ranger l\'entrepôt'],['Taux d\'erreur inférieur à 0,5 %']),
+ J('cariste','Cariste','logistique',['CACES 1, 3 et 5','Chargement et déchargement','Gestion des stocks','Sécurité','Logiciel d\'entrepôt'],['Charger et décharger les camions','Ranger les palettes en hauteur','Contrôler les livraisons','Tenir les stocks à jour'],['Zéro casse sur une année']),
+ J('chauffeur-livreur','Chauffeur livreur / Chauffeuse livreuse','logistique',['Permis B ou C','Organisation des tournées','Relation client','Chargement du véhicule','Ponctualité'],['Charger le véhicule','Livrer les clients selon la tournée','Faire signer les bons de livraison','Entretenir le véhicule'],['Jusqu\'à 120 livraisons par jour']),
+ J('magasinier','Magasinier / Magasinière','logistique',['Réception des marchandises','Inventaires','Rangement','Outils informatiques','Conduite de chariot'],['Réceptionner et contrôler les livraisons','Ranger les produits','Préparer les sorties de stock','Réaliser les inventaires'],['Réorganisation de l\'entrepôt']),
+ J('secretaire','Secrétaire','administratif',['Accueil téléphonique','Prise de rendez-vous','Traitement de texte et tableur','Classement','Rédaction de courriers'],['Accueillir et orienter les visiteurs','Gérer les agendas','Rédiger les courriers','Classer les dossiers'],['Mise en place d\'un classement numérique']),
+ J('assistant-administratif','Assistant(e) administratif(ve)','administratif',['Gestion administrative','Saisie de données','Suivi des factures','Pack Office','Organisation'],['Saisir et suivre les factures','Préparer les dossiers','Organiser les réunions','Répondre aux mails'],['Réduction des délais de paiement de 10 jours']),
+ J('comptable','Comptable','administratif',['Saisie comptable','Rapprochements bancaires','Déclarations de TVA','Bilans','Logiciels comptables'],['Saisir les opérations comptables','Faire les rapprochements bancaires','Préparer les déclarations fiscales','Participer aux bilans'],['Clôture annuelle avancée de 3 semaines']),
+ J('agent-accueil','Agent d\'accueil','administratif',['Accueil physique et téléphonique','Orientation du public','Gestion du courrier','Calme et diplomatie','Outils informatiques'],['Accueillir et orienter le public','Répondre au téléphone','Gérer le courrier','Remettre les badges visiteurs'],['Accueil de 150 visiteurs par jour']),
+ J('aide-soignant','Aide-soignant(e)','sante',['Soins d\'hygiène et de confort','Prise des constantes','Aide à la mobilité','Transmissions écrites','Bienveillance'],['Réaliser les soins d\'hygiène','Surveiller l\'état des patients','Aider aux repas','Transmettre les observations à l\'équipe'],['Tutorat de stagiaires aides-soignants']),
+ J('infirmier','Infirmier / Infirmière','sante',['Soins techniques','Administration des traitements','Surveillance clinique','Dossier patient informatisé','Éducation à la santé'],['Réaliser les soins prescrits','Préparer et donner les traitements','Surveiller l\'évolution des patients','Coordonner avec les médecins'],['Mise en place d\'un protocole de prévention des chutes']),
+ J('ash','Agent de service hospitalier (ASH)','sante',['Bionettoyage','Hygiène hospitalière','Distribution des repas','Discrétion','Travail en équipe'],['Nettoyer les chambres et les locaux','Distribuer les repas','Gérer le linge','Respecter les protocoles d\'hygiène'],['Zéro non-conformité aux audits d\'hygiène']),
+ J('developpeur-web','Développeur / Développeuse web','informatique',['HTML et CSS','JavaScript','React','Bases de données','Git','Accessibilité web'],['Développer des pages et applications web','Corriger les anomalies','Écrire des tests','Travailler avec les designers'],['Mise en ligne d\'un site utilisé par 20 000 personnes']),
+ J('technicien-support','Technicien(ne) support informatique','informatique',['Dépannage matériel et logiciel','Installation de postes','Réseaux','Assistance utilisateurs','Gestion des tickets'],['Répondre aux demandes des utilisateurs','Installer et configurer les ordinateurs','Résoudre les pannes','Rédiger des guides simples'],['Temps de résolution divisé par deux']),
+];
+const QUALITIES = ['Ponctuel(le)','Sérieux(se)','Motivé(e)','Souriant(e)','Organisé(e)','Autonome','Rigoureux(se)','Patient(e)','Curieux(se)','Dynamique','Adaptable','Fiable','À l\'écoute','Esprit d\'équipe','Polyvalent(e)','Calme','Persévérant(e)','Créatif(ve)','Discret(ète)','Bienveillant(e)','Réactif(ve)','Honnête'];
+const REPHRASINGS = [
+ {from:"j'ai fait",to:"j'ai réalisé"},{from:"je faisais",to:"je réalisais"},{from:"je m'occupais de",to:"chargé(e) de"},
+ {from:"j'aidais",to:"j'accompagnais"},{from:"j'ai aidé",to:"j'ai accompagné"},{from:"je rangeais",to:"j'organisais"},
+ {from:"je nettoyais",to:"j'assurais l'entretien de"},{from:"je vendais",to:"je conseillais et vendais"},{from:"je parlais aux clients",to:"j'accueillais et conseillais les clients"},
+ {from:"des trucs",to:"des tâches"},{from:"un peu de tout",to:"des missions variées"}];
+const LETTERS = {
+ debutant:[
+  {id:'d1',name:'Premier emploi',paragraphs:[
+   "Actuellement à la recherche d'un premier emploi, je vous propose ma candidature pour le poste de {poste} au sein de {entreprise}.",
+   "Au cours de {experienceCle}, j'ai appris à travailler avec rigueur et à respecter les consignes. Cette expérience m'a donné envie de m'investir dans ce métier.",
+   "Je mets à votre service mes qualités : {qualites}. Je suis prêt(e) à apprendre rapidement et à m'adapter à votre organisation.",
+   "Je serais heureux(se) de vous rencontrer pour vous présenter ma motivation. Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."]},
+  {id:'d2',name:'Motivation d\'abord',paragraphs:[
+   "Votre offre pour le poste de {poste} a retenu toute mon attention, et je souhaite vivement rejoindre {entreprise}.",
+   "Grâce à {experienceCle}, j'ai découvert le monde du travail et l'importance du travail bien fait.",
+   "On me décrit comme une personne aux qualités suivantes : {qualites}. Je suis disponible rapidement et motivé(e) pour progresser à vos côtés.",
+   "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."]}],
+ intermediaire:[
+  {id:'i1',name:'Expérience utile',paragraphs:[
+   "Je vous propose ma candidature pour le poste de {poste} au sein de {entreprise}.",
+   "Mon expérience de {experienceCle} m'a permis d'acquérir des savoir-faire directement utiles pour ce poste et de devenir rapidement opérationnel(le).",
+   "Je m'appuie sur mes qualités : {qualites}. Rejoindre votre équipe serait pour moi l'occasion de mettre ces atouts au service de vos objectifs.",
+   "Je reste à votre disposition pour un entretien. Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."]},
+  {id:'i2',name:'Nouvelle étape',paragraphs:[
+   "Désireux(se) de donner un nouvel élan à mon parcours, je souhaite rejoindre {entreprise} en tant que {poste}.",
+   "En tant que {experienceCle}, j'ai pris l'habitude de travailler en autonomie tout en respectant les priorités de l'équipe.",
+   "Mes qualités — {qualites} — sont des atouts que je serais heureux(se) de mettre à votre service.",
+   "Je serais ravi(e) d'échanger avec vous lors d'un entretien. Veuillez agréer, Madame, Monsieur, mes salutations distinguées."]}],
+ confirme:[
+  {id:'c1',name:'Expertise',paragraphs:[
+   "Fort(e) d'une solide expérience, je vous adresse ma candidature pour le poste de {poste} au sein de {entreprise}.",
+   "Mon parcours, notamment en tant que {experienceCle}, m'a permis de prendre des responsabilités, d'obtenir des résultats concrets et d'accompagner des équipes.",
+   "Reconnu(e) pour les qualités suivantes : {qualites}, je souhaite mettre mon expertise au service de vos projets.",
+   "Je me tiens à votre disposition pour en discuter lors d'un entretien. Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."]},
+  {id:'c2',name:'Résultats',paragraphs:[
+   "Votre recherche d'un(e) {poste} correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre {entreprise}.",
+   "En tant que {experienceCle}, j'ai piloté des missions variées et contribué à l'amélioration des résultats de mon équipe.",
+   "Mes qualités — {qualites} — me permettront de m'intégrer rapidement et d'apporter une vraie valeur ajoutée.",
+   "Je serais heureux(se) de vous exposer ma vision lors d'un entretien. Veuillez agréer, Madame, Monsieur, mes salutations distinguées."]}]};
+const TEMPLATES = [
+ {id:'deb-A',level:'debutant',name:'Lumière',layout:'A',c1:'#e5533d',c2:'#fde3dd',cls:'airy',maxPages:1},
+ {id:'deb-B',level:'debutant',name:'Lagon',layout:'B',c1:'#0f8b8d',c2:'#d7f0ef',cls:'airy',maxPages:1},
+ {id:'deb-C',level:'debutant',name:'Prune',layout:'B',c1:'#7b3fa0',c2:'#efe3f6',cls:'',maxPages:1},
+ {id:'int-A',level:'intermediaire',name:'Équilibre',layout:'A',c1:'#1f4e79',c2:'#dde8f3',cls:'',maxPages:1},
+ {id:'int-B',level:'intermediaire',name:'Forêt',layout:'B',c1:'#2d6a4f',c2:'#dcefe5',cls:'',maxPages:1},
+ {id:'int-C',level:'intermediaire',name:'Ardoise',layout:'C',c1:'#37474f',c2:'#e3e7e9',cls:'',maxPages:1},
+ {id:'con-A',level:'confirme',name:'Classique',layout:'C',c1:'#16213a',c2:'#e4e6ec',cls:'serif dense',maxPages:2},
+ {id:'con-B',level:'confirme',name:'Direction',layout:'A',c1:'#2b2d42',c2:'#e6e6ec',cls:'dense',maxPages:2},
+ {id:'con-C',level:'confirme',name:'Bordeaux',layout:'C',c1:'#7a1f2b',c2:'#f2e2e4',cls:'dense',maxPages:2}];
+const LEVELS = {debutant:{name:'Débutant',desc:'Premier emploi, études, stages ou petits boulots. CV d\'une page, mis en avant : vos qualités et votre formation.'},
+ intermediaire:{name:'Intermédiaire',desc:'2 à 7 ans d\'expérience. CV d\'une page, mis en avant : vos expériences et compétences.'},
+ confirme:{name:'Confirmé',desc:'8 ans d\'expérience ou plus. CV d\'une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};
+
+/* =================== DOMAINE =================== */
+const suggestLevel=(hasWorked,years)=>!hasWorked||years<2?'debutant':years<8?'intermediaire':'confirme';
+const SECTION_ORDER={debutant:['summary','skills','qualities','education','experiences','languages','licence','interests'],
+ intermediaire:['experiences','skills','education','summary','qualities','languages','licence','interests'],
+ confirme:['summary','achievements','experiences','skills','education','qualities','languages','licence','interests']};
+const STEPS={debutant:['identity','target','summary','skills','education','experiences','languages','licence','interests'],
+ intermediaire:['identity','target','experiences','skills','education','summary','languages','licence','interests'],
+ confirme:['identity','target','summary','achievements','experiences','skills','education','languages','licence','interests']};
+const STEP_TITLES={identity:'Vos coordonnées',target:'Le métier visé',summary:'Votre présentation',achievements:'Vos réalisations clés',experiences:'Vos expériences',skills:'Compétences et qualités',education:'Votre formation',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d\'intérêt'};
+const emptyResume=level=>({schemaVersion:1,level,templateId:'',identity:{firstName:'',lastName:'',email:'',phone:'',city:'',photoDataUrl:'',showPhoto:false},
+ targetJob:{jobId:'',title:''},summary:'',experiences:[],achievements:[],education:[],skills:[],qualities:[],languages:[],drivingLicence:[],mobility:'',interests:[]});
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const searchJobs=q=>{const n=norm(q);if(!n)return[];const w=n.split(' ');return JOBS.filter(j=>{const l=norm(j.label+' '+j.family);return w.every(x=>l.includes(x))}).slice(0,8)};
+const getJob=id=>JOBS.find(j=>j.id===id);
+
+/* =================== BROUILLON LOCAL =================== */
+const KEY='xms.creat.draft',LKEY='xms.creat.letter';
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&v.schemaVersion===1?v:null}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let R=load(KEY);
+let L=load(LKEY);
+let stepIdx=0;
+const persist=()=>save(KEY,R);
+
+/* =================== OUTILS =================== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const k=p.split('.');const last=k.pop();const t=k.reduce((a,x)=>a[x],o);t[last]=v};
+const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
+const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* =================== RENDU CV =================== */
+function sectionHtml(key,r){
+ const h=t=>`<h4>${t}</h4>`;
+ switch(key){
+  case 'summary':return r.summary.trim()?`<section>${h(r.level==='debutant'?'Profil':'Présentation')}<p style="margin:0">${esc(r.summary)}</p></section>`:'';
+  case 'achievements':{const a=r.achievements.filter(x=>x.trim());return a.length?`<section>${h('Réalisations clés')}<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+  case 'experiences':{const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
+   return `<section>${h(r.level==='debutant'?'Expériences (stages, jobs, bénévolat)':'Expérience professionnelle')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}${e.employer?' — '+esc(e.employer):''}</div><div class="m">${[e.city,[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd\'hui':'')].filter(Boolean).join(' – ')].filter(Boolean).map(esc).join(' · ')}</div>${e.missions.length?`<ul>${e.missions.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}
+  case 'education':{const x=r.education.filter(e=>e.title);return x.length?`<section>${h('Formation')}${x.map(e=>`<div class="xp"><div class="t">${esc(e.title)}</div><div class="m">${[e.school,e.year].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</section>`:''}
+  case 'skills':return r.skills.length?`<section>${h('Compétences')}<ul>${r.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:'';
+  case 'qualities':return r.qualities.length?`<section>${h('Qualités')}<div class="tags">${r.qualities.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:'';
+  case 'languages':{const x=r.languages.filter(l=>l.name);return x.length?`<section>${h('Langues')}<ul>${x.map(l=>`<li>${esc(l.name)}${l.level?' : '+esc(l.level):''}</li>`).join('')}</ul></section>`:''}
+  case 'licence':return (r.drivingLicence.length||r.mobility)?`<section>${h('Permis et mobilité')}${r.drivingLicence.length?`<div>Permis ${r.drivingLicence.map(esc).join(', ')}</div>`:''}${r.mobility?`<div>${esc(r.mobility)}</div>`:''}</section>`:'';
+  case 'interests':return r.interests.length?`<section>${h('Centres d\'intérêt')}<div>${r.interests.map(esc).join(' · ')}</div></section>`:'';
+ }return'';
+}
+function cvHtml(r,t){
+ const id=r.identity,name=esc((id.firstName+' '+id.lastName).trim()||'Prénom Nom'),job=esc(r.targetJob.title);
+ const contact=[id.phone,id.email,id.city].filter(Boolean).map(esc);
+ const photo=id.showPhoto&&id.photoDataUrl?`<img class="photo" src="${id.photoDataUrl}" alt="">`:'';
+ const order=SECTION_ORDER[r.level];
+ const SIDE=['skills','qualities','languages','licence','interests'];
+ const style=`--c1:${t.c1};--c2:${t.c2}`;
+ const fixed=t.maxPages===1?' fixed':'';
+ if(t.layout==='A'){
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  return `<div class="page${fixed}"><div class="cv L-A ${t.cls}" style="${style}"><div class="side">${photo?photo+'<div style="height:5mm"></div>':''}<p class="name" style="font-size:18pt">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact" style="margin:6mm 0">${contact.map(c=>`<div>${c}</div>`).join('')}</div>${side}</div><div class="mainc">${main}</div></div></div>`;
+ }
+ if(t.layout==='B'){
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
+  return `<div class="page${fixed}"><div class="cv L-B ${t.cls}" style="${style}"><div class="band"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div><div class="body"><div>${main}</div><div>${side}</div></div></div></div>`;
+ }
+ return `<div class="page${fixed}"><div class="cv L-C ${t.cls}" style="${style}"><div class="head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div>${order.map(k=>sectionHtml(k,r)).join('')}</div></div>`;
+}
+function measure(html){
+ const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0';box.innerHTML=html.replace(' fixed','');
+ document.body.appendChild(box);const p=box.firstElementChild;const mm=p.offsetWidth/210;
+ const cv=p.firstElementChild;const h=Math.max(cv.scrollHeight,p.scrollHeight);box.remove();
+ return Math.max(1,Math.ceil(h/(297*mm)-0.01));
+}
+const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&t.level===r.level)||TEMPLATES.find(t=>t.level===r.level);
+
+/* =================== LETTRE =================== */
+function joinQualities(q){q=q.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1));return q.length<2?q.join(''):q.slice(0,-1).join(', ')+' et '+q[q.length-1]}
+function keyExperience(r){
+ const xp=r.experiences.find(e=>e.title);const ed=r.education.find(e=>e.title);
+ const xpPhrase=e=>(r.level==='debutant'?'mon expérience de ':'')+e.title.toLowerCase()+(e.employer?' chez '+e.employer:'');
+ if(r.level==='debutant'){if(ed)return 'ma formation « '+ed.title+' »'+(ed.school?' ('+ed.school+')':'');if(xp)return xpPhrase(xp);return''}
+ if(xp)return xpPhrase(xp);return'';
+}
+function buildLetter(r,target,templateId){
+ const tpls=LETTERS[r.level];const t=tpls.find(x=>x.id===templateId)||tpls[0];
+ const xp=keyExperience(r);
+ const vals={poste:target.jobTitle.trim()||r.targetJob.title||'ce poste',entreprise:target.company.trim()||'votre entreprise',experienceCle:xp,
+  qualites:joinQualities(r.qualities)||'sérieux, motivation et envie d\'apprendre',prenom:r.identity.firstName,nom:r.identity.lastName};
+ const paragraphs=t.paragraphs.filter(p=>!(p.includes('{experienceCle}')&&!xp)).map(p=>p.replace(/\{(\w+)\}/g,(m,k)=>vals[k]??''));
+ return {schemaVersion:1,level:r.level,target:{...target},templateId:t.id,paragraphs};
+}
+function letterHtml(l,r){
+ const id=r.identity;const today=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ return `<div class="page fixed"><div class="letter"><div class="from"><strong>${esc(id.firstName+' '+id.lastName)}</strong><br>${[id.city,id.phone,id.email].filter(Boolean).map(esc).join('<br>')}</div>
+ <div class="to">${l.target.company?`<strong>${esc(l.target.company)}</strong><br>`:''}À l'attention du service recrutement</div>
+ <div class="date">${id.city?'À '+esc(id.city)+', l':'L'}e ${today}</div>
+ <div class="obj">Objet : candidature au poste de ${esc(l.target.jobTitle||r.targetJob.title||'…')}</div>
+ <p>Madame, Monsieur,</p>${l.paragraphs.filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('')}
+ <div class="sign">${esc(id.firstName+' '+id.lastName)}</div></div></div>`;
+}
+
+/* =================== PDF (impression) =================== */
+function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.print()},60)}
+
+/* =================== VUES =================== */
+function viewHome(){
+ app.innerHTML=`<div class="hero"><div><h1>Créez votre CV en quelques minutes</h1>
+ <p class="lead">XMS.CREAT vous guide pas à pas, que vous cherchiez un premier emploi ou que vous ayez déjà une longue carrière. CV et lettre de motivation en PDF, prêts à envoyer.</p>
+ <div class="row" style="margin-top:18px"><a class="btn primary" href="#niveau">Commencer sans compte</a>${R?'<a class="btn" href="#assistant">Reprendre mon CV</a>':''}</div>
+ <p class="hint" style="margin-top:14px">Gratuit. Vos informations restent sur cet appareil.</p></div>
+ <div class="heropic" aria-hidden="true"><div class="sheet s2" style="left:30%;top:20px;transform:rotate(5deg)"><div class="h"></div><b></b><b style="width:60%"></b><b></b><b style="width:70%"></b><b></b><b style="width:50%"></b></div>
+ <div class="sheet" style="left:4%;top:0;transform:rotate(-4deg)"><div class="h"></div><b style="width:55%"></b><b></b><b style="width:80%"></b><b></b><b style="width:65%"></b><b></b><b style="width:40%"></b></div></div></div>
+ <div class="grid3">${Object.entries(LEVELS).map(([k,v])=>`<div class="card"><h3>${v.name}</h3><p style="margin:0;color:var(--muted)">${v.desc}</p></div>`).join('')}</div>`;
+}
+function viewLevel(){
+ const cur=R?.level;
+ app.innerHTML=`<h1>Quel est votre niveau ?</h1><p class="lead">Choisissez directement, ou répondez à deux questions et on vous conseille.</p>
+ <div class="grid3" role="group" aria-label="Niveaux">${Object.entries(LEVELS).map(([k,v])=>`<button class="choice" data-level="${k}" aria-pressed="${cur===k}"><strong>${v.name}</strong>${v.desc}</button>`).join('')}</div>
+ <div class="card" style="margin-top:22px"><h2>Je ne sais pas</h2>
+ <label>Avez-vous déjà travaillé (emploi, stage long, alternance) ?</label>
+ <div class="row"><button class="chip" data-worked="1">Oui</button><button class="chip" data-worked="0">Non, jamais</button></div>
+ <div id="years" hidden><label for="yrs">Combien d'années d'expérience au total ?</label><input id="yrs" type="number" min="0" max="50" inputmode="numeric" style="max-width:160px"></div>
+ <div id="sugg" aria-live="polite"></div></div>`;
+ app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>chooseLevel(b.dataset.level));
+ let worked=null;
+ const show=()=>{const y=+($('#yrs').value||0);if(worked===null)return;const lv=suggestLevel(worked,y);
+  $('#sugg').innerHTML=`<div class="okmsg">Nous vous conseillons le niveau <strong>${LEVELS[lv].name}</strong>. <button class="btn primary" id="takeS" style="margin-left:8px">Continuer en ${LEVELS[lv].name}</button></div>`;$('#takeS').onclick=()=>chooseLevel(lv)};
+ app.querySelectorAll('[data-worked]').forEach(b=>b.onclick=()=>{worked=b.dataset.worked==='1';app.querySelectorAll('[data-worked]').forEach(x=>x.classList.toggle('on',x===b));$('#years').hidden=!worked;show()});
+ $('#yrs').oninput=show;
+}
+function chooseLevel(lv){
+ if(!R)R=emptyResume(lv);else R.level=lv;
+ R.templateId=TEMPLATES.find(t=>t.level===lv).id;persist();stepIdx=0;location.hash='#assistant';
+}
+function field(path,label,type='text',extra=''){const v=getP(R,path)??'';return `<label for="f-${path}">${label}</label><input id="f-${path}" type="${type}" data-bind="${path}" value="${esc(v)}" ${extra}>`}
+function stepBody(s){
+ const job=getJob(R.targetJob.jobId);
+ switch(s){
+ case 'identity':return `<div class="two">${field('identity.firstName','Prénom','text','autocomplete="given-name"')}${field('identity.lastName','Nom','text','autocomplete="family-name"')}${field('identity.email','E-mail','email','autocomplete="email"')}${field('identity.phone','Téléphone','tel','autocomplete="tel"')}</div>${field('identity.city','Ville','text','autocomplete="address-level2"')}
+  <label class="row" style="font-weight:500"><input type="checkbox" id="showPhoto" ${R.identity.showPhoto?'checked':''} style="width:20px;height:20px"> Ajouter une photo <span class="hint">(facultatif)</span></label>
+  <div id="photoBox" ${R.identity.showPhoto?'':'hidden'}><input type="file" id="photo" accept="image/*" aria-label="Choisir une photo"> ${R.identity.photoDataUrl?'<span class="hint">Photo ajoutée.</span>':''}</div>`;
+ case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
+  <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c\'est très bien aussi.</p>'}`;
+ case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d\'expérience en logistique, je souhaite évoluer vers un poste de chef d\'équipe.'}">${esc(R.summary)}</textarea>`;
+ case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
+ case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d\'été, bénévolat, babysitting… tout compte.</p>':''}
+  ${R.experiences.map((e,i)=>{const sug=REPHRASINGS.filter(rp=>e.missions.join(' ').toLowerCase().includes(rp.from));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
+  <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>
+  ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
+  ${job?`<div class="chips">${job.missions.filter(m=>!e.missions.includes(m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
+  <button class="btn ghost" data-delxp="${i}">Supprimer cette expérience</button></div>`}).join('')}
+  <button class="btn" id="addxp">+ Ajouter une expérience</button>`;
+ case 'education':return `${R.education.map((e,i)=>`<div class="item"><div class="two">${field(`education.${i}.title`,'Diplôme ou formation')}${field(`education.${i}.school`,'Établissement')}${field(`education.${i}.year`,'Année','text','inputmode="numeric"')}</div><button class="btn ghost" data-deled="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="added">+ Ajouter une formation</button>`;
+ case 'skills':{const pool=[...new Set([...(job?job.skills:[]),...R.skills])];
+  return `<h3>Ce que vous savez faire</h3>${job?'':'<p class="hint">Choisissez un métier à l\'étape précédente pour avoir des suggestions.</p>'}
+  <div class="chips">${pool.map(s=>`<label class="chip ${R.skills.includes(s)?'on':''}"><input type="checkbox" data-skill="${esc(s)}" ${R.skills.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><input type="text" id="newskill" placeholder="Ajouter une compétence" style="max-width:320px" aria-label="Ajouter une compétence"><button class="btn" id="addskill">Ajouter</button></div>
+  <h3 style="margin-top:22px">Vos qualités <span class="hint">(3 à 5 conseillées)</span></h3>
+  <div class="chips">${QUALITIES.map(s=>`<label class="chip ${R.qualities.includes(s)?'on':''}"><input type="checkbox" data-qual="${esc(s)}" ${R.qualities.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`}
+ case 'languages':return `${R.languages.map((l,i)=>`<div class="two item">${field(`languages.${i}.name`,'Langue')}<div><label for="lv${i}">Niveau</label><select id="lv${i}" data-bind="languages.${i}.level">${['','Notions','Je me débrouille','Courant','Langue maternelle'].map(o=>`<option ${l.level===o?'selected':''}>${o}</option>`).join('')}</select></div><button class="btn ghost" data-dellang="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="addlang">+ Ajouter une langue</button>`;
+ case 'licence':return `<label>Permis</label><div class="chips">${['B','A','C','CE','D','BE'].map(p=>`<label class="chip ${R.drivingLicence.includes(p)?'on':''}"><input type="checkbox" data-lic="${p}" ${R.drivingLicence.includes(p)?'checked':''}>Permis ${p}</label>`).join('')}</div>${field('mobility','Mobilité <span class="hint">(ex. : véhiculé(e), prêt(e) à déménager)</span>')}`;
+ case 'interests':return `<label for="int">Vos loisirs <span class="hint">séparés par des virgules</span></label><input id="int" type="text" data-csv="interests" value="${esc(R.interests.join(', '))}" placeholder="Football en club, cuisine, bénévolat aux Restos du cœur">`;
+ }
+}
+function viewWizard(){
+ if(!R){location.hash='#niveau';return}
+ const steps=STEPS[R.level];stepIdx=Math.min(stepIdx,steps.length-1);const s=steps[stepIdx];
+ const t=tplFor(R);
+ app.innerHTML=`<div class="studio"><div>
+  <div class="row" style="justify-content:space-between"><span>Niveau <strong>${LEVELS[R.level].name}</strong> · <a href="#niveau">changer</a></span><span aria-live="polite">Étape ${stepIdx+1} sur ${steps.length}</span></div>
+  <div class="progress" aria-hidden="true"><i style="width:${(stepIdx+1)/steps.length*100}%"></i></div>
+  <h1 style="font-size:30px">${STEP_TITLES[s]}</h1>
+  <form id="stepForm" class="card" novalidate>${stepBody(s)}</form>
+  <div class="row" style="margin-top:16px">${stepIdx>0?'<button class="btn" id="prev">← Retour</button>':''}
+  <button class="btn ghost" id="skip">Passer</button><button class="btn primary" id="next">${stepIdx===steps.length-1?'Choisir mon modèle →':'Suivant →'}</button></div>
+ </div><div class="previewwrap"><p class="hint" style="margin:0 0 6px">Aperçu en direct — modèle « ${esc(t.name)} »</p><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ bindWizard(s);refreshPreview();
+}
+function refreshPreview(){const pv=$('#pv');if(!pv)return;const t=tplFor(R);pv.innerHTML=cvHtml(R,t);scalePreview()}
+function scalePreview(){const pv=$('#pv');if(!pv)return;const p=pv.firstElementChild;if(!p)return;const w=pv.parentElement.clientWidth-24;const sc=Math.min(1,w/p.offsetWidth);pv.style.transform=`scale(${sc})`;pv.style.height=p.offsetHeight*sc+'px';pv.style.width=p.offsetWidth+'px';pv.parentElement.style.height=p.offsetHeight*sc+24+'px'}
+let pvTimer;
+const changed=(rerender)=>{persist();clearTimeout(pvTimer);pvTimer=setTimeout(refreshPreview,150);if(rerender)viewWizard()};
+function bindWizard(s){
+ const f=$('#stepForm');f.onsubmit=e=>e.preventDefault();
+ f.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.bind){setP(R,el.dataset.bind,el.value);changed()}
+  else if(el.dataset.lines){setP(R,el.dataset.lines,lines(el.value));changed()}
+  else if(el.dataset.csv){R[el.dataset.csv]=el.value.split(',').map(x=>x.trim()).filter(Boolean);changed()}});
+ f.addEventListener('change',e=>{const el=e.target;
+  const tog=(arr,v)=>{const i=arr.indexOf(v);el.checked?(i<0&&arr.push(v)):(i>=0&&arr.splice(i,1));el.closest('.chip')?.classList.toggle('on',el.checked);changed()};
+  if(el.dataset.skill)tog(R.skills,el.dataset.skill);
+  if(el.dataset.qual)tog(R.qualities,el.dataset.qual);
+  if(el.dataset.lic)tog(R.drivingLicence,el.dataset.lic);
+  if(el.dataset.bind&&el.tagName==='SELECT'){setP(R,el.dataset.bind,el.value);changed()}
+  if(el.dataset.lines)changed(true);});
+ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=b.dataset;
+  if(d.addm){R.experiences[+d.addm].missions.push(d.v);changed(true)}
+  if(d.addach){if(!R.achievements.includes(d.addach))R.achievements.push(d.addach);changed(true)}
+  if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),to));changed(true)}
+  if(d.delxp){R.experiences.splice(+d.delxp,1);changed(true)}
+  if(d.deled){R.education.splice(+d.deled,1);changed(true)}
+  if(d.dellang){R.languages.splice(+d.dellang,1);changed(true)}
+  if(d.job){const j=getJob(d.job);R.targetJob={jobId:j.id,title:j.label};changed(true)}
+  if(b.id==='addxp'){R.experiences.push({title:'',employer:'',city:'',start:'',end:'',missions:[]});changed(true)}
+  if(b.id==='added'){R.education.push({title:'',school:'',year:''});changed(true)}
+  if(b.id==='addlang'){R.languages.push({name:'',level:''});changed(true)}
+  if(b.id==='addskill'){const v=$('#newskill').value.trim();if(v&&!R.skills.includes(v))R.skills.push(v);changed(true)}});
+ if(s==='identity'){
+  $('#showPhoto').onchange=e=>{R.identity.showPhoto=e.target.checked;if(!e.target.checked)R.identity.photoDataUrl='';$('#photoBox').hidden=!e.target.checked;changed()};
+  $('#photo').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,400/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);R.identity.photoDataUrl=c.toDataURL('image/jpeg',.85);changed(true)};img.src=rd.result};rd.readAsDataURL(file)};
+ }
+ if(s==='target'){const q=$('#jobq');const res=$('#jobres');
+  const draw=()=>{res.innerHTML=searchJobs(q.value).map(j=>`<button class="chip" data-job="${j.id}">${esc(j.label)}</button>`).join('')};
+  q.oninput=()=>{R.targetJob={jobId:'',title:q.value};persist();clearTimeout(pvTimer);pvTimer=setTimeout(refreshPreview,150);draw()};draw()}
+ const steps=STEPS[R.level];
+ const go=d=>{stepIdx+=d;if(stepIdx>=steps.length){stepIdx=steps.length-1;location.hash='#modele';return}viewWizard();window.scrollTo(0,0);$('#stepForm input,#stepForm textarea')?.focus({preventScroll:true})};
+ $('#next').onclick=()=>go(1);$('#skip').onclick=()=>go(1);if($('#prev'))$('#prev').onclick=()=>go(-1);
+}
+function viewTemplate(){
+ if(!R){location.hash='#niveau';return}
+ const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
+ const html=cvHtml(R,t);const pages=measure(html);const tooLong=pages>t.maxPages;
+ app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Choisissez votre modèle</h1>
+ <p class="lead">3 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
+ <div class="tplpick" role="group" aria-label="Modèles">${list.map(x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}"><span class="sw" style="background:linear-gradient(90deg,${x.c1} ${x.layout==='A'?'32%':'100%'},${x.c2} 0)"></span>${esc(x.name)}</button>`).join('')}</div>
+ ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <a href="#assistant">Modifier mon CV</a></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger le PDF</button><a class="btn" href="#assistant">Modifier mon CV</a><a class="btn" href="#lettre">Faire ma lettre →</a></div>
+ ${sb?`<div class="row" style="margin-top:10px"><button class="btn" id="saveCv">${user?'Enregistrer dans mon espace':'Créer un compte pour retrouver mon CV'}</button><span id="saveMsg" aria-live="polite"></span></div>`:''}
+ <p class="hint">Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l'aperçu pour obtenir le PDF.</p>
+ </div><div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ $('#pv').innerHTML=html.replace(' fixed','');scalePreview();
+ app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{R.templateId=b.dataset.tpl;persist();viewTemplate()});
+ $('#dl').onclick=()=>printPage(html);
+ if($('#saveCv'))$('#saveCv').onclick=async()=>{if(!user){afterLogin='#modele';location.hash='#connexion';return}
+  const m=$('#saveMsg');m.textContent='Enregistrement…';const ok=await saveResume();m.innerHTML=ok?'<span class="okmsg" style="display:inline-block;margin:0">CV enregistré dans votre espace.</span>':'<span class="note" style="display:inline-block;margin:0">Échec de l\'enregistrement. Votre CV reste sur cet appareil, réessayez.</span>'};
+}
+function viewLetter(){
+ if(!R){location.hash='#niveau';return}
+ const tpls=LETTERS[R.level];
+ if(!L||L.level!==R.level)L=buildLetter(R,{jobTitle:R.targetJob.title,company:'',adText:''},tpls[0].id);
+ app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Votre lettre de motivation</h1>
+ <form class="card" id="lf" novalidate>
+ <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
+ <label for="la">Texte de l'annonce <span class="hint">(facultatif, pour vous aider à adapter)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText||'')}</textarea>
+ <label>Modèle de lettre</label><div class="chips">${tpls.map(t=>`<button class="chip ${t.id===L.templateId?'on':''}" data-lt="${t.id}" aria-pressed="${t.id===L.templateId}">${esc(t.name)}</button>`).join('')}</div>
+ <button class="btn" id="regen" style="margin-top:12px">Remplir avec mon CV</button>
+ <h3 style="margin-top:20px">Vos paragraphes <span class="hint">modifiez librement</span></h3>
+ ${L.paragraphs.map((p,i)=>`<label class="sr" for="p${i}">Paragraphe ${i+1}</label><textarea id="p${i}" data-p="${i}" style="margin-bottom:10px">${esc(p)}</textarea>`).join('')}
+ </form>
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="ldl">Télécharger la lettre en PDF</button><a class="btn" href="#modele">← Mon CV</a>${sb?`<button class="btn" id="saveL">${user?'Enregistrer dans mon espace':'Créer un compte pour la retrouver'}</button>`:''}</div><div id="saveLMsg" aria-live="polite"></div>
+ <p class="hint">Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p></div>
+ <div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
+ const pv=()=>{$('#pv').innerHTML=letterHtml(L,R);scalePreview();save(LKEY,L)};pv();
+ const target=()=>({jobTitle:$('#lj').value,company:$('#lc').value,adText:$('#la').value});
+ const f=$('#lf');f.onsubmit=e=>e.preventDefault();
+ f.addEventListener('input',e=>{if(e.target.dataset.p!==undefined)L.paragraphs[+e.target.dataset.p]=e.target.value;else L.target=target();pv()});
+ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  if(b.dataset.lt){L=buildLetter(R,target(),b.dataset.lt);viewLetter()}
+  if(b.id==='regen'){L=buildLetter(R,target(),L.templateId);viewLetter()}});
+ $('#ldl').onclick=()=>printPage(letterHtml(L,R));
+ if($('#saveL'))$('#saveL').onclick=async()=>{if(!user){afterLogin='#lettre';location.hash='#connexion';return}
+  const m=$('#saveLMsg');m.textContent='Enregistrement…';const ok=await saveLetter();m.innerHTML=ok?'<div class="okmsg">Lettre enregistrée dans votre espace.</div>':'<div class="note">Échec de l\'enregistrement. Réessayez.</div>'};
+}
+function viewLegal(which){
+ app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
+ <p>XMS.CREAT fonctionne entièrement dans votre navigateur. Les informations que vous saisissez (CV, lettre, photo) sont enregistrées uniquement sur cet appareil, dans la mémoire de votre navigateur, pour que vous puissiez reprendre plus tard.</p>
+ <p>Sans compte, aucune donnée n'est envoyée à un serveur.</p>
+ <h2>Si vous créez un compte</h2>
+ <p>Seuls votre e-mail, votre prénom et les CV et lettres que vous choisissez d'enregistrer sont conservés, chez notre hébergeur de données Supabase, sur des serveurs situés dans l'Union européenne (Paris). Personne d'autre que vous ne peut les consulter. Votre photo n'est envoyée que si elle fait partie d'un CV que vous enregistrez.</p>
+ <p>Depuis « Mon compte », vous pouvez à tout moment télécharger toutes vos données ou supprimer votre compte : tout est alors effacé définitivement.</p>
+ <p>Aucun traceur publicitaire, aucun cookie de mesure d'audience.</p>
+ <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
+ :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
+ if($('#wipe'))$('#wipe').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}R=null;L=null;$('#wiped').innerHTML='<div class="okmsg">Vos données ont été effacées.</div>'};
+}
+/* =================== COMPTES (Supabase) =================== */
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,afterLogin=null,flash='';
+const isAccountView=h=>['connexion','tableau','compte'].includes(h);
+async function saveResume(){
+ if(!sb||!user||!R)return false;
+ const row={title:R.title||(R.targetJob.title?'CV '+R.targetJob.title:'Mon CV'),level:R.level,template_id:tplFor(R).id,content:R};
+ const q=R.remoteId?sb.from('resumes').update(row).eq('id',R.remoteId).select().single():sb.from('resumes').insert(row).select().single();
+ const {data,error}=await q;if(error||!data)return false;
+ R.remoteId=data.id;R.title=data.title;persist();return true;
+}
+async function saveLetter(){
+ if(!sb||!user||!L)return false;
+ const row={title:'Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:''),job_title:L.target.jobTitle,company:L.target.company,resume_id:R?.remoteId||null,content:L};
+ const q=L.remoteId?sb.from('cover_letters').update(row).eq('id',L.remoteId).select().single():sb.from('cover_letters').insert(row).select().single();
+ const {data,error}=await q;if(error||!data)return false;
+ L.remoteId=data.id;save(LKEY,L);return true;
+}
+async function attachDraftToAccount(){
+ if(!R||R.remoteId)return null;
+ const ok=await saveResume();return ok?R.remoteId:null; /* en cas d'échec, le brouillon reste sur l'appareil */
+}
+function viewLogin(){
+ if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
+ if(user){location.hash=afterLogin||'#tableau';return}
+ let mode='signup';
+ const draw=()=>{app.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto">
+ <h1 style="font-size:30px">${mode==='signup'?'Créer mon compte':'Me connecter'}</h1>
+ <p class="hint">${mode==='signup'?'Gratuit. Votre CV en cours sera rattaché à votre compte.':'Retrouvez vos CV et vos lettres.'}</p>
+ <form id="auth" novalidate>
+ ${mode==='signup'?'<label for="fn">Prénom</label><input id="fn" type="text" autocomplete="given-name">':''}
+ <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+ <label for="pw">Mot de passe <span class="hint">(8 caractères minimum)</span></label><input id="pw" type="password" autocomplete="${mode==='signup'?'new-password':'current-password'}" minlength="8" required>
+ ${mode==='signup'?'<label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:3px"> <span>J\'accepte que mes CV et lettres soient conservés sur mon compte, comme expliqué dans la <a href="#confidentialite">politique de confidentialité</a>.</span></label>':''}
+ <div id="authMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:16px"><button class="btn primary" type="submit">${mode==='signup'?'Créer mon compte':'Me connecter'}</button>
+ <button class="btn ghost" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></div></form>
+ <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
+  const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
+  $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
+  const redirect=location.origin+location.pathname+'#tableau';
+  $('#magic').onclick=async()=>{const em=$('#em').value.trim();if(!em)return msg('Indiquez votre e-mail.');
+   if(mode==='signup'&&!$('#consent').checked)return msg('Cochez la case d\'accord pour créer votre compte.');
+   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redirect}});error?msg('Envoi impossible. Vérifiez votre e-mail.'):msg('Lien envoyé ! Ouvrez votre boîte mail.',true)};
+  $('#auth').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+   if(!em||pw.length<8)return msg('Indiquez votre e-mail et un mot de passe de 8 caractères minimum.');
+   if(mode==='signup'){
+    if(!$('#consent').checked)return msg('Cochez la case d\'accord pour créer votre compte.');
+    const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{first_name:$('#fn').value.trim()},emailRedirectTo:redirect}});
+    if(error)return msg(error.message.includes('registered')?'Un compte existe déjà avec cet e-mail. Connectez-vous.':'Création impossible. Réessayez.');
+    if(!data.session)return msg('Compte créé ! Confirmez votre adresse en cliquant sur le lien reçu par e-mail.',true);
+   }else{
+    const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+    if(error)return msg('E-mail ou mot de passe incorrect.');
+   }};
+ };draw();
+}
+async function viewDashboard(){
+ if(!sb||!user){afterLogin='#tableau';location.hash='#connexion';return}
+ app.innerHTML='<p>Chargement…</p>';
+ const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at').order('updated_at',{ascending:false})]);
+ if(a.error||b.error){app.innerHTML='<div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div>';return}
+ const d=s=>new Date(s).toLocaleDateString('fr-FR');
+ const list=(rows,kind)=>rows.map(r=>`<div class="item row" style="justify-content:space-between" data-id="${esc(r.id)}" data-kind="${kind}">
+  <div><strong data-title>${esc(r.title)}</strong><div class="hint">${kind==='cv'?esc(LEVELS[r.level]?.name||'')+' · ':''}modifié le ${d(r.updated_at)}</div></div>
+  <div class="row"><button class="btn" data-act="open">Ouvrir</button><button class="btn ghost" data-act="dup">Dupliquer</button><button class="btn ghost" data-act="ren">Renommer</button><button class="btn ghost" data-act="del">Supprimer</button></div></div>`).join('');
+ const name=user.user_metadata?.first_name;
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:34px">${name?'Bonjour '+esc(name):'Mon espace'}</h1><a class="btn" href="#compte">Mon compte</a></div>
+ ${!a.data.length&&!b.data.length?`<div class="card"><h2>Bienvenue !</h2><p>Vous n'avez pas encore de CV enregistré.</p><a class="btn primary" href="#niveau" id="first">Créer mon premier CV</a></div>`:''}
+ <h2 style="margin-top:20px">Mes CV</h2>${list(a.data,'cv')||'<p class="hint">Aucun CV pour l\'instant.</p>'}
+ <div class="row"><a class="btn primary" href="#niveau" id="newcv">+ Nouveau CV</a></div>
+ <h2 style="margin-top:28px">Mes lettres</h2>${list(b.data,'lettre')||'<p class="hint">Aucune lettre pour l\'instant.</p>'}`;
+ const startNew=()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}};
+ if($('#first'))$('#first').onclick=startNew;$('#newcv').onclick=startNew;
+ app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const it=btn.closest('[data-id]');const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const act=btn.dataset.act;
+  if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
+   if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;location.hash='#modele'}
+   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}location.hash='#lettre'}}
+  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewDashboard()}
+  if(act==='ren'){const t=it.querySelector('[data-title]');it.querySelector('.row').innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}" style="max-width:240px"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
+  if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v}).eq('id',id);viewDashboard()}
+  if(act==='cancel')viewDashboard();
+  if(act==='del'){it.querySelector('.row').innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
+  if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='lettre'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewDashboard()}};
+}
+function viewAccount(){
+ if(!sb||!user){afterLogin='#compte';location.hash='#connexion';return}
+ app.onclick=null;
+ app.innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:32px">Mon compte</h1><p>Connecté(e) avec <strong>${esc(user.email)}</strong>.</p>
+ <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#tableau">← Mon espace</a></div>
+ <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez une copie de tous vos CV et lettres.</p><button class="btn" id="exp">Exporter mes données</button>
+ <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV et lettres seront supprimés définitivement.</p>
+ <label for="conf">Pour confirmer, tapez <strong>SUPPRIMER</strong></label><input id="conf" type="text" autocomplete="off" style="max-width:240px">
+ <div class="row" style="margin-top:10px"><button class="btn" id="delacc" disabled>Supprimer mon compte</button></div><div id="accMsg" aria-live="polite"></div></div>`;
+ $('#out').onclick=async()=>{await sb.auth.signOut();R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#accueil'};
+ $('#exp').onclick=async()=>{const [a,b]=await Promise.all([sb.from('resumes').select('*'),sb.from('cover_letters').select('*')]);
+  const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),email:user.email,resumes:a.data||[],coverLetters:b.data||[]},null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download='xms-creat-mes-donnees.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $('#conf').oninput=e=>{$('#delacc').disabled=e.target.value.trim()!=='SUPPRIMER'};
+ $('#delacc').onclick=async()=>{const {error}=await sb.rpc('delete_my_account');if(error){$('#accMsg').innerHTML='<div class="note">Suppression impossible. Réessayez.</div>';return}
+  R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
+}
+function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
+if(sb){
+ sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;renderNav();
+  if(!was&&user){setTimeout(async()=>{await attachDraftToAccount();const h=(location.hash||'').slice(1);if(h==='connexion'||ev==='SIGNED_IN'&&isAccountView(h)){location.hash=afterLogin||'#tableau';afterLogin=null;route()}},0)}
+  if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
+}
+renderNav();
+
+function route(){
+ const h=(location.hash||'#accueil').slice(1);
+ if(h!=='tableau')app.onclick=null;
+ const fl=flash;flash='';
+ document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,tableau:viewDashboard,compte:viewAccount}[h]||viewHome)();
+ if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',scalePreview);
+if(document.fonts)document.fonts.ready.then(scalePreview);
+route();
+window.__xms={suggestLevel,searchJobs,buildLetter,cvHtml,measure,emptyResume,TEMPLATES,get R(){return R},set R(v){R=v}};
+}
+</script>
+</body>
+</html>
