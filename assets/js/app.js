@@ -11,7 +11,6 @@ const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&v.schem
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let R=load(KEY);
 let L=load(LKEY);
-let stepIdx=0;
 const persist=()=>save(KEY,R);
 
 /* =================== OUTILS =================== */
@@ -30,32 +29,6 @@ const {buildLetter,letterHtml}=XMS_LETTER;
 function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.print()},60)}
 
 /* =================== VUES =================== */
-function viewHome(){
- const next=user?'#niveau':'#inscription';
- app.innerHTML=`<section class="landing-hero" aria-labelledby="hero-title">
-  <div class="landing-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> Votre prochaine étape commence ici</div>
-   <h1 id="hero-title">Un CV qui vous ressemble.<br><span>Un avenir qui avance.</span></h1>
-   <p class="landing-lead">Créez un CV clair et une lettre de motivation soignée, avec un guide simple à chaque étape. Gardez vos documents dans votre espace et retrouvez-les quand vous en avez besoin.</p>
-   <div class="landing-actions"><a class="btn primary landing-primary" href="${next}" id="homeCreate">${user?'Créer mon CV':'Créer mon compte gratuitement'} <span aria-hidden="true">→</span></a>${user?'<a class="btn landing-secondary" href="#espace">Mon espace</a>':'<a class="btn landing-secondary" href="#connexion">J’ai déjà un compte</a>'}</div>
-   <div class="landing-assurance"><span><i>✓</i> Simple, pas à pas</span><span><i>✓</i> Export PDF prêt à envoyer</span></div>
-   <a class="landing-company-link" href="#entreprises">Vous avez déjà un métier en tête ? Trouvez des entreprises près de chez vous <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="landing-art" aria-label="Aperçu d’un CV professionnel">
-   <div class="art-glow"></div><div class="resume-preview"><div class="resume-head"><div class="resume-avatar">SM</div><div><b>Sophie Martin</b><span>Chargée de communication</span></div><div class="resume-mark">X.</div></div>
-    <div class="resume-contact"><span>Paris, France</span><span>sophie.martin@email.fr</span><span>06 12 34 56 78</span></div>
-    <div class="resume-columns"><div class="resume-main"><div class="resume-section"><b>PROFIL</b><p>Professionnelle de la communication, créative et organisée, avec une expérience en stratégie éditoriale et gestion de projets.</p></div><div class="resume-section"><b>EXPÉRIENCE</b><strong>Chargée de communication</strong><small>Atelier & Co. · 2022 – aujourd’hui</small><div class="resume-lines"><i></i><i></i><i></i></div></div><div class="resume-section"><b>FORMATION</b><strong>Master Communication</strong><small>Université de Lyon · 2021</small></div></div>
-     <aside class="resume-side"><div class="resume-section"><b>COMPÉTENCES</b><span class="resume-tag">Gestion de projet</span><span class="resume-tag">Rédaction</span><span class="resume-tag">Réseaux sociaux</span></div><div class="resume-section"><b>LANGUES</b><small>Français · courant</small><small>Anglais · professionnel</small></div></aside></div>
-   </div><div class="art-note"><span class="art-note-icon">✦</span><span><b>Votre parcours, mis en valeur</b><small>Un document prêt à partager</small></span></div>
-  </div>
- </section>
- <section class="value-strip" aria-label="Les avantages de XMS.CREAT"><div><span class="value-icon">01</span><p><b>Guidé à chaque étape</b><small>Avancez à votre rythme, sans rien oublier.</small></p></div><div><span class="value-icon">02</span><p><b>Adapté à votre parcours</b><small>Un format pour débuter comme pour évoluer.</small></p></div><div><span class="value-icon">03</span><p><b>Vos documents réunis</b><small>CV et lettres accessibles depuis votre espace.</small></p></div></section>
- <section class="landing-section" id="fonctionnalites"><div class="section-heading"><div class="eyebrow">Un parcours simple</div><h2>Avancez étape par étape</h2><p>Choisissez une direction, trouvez des employeurs, puis préparez vos candidatures.</p></div>
-  <div class="feature-grid"><article class="feature-card"><span class="feature-symbol">◎</span><h3>1. Trouvez votre direction</h3><p>Faites le bilan métier pour repérer les missions et les environnements qui vous correspondent.</p><a class="feature-link" href="#bilan">Faire mon bilan <span aria-hidden="true">→</span></a></article><article class="feature-card"><span class="feature-symbol">⌕</span><h3>2. Repérez des entreprises</h3><p>Recherchez des entreprises par métier, secteur d’activité et localisation.</p><a class="feature-link" href="#entreprises">Trouver des entreprises <span aria-hidden="true">→</span></a></article><article class="feature-card"><span class="feature-symbol">✎</span><h3>3. Préparez votre candidature</h3><p>Créez un CV guidé, choisissez un modèle et rédigez une lettre de motivation adaptée au poste.</p><a class="feature-link" href="#niveau">Créer mon CV <span aria-hidden="true">→</span></a><a class="feature-link" href="#lettre">Créer une lettre de motivation <span aria-hidden="true">→</span></a></article></div>
- </section>
- <section class="steps-section" id="comment-ca-marche"><div class="steps-copy"><div class="eyebrow">Votre parcours</div><h2>De votre projet à une candidature prête</h2><p>Vous pouvez suivre les étapes dans l’ordre ou commencer directement par l’outil dont vous avez besoin.</p><a class="btn primary" href="${next}" id="stepsCreate">${user?'Créer mon CV':'Créer mon compte'} <span aria-hidden="true">→</span></a></div><ol class="steps-list"><li><span>1</span><div><b>Faites le point sur votre projet</b><p>Le bilan vous aide à explorer des pistes de métiers.</p></div></li><li><span>2</span><div><b>Trouvez des employeurs près de vous</b><p>Filtrez votre recherche par métier, secteur et ville.</p></div></li><li><span>3</span><div><b>Créez votre CV</b><p>Renseignez votre parcours avec un accompagnement pas à pas.</p></div></li><li><span>4</span><div><b>Adaptez votre lettre et téléchargez</b><p>Préparez vos documents PDF et retrouvez-les dans votre espace.</p></div></li></ol></section>
- <section class="landing-cta"><div><div class="eyebrow">Prêt à commencer ?</div><h2>Faites le premier pas vers votre prochain projet.</h2></div><a class="btn landing-cta-button" href="${next}" id="bottomCreate">${user?'Créer mon CV':'Créer mon compte'} <span aria-hidden="true">→</span></a></section>`;
- if(!user){['homeCreate','stepsCreate','bottomCreate'].forEach(id=>{$('#'+id).onclick=()=>{afterLogin='#niveau'}})}
-}
 const CAREER_DIMENSIONS={contact:{title:'Relation et commerce',families:['vente','administratif']},care:{title:'Aide et accompagnement',families:['aide-personne','sante']},hands:{title:'Activités manuelles et terrain',families:['btp','proprete']},food:{title:'Cuisine et restauration',families:['restauration']},organize:{title:'Organisation et logistique',families:['logistique','administratif']},digital:{title:'Numérique et résolution de problèmes',families:['informatique']}};
 const CAREER_QUESTIONS=[
  {title:'Dans une journée de travail, qu’est-ce qui vous motive le plus ?',options:[['Échanger, conseiller et rendre service',{contact:2,care:1}],['Aider une personne concrètement',{care:2}],['Fabriquer, réparer ou travailler dehors',{hands:2}],['Préparer des plats et travailler en équipe',{food:2}],['Organiser des tâches et faire avancer les choses',{organize:2}],['Comprendre des outils et résoudre des problèmes',{digital:2}]]},
@@ -70,7 +43,7 @@ function viewCareerQuiz(){
   const done=answers.filter(x=>x!==null).length;
   if(result){const scores={};Object.keys(CAREER_DIMENSIONS).forEach(k=>scores[k]=0);answers.forEach((choice,i)=>Object.entries(CAREER_QUESTIONS[i].options[choice][1]).forEach(([k,v])=>scores[k]+=v));
    const ranked=Object.keys(scores).filter(key=>scores[key]>0).sort((a,b)=>scores[b]-scores[a]).slice(0,3);
-   app.innerHTML=`<section class="career-page"><div class="career-heading"><div class="eyebrow">Votre bilan métier</div><h1>Vos pistes à explorer</h1><p>Vos réponses font ressortir des préférences. Elles peuvent vous aider à choisir une première direction.</p></div><div class="career-results">${ranked.map((key,i)=>{const d=CAREER_DIMENSIONS[key],jobs=JOBS.filter(j=>d.families.includes(j.family)).slice(0,4);return `<article class="career-result-card"><span class="career-rank">Piste ${i+1}</span><h2>${esc(d.title)}</h2><p>Un univers à découvrir selon vos réponses.</p><div class="career-jobs">${jobs.map(j=>`<span>${esc(j.label)}</span>`).join('')}</div></article>`}).join('')}</div><p class="career-disclaimer">Ce bilan est un outil d’exploration, pas un test d’orientation ni une décision définitive. Pensez aussi à vos expériences, formations, contraintes et envies du moment.</p><div class="row career-actions"><button class="btn" id="careerRestart">Recommencer</button><a class="btn primary" href="${user?'#niveau':'#inscription'}">Créer mon CV <span aria-hidden="true">→</span></a></div></section>`;
+   app.innerHTML=`<section class="career-page"><div class="career-heading"><div class="eyebrow">Votre bilan métier</div><h1>Vos pistes à explorer</h1><p>Vos réponses font ressortir des préférences. Elles peuvent vous aider à choisir une première direction.</p></div><div class="career-results">${ranked.map((key,i)=>{const d=CAREER_DIMENSIONS[key],jobs=JOBS.filter(j=>d.families.includes(j.family)).slice(0,4);return `<article class="career-result-card"><span class="career-rank">Piste ${i+1}</span><h2>${esc(d.title)}</h2><p>Un univers à découvrir selon vos réponses.</p><div class="career-jobs">${jobs.map(j=>`<span>${esc(j.label)}</span>`).join('')}</div></article>`}).join('')}</div><p class="career-disclaimer">Ce bilan est un outil d’exploration, pas un test d’orientation ni une décision définitive. Pensez aussi à vos expériences, formations, contraintes et envies du moment.</p><div class="row career-actions"><button class="btn" id="careerRestart">Recommencer</button><a class="btn primary" href="${user?'#espace-cv':'#inscription'}">Créer mon CV <span aria-hidden="true">→</span></a></div></section>`;
    $('#careerRestart').onclick=()=>{answers=Array(CAREER_QUESTIONS.length).fill(null);result=false;draw()};return;
   }
   app.innerHTML=`<section class="career-page"><div class="career-heading"><div class="eyebrow">5 questions · environ 2 minutes</div><h1>Quel métier pourrait vous correspondre&nbsp;?</h1><p>Répondez spontanément. Il n’y a pas de bonne ou de mauvaise réponse : ce bilan vous propose des idées à explorer.</p></div><div class="career-progress" aria-live="polite"><span>${done} réponse${done>1?'s':''} sur ${CAREER_QUESTIONS.length}</span><div><i style="width:${done/CAREER_QUESTIONS.length*100}%"></i></div></div><div class="career-questions">${CAREER_QUESTIONS.map((q,i)=>`<fieldset class="career-question"><legend><span>${String(i+1).padStart(2,'0')}</span>${esc(q.title)}</legend><div class="career-options">${q.options.map(([label],j)=>`<label class="career-option ${answers[i]===j?'selected':''}"><input type="radio" name="career-${i}" value="${j}" ${answers[i]===j?'checked':''}><span>${esc(label)}</span></label>`).join('')}</div></fieldset>`).join('')}</div><div class="career-actions"><button class="btn primary" id="careerSubmit" ${done<CAREER_QUESTIONS.length?'disabled':''}>Voir mon bilan <span aria-hidden="true">→</span></button></div></section>`;
@@ -111,7 +84,6 @@ function viewLegal(which){
 /* =================== COMPTES (Supabase) =================== */
 const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,afterLogin=null,flash='',recoveringPassword=false;
-const isAccountView=h=>['connexion','tableau','compte','recuperation'].includes(h);
 async function saveResume(){
  if(!sb||!user||!R)return false;
  const row={title:R.title||(R.targetJob.title?'CV '+R.targetJob.title:'Mon CV'),level:R.level,template_id:tplFor(R).id,content:R};
@@ -206,7 +178,7 @@ async function viewWorkspace(){
  app.innerHTML=XMS_VIEWS.workspace({name,resumes,letters,thumbs});
  scaleThumbs();
  app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
-  if(act==='new-cv'){XMS_CV.setMode('level');R=null;try{localStorage.removeItem(KEY)}catch(e){}stepIdx=0;location.hash='#espace-cv';return}
+  if(act==='new-cv'){XMS_CV.setMode('level');R=null;try{localStorage.removeItem(KEY)}catch(e){}location.hash='#espace-cv';return}
   if(act==='new-letter'){XMS_LETTER.setMode('edit');L=null;try{localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-lettres';return}
   const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
   if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
@@ -281,23 +253,25 @@ function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({logge
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
   if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#espace';afterLogin=null;route()}},0)}
-  if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
+  if(was&&!user)route()});
 }
 renderNav();
 
+const VIEWS={accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,
+ confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery};
 function route(){
- const h=(location.hash||'#accueil').slice(1);
- if(!user&&!['accueil','connexion','inscription','recuperation','confidentialite','mentions','fonctionnalites','comment-ca-marche','exemples','bilan','entreprises'].includes(h)){
-  afterLogin='#'+h;
-  if(h!=='connexion'){location.hash='#connexion';return}
- }
- if(h!=='tableau')app.onclick=null;
- app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription','bilan','entreprises'].includes(h));
+ const raw=location.hash||'';
+ if(/access_token=|error_description=|type=recovery/.test(raw))return; // jetons Supabase dans l'adresse : laissés au client d'authentification
+ const r=XMS_ROUTES.resolve(raw,!!user);
+ if(r.after){afterLogin=r.after;try{sessionStorage.setItem('xms-auth-return',r.after)}catch(e){}}
+ if(r.redirect&&r.redirect!==raw){location.hash=r.redirect;return}
+ app.onclick=null;
+ app.classList.toggle('app-interior',r.view!=='accueil');
  const fl=flash;flash='';
  renderNav();
- ({accueil:viewHome,'espace-cv':viewCvTab,niveau:viewCvTab,assistant:viewCvTab,modele:viewCvTab,'espace-lettres':viewLetterTab,lettre:viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewWorkspace,compte:viewAccount,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
+ VIEWS[r.view]();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
- if(h==='fonctionnalites'||h==='comment-ca-marche')requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth',block:'start'}));else window.scrollTo(0,0);
+ window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',XMS_CV.scalePreview);
