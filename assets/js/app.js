@@ -319,6 +319,9 @@ function viewLetter(){
  if(!R){location.hash='#niveau';return}
  const tpls=LETTERS[R.level];
  if(!L||L.level!==R.level)L=buildLetter(R,{jobTitle:R.targetJob.title,company:'',adText:''},tpls[0].id);
+ const legacyAutoParagraph="Votre recherche d'un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c'est avec intérêt que je souhaite rejoindre votre entreprise.";
+ const legacyIndex=L.paragraphs?.indexOf(legacyAutoParagraph);
+ if(legacyIndex>=0)L.paragraphs[legacyIndex]=`Le poste de ${L.target.jobTitle.trim()||R.targetJob.title||'…'} au sein de ${L.target.company.trim()||'votre entreprise'} correspond pleinement à mon parcours et à mes ambitions. C'est avec intérêt que je souhaite rejoindre votre équipe.`;
  app.innerHTML=`<div class="studio"><div><h1 style="font-size:34px">Votre lettre de motivation</h1>
  <form class="card" id="lf" novalidate>
  <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
