@@ -110,13 +110,29 @@ function printPage(html){$('#print-area').innerHTML=html;setTimeout(()=>{window.
 
 /* =================== VUES =================== */
 function viewHome(){
- app.innerHTML=`<div class="hero"><div><h1>Créez votre CV en quelques minutes</h1>
- <p class="lead">XMS.CREAT vous guide pas à pas, que vous cherchiez un premier emploi ou que vous ayez déjà une longue carrière. CV et lettre de motivation en PDF, prêts à envoyer.</p>
- <div class="row" style="margin-top:18px"><a class="btn primary" href="#niveau">Créer mon CV</a>${R?'<a class="btn" href="#assistant">Reprendre mon CV</a>':''}</div>
- <p class="hint" style="margin-top:14px">Gratuit. Enregistrez vos CV dans votre espace pour les retrouver.</p></div>
- <div class="heropic" aria-hidden="true"><div class="sheet s2" style="left:30%;top:20px;transform:rotate(5deg)"><div class="h"></div><b></b><b style="width:60%"></b><b></b><b style="width:70%"></b><b></b><b style="width:50%"></b></div>
- <div class="sheet" style="left:4%;top:0;transform:rotate(-4deg)"><div class="h"></div><b style="width:55%"></b><b></b><b style="width:80%"></b><b></b><b style="width:65%"></b><b></b><b style="width:40%"></b></div></div></div>
- <div class="grid3">${Object.entries(LEVELS).map(([k,v])=>`<div class="card"><h3>${v.name}</h3><p style="margin:0;color:var(--muted)">${v.desc}</p></div>`).join('')}</div>`;
+ const next=user?'#niveau':'#inscription';
+ app.innerHTML=`<section class="landing-hero" aria-labelledby="hero-title">
+  <div class="landing-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> Votre prochaine étape commence ici</div>
+   <h1 id="hero-title">Un CV qui vous ressemble.<br><span>Un avenir qui avance.</span></h1>
+   <p class="landing-lead">Créez un CV clair et une lettre de motivation soignée, avec un guide simple à chaque étape. Gardez vos documents dans votre espace et retrouvez-les quand vous en avez besoin.</p>
+   <div class="landing-actions"><a class="btn primary landing-primary" href="${next}" id="homeCreate">${user?'Créer mon CV':'Créer mon compte gratuitement'} <span aria-hidden="true">→</span></a>${user?'<a class="btn landing-secondary" href="#tableau">Mon espace</a>':'<a class="btn landing-secondary" href="#connexion">J’ai déjà un compte</a>'}</div>
+   <div class="landing-assurance"><span><i>✓</i> Simple, pas à pas</span><span><i>✓</i> Export PDF prêt à envoyer</span></div>
+  </div>
+  <div class="landing-art" aria-label="Aperçu d’un CV professionnel">
+   <div class="art-glow"></div><div class="resume-preview"><div class="resume-head"><div class="resume-avatar">SM</div><div><b>Sophie Martin</b><span>Chargée de communication</span></div><div class="resume-mark">X.</div></div>
+    <div class="resume-contact"><span>Paris, France</span><span>sophie.martin@email.fr</span><span>06 12 34 56 78</span></div>
+    <div class="resume-columns"><div class="resume-main"><div class="resume-section"><b>PROFIL</b><p>Professionnelle de la communication, créative et organisée, avec une expérience en stratégie éditoriale et gestion de projets.</p></div><div class="resume-section"><b>EXPÉRIENCE</b><strong>Chargée de communication</strong><small>Atelier & Co. · 2022 – aujourd’hui</small><div class="resume-lines"><i></i><i></i><i></i></div></div><div class="resume-section"><b>FORMATION</b><strong>Master Communication</strong><small>Université de Lyon · 2021</small></div></div>
+     <aside class="resume-side"><div class="resume-section"><b>COMPÉTENCES</b><span class="resume-tag">Gestion de projet</span><span class="resume-tag">Rédaction</span><span class="resume-tag">Réseaux sociaux</span></div><div class="resume-section"><b>LANGUES</b><small>Français · courant</small><small>Anglais · professionnel</small></div></aside></div>
+   </div><div class="art-note"><span class="art-note-icon">✦</span><span><b>Votre parcours, mis en valeur</b><small>Un document prêt à partager</small></span></div>
+  </div>
+ </section>
+ <section class="value-strip" aria-label="Les avantages de XMS.CREAT"><div><span class="value-icon">01</span><p><b>Guidé à chaque étape</b><small>Avancez à votre rythme, sans rien oublier.</small></p></div><div><span class="value-icon">02</span><p><b>Adapté à votre parcours</b><small>Un format pour débuter comme pour évoluer.</small></p></div><div><span class="value-icon">03</span><p><b>Vos documents réunis</b><small>CV et lettres accessibles depuis votre espace.</small></p></div></section>
+ <section class="landing-section" id="fonctionnalites"><div class="section-heading"><div class="eyebrow">Tout ce qu’il faut, simplement</div><h2>De la première idée au PDF final</h2><p>Un espace clair pour créer des candidatures à votre image.</p></div>
+  <div class="feature-grid"><article class="feature-card"><span class="feature-symbol">✎</span><h3>Un CV guidé</h3><p>Renseignez votre profil, vos expériences et vos compétences avec des conseils adaptés à votre niveau.</p></article><article class="feature-card"><span class="feature-symbol">▤</span><h3>Des modèles soignés</h3><p>Choisissez parmi plusieurs présentations et préparez un PDF lisible, prêt à être envoyé.</p></article><article class="feature-card"><span class="feature-symbol">✉</span><h3>Une lettre cohérente</h3><p>Composez une lettre de motivation en lien avec votre parcours et le poste visé.</p></article></div>
+ </section>
+ <section class="steps-section" id="comment-ca-marche"><div class="steps-copy"><div class="eyebrow">Comment ça marche</div><h2>Votre candidature, en trois étapes</h2><p>Pas besoin de partir d’une page blanche. XMS.CREAT vous aide à organiser vos informations pour présenter l’essentiel.</p><a class="btn primary" href="${next}" id="stepsCreate">${user?'Commencer mon CV':'Créer mon compte'} <span aria-hidden="true">→</span></a></div><ol class="steps-list"><li><span>1</span><div><b>Choisissez votre profil</b><p>Premier emploi, expérience intermédiaire ou parcours confirmé.</p></div></li><li><span>2</span><div><b>Ajoutez vos informations</b><p>Suivez les étapes et visualisez votre document.</p></div></li><li><span>3</span><div><b>Téléchargez et conservez</b><p>Exportez votre PDF et retrouvez vos documents dans votre espace.</p></div></li></ol></section>
+ <section class="landing-cta"><div><div class="eyebrow">Prêt à commencer ?</div><h2>Faites le premier pas vers votre prochain projet.</h2></div><a class="btn landing-cta-button" href="${next}" id="bottomCreate">${user?'Créer mon CV':'Créer mon compte'} <span aria-hidden="true">→</span></a></section>`;
+ if(!user){['homeCreate','stepsCreate','bottomCreate'].forEach(id=>{$('#'+id).onclick=()=>{afterLogin='#niveau'}})}
 }
 function viewLevel(){
  const cur=R?.level;
@@ -311,10 +327,10 @@ async function saveLetter(){
 function viewLogin(){
  if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
  if(user){location.hash=afterLogin||'#tableau';return}
- let mode='signup';
- const draw=()=>{app.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto">
+ let mode=location.hash==='#inscription'?'signup':'signin';
+ const draw=()=>{app.innerHTML=`<section class="auth-shell"><div class="auth-aside"><a class="auth-back" href="#accueil">← Retour à l’accueil</a><div class="auth-aside-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> XMS.CREAT</div><h1>Votre parcours mérite une belle présentation.</h1><p>Créez votre espace pour préparer vos CV et lettres de motivation, puis retrouvez-les au même endroit.</p><div class="auth-points"><span>✓ Des étapes claires pour créer votre CV</span><span>✓ Vos documents enregistrés dans votre espace</span><span>✓ Un export PDF prêt à partager</span></div></div><div class="auth-aside-foot">Un outil simple pour avancer avec confiance.</div></div><div class="auth-panel"><div class="auth-form-card">
  <h1 style="font-size:30px">${mode==='signup'?'Créer mon compte':'Me connecter'}</h1>
- <p class="hint">${mode==='signup'?'Gratuit. Votre CV en cours sera rattaché à votre compte.':'Retrouvez vos CV et vos lettres.'}</p>
+ <p class="hint">${mode==='signup'?'Votre espace est gratuit. Enregistrez-y vos CV et lettres pour les retrouver.':'Retrouvez vos CV et vos lettres.'}</p>
  <form id="auth" novalidate>
  ${mode==='signup'?'<label for="fn">Prénom</label><input id="fn" type="text" autocomplete="given-name">':''}
  <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
@@ -325,7 +341,7 @@ function viewLogin(){
  <button class="btn" type="button" id="google">Continuer avec Google</button></div>
  <button class="btn ghost" style="margin-top:8px" type="button" id="magic">Recevoir un lien de connexion par e-mail</button></form>
  <div id="authActions" class="row" style="margin-top:6px">${mode==='signin'?'<button class="btn ghost" type="button" id="forgot">Mot de passe oublié ?</button>':''}</div>
- <p style="margin-top:18px">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div>`;
+ <p class="auth-switch">${mode==='signup'?'Déjà un compte ? <button class="btn ghost" id="sw">Me connecter</button>':'Pas encore de compte ? <button class="btn ghost" id="sw">Créer un compte</button>'}</p></div></div></section>`;
   const msg=(t,ok)=>{$('#authMsg').innerHTML=`<div class="${ok?'okmsg':'note'}">${esc(t)}</div>`};
   $('#sw').onclick=()=>{mode=mode==='signup'?'signin':'signup';draw()};
   // Keep the callback URL free of fragments: Supabase uses the URL fragment
@@ -461,7 +477,7 @@ function viewAccount(){
  $('#delacc').onclick=async()=>{const {error}=await sb.rpc('delete_my_account');if(error){$('#accMsg').innerHTML='<div class="note">Suppression impossible. Réessayez.</div>';return}
   R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
 }
-function renderNav(){const n=$('#navSpace');if(!n)return;n.hidden=!sb;n.textContent=user?'Mon espace':'Connexion';n.setAttribute('href',user?'#tableau':'#connexion')}
+function renderNav(){const n=$('#navSpace'),s=$('#navSignUp');if(n){n.hidden=!sb;n.textContent=user?'Mon espace':'Se connecter';n.setAttribute('href',user?'#tableau':'#connexion')}if(s)s.hidden=!sb||!!user}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
   if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#tableau';afterLogin=null;route()}},0)}
@@ -471,16 +487,17 @@ renderNav();
 
 function route(){
  const h=(location.hash||'#accueil').slice(1);
- if(!user&&!['connexion','recuperation','confidentialite','mentions'].includes(h)){
+ if(!user&&!['accueil','connexion','inscription','recuperation','confidentialite','mentions','fonctionnalites','comment-ca-marche'].includes(h)){
   afterLogin='#'+h;
   if(h!=='connexion'){location.hash='#connexion';return}
  }
  if(h!=='tableau')app.onclick=null;
+ app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription'].includes(h));
  const fl=flash;flash='';
  document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount}[h]||viewHome)();
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
- window.scrollTo(0,0);
+ if(h==='fonctionnalites'||h==='comment-ca-marche')requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth',block:'start'}));else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',scalePreview);
@@ -488,4 +505,3 @@ if(document.fonts)document.fonts.ready.then(scalePreview);
 route();
 window.__xms={suggestLevel,searchJobs,buildLetter,cvHtml,measure,emptyResume,TEMPLATES,get R(){return R},set R(v){R=v}};
 })();
-
