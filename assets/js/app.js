@@ -115,7 +115,7 @@ function viewHome(){
   <div class="landing-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> Votre prochaine étape commence ici</div>
    <h1 id="hero-title">Un CV qui vous ressemble.<br><span>Un avenir qui avance.</span></h1>
    <p class="landing-lead">Créez un CV clair et une lettre de motivation soignée, avec un guide simple à chaque étape. Gardez vos documents dans votre espace et retrouvez-les quand vous en avez besoin.</p>
-   <div class="landing-actions"><a class="btn primary landing-primary" href="${next}" id="homeCreate">${user?'Créer mon CV':'Créer mon compte gratuitement'} <span aria-hidden="true">→</span></a>${user?'<a class="btn landing-secondary" href="#tableau">Mon espace</a>':'<a class="btn landing-secondary" href="#connexion">J’ai déjà un compte</a>'}</div>
+   <div class="landing-actions"><a class="btn primary landing-primary" href="${next}" id="homeCreate">${user?'Créer mon CV':'Créer mon compte gratuitement'} <span aria-hidden="true">→</span></a>${user?'<a class="btn landing-secondary" href="#espace">Mon espace</a>':'<a class="btn landing-secondary" href="#connexion">J’ai déjà un compte</a>'}</div>
    <div class="landing-assurance"><span><i>✓</i> Simple, pas à pas</span><span><i>✓</i> Export PDF prêt à envoyer</span></div>
    <a class="landing-company-link" href="#entreprises">Vous avez déjà un métier en tête ? Trouvez des entreprises près de chez vous <span aria-hidden="true">→</span></a>
   </div>
@@ -393,7 +393,7 @@ async function saveLetter(){
 }
 function viewLogin(){
  if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
- if(user){location.hash=afterLogin||'#tableau';return}
+ if(user){location.hash=afterLogin||'#espace';return}
  let mode=location.hash==='#inscription'?'signup':'signin';
  const draw=()=>{app.innerHTML=`<section class="auth-shell"><div class="auth-aside"><a class="auth-back" href="#accueil">← Retour à l’accueil</a><div class="auth-aside-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> XMS.CREAT</div><h1>Votre parcours mérite une belle présentation.</h1><p>Créez votre espace pour préparer vos CV et lettres de motivation, puis retrouvez-les au même endroit.</p><div class="auth-points"><span>✓ Des étapes claires pour créer votre CV</span><span>✓ Vos documents enregistrés dans votre espace</span><span>✓ Un export PDF prêt à partager</span></div></div><div class="auth-aside-foot">Un outil simple pour avancer avec confiance.</div></div><div class="auth-panel"><div class="auth-form-card">
  <h1 style="font-size:30px">${mode==='signup'?'Créer mon compte':'Me connecter'}</h1>
@@ -414,7 +414,7 @@ function viewLogin(){
   // Keep the callback URL free of fragments: Supabase uses the URL fragment
   // to return OAuth/email tokens. Store the intended app route separately.
   const redirect=location.origin+location.pathname;
-  const rememberReturn=()=>{try{sessionStorage.setItem('xms-auth-return',afterLogin||'#tableau')}catch(e){}};
+  const rememberReturn=()=>{try{sessionStorage.setItem('xms-auth-return',afterLogin||'#espace')}catch(e){}};
   const setBusy=(button,busy,label)=>{button.disabled=busy;button.textContent=busy?'Connexion…':label};
   $('#google').onclick=async()=>{
    if(!$('#consent').checked)return msg('Cochez la case de confidentialité pour continuer avec Google.');
@@ -457,42 +457,34 @@ function viewPasswordRecovery(){
  app.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto"><h1 style="font-size:30px">Choisir un nouveau mot de passe</h1><form id="newPassword"><label for="newPw">Nouveau mot de passe <span class="hint">(8 caractères minimum)</span></label><input id="newPw" type="password" minlength="8" autocomplete="new-password" required><div id="recoverMsg" aria-live="polite"></div><button class="btn primary" type="submit">Enregistrer</button></form></div>`;
  $('#newPassword').onsubmit=async e=>{e.preventDefault();const password=$('#newPw').value;if(password.length<8){$('#recoverMsg').innerHTML='<div class="note">Utilisez au moins 8 caractères.</div>';return}const button=e.submitter;button.disabled=true;
   const {error}=await sb.auth.updateUser({password});if(error){$('#recoverMsg').innerHTML=`<div class="note">${esc(error.message)}</div>`;button.disabled=false;return}
-  recoveringPassword=false;$('#recoverMsg').innerHTML='<div class="okmsg">Mot de passe mis à jour.</div>';setTimeout(()=>{location.hash='#tableau'},700)};
+  recoveringPassword=false;$('#recoverMsg').innerHTML='<div class="okmsg">Mot de passe mis à jour.</div>';setTimeout(()=>{location.hash='#espace'},700)};
 }
-async function viewDashboard(){
- if(!sb||!user){afterLogin='#tableau';location.hash='#connexion';return}
- app.innerHTML='<p>Chargement…</p>';
- const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at').order('updated_at',{ascending:false})]);
- if(a.error||b.error){app.innerHTML='<div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div>';return}
- const resumes=a.data||[],letters=b.data||[];
- const d=s=>new Date(s).toLocaleDateString('fr-FR');
- const list=(rows,kind)=>rows.map(r=>`<article class="item dashboard-document" data-id="${esc(r.id)}" data-kind="${kind}">
-  <div class="document-copy"><span class="document-type">${kind==='cv'?esc(LEVELS[r.level]?.name||'CV')+' · CV':'Lettre de motivation'}</span><strong data-title>${esc(r.title)}</strong><span class="document-date">Modifié le ${d(r.updated_at)}</span></div>
-  <div class="doc-actions"><button class="btn" data-act="open">Ouvrir</button><button class="btn ghost" data-act="dup">Dupliquer</button><button class="btn ghost" data-act="ren">Renommer</button><button class="btn ghost" data-act="del">Supprimer</button></div></article>`).join('');
- const name=user.user_metadata?.first_name||user.user_metadata?.full_name||user.user_metadata?.name;
- const allDates=[...resumes,...letters].map(x=>x.updated_at).filter(Boolean).sort().reverse();
- app.innerHTML=`<div class="dashboard">
-  <section class="dashboard-welcome"><div><div class="eyebrow">Mon espace</div><h1>${name?'Bonjour '+esc(name):'Bienvenue dans votre espace'}</h1><p>Retrouvez vos candidatures et continuez là où vous en étiez.</p></div><div class="dashboard-actions"><a class="btn dashboard-examples" href="#exemples">Voir des exemples</a><a class="btn" href="#lettre">Créer une lettre</a><a class="btn primary" href="#niveau" id="newcv">+ Nouveau CV</a></div></section>
-  <section class="dashboard-metrics" aria-label="Résumé de votre espace"><article><span class="metric-icon">CV</span><div><b>${resumes.length}</b><span>${resumes.length===1?'CV enregistré':'CV enregistrés'}</span></div></article><article><span class="metric-icon letter-icon">LM</span><div><b>${letters.length}</b><span>${letters.length===1?'lettre enregistrée':'lettres enregistrées'}</span></div></article><article><span class="metric-icon recent-icon">↻</span><div><b>${allDates.length?d(allDates[0]):'—'}</b><span>Dernière activité</span></div></article></section>
-  ${!resumes.length&&!letters.length?`<section class="dashboard-empty"><div class="empty-mark">✦</div><div><h2>Votre espace est prêt</h2><p>Créez votre premier CV ou parcourez les exemples pour choisir un style qui vous plaît.</p><div class="row"><a class="btn primary" href="#niveau" id="first">Créer mon premier CV</a><a class="btn" href="#exemples">Explorer les exemples</a></div></div></section>`:''}
-  <section class="dashboard-shortcuts"><a class="dashboard-shortcut" href="#exemples"><span class="shortcut-symbol">✦</span><span><b>Besoin d’inspiration ?</b><small>Parcourez des exemples concrets et trouvez une mise en page.</small></span><i aria-hidden="true">→</i></a><a class="dashboard-shortcut" href="#entreprises"><span class="shortcut-symbol">⌕</span><span><b>Repérer des employeurs</b><small>Recherchez des entreprises par secteur, métier et ville.</small></span><i aria-hidden="true">→</i></a><a class="dashboard-shortcut" href="#compte"><span class="shortcut-symbol shortcut-account">↗</span><span><b>Vos données, à portée de main</b><small>Exportez vos documents ou gérez les sauvegardes de votre compte.</small></span><i aria-hidden="true">→</i></a></section>
-  <div class="dashboard-documents"><section class="dashboard-section"><header><div><h2>Mes CV</h2><p>Vos profils et candidatures enregistrés</p></div><span class="section-count">${resumes.length}</span></header>${list(resumes,'cv')||'<p class="dashboard-no-docs">Aucun CV pour le moment.</p>'}</section>
-   <section class="dashboard-section"><header><div><h2>Mes lettres</h2><p>Vos lettres de motivation enregistrées</p></div><span class="section-count">${letters.length}</span></header>${list(letters,'lettre')||'<p class="dashboard-no-docs">Aucune lettre pour le moment.</p>'}</section></div>
-  <p class="dashboard-footnote"><a href="#compte">Mon compte et mes réglages</a> · Les brouillons sont conservés sur cet appareil jusqu’à leur enregistrement.</p>
- </div>`;
- const startNew=()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}};
- if($('#first'))$('#first').onclick=startNew;$('#newcv').onclick=startNew;
- app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const it=btn.closest('[data-id]');const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const act=btn.dataset.act;
+async function viewWorkspace(){
+ if(!sb||!user){afterLogin='#espace';location.hash='#connexion';return}
+ app.innerHTML='<div class="wrap"><p>Chargement…</p></div>';
+ const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at,content').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at,content').order('updated_at',{ascending:false})]);
+ if(a.error||b.error){app.innerHTML='<div class="wrap"><div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div></div>';return}
+ const resumes=a.data||[],letters=b.data||[],thumbs={};
+ for(const r of resumes){try{const c={...r.content,templateId:r.template_id||r.content?.templateId};thumbs[r.id]=XMS_CV.cvHtml(c,XMS_CV.tplFor(c))}catch(e){}}
+ for(const l of letters){try{thumbs[l.id]=XMS_LETTER.letterHtml(l.content,null)}catch(e){}}
+ const name=user.user_metadata?.first_name||user.user_metadata?.full_name||user.user_metadata?.name||'';
+ app.innerHTML=XMS_VIEWS.workspace({name,resumes,letters,thumbs});
+ scaleThumbs();
+ app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
+  if(act==='new-cv'){R=null;try{localStorage.removeItem(KEY)}catch(e){}stepIdx=0;location.hash='#espace-cv';return}
+  if(act==='new-letter'){L=null;try{localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-lettres';return}
+  const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
   if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
-   if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;location.hash='#modele'}
-   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}location.hash='#lettre'}}
-  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewDashboard()}
-  if(act==='ren'){const t=it.querySelector('[data-title]');it.querySelector('.row').innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}" style="max-width:240px"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
-  if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v}).eq('id',id);viewDashboard()}
-  if(act==='cancel')viewDashboard();
-  if(act==='del'){it.querySelector('.row').innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
-  if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='lettre'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewDashboard()}};
+   if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;stepIdx=0;location.hash='#espace-cv'}
+   else{L={...data.content,remoteId:data.id};save(LKEY,L);if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist()}}location.hash='#espace-lettres'}}
+  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewWorkspace()}
+  if(act==='ren'){const t=it.querySelector('[data-title]');actions.innerHTML=`<label class="sr" for="rn">Nouveau nom</label><input id="rn" type="text" value="${esc(t.textContent)}"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;$('#rn').focus()}
+  if(act==='renok'){const v=$('#rn').value.trim();if(v)await sb.from(table).update({title:v.slice(0,120)}).eq('id',id);viewWorkspace()}
+  if(act==='cancel')viewWorkspace();
+  if(act==='del'){actions.innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
+  if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='letter'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewWorkspace()}};
 }
+function scaleThumbs(){requestAnimationFrame(()=>app.querySelectorAll('.ws-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))}
 let driveAccessToken=null;
 async function getDriveAccessToken(){
  if(!window.google?.accounts?.oauth2)throw new Error('Google Drive n’est pas encore chargé. Rechargez la page.');
@@ -532,7 +524,7 @@ function viewAccount(){
  if(!sb||!user){afterLogin='#compte';location.hash='#connexion';return}
  app.onclick=null;
  app.innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:32px">Mon compte</h1><p>Connecté(e) avec <strong>${esc(user.email)}</strong>.</p>
- <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#tableau">← Mon espace</a></div>
+ <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#espace">← Espace de travail</a></div>
  <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez ou sauvegardez une copie de tous vos CV et lettres. La restauration ajoute des copies à votre espace.</p><div class="row"><button class="btn" id="exp">Exporter mes données</button><button class="btn" id="driveSave">Sauvegarder sur Google Drive</button><button class="btn" id="driveRestore">Restaurer la dernière sauvegarde Drive</button></div>
  <label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="driveConsent" style="width:20px;height:20px;margin-top:3px"><span>J’autorise XMS.CREAT à créer et lire ses propres fichiers de sauvegarde sur mon Google Drive. Je peux retirer cet accès dans mon compte Google.</span></label><div id="driveMsg" aria-live="polite"></div>
  <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV et lettres seront supprimés définitivement.</p>
@@ -553,7 +545,7 @@ function viewAccount(){
 function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({loggedIn:!!user,current:(location.hash||'#accueil').slice(1)})}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
-  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#tableau';afterLogin=null;route()}},0)}
+  if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}location.hash=next||'#espace';afterLogin=null;route()}},0)}
   if(was&&!user&&isAccountView((location.hash||'').slice(1)))route()});
 }
 renderNav();
@@ -568,7 +560,7 @@ function route(){
  app.classList.toggle('app-interior',!['accueil','fonctionnalites','comment-ca-marche','connexion','inscription','bilan','entreprises'].includes(h));
  const fl=flash;flash='';
  renderNav();
- ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewDashboard,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
+ ({accueil:viewHome,niveau:viewLevel,assistant:viewWizard,modele:viewTemplate,lettre:viewLetter,bilan:viewCareerQuiz,entreprises:viewCompanies,confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery,tableau:viewWorkspace,compte:viewAccount,exemples:viewExamples,fonctionnalites:viewHome,'comment-ca-marche':viewHome}[h]||viewHome)();
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
  if(h==='fonctionnalites'||h==='comment-ca-marche')requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth',block:'start'}));else window.scrollTo(0,0);
 }

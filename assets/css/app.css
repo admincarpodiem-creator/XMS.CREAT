@@ -196,3 +196,19 @@ footer a{color:inherit}
 .pub-steps{padding:32px 0 24px;border-top:1px solid var(--line)}
 .pub-steps h2{font-size:24px;margin:0 0 12px}.pub-steps ol{margin:0 0 24px;padding-left:22px;display:grid;gap:8px;font-size:17px}
 @media(max-width:760px){.pub-hero{grid-template-columns:minmax(0,1fr)}.pub-art{height:240px;max-width:380px}.pub-args{grid-template-columns:minmax(0,1fr)}}
+/* ---------- Espace de travail ---------- */
+.ws-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.ws-head h1{font-size:clamp(26px,3.4vw,34px);margin:0 0 4px}.ws-head p{margin:0;color:var(--muted)}
+.ws-title{font-size:17px;margin:28px 0 14px}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.ws-doc{display:flex;flex-direction:column;gap:8px}
+.ws-thumb{position:relative;display:block;width:100%;aspect-ratio:210/297;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;box-shadow:0 12px 28px -24px rgba(22,33,58,.6)}
+.ws-thumb:hover{border-color:var(--ink)}
+.ws-scale{position:absolute;inset:0}.ws-scale .page{transform-origin:top left;pointer-events:none}
+.thumb-blank{position:absolute;inset:12%;background:repeating-linear-gradient(#fff 0 14px,#efece8 14px 20px)}
+.ws-meta strong{display:block;font-size:15px}.ws-meta span{font-size:13px;color:var(--muted)}
+.ws-doc .doc-actions{display:flex;flex-wrap:wrap;gap:4px}.ws-doc .doc-actions .btn{min-height:36px;padding:4px 10px;font-size:13px}
+.ws-doc .doc-actions input{min-height:36px;width:100%}
+.ws-new{aspect-ratio:210/297;border:1.5px dashed #cfcac2;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ws-new span{font-size:30px;color:var(--acc);line-height:1}.ws-new:hover{border-color:var(--ink);color:var(--ink)}
+.ws-empty{border:1px solid var(--line);border-radius:12px;background:#fff;padding:32px;text-align:center;color:var(--muted)}
