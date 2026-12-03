@@ -69,18 +69,35 @@ function measure(html){
 const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&t.level===r.level)||TEMPLATES.find(t=>t.level===r.level);
 
 /* ---------- Éditeur ---------- */
-let ctx=null,app=null,R=null,stepIdx=0,mode='auto';
+let ctx=null,app=null,R=null,stepIdx=0,mode='home',pending=null,homeGen=0;
+const same=(a,b)=>String(a).replace(/[\u0027’]/g,'’').replace(/[\u00a0\u202f]/g,' ')===String(b).replace(/[\u0027’]/g,'’').replace(/[\u00a0\u202f]/g,' ');
+const has=(arr,x)=>(arr||[]).some(y=>same(y,x));
 const $=s=>document.querySelector(s);
 const persist=()=>{ctx.setR(R);ctx.persist()};
 const head=()=>XMS_LAYOUT.subTabs('espace-cv');
 function show(m){mode=m;render0()}
-function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.preventDefault();if(b.dataset.mode==='wizard')stepIdx=0;show(b.dataset.mode)}}
+function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.preventDefault();if(b.dataset.mode==='wizard')stepIdx=0;show(b.dataset.mode);return}
+ const a=ev.target.closest('button[data-act]');if(!a)return;const act=a.dataset.act;
+ if(act==='resume'){stepIdx=0;show('wizard')}
+ if(act==='new-cv'){ctx.reset();show('level')}
+ if(act==='make-letter')ctx.makeLetter();
+ if(act==='open'){const id=a.closest('[data-id]')?.dataset.id;if(id)ctx.open(id).then(ok=>{if(ok)show('template')})}}
+function viewHome(){
+ const gen=++homeGen;
+ app.innerHTML=head()+`<div class="ex-head"><div><h1 class="cv-h">Mes CV</h1><p class="hint">Reprenez un CV enregistré, partez d’un exemple ou créez-en un nouveau.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="examples">Voir des exemples</button><button class="btn primary" type="button" data-act="new-cv">Nouveau CV</button></div></div>
+ ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><button class="btn primary" type="button" data-act="resume">Reprendre</button></div>`:''}
+ <h2 class="ws-title">Enregistrés dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
+ ctx.list().then(res=>{if(gen!==homeGen||mode!=='home')return;const box=app.querySelector('#homeList');if(!box)return;
+  if(res.error){box.innerHTML='<p class="note">Impossible de charger vos CV. Vérifiez votre connexion.</p>';return}
+  box.innerHTML=res.rows.length?XMS_VIEWS.docCards(res.rows,'cv',res.thumbs):'<p class="hint">Aucun CV enregistré pour l’instant.</p>';
+  requestAnimationFrame(()=>box.querySelectorAll('.ws-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))});
+}
 function render0(){
  R=ctx.getR();app.onclick=modeClick;
  if(R){const t=x=>typeof x==='string'?x.replace(/(\p{L})\u0027(\p{L})/gu,'$1’$2'):x;R.skills=(R.skills||[]).map(t);R.qualities=(R.qualities||[]).map(t)}
- if(mode==='auto')mode=R?'wizard':'level';
- if(!R&&mode!=='examples')mode='level';
- if(mode==='examples'&&window.XMS_EXAMPLES){app.innerHTML=head()+XMS_EXAMPLES.galleryPage('cv',R?.level);XMS_EXAMPLES.bind(app,'cv',ctx,()=>show(R?'wizard':'level'));return}
+ if(!R&&!['examples','home','level'].includes(mode))mode='home';
+ if(mode==='home')return viewHome();
+ if(mode==='examples'&&window.XMS_EXAMPLES){app.innerHTML=head()+XMS_EXAMPLES.galleryPage('cv',R?.level);XMS_EXAMPLES.bind(app,'cv',ctx,()=>{app.onclick=modeClick;show(ctx.getR()?'wizard':'home')});return}
  if(mode==='template')return viewTemplate();
  if(mode==='wizard')return viewWizard();
  return viewLevel();
@@ -119,12 +136,12 @@ function stepBody(s){
  case 'target':return `<label for="jobq">Quel métier cherchez-vous ? <span class="hint">Tapez quelques lettres</span></label><input id="jobq" type="text" value="${esc(R.targetJob.title)}" autocomplete="off">
   <div class="chips" id="jobres"></div>${job?`<div class="okmsg">Métier choisi : <strong>${esc(job.label)}</strong>. Nous vous proposerons des compétences et des missions adaptées.</div>`:'<p class="hint">Vous ne trouvez pas ? Écrivez simplement le nom du poste, c’est très bien aussi.</p>'}`;
  case 'summary':return `<label for="sum">En 2 ou 3 phrases, qui êtes-vous et que cherchez-vous ?</label><textarea id="sum" data-bind="summary" placeholder="${R.level==='debutant'?'Ex. : Jeune diplômé(e) motivé(e), je recherche un premier emploi de vendeur pour mettre à profit mon sens du contact.':'Ex. : Professionnel(le) avec 5 ans d’expérience en logistique, je souhaite évoluer vers un poste de chef d’équipe.'}">${esc(R.summary)}</textarea>${aiAssistMarkup('summary')}`;
- case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
+ case 'achievements':return `<p class="hint">Vos réussites concrètes, avec des chiffres si possible. Une par ligne.</p><textarea id="ach" data-lines="achievements">${esc(R.achievements.join('\n'))}</textarea>${job?`<p class="hint">Idées pour ${esc(job.label)} :</p><div class="chips">${job.achievementsExamples.filter(a=>!has(R.achievements,a)).map(a=>`<button class="chip" data-addach="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
  case 'experiences':return `${R.level==='debutant'?'<p class="hint">Stages, jobs d’été, bénévolat, babysitting… tout compte.</p>':''}
   ${R.experiences.map((e,i)=>{const ap=x=>x.replace(/’/g,"\u0027");const sug=REPHRASINGS.filter(rp=>ap(e.missions.join(' ').toLowerCase()).includes(ap(rp.from)));return `<div class="item"><div class="two">${field(`experiences.${i}.title`,'Poste')}${field(`experiences.${i}.employer`,'Employeur')}${field(`experiences.${i}.city`,'Ville')}<div></div>${field(`experiences.${i}.start`,'Début','month')}${field(`experiences.${i}.end`,'Fin <span class="hint">(vide si en cours)</span>','month')}</div>
   <label for="m${i}">Missions <span class="hint">une par ligne</span></label><textarea id="m${i}" data-lines="experiences.${i}.missions">${esc(e.missions.join('\n'))}</textarea>${aiAssistMarkup(`mission:${i}`)}
   ${sug.length?`<div class="note" role="status">Astuce : remplacez « ${esc(sug[0].from)} » par « ${esc(sug[0].to)} ». <button class="btn ghost" data-reph="${i}|${sug[0].from}|${sug[0].to}">Remplacer</button></div>`:''}
-  ${job?`<div class="chips">${job.missions.filter(m=>!e.missions.includes(m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
+  ${job?`<div class="chips">${job.missions.filter(m=>!has(e.missions,m)).map(m=>`<button class="chip" data-addm="${i}" data-v="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}
   <button class="btn ghost" data-delxp="${i}">Supprimer cette expérience</button></div>`}).join('')}
   <button class="btn" id="addxp">+ Ajouter une expérience</button>`;
  case 'education':return `${R.education.map((e,i)=>`<div class="item"><div class="two">${field(`education.${i}.title`,'Diplôme ou formation')}${field(`education.${i}.school`,'Établissement')}${field(`education.${i}.year`,'Année','text','inputmode="numeric"')}</div><button class="btn ghost" data-deled="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="added">+ Ajouter une formation</button>`;
@@ -181,8 +198,8 @@ function bindWizard(s){
     if(mission===null){R.summary=result.text;field.value=result.text}else{R.experiences[mission].missions=result.text.split('\n').map(x=>x.trim()).filter(Boolean);field.value=R.experiences[mission].missions.join('\n')}
     persist();refreshPreview();consent.checked=false;status.textContent='Proposition ajoutée : relisez-la et modifiez-la si besoin.';
    }catch(error){status.textContent=error.message||'La reformulation a échoué.'}finally{b.disabled=false;b.textContent=label}return}
-  if(d.addm){R.experiences[+d.addm].missions.push(d.v);changed(true)}
-  if(d.addach){if(!R.achievements.includes(d.addach))R.achievements.push(d.addach);changed(true)}
+  if(d.addm){const ms=R.experiences[+d.addm].missions;if(!has(ms,d.v))ms.push(d.v);changed(true)}
+  if(d.addach){if(!has(R.achievements,d.addach))R.achievements.push(d.addach);changed(true)}
   if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[\u0027’]/g,"[\u0027’]"),'i'),to));changed(true)}
   if(d.delxp){R.experiences.splice(+d.delxp,1);changed(true)}
   if(d.deled){R.education.splice(+d.deled,1);changed(true)}
@@ -211,7 +228,7 @@ function viewTemplate(){
  <p class="lead">4 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
  <div class="tplpick" role="group" aria-label="Modèles">${list.map(x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}"><span class="sw" style="background:linear-gradient(90deg,${x.c1} ${x.layout==='A'?'32%':'100%'},${x.c2} 0)"></span>${esc(x.name)}</button>`).join('')}</div>
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <button class="btn link" type="button" data-mode="wizard">Modifier mon CV</button></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
- <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger en PDF</button><button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><a class="btn ghost" href="#espace-lettres">Faire ma lettre</a></div>
+ <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger en PDF</button><button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><button class="btn ghost" type="button" data-act="make-letter">Faire ma lettre</button></div>
  <p id="saveMsg" aria-live="polite"></p>
  <p class="hint">Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l’aperçu pour obtenir le PDF.</p>
  </div><div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
@@ -223,9 +240,9 @@ function viewTemplate(){
 }
 
 function mount(c){
- ctx=c;app=c.app;
+ ctx=c;app=c.app;mode=pending||'home';pending=null;
  render0();window.scrollTo(0,0);
 }
-const setMode=m=>{mode=m;stepIdx=0};
+const setMode=m=>{pending=m;stepIdx=0};
 window.XMS_CV=Object.freeze({cvHtml,sectionHtml,tplFor,measure,mount,setMode,scalePreview,emptyResume,suggestLevel,searchJobs,getJob,STEPS,SECTION_ORDER});
 })();

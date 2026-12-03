@@ -202,3 +202,4 @@ footer a{color:inherit}
 .ex-card{display:flex;flex-direction:column;gap:8px}.ex-card .btn{align-self:flex-start;min-height:38px;font-size:14px}
 .ex-thumb{cursor:default}
 .ex-confirm{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff}
+.resume-card{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;margin:0 0 8px}.resume-card p{margin:2px 0 0}

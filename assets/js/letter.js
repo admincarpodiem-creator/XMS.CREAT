@@ -36,7 +36,7 @@
   }
 
   /* ---------- Éditeur ---------- */
-  let ctx = null, app = null, mode = 'edit';
+  let ctx = null, app = null, mode = 'home', pending = null, homeGen = 0;
   const blankLetter = level => ({ schemaVersion: 1, level, target: { jobTitle: '', company: '', adText: '' }, templateId: LETTERS[level][0].id, paragraphs: ['', '', ''], sender: { firstName: '', lastName: '', city: '', phone: '', email: '' } });
 
   function scale() {
@@ -45,13 +45,35 @@
     pv.style.transform = `scale(${sc})`; pv.style.width = p.offsetWidth + 'px'; pv.parentElement.style.height = p.offsetHeight * sc + 24 + 'px';
   }
 
+  function viewHome() {
+    const gen = ++homeGen, L = ctx.getL();
+    app.innerHTML = `${XMS_LAYOUT.subTabs('espace-lettres')}<div class="ex-head"><div><h1 class="cv-h">Mes lettres</h1><p class="hint">Reprenez une lettre enregistrée, partez d’un exemple ou écrivez-en une nouvelle.</p></div><div class="row"><button class="btn ghost" type="button" data-act="examples">Partir d’un exemple</button><button class="btn primary" type="button" data-act="new-letter">Nouvelle lettre</button></div></div>
+ ${L ? `<div class="card resume-card"><div><strong>${esc(L.title || 'Lettre ' + (L.target?.jobTitle || '') + (L.target?.company ? ' — ' + L.target.company : ''))}</strong><p class="hint">${L.remoteId ? 'Dernière lettre ouverte' : 'Brouillon non enregistré'} sur cet appareil.</p></div><button class="btn primary" type="button" data-act="resume">Reprendre</button></div>` : ''}
+ <h2 class="ws-title">Enregistrées dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
+    app.onclick = e => {
+      const b = e.target.closest('button[data-act]'); if (!b) return; const act = b.dataset.act;
+      if (act === 'resume') { mode = 'edit'; view(); }
+      if (act === 'new-letter') { ctx.setL(blankLetter('intermediaire')); mode = 'edit'; view(); }
+      if (act === 'examples') { mode = 'examples'; view(); }
+      if (act === 'open') { const id = b.closest('[data-id]')?.dataset.id; if (id) ctx.open(id).then(ok => { if (ok) { mode = 'edit'; view(); } }); }
+      window.scrollTo(0, 0);
+    };
+    ctx.list().then(res => {
+      if (gen !== homeGen || mode !== 'home') return; const box = app.querySelector('#homeList'); if (!box) return;
+      if (res.error) { box.innerHTML = '<p class="note">Impossible de charger vos lettres. Vérifiez votre connexion.</p>'; return; }
+      box.innerHTML = res.rows.length ? XMS_VIEWS.docCards(res.rows, 'letter', res.thumbs) : '<p class="hint">Aucune lettre enregistrée pour l’instant.</p>';
+      requestAnimationFrame(() => box.querySelectorAll('.ws-thumb').forEach(f => { const p = f.querySelector('.page'); if (p) p.style.transform = `scale(${f.clientWidth / p.offsetWidth})`; }));
+    });
+  }
+
   function view() {
     app.onclick = null;
+    if (mode === 'home') return viewHome();
     const CV = ctx.getR();
     let L = ctx.getL();
     if (mode === 'examples' && window.XMS_EXAMPLES) {
       app.innerHTML = XMS_LAYOUT.subTabs('espace-lettres') + XMS_EXAMPLES.galleryPage('letter', L?.level || R?.level);
-      XMS_EXAMPLES.bind(app, 'letter', ctx, () => { mode = 'edit'; view(); });
+      XMS_EXAMPLES.bind(app, 'letter', ctx, () => { mode = ctx.getL() ? 'edit' : 'home'; view(); });
       return;
     }
     if (!L) { L = CV ? { ...buildLetter(CV, { jobTitle: CV.targetJob.title, company: '', adText: '' }, LETTERS[CV.level][0].id), fromCv: true } : blankLetter('intermediaire'); ctx.setL(L); }
@@ -106,8 +128,8 @@
     };
   }
 
-  function mount(c) { ctx = c; app = c.app; app.onclick = null; view(); window.scrollTo(0, 0); }
-  const setMode = m => { mode = m; };
+  function mount(c) { ctx = c; app = c.app; mode = pending || 'home'; pending = null; view(); window.scrollTo(0, 0); }
+  const setMode = m => { pending = m; };
 
   window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale, blankLetter });
 })();

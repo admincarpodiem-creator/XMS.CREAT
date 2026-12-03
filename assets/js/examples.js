@@ -62,7 +62,7 @@ function galleryPage(kind,level){
 function scale(app){requestAnimationFrame(()=>app.querySelectorAll('.ex-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))}
 function bind(app,kind,ctx,back){
  scale(app);
- const use=id=>{if(kind==='cv'){ctx.setR(resumeFromExample(id));ctx.persist();if(ctx.setL)ctx.setL(null);XMS_CV.setMode('wizard')}else{ctx.setL(letterFromExample(id));XMS_LETTER.setMode('edit')}back();window.scrollTo(0,0)};
+ const use=id=>{if(kind==='cv'){ctx.setR(resumeFromExample(id));ctx.persist();if(ctx.setL)ctx.setL(null);XMS_CV.setMode('wizard')}else{ctx.setL(letterFromExample(id))}back();window.scrollTo(0,0)};
  app.onclick=e=>{
   const f=e.target.closest('[data-ex-filter]');if(f){app.querySelector('#exg').innerHTML=gallery(kind,f.dataset.exFilter);scale(app);return}
   if(e.target.closest('[data-ex-back]')){back();return}

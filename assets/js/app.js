@@ -67,8 +67,8 @@ function viewCompanies(){
   result.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
 }
-function viewCvTab(){XMS_CV.mount({app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
-function viewLetterTab(){XMS_LETTER.mount({app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
+function viewCvTab(){XMS_CV.mount({list:()=>listDocs('cv'),open:openResume,reset:()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}},makeLetter:()=>{L=null;try{localStorage.removeItem(LKEY)}catch(e){}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'},app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
+function viewLetterTab(){XMS_LETTER.mount({list:()=>listDocs('letter'),open:openLetter,app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
 function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
  <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
@@ -93,10 +93,10 @@ async function saveResume(){
 }
 async function saveLetter(){
  if(!sb||!user||!L)return false;
- const row={title:'Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:''),job_title:L.target.jobTitle,company:L.target.company,resume_id:L.fromCv?(R?.remoteId||null):null,content:L};
+ const row={title:L.title||('Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:'')),job_title:L.target.jobTitle,company:L.target.company,resume_id:L.fromCv?(R?.remoteId||null):null,content:L};
  const q=L.remoteId?sb.from('cover_letters').update(row).eq('id',L.remoteId).select().single():sb.from('cover_letters').insert(row).select().single();
  const {data,error}=await q;if(error||!data)return false;
- L.remoteId=data.id;save(LKEY,L);return true;
+ L.remoteId=data.id;L.title=data.title;save(LKEY,L);return true;
 }
 function viewLogin(){
  if(!sb){app.innerHTML='<div class="card"><p>Les comptes ne sont pas encore activés.</p></div>';return}
@@ -166,6 +166,10 @@ function viewPasswordRecovery(){
   const {error}=await sb.auth.updateUser({password});if(error){$('#recoverMsg').innerHTML=`<div class="note">${esc(error.message)}</div>`;button.disabled=false;return}
   recoveringPassword=false;$('#recoverMsg').innerHTML='<div class="okmsg">Mot de passe mis à jour.</div>';setTimeout(()=>{location.hash='#espace'},700)};
 }
+async function openResume(id){const {data,error}=await sb.from('resumes').select('*').eq('id',id).single();if(error||!data)return false;R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();if(L&&L.fromCv){L=null;try{localStorage.removeItem(LKEY)}catch(e){}}return true}
+async function openLetter(id){const {data,error}=await sb.from('cover_letters').select('*').eq('id',id).single();if(error||!data)return false;L={...data.content,remoteId:data.id,title:data.title,fromCv:false};if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error&&r.data){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist();L.fromCv=true}}save(LKEY,L);return true}
+async function listDocs(kind){const table=kind==='cv'?'resumes':'cover_letters';const {data,error}=await sb.from(table).select(kind==='cv'?'id,title,level,template_id,updated_at,content':'id,title,updated_at,content').order('updated_at',{ascending:false});if(error)return {error,rows:[],thumbs:{}};const rows=data||[],thumbs={};
+ for(const r of rows){try{if(kind==='cv'){const c={...r.content,templateId:r.template_id||r.content?.templateId};thumbs[r.id]=XMS_CV.cvHtml(c,XMS_CV.tplFor(c))}else thumbs[r.id]=XMS_LETTER.letterHtml(r.content,null)}catch(e){}}return {rows,thumbs}}
 async function viewWorkspace(){
  if(!sb||!user){afterLogin='#espace';location.hash='#connexion';return}
  const gen=renderGen;
@@ -183,15 +187,14 @@ async function viewWorkspace(){
   if(act==='new-cv'){XMS_CV.setMode('level');R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-cv';return}
   if(act==='new-letter'){XMS_LETTER.setMode('edit');L=XMS_LETTER.blankLetter('intermediaire');save(LKEY,L);location.hash='#espace-lettres';return}
   const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
-  if(act==='open'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;
-   if(kind==='cv'){R={...data.content,remoteId:data.id,title:data.title,templateId:data.template_id};persist();L=null;XMS_CV.setMode('template');location.hash='#espace-cv'}
-   else{L={...data.content,remoteId:data.id,fromCv:false};if(data.resume_id){const r=await sb.from('resumes').select('*').eq('id',data.resume_id).single();if(!r.error){R={...r.data.content,remoteId:r.data.id,title:r.data.title,templateId:r.data.template_id};persist();L.fromCv=true}}save(LKEY,L);XMS_LETTER.setMode('edit');location.hash='#espace-lettres'}}
-  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return;const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';await sb.from(table).insert(rest);viewWorkspace()}
+  const fail=t=>{actions.insertAdjacentHTML('afterend',`<p class="note" role="alert">${t}</p>`)};
+  if(act==='open'){const ok=kind==='cv'?await openResume(id):await openLetter(id);if(!ok)return fail('Ouverture impossible. Réessayez.');if(kind==='cv'){XMS_CV.setMode('template');location.hash='#espace-cv'}else{XMS_LETTER.setMode('edit');location.hash='#espace-lettres'}}
+  if(act==='dup'){const {data,error}=await sb.from(table).select('*').eq('id',id).single();if(error)return fail('Duplication impossible. Réessayez.');const {id:_,user_id,created_at,updated_at,...rest}=data;rest.title=data.title+' (copie)';const ins=await sb.from(table).insert(rest);if(ins.error)return fail('Duplication impossible. Réessayez.');viewWorkspace()}
   if(act==='ren'){const t=it.querySelector('[data-title]');const rid='rn-'+id.replace(/[^\w-]/g,'');actions.innerHTML=`<label class="sr" for="${rid}">Nouveau nom</label><input id="${rid}" type="text" value="${esc(t.textContent)}"><button class="btn primary" data-act="renok">Valider</button><button class="btn ghost" data-act="cancel">Annuler</button>`;it.querySelector('input').focus()}
-  if(act==='renok'){const v=it.querySelector('input').value.trim();if(v)await sb.from(table).update({title:v.slice(0,120)}).eq('id',id);viewWorkspace()}
+  if(act==='renok'){const v=it.querySelector('input').value.trim().slice(0,120);if(v){const up=await sb.from(table).update({title:v}).eq('id',id);if(up.error)return fail('Renommage impossible. Réessayez.');if(kind==='cv'&&R?.remoteId===id){R.title=v;persist()}if(kind==='letter'&&L?.remoteId===id){L.title=v;save(LKEY,L)}}viewWorkspace()}
   if(act==='cancel')viewWorkspace();
   if(act==='del'){actions.innerHTML=`<span>Supprimer définitivement ?</span><button class="btn primary" data-act="delok">Oui, supprimer</button><button class="btn ghost" data-act="cancel">Annuler</button>`}
-  if(act==='delok'){await sb.from(table).delete().eq('id',id);if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='letter'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewWorkspace()}};
+  if(act==='delok'){const del=await sb.from(table).delete().eq('id',id);if(del.error)return fail('Suppression impossible. Réessayez.');if(kind==='cv'&&R?.remoteId===id){delete R.remoteId;persist()}if(kind==='letter'&&L?.remoteId===id){delete L.remoteId;save(LKEY,L)}viewWorkspace()}};
 }
 function scaleThumbs(){requestAnimationFrame(()=>app.querySelectorAll('.ws-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))}
 let driveAccessToken=null;
@@ -252,8 +255,11 @@ function viewAccount(){
   R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
 }
 function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({loggedIn:!!user,current:(location.hash||'#accueil').slice(1)})}
+let started=false;
+function start(){if(started)return;started=true;route()}
 if(sb){
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?.user||null;if(ev==='PASSWORD_RECOVERY'){recoveringPassword=true;location.hash='#recuperation'}renderNav();
+  if(!started){setTimeout(()=>{if(started)return;if(user){const h=(location.hash||'').slice(1);if(!h||h==='connexion'||ev==='SIGNED_IN'){let next=null;try{next=sessionStorage.getItem('xms-auth-return');sessionStorage.removeItem('xms-auth-return')}catch(e){}if(next&&location.hash!==next){started=true;location.hash=next;return}}}start()},0);return}
   if(!was&&user){setTimeout(()=>{const h=(location.hash||'').slice(1);if(ev==='SIGNED_IN'||h==='connexion'||!h){let next=afterLogin;try{next=next||sessionStorage.getItem('xms-auth-return')}catch(e){}try{sessionStorage.removeItem('xms-auth-return')}catch(e){}const dest=next||'#espace';afterLogin=null;if(location.hash!==dest)location.hash=dest;else route()}else route()},0)}
   if(was&&!user)route()});
 }
@@ -277,9 +283,9 @@ function route(){
  if(fl)app.insertAdjacentHTML('afterbegin',`<div class="okmsg" role="status">${esc(fl)}</div>`);
  window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{started=true;route()});
 window.addEventListener('resize',XMS_CV.scalePreview);
 if(document.fonts)document.fonts.ready.then(XMS_CV.scalePreview);
-route();
+if(sb)setTimeout(start,3000);else start(); // avec Supabase : on attend de savoir si une session existe
 window.__xms={suggestLevel,searchJobs,buildLetter,cvHtml,measure,emptyResume,TEMPLATES,get R(){return R},set R(v){R=v}};
 })();

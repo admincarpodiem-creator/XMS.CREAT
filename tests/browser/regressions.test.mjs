@@ -25,6 +25,7 @@ test('Nouveau CV ne réutilise pas la lettre ouverte avant', async () => {
     await s.page.click('.ws-head [data-act=new-cv]'); await wait(300);
     await s.page.click('[data-level=debutant]'); await wait(200);
     await s.page.evaluate(() => { location.hash = '#espace-lettres'; }); await wait(400);
+    await s.page.click('[data-act=new-letter]'); await wait(300);
     assert.notEqual(await s.page.inputValue('#p0'), 'Ancien paragraphe ACME');
     await s.page.click('#saveL'); await wait(300);
     const rows = await s.page.evaluate(() => __DB.cover_letters.map(l => l.content.paragraphs[0]));
@@ -93,6 +94,7 @@ test('brouillon existant : reprise à l’étape, modèle conservé', async () =
     await s.page.evaluate(r => localStorage.setItem('xms.creat.draft', JSON.stringify(r)), { ...cvRow('x', 't', 'Zoé').content, templateId: 'int-C' });
     await s.page.goto('http://xms.test/#assistant'); await s.page.reload(); await wait(800); // vrai rechargement : le brouillon est relu
     assert.equal(await s.page.evaluate(() => location.hash), '#espace-cv');
+    await s.page.click('[data-act=resume]'); await wait(300);
     assert.ok(await s.page.$('#stepForm'), 'éditeur ouvert sur une étape');
     assert.equal(await s.page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).templateId), 'int-C');
   } finally { await s.browser.close(); }
