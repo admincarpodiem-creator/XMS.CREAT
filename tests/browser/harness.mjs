@@ -12,7 +12,7 @@ export async function openSite({ session = true, db = { resumes: [], cover_lette
     if (u.hostname === 'cdn.jsdelivr.net') return r.fulfill({ body: stub, contentType: 'text/javascript' });
     if (api && (u.hostname.endsWith('.api.gouv.fr') || u.hostname === 'gateway.sumup.com' || u.pathname.startsWith('/api/'))) return r.fulfill(await api(u));
     if (u.hostname !== 'xms.test') return r.fulfill({ body: '' });
-    const p = path.join(ROOT, u.pathname === '/' ? '/index.html' : u.pathname);
+    const p = path.join(ROOT, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
     r.fulfill({ body: fs.readFileSync(p), contentType: p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html' });
   });
   const page = await ctx.newPage();

@@ -20,3 +20,9 @@ test('prix honnêtes', () => { assert.ok(html.includes('2,90 €')); assert.ok(/
 test('aucun contenu privé ni exemple', () => {
   assert.ok(!html.includes('#espace')); assert.ok(!html.includes('#bilan')); assert.ok(!/exemple/i.test(html));
 });
+
+test('pied de page de l’accueil : liens vers les pages publiques', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const href of ['/cv/', '/lettre-de-motivation/', '/entreprises-qui-recrutent/', '/guides/', '/bilan-metier/']) assert.ok(html.includes(`href="${href}"`), href);
+});
