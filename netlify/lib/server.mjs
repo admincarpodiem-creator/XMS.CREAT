@@ -29,6 +29,14 @@ export function makeServer({ fetch: f = fetch, env = process.env } = {}) {
     return text ? JSON.parse(text) : null;
   }
 
+  /** API d'administration de Supabase Auth (blocage, suppression), avec la clé secrète. */
+  async function authAdmin(path, { method = 'GET', body } = {}) {
+    const k = secret();
+    const r = await f(`${SUPABASE_URL}/auth/v1/admin/${path}`, { method, headers: { apikey: k, Authorization: `Bearer ${k}`, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (!r.ok) throw Object.assign(new Error('auth ' + r.status), { code: 'auth', status: r.status });
+    return r.json().catch(() => null);
+  }
+
   async function plan(userId) {
     const rows = await db('rpc/current_plan', { method: 'POST', body: { uid: userId } });
     const p = Array.isArray(rows) && rows[0];
@@ -137,5 +145,5 @@ export function makeServer({ fetch: f = fetch, env = process.env } = {}) {
     return { checkoutId: c.id, amountCents: o.amountCents };
   }
 
-  return { getUser, db, plan, aiUsage, reserveAi, releaseAi, createCheckout, getCheckout, confirmOrder, startOrder };
+  return { getUser, db, authAdmin, plan, aiUsage, reserveAi, releaseAi, createCheckout, getCheckout, confirmOrder, startOrder };
 }
