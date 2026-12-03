@@ -1,26 +1,41 @@
-/* Page publique : seule page visible sans compte. */
+/* Page publique : la recherche d'emploi de A à Z. */
 (() => {
   window.XMS_VIEWS = window.XMS_VIEWS || {};
 
   const sheet = (cls) => `<div class="pub-sheet ${cls}"><i class="h"></i><i></i><i class="m"></i><i></i><i class="s"></i><i class="m"></i><i></i><i class="s"></i></div>`;
-  const ARGS = [
-    ['Guidé', 'Une question à la fois, avec des suggestions de compétences et de missions pour plus de 30 métiers.'],
-    ['Professionnel', '12 modèles de CV sobres et lisibles, pensés pour chaque niveau d’expérience.'],
-    ['Complet', 'Vos CV et lettres réunis dans votre espace de travail, avec un bilan métier et des entreprises à contacter.']
+  const STEPS = [
+    ['Trouver mon métier', 'Un bilan rapide pour savoir vers quels métiers aller, même sans expérience.'],
+    ['Créer mon CV', 'Une question à la fois, avec des suggestions pour plus de 30 métiers. PDF prêt en quelques minutes.'],
+    ['Écrire ma lettre', 'Construite à partir de votre CV, et adaptée à chaque annonce avec l’IA.'],
+    ['Trouver qui recrute', 'Les entreprises autour de chez vous qui ont le plus de chances d’embaucher pour votre métier.'],
+    ['Suivre mes candidatures', 'Où vous avez postulé, quand relancer, vos entretiens : rien ne se perd.']
   ];
-  const STEPS = ['Créez votre compte en une minute.', 'Remplissez votre CV, l’aperçu se met à jour en direct.', 'Rédigez votre lettre et téléchargez vos PDF.'];
 
   window.XMS_VIEWS.publicPage = () => `<div class="pub">
   <section class="pub-hero">
     <div class="pub-copy">
-      <h1>Le CV et la lettre qui donnent envie de vous rencontrer.</h1>
-      <p class="pub-lead">Un guide pas à pas, des modèles professionnels et des conseils adaptés à votre métier. Vos documents sont prêts en PDF en quelques minutes.</p>
-      <div class="row"><a class="btn primary big" href="#inscription">Créer mon compte gratuitement</a><a class="btn ghost big" href="#connexion">Se connecter</a></div>
-      <p class="pub-trust">Gratuit · Vos données restent privées · Hébergé en Europe</p>
+      <h1>Trouvez votre prochain emploi, de A à Z.</h1>
+      <p class="pub-lead">Bilan métier, CV, lettre de motivation, entreprises qui recrutent près de chez vous et suivi de vos candidatures : tout au même endroit, gratuitement.</p>
+      <div class="row"><a class="btn primary big" href="#inscription">Commencer gratuitement</a><a class="btn ghost big" href="#offres">Voir les offres</a></div>
+      <p class="pub-trust">✓ Sans abonnement · ✓ Vos données restent privées · ✓ Hébergé en Europe · Déjà inscrit ? <a href="#connexion">Se connecter</a></p>
     </div>
-    <div class="pub-art" aria-hidden="true">${sheet('a')}${sheet('b')}${sheet('c')}</div>
+    <div class="pub-art" aria-hidden="true">${sheet('a')}${sheet('b')}
+      <div class="pub-company"><strong>Électricité Rhône</strong><span class="badge-hiring">Recrute souvent</span><small>Lyon 7e · 50 à 99 salariés</small><b>Écrire ma lettre →</b></div>
+    </div>
   </section>
-  <section class="pub-args">${ARGS.map(([t, d]) => `<div><h2>${t}</h2><p>${d}</p></div>`).join('')}</section>
-  <section class="pub-steps"><h2>Trois étapes</h2><ol>${STEPS.map(s => `<li>${s}</li>`).join('')}</ol><a class="btn primary" href="#inscription">Commencer</a></section>
+  <section class="pub-journey"><h2>Votre recherche en cinq étapes</h2>
+    <ol>${STEPS.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+  </section>
+  <section class="pub-edge">
+    <div><div class="eyebrow">Ce que les autres sites de CV ne font pas</div>
+      <h2>Postulez là où vous avez le plus de chances d’être embauché.</h2>
+      <p>Indiquez votre métier et votre ville : XMS.CREAT vous montre les entreprises qui recrutent le plus pour ce métier autour de chez vous, grâce aux données publiques de La Bonne Boîte (France Travail). En un clic, votre lettre de candidature spontanée est prête.</p>
+      <a class="btn primary" href="#inscription">Trouver qui recrute près de chez moi</a></div>
+  </section>
+  <section class="pub-price">
+    <h2>Honnête sur les prix.</h2>
+    <p>L’essentiel est gratuit, pour toujours. Des options dès <strong>2,90 €</strong> pour 30 jours, en paiement unique : jamais d’abonnement, jamais de prélèvement surprise. Beaucoup de sites de CV facturent 20 à 30 € par mois après un essai à quelques centimes.</p>
+    <div class="row"><a class="btn primary" href="#inscription">Créer mon compte gratuitement</a><a class="btn ghost" href="#offres">Comparer les offres</a></div>
+  </section>
 </div>`;
 })();

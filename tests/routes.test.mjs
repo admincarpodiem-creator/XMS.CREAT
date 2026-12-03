@@ -20,3 +20,10 @@ test('adresse inconnue', () => {
   assert.deepEqual(r('#inconnu', false), { view: 'accueil', redirect: '#accueil' });
 });
 test('page de connexion déjà ouverte : pas de redirection', () => assert.deepEqual(r('#connexion', false), { view: 'connexion' }));
+test('offres et CGV publiques ; paiement, analyse et candidatures réservés', () => {
+  assert.deepEqual(r('#offres', false), { view: 'offres' });
+  assert.deepEqual(r('#cgv', false), { view: 'cgv' });
+  for (const p of ['paiement-plus', 'paiement-pro', 'espace-analyse', 'candidatures'])
+    assert.deepEqual(r('#' + p, false), { view: 'connexion', redirect: '#connexion', after: '#' + p });
+  assert.deepEqual(r('#offres', true), { view: 'offres' });
+});

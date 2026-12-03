@@ -187,7 +187,7 @@
     });
   }
 
-  const cardHtml = (c, esc) => `<article class="company-card"><div><h3>${esc(c.name)}${c.hiring ? ' <span class="badge-hiring">Recrute souvent</span>' : ''}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button><a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.mapQuery || c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
+  const cardHtml = (c, esc) => `<article class="company-card"><div><h3>${esc(c.name)}${c.hiring ? ' <span class="badge-hiring">Recrute souvent</span>' : ''}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button><button class="btn" type="button" data-track="${esc(c.siret)}">Ajouter au suivi</button><a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.mapQuery || c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
 
   window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml, romeFor, lbbCards });
 })();

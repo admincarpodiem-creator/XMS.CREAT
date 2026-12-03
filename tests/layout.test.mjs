@@ -26,3 +26,11 @@ test('onglets de l’espace : seul l’onglet Lettres est actif', () => {
   assert.deepEqual(current(h), ['#espace-lettres']);
   assert.match(h, /Vue d’ensemble/); assert.match(h, />CV</); assert.match(h, />Lettres</);
 });
+test('menu : Candidatures et Offres ; onglet Analyse dans l’espace', () => {
+  const h = XMS_LAYOUT.header({ loggedIn: true, current: 'candidatures' });
+  assert.ok(hrefs(h).includes('#candidatures')); assert.ok(hrefs(h).includes('#offres'));
+  assert.deepEqual(current(h), ['#candidatures']);
+  assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' })).includes('#offres'));
+  const t = XMS_LAYOUT.subTabs('espace-analyse');
+  assert.deepEqual(current(t), ['#espace-analyse']);
+});

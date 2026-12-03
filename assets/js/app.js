@@ -74,7 +74,8 @@ function viewCompanies(){
   catch(e){show(`<div class="company-results-head"><h2>${esc(ERRORS[e.kind]||ERRORS.network)}</h2></div>${e.kind==='network'?`<div class="company-result-actions">${mapsLink()}</div>`:''}`)}
   if(page===1)result.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
- result.onclick=e=>{const b=e.target.closest('[data-letter]');if(!b)return;const c=cards.find(x=>x.siret===b.dataset.letter);if(!c)return;
+ result.onclick=async e=>{const t=e.target.closest('[data-track]');if(t){const c=cards.find(x=>x.siret===t.dataset.track);if(!c)return;t.disabled=true;const ok=sb&&await XMS_PRO.addFromCompany(sb,{company:c.name,jobTitle:last.profession});if(ok){t.textContent='Ajoutée au suivi ✓'}else{t.disabled=false;const n=document.createElement('div');n.className='note';n.innerHTML=XMS_OFFERS.upgradeNote('applications');t.closest('.company-card').appendChild(n)}return}
+ const b=e.target.closest('[data-letter]');if(!b)return;const c=cards.find(x=>x.siret===b.dataset.letter);if(!c)return;
   L=null;try{localStorage.removeItem(LKEY)}catch(err){}XMS_LETTER.startFor({jobTitle:last.profession,company:c.name});location.hash='#espace-lettres'};
  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;
   const sector=COMPANY_SECTORS.find(x=>x[0]===$('#companySector').value)||COMPANY_SECTORS[0];
@@ -110,7 +111,7 @@ function viewLegal(which){
  <p>Pour utiliser XMS.CREAT, connectez-vous par e-mail et mot de passe ou avec Google. L’adresse e-mail et, avec Google, les informations de profil de base nécessaires à la connexion sont traitées par Supabase Auth. Les CV et lettres ne sont transmis à Supabase que lorsque vous choisissez de les enregistrer. Les données de compte sont hébergées dans l’Union européenne.</p>
  <p>Si vous choisissez la sauvegarde Google Drive, XMS.CREAT crée et lit uniquement ses fichiers avec votre autorisation. L’aide IA est facultative : elle transmet le seul texte choisi à Netlify AI Gateway et OpenAI après votre accord. N’y envoyez pas de données sensibles ; les appels peuvent consommer les crédits du site.</p>
  <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez exporter vos données ou supprimer votre compte et les données associées. Vous pouvez révoquer l’accès Drive depuis votre compte Google.</p>
- <p>La recherche d’entreprises interroge La Bonne Boîte de France Travail (par l’intermédiaire du serveur de XMS.CREAT), l’annuaire public des entreprises de l’État (recherche-entreprises.api.gouv.fr) et, pour une ville, l’API Géo (geo.api.gouv.fr). Seuls le secteur, le métier et le lieu saisis leur sont transmis. XMS.CREAT ne les enregistre pas.</p><p>Aucun traceur publicitaire, aucun cookie de mesure d’audience.</p>
+ <p>La recherche d’entreprises interroge La Bonne Boîte de France Travail (par l’intermédiaire du serveur de XMS.CREAT), l’annuaire public des entreprises de l’État (recherche-entreprises.api.gouv.fr) et, pour une ville, l’API Géo (geo.api.gouv.fr). Seuls le secteur, le métier et le lieu saisis leur sont transmis. XMS.CREAT ne les enregistre pas.</p><p>Lors de l’achat d’un pass, le paiement est traité par SumUp : XMS.CREAT ne reçoit jamais vos données bancaires et conserve seulement la commande (offre, montant, date, statut) pour la comptabilité, y compris après la suppression du compte. Aucun traceur publicitaire, aucun cookie de mesure d’audience.</p>
  <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
  :legalNotice();
  if($('#wipe'))$('#wipe').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}R=null;L=null;$('#wiped').innerHTML='<div class="okmsg">Vos données ont été effacées.</div>'};
@@ -271,12 +272,14 @@ function viewAccount(){
  app.onclick=null;
  app.innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:32px">Mon compte</h1><p>Connecté(e) avec <strong>${esc(user.email)}</strong>.</p>
  <div class="row"><button class="btn" id="out">Me déconnecter</button><a class="btn ghost" href="#espace">← Espace de travail</a></div>
+ <div class="plan-box" id="planBox">${XMS_OFFERS.planBoxHtml(null)}</div>
  <h2 style="margin-top:24px">Mes données</h2><p>Téléchargez ou sauvegardez une copie de tous vos CV et lettres. La restauration ajoute des copies à votre espace.</p><div class="row"><button class="btn" id="exp">Exporter mes données</button><button class="btn" id="driveSave">Sauvegarder sur Google Drive</button><button class="btn" id="driveRestore">Restaurer la dernière sauvegarde Drive</button></div>
  <label class="row" style="font-weight:500;align-items:flex-start"><input type="checkbox" id="driveConsent" style="width:20px;height:20px;margin-top:3px"><span>J’autorise XMS.CREAT à créer et lire ses propres fichiers de sauvegarde sur mon Google Drive. Je peux retirer cet accès dans mon compte Google.</span></label><div id="driveMsg" aria-live="polite"></div>
- <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV et lettres seront supprimés définitivement.</p>
+ <h2 style="margin-top:24px">Supprimer mon compte</h2><p>Tous vos CV, lettres et candidatures seront supprimés définitivement. Un pass en cours est perdu ; les traces de paiement sont conservées pour la comptabilité, sans lien avec vos documents.</p>
  <label for="conf">Pour confirmer, tapez <strong>SUPPRIMER</strong></label><input id="conf" type="text" autocomplete="off" style="max-width:240px">
  <div class="row" style="margin-top:10px"><button class="btn" id="delacc" disabled>Supprimer mon compte</button></div><div id="accMsg" aria-live="polite"></div></div>`;
  $('#out').onclick=async()=>{if(driveAccessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(driveAccessToken,()=>{});driveAccessToken=null;await sb.auth.signOut();R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#accueil'};
+ XMS_OFFERS.fetchPlan(getToken).then(st=>{const b=$('#planBox');if(b)b.innerHTML=XMS_OFFERS.planBoxHtml(st)});
  $('#exp').onclick=async()=>{const [a,b]=await Promise.all([sb.from('resumes').select('*'),sb.from('cover_letters').select('*')]);
   const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),email:user.email,resumes:a.data||[],coverLetters:b.data||[]},null,2)],{type:'application/json'});
   const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download='xms-creat-mes-donnees.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
@@ -299,7 +302,17 @@ if(sb){
 }
 renderNav();
 
-const VIEWS={accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,
+const getToken=async()=>{if(!sb)return null;try{const {data}=await sb.auth.getSession();return data?.session?.access_token||null}catch(e){return null}};
+const isPro=async()=>{if(!sb)return false;const {data}=await sb.rpc('has_pro');return data===true};
+function viewOffers(){app.innerHTML=XMS_OFFERS.offersPage(!!user)}
+function viewCgv(){app.innerHTML=XMS_OFFERS.cgvPage()}
+function viewPayment(offer){if(!sb||!user){afterLogin='#paiement-'+offer;location.hash='#connexion';return}
+ app.innerHTML=XMS_OFFERS.paymentPageHtml(offer);XMS_OFFERS.mountPayment(app,offer,{getToken})}
+function viewAnalysis(){if(!sb||!user){afterLogin='#espace-analyse';location.hash='#connexion';return}
+ app.innerHTML=XMS_LAYOUT.subTabs('espace-analyse')+'<div id="sub"></div>';XMS_PRO.mountAnalysis($('#sub'),{listResumes:()=>listDocs('cv'),getToken})}
+function viewApplications(){if(!sb||!user){afterLogin='#candidatures';location.hash='#connexion';return}
+ app.innerHTML='<p class="hint">Chargement…</p>';XMS_PRO.mountApplications(app,{sb,isPro}).catch(()=>{app.innerHTML='<div class="card note">Impossible de charger vos candidatures. Réessayez.</div>'})}
+const VIEWS={accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,offres:viewOffers,cgv:viewCgv,'paiement-plus':()=>viewPayment('plus'),'paiement-pro':()=>viewPayment('pro'),'espace-analyse':viewAnalysis,candidatures:viewApplications,
  confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery};
 function route(){
  renderGen++;

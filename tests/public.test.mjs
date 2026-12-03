@@ -4,12 +4,19 @@ import { loadScripts } from './helpers/load.mjs';
 
 const html = loadScripts(['assets/js/public.js']).XMS_VIEWS.publicPage();
 
-test('accroche exacte de la maquette', () => assert.ok(html.includes('Le CV et la lettre qui donnent envie de vous rencontrer.')));
-test('au moins deux liens vers l’inscription et un vers la connexion', () => {
+test('promesse : la recherche d’emploi de A à Z', () => assert.ok(html.includes('Trouvez votre prochain emploi, de A à Z.')));
+test('au moins deux liens vers l’inscription, un vers la connexion et un vers les offres', () => {
   assert.ok((html.match(/href="#inscription"/g) || []).length >= 2);
-  assert.ok(html.includes('href="#connexion"'));
+  assert.ok(html.includes('href="#connexion"')); assert.ok(html.includes('href="#offres"'));
 });
-test('les trois arguments', () => { for (const t of ['Guidé', 'Professionnel', 'Complet']) assert.ok(html.includes(t), t); });
+test('les cinq étapes du parcours', () => {
+  for (const t of ['Trouver mon métier', 'Créer mon CV', 'Écrire ma lettre', 'Trouver qui recrute', 'Suivre mes candidatures']) assert.ok(html.includes(t), t);
+});
+test('la différence : entreprises qui recrutent, sans laisser croire à un partenariat', () => {
+  assert.ok(html.includes('Recrute souvent')); assert.ok(/La Bonne Boîte/.test(html));
+  assert.ok(!/partenaire|recommandé par France Travail|officiel/i.test(html));
+});
+test('prix honnêtes', () => { assert.ok(html.includes('2,90 €')); assert.ok(/abonnement/.test(html)); });
 test('aucun contenu privé ni exemple', () => {
   assert.ok(!html.includes('#espace')); assert.ok(!html.includes('#bilan')); assert.ok(!/exemple/i.test(html));
 });
