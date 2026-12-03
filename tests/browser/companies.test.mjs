@@ -99,3 +99,21 @@ test('entreprises : métier verrouillé en Essentiel, recherche par secteur poss
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('entreprises : métiers et secteur concordent dans les deux sens', async () => {
+  const { browser, page, errors, go } = await openSite({ session: PAID, api: async u => u.pathname === '/api/mon-offre' ? json('{"offer":"pro"}') : json('[]') });
+  try {
+    await go('#entreprises');
+    assert.equal(await page.locator('#companyProfession optgroup').count(), 8);
+    await page.selectOption('#companyProfession', 'cariste');
+    assert.equal(await page.inputValue('#companySector'), 'logistique');
+    assert.equal(await page.inputValue('#companyProfession'), 'cariste');
+    const ids = await page.$$eval('#companyProfession option', o => o.map(x => x.value).filter(v => v && v !== 'autre'));
+    assert.deepEqual(ids.sort(), ['cariste', 'chauffeur-livreur', 'magasinier', 'preparateur-commandes']);
+    await page.selectOption('#companySector', 'care');
+    const care = await page.$$eval('#companyProfession option', o => o.map(x => x.value).filter(v => v && v !== 'autre'));
+    assert.deepEqual(care.sort(), ['aide-domicile', 'aide-soignant', 'ash', 'auxiliaire-vie', 'garde-enfants', 'infirmier']);
+    assert.equal(await page.inputValue('#companyProfession'), '');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
