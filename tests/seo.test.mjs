@@ -72,3 +72,47 @@ test('writeSite refuse d’écrire hors des dossiers fabriqués', () => {
 test('checkSite : description en double', () => {
   assert.throws(() => checkSite([page(), page({ path: '/guides/', title: 'Guides' })]), /description/i);
 });
+
+/* ---------- Pages réelles ---------- */
+import { loadSiteData, loadTexts } from '../scripts/seo/lib.mjs';
+import { cvPages, metierName } from '../scripts/seo/cv.mjs';
+
+const ROOT = new URL('../', import.meta.url).pathname;
+const DATA = loadSiteData(ROOT);
+const TEXTS = loadTexts(ROOT);
+const byPath = (pages, p) => pages.find((x) => x.path === p);
+const without = (key, id) => ({ ...TEXTS, [key]: Object.fromEntries(Object.entries(TEXTS[key]).filter(([k]) => k !== id)) });
+
+test('une page CV par métier, plus la page d’entrée', () => {
+  const pages = cvPages(DATA, TEXTS);
+  assert.equal(pages.length, DATA.JOBS.length + 1);
+  assert.ok(byPath(pages, '/cv/vendeur/'));
+  assert.ok(byPath(pages, '/cv/'));
+});
+
+test('page CV : contenu tiré du métier', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/vendeur/');
+  const job = DATA.JOBS.find((j) => j.id === 'vendeur');
+  for (const s of job.skills) assert.ok(p.body.includes(esc(s)), s);
+  for (const t of TEXTS.metiers.vendeur.cvTips) assert.ok(p.body.includes(esc(t)), t);
+  assert.ok(p.body.includes('href="/#inscription"'));
+});
+
+test('page CV : liens vers la lettre et les métiers voisins', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/vendeur/');
+  assert.ok(p.body.includes('href="/lettre-de-motivation/vendeur/"'));
+  assert.ok(p.body.includes('href="/cv/caissier/"'));
+});
+
+test('texte manquant : erreur qui nomme le métier', () => {
+  assert.throws(() => cvPages(DATA, without('metiers', 'plombier')), /plombier/);
+});
+
+test('titres CV dans la limite', () => {
+  const pages = cvPages(DATA, TEXTS);
+  for (const p of pages) assert.ok(p.title.length <= 60 && p.description.length <= 155, p.path);
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length);
+  assert.equal(new Set(pages.map((p) => p.description)).size, pages.length);
+  assert.equal(metierName(DATA.JOBS.find((j) => j.id === 'ash')), 'agent de service hospitalier (ASH)');
+  assert.equal(byPath(pages, '/cv/assistant-administratif/').h1, 'Exemple de CV Assistant(e) administratif(ve)');
+});
