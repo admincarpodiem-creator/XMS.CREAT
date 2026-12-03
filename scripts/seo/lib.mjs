@@ -96,6 +96,7 @@ export function renderPage(page, base) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/app.css">
 <link rel="stylesheet" href="/assets/css/seo.css">
+<script src="/assets/js/stats.js" defer></script>
 ${ld.join('\n')}
 </head>
 <body class="seo">

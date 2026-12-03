@@ -26,3 +26,19 @@ test('accès de test : trois choix, offre en cours marquée', () => {
   for (const l of ['Essentiel', 'Plus', 'Pro']) assert.match(html, new RegExp(`data-test-plan="${l.toLowerCase()}"`));
   assert.match(html, /aria-pressed="true"[^>]*data-test-plan="plus"|data-test-plan="plus"[^>]*aria-pressed="true"/);
 });
+
+const T = { days: 7, total: 4992, previous: 0, daily: [{ day: '2026-11-27', views: 0 }, { day: '2026-12-01', views: 1677 }], pages: [{ path: '/cv/vendeur/', views: 120 }, { path: '/#offres', views: 80 }], sources: [{ source: 'Google', views: 300 }, { source: '<b>x.fr', views: 2 }] };
+
+test('trafic : cartes, évolution indisponible si période précédente vide', () => {
+  const html = XMS_ADMIN.trafficHtml(T);
+  assert.match(html, /4\u202f?992|4 992|4992/); assert.match(html, /Période précédente/);
+  assert.match(html, /Comparaison disponible après la première période/);
+  assert.match(html, /27\/11/); assert.match(html, /01\/12/);
+  assert.match(html, /\/cv\/vendeur\//); assert.match(html, /Offres/);
+  assert.ok(html.includes('&lt;b&gt;x.fr')); assert.ok(!html.includes('<b>x.fr'));
+});
+
+test('trafic : évolution en pourcentage', () => {
+  assert.match(XMS_ADMIN.trafficHtml({ ...T, total: 150, previous: 100 }), /\+50\s?%/);
+  assert.match(XMS_ADMIN.trafficHtml({ ...T, total: 50, previous: 100 }), /−50\s?%|-50\s?%/);
+});

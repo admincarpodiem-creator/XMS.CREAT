@@ -35,6 +35,13 @@ export async function setTestPlan(server, admin, offer) {
   return { status: 200, body: { offer } };
 }
 
+/* ---------- Trafic du site ---------- */
+export async function trafficStats(server, days) {
+  const d = Number(days) === 30 ? 30 : 7;
+  const data = await server.db('rpc/admin_traffic', { method: 'POST', body: { days: d } });
+  return { status: 200, body: { days: d, ...(data || {}) } };
+}
+
 /* ---------- Membres ---------- */
 
 export const PAGE_SIZE = 50;

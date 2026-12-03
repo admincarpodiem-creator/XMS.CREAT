@@ -59,6 +59,7 @@ function membersWorld({ member = memberRow, orders = [], passes = [] } = {}) {
     const path = url.split('/rest/v1/')[1] || '';
     if (url.includes('/auth/v1/admin/users/')) { st.auth.push({ method: m, id: url.split('/users/')[1], body }); return res(200, {}); }
     if (path === 'rpc/admin_members') return res(200, [{ ...memberRow, total: 51 }]);
+    if (path === 'rpc/admin_traffic') { st.trafficDays = body.days; return res(200, { total: 10, previous: 0, daily: [], pages: [], sources: [] }); }
     if (path === 'rpc/admin_member') return res(200, member && body.uid === member.id ? [member] : []);
     if (path.startsWith('orders?select=')) return res(200, st.orders);
     if (path.startsWith('passes?select=')) return res(200, st.passes);
@@ -311,4 +312,13 @@ test('route : POST /api/admin/mon-acces', async () => {
   assert.equal(r.status, 200); assert.equal(st.passes[0].offer, 'plus');
   const no = await route(req('member', { method: 'POST', path: '/api/admin/mon-acces', body: { offer: 'pro' } }), { server: s, gh: null });
   assert.equal(no.status, 403);
+});
+
+test('trafic : 7 jours par défaut, 30 accepté, autre valeur → 7', async () => {
+  const { s, st } = membersWorld();
+  const get = (q) => route(req('admin', { path: '/api/admin/trafic' + q }), { server: s, gh: null });
+  let r = await get(''); assert.equal(r.status, 200); assert.equal(st.trafficDays, 7); assert.equal((await r.json()).total, 10);
+  await get('?jours=30'); assert.equal(st.trafficDays, 30);
+  await get('?jours=999'); assert.equal(st.trafficDays, 7);
+  assert.equal((await route(req('member', { path: '/api/admin/trafic' }), { server: s, gh: null })).status, 403);
 });
