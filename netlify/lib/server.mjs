@@ -16,7 +16,7 @@ export function makeServer({ fetch: f = fetch, env = process.env } = {}) {
     const r = await f(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` } }).catch(() => null);
     if (!r || !r.ok) return null;
     const u = await r.json().catch(() => ({}));
-    return u && u.id ? { id: u.id, email: u.email || '' } : null;
+    return u && u.id ? { id: u.id, email: u.email || '', role: u.app_metadata?.role ?? null } : null;
   }
 
   async function db(path, { method = 'GET', body, prefer } = {}) {
