@@ -270,3 +270,21 @@ test('admin : « Mon accès de test » s’affiche sans attendre la liste des me
     assert.deepEqual(s.errors, []);
   } finally { await s.browser.close(); }
 });
+
+test('admin : la dernière offre de test connue s’affiche immédiatement, puis est vérifiée', async () => {
+  const api = async (u) => {
+    if (u.pathname === '/api/mon-offre') { await wait(1500); return { body: JSON.stringify({ offer: 'pro' }), contentType: 'application/json' }; }
+    if (u.pathname === '/api/admin/membres') return { body: JSON.stringify({ total: 0, page: 1, pageSize: 50, members: [] }), contentType: 'application/json' };
+    return { status: 404, body: '{}' };
+  };
+  const s = await openSite({ session: { access_token: 't', user: { id: '11111111-1111-4111-8111-111111111111', email: 'a@x.fr', app_metadata: { role: 'admin' } } }, api });
+  try {
+    await s.page.addInitScript(() => localStorage.setItem('xms-admin-test-offer', 'plus'));
+    await s.go('#admin', 400);
+    assert.equal(await s.page.getAttribute('#admTest [data-test-plan="plus"]', 'aria-pressed'), 'true');   // tout de suite
+    await wait(1600);
+    assert.equal(await s.page.getAttribute('#admTest [data-test-plan="pro"]', 'aria-pressed'), 'true');    // vérifié
+    assert.equal(await s.page.evaluate(() => localStorage.getItem('xms-admin-test-offer')), 'pro');
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});

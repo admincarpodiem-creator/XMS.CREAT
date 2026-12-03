@@ -107,11 +107,14 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
       const data = await r.json().catch(() => ({}));
       return { status: r.status, data };
     };
-    const st = { tab: 'membres', q: '', page: 1, seo: null, seoTab: 'metiers', sel: null };
+    const OFFER_KEY = 'xms-admin-test-offer';
+    const remembered = (() => { try { const v = localStorage.getItem(OFFER_KEY); return ['essentiel', 'plus', 'pro'].includes(v) ? v : null; } catch (e) { return null; } })();
+    const st = { tab: 'membres', q: '', page: 1, seo: null, seoTab: 'metiers', sel: null, testOffer: remembered };
+    const keepOffer = o => { st.testOffer = o; try { localStorage.setItem(OFFER_KEY, o); } catch (e) {} };
     // Offre de l'administrateur : chargée une fois, en même temps que la première liste, puis gardée entre les onglets.
     const shell = inner => `<div class="wrap admin"><h1>Administration</h1><div id="admTest">${st.testOffer ? testAccessHtml(st.testOffer) : '<section class="card admin-test"><h2>Mon accès de test</h2><p class="hint">Chargement de votre accès…</p></section>'}</div>${tabs(st.tab)}<div id="admBody">${inner}</div></div>`;
     let offerP = null;
-    const loadOffer = () => offerP || (offerP = getToken().then(token => fetch('/api/mon-offre', { headers: { Authorization: 'Bearer ' + token } })).then(x => x.json()).then(r => { st.testOffer = r.offer || 'essentiel'; }).catch(() => { st.testOffer = 'essentiel'; }));
+    const loadOffer = () => offerP || (offerP = getToken().then(token => fetch('/api/mon-offre', { headers: { Authorization: 'Bearer ' + token } })).then(x => x.json()).then(r => { keepOffer(r.offer || 'essentiel'); }).catch(() => { if (!st.testOffer) st.testOffer = 'essentiel'; }));
     function bindTestAccess(note) {
       const box = app.querySelector('#admTest'); if (!box || !st.testOffer) return;
       box.innerHTML = testAccessHtml(st.testOffer);
@@ -120,11 +123,12 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
         b.disabled = true;
         const x = await api('mon-acces', { method: 'POST', body: { offer: b.dataset.testPlan } });
         if (x.status !== 200) { b.disabled = false; box.querySelector('#admTestMsg').innerHTML = `<div class="note">${esc(x.data.error || 'Changement impossible.')}</div>`; return; }
-        st.testOffer = b.dataset.testPlan;
+        keepOffer(b.dataset.testPlan);
         bindTestAccess(`Votre compte est maintenant en ${b.textContent}. Rechargez la page pour voir le site comme un client ${b.textContent}.`);
       }; });
     }
-    const showTestAccess = () => (st.testOffer ? Promise.resolve() : loadOffer()).then(() => bindTestAccess());
+    // Affiche tout de suite la dernière offre connue, puis la vérifie une fois par visite auprès du serveur.
+    const showTestAccess = () => { if (st.testOffer) bindTestAccess(); return loadOffer().then(() => bindTestAccess()); };
     const msg = (text, okMsg) => { const m = app.querySelector('#admMsg'); if (m) m.innerHTML = `<div class="${okMsg ? 'okmsg' : 'note'}">${esc(text)}</div>`; };
     const bindTabs = () => app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; st.tab === 'membres' ? showList() : st.tab === 'trafic' ? showTraffic() : showSeo(); }; });
     st.days = 7;
