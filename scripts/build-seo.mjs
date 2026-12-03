@@ -4,6 +4,7 @@ import { loadSiteData, loadTexts, buildSite, checkSite, writeSite } from './seo/
 import './seo/cv.mjs';
 import './seo/lettre.mjs';
 import './seo/entreprises.mjs';
+import './seo/guides.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const BASE = 'https://xms-creat.fr';

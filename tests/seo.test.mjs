@@ -174,3 +174,34 @@ test('famille sans texte : erreur', () => {
 test('page d’entrée CV : libellés de secteur', () => {
   assert.ok(byPath(cvPages(DATA, TEXTS), '/cv/').body.includes(esc(TEXTS.familles.btp.label)));
 });
+
+import { guidesPages, inlineLinks } from '../scripts/seo/guides.mjs';
+
+test('6 guides, page d’entrée et bilan', () => {
+  const pages = guidesPages(DATA, TEXTS);
+  assert.equal(pages.length, 8);
+  const guides = pages.filter((p) => p.path.startsWith('/guides/') && p.path !== '/guides/');
+  assert.equal(guides.length, 6);
+  for (const g of guides) {
+    assert.equal(g.kind, 'article');
+    assert.ok(renderPage(g, BASE).includes('"@type":"Article"'), g.path);
+  }
+  assert.ok(byPath(pages, '/guides/candidature-spontanee/'));
+});
+
+test('lien de guide converti et vérifié', () => {
+  assert.equal(inlineLinks('Voir [voir l’exemple](/cv/vendeur/) & <b>'), 'Voir <a href="/cv/vendeur/">voir l’exemple</a> &amp; &lt;b&gt;');
+  assert.throws(() => checkSite([page({ body: inlineLinks('[x](/cv/inexistant/)') })]), /\/cv\/inexistant\//);
+});
+
+test('bilan : univers et métiers, bouton vers #bilan', () => {
+  const p = byPath(guidesPages(DATA, TEXTS), '/bilan-metier/');
+  for (const f of Object.values(TEXTS.familles)) assert.ok(p.body.includes(esc(f.label)), f.label);
+  assert.ok(p.body.includes('href="/#bilan"'));
+});
+
+test('site complet : 82 pages valides', () => {
+  const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS), ...entreprisesPages(DATA, TEXTS), ...guidesPages(DATA, TEXTS)];
+  assert.equal(pages.length, 82);
+  assert.doesNotThrow(() => checkSite(pages));
+});
