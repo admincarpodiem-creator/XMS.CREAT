@@ -1,5 +1,10 @@
 // Espace administrateur : contrôle d'accès, journal, membres, pages SEO. Testable sans Netlify.
 import { isOffer, OFFERS, passWindow } from './plans.mjs';
+import { siteDataFromSource, buildSite, checkSite, renderPage } from '../../scripts/seo/lib.mjs';
+import '../../scripts/seo/cv.mjs';
+import '../../scripts/seo/lettre.mjs';
+import '../../scripts/seo/entreprises.mjs';
+import '../../scripts/seo/guides.mjs';
 
 /** Laisse passer seulement une session dont le rôle (posé par Supabase, non modifiable par la personne) est « admin ». */
 export async function adminGate(server, req) {
@@ -83,3 +88,63 @@ export async function deleteMember(server, admin, id) {
   await logAction(server, admin.id, 'membre_supprime', id, { email: m.email });
   return ok({ deleted: true });
 }
+
+/* ---------- Pages SEO ---------- */
+
+export const SEO_FILES = { 'seo/metiers.json': 'metiers', 'seo/familles.json': 'familles', 'seo/guides.json': 'guides', 'seo/bilan.json': 'bilan' };
+
+export async function seoState(gh) {
+  const entries = await Promise.all(Object.keys(SEO_FILES).map(async (p) => { const { content, sha } = await gh.read(p); return [p, { data: JSON.parse(content), sha }]; }));
+  return ok({ files: Object.fromEntries(entries) });
+}
+
+/** Fabrique le site en mémoire avec le brouillon à la place du fichier : même vérification qu'au déploiement. */
+export async function checkDraft(gh, file, content) {
+  if (!SEO_FILES[file]) return { ok: false, error: 'Fichier non modifiable depuis l’admin.' };
+  let draft;
+  try { draft = JSON.parse(content); } catch { return { ok: false, error: 'Le texte n’est pas un JSON valide.' }; }
+  const others = Object.keys(SEO_FILES).filter((p) => p !== file);
+  const [src, ...read] = await Promise.all([gh.read('assets/js/content.js'), ...others.map((p) => gh.read(p))]);
+  const texts = { [SEO_FILES[file]]: draft };
+  others.forEach((p, i) => { texts[SEO_FILES[p]] = JSON.parse(read[i].content); });
+  try {
+    const pages = buildSite(siteDataFromSource(src.content), texts);
+    checkSite(pages);
+    return { ok: true, pages };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+export async function previewPage(gh, file, content, path) {
+  const c = await checkDraft(gh, file, content);
+  if (!c.ok) return bad(c.error);
+  const page = c.pages.find((p) => p.path === path);
+  if (!page) return bad('Page introuvable.', 404);
+  return ok({ html: renderPage(page, 'https://xms-creat.fr') });
+}
+
+async function writeChecked(server, gh, admin, file, content, sha, message, action, details) {
+  const c = await checkDraft(gh, file, content);
+  if (!c.ok) return bad(c.error);
+  try {
+    const w = await gh.write(file, content, sha, message);
+    await logAction(server, admin.id, action, null, { file, ...details });
+    return ok({ sha: w.sha, pages: c.pages.length });
+  } catch (e) {
+    if (e.code === 'conflict') return bad('Ce texte a été modifié entre-temps : rechargez la page.', 409);
+    throw e;
+  }
+}
+
+export const publishSeo = (server, gh, admin, file, content, sha) =>
+  writeChecked(server, gh, admin, file, content, sha, `SEO : ${file} modifié depuis l’admin`, 'seo_publie', {});
+
+export async function restoreSeo(server, gh, admin, file, commit, sha) {
+  if (!SEO_FILES[file]) return bad('Fichier non modifiable depuis l’admin.');
+  if (!/^[0-9a-f]{6,40}$/i.test(commit)) return bad('Version inconnue.');
+  const content = await gh.readAt(file, commit);
+  return writeChecked(server, gh, admin, file, content, sha, `SEO : ${file} restauré (${commit.slice(0, 7)})`, 'seo_restaure', { commit });
+}
+
+export const seoHistory = async (gh, file) => (SEO_FILES[file] ? ok({ versions: await gh.history(file) }) : bad('Fichier non modifiable depuis l’admin.'));

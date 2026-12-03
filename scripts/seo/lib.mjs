@@ -10,9 +10,14 @@ const SUFFIX = ' · XMS.CREAT';
 
 /** Charge `content.js` comme le fait le navigateur, et renvoie ses données. */
 export function loadSiteData(root) {
+  return siteDataFromSource(readFileSync(join(root, 'assets/js/content.js'), 'utf8'));
+}
+
+/** Même chose à partir du texte de `content.js` (utilisé par l'admin, qui le lit sur GitHub). */
+export function siteDataFromSource(src) {
   const ctx = vm.createContext({});
   ctx.window = ctx;
-  vm.runInContext(readFileSync(join(root, 'assets/js/content.js'), 'utf8'), ctx, { filename: 'content.js' });
+  vm.runInContext(src, ctx, { filename: 'content.js' });
   const { JOBS, LETTERS, LEVELS } = ctx.XMS_DATA;
   return { JOBS, LETTERS, LEVELS };
 }

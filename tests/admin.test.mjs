@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeServer } from '../netlify/lib/server.mjs';
-import { adminGate, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember } from '../netlify/lib/admin.mjs';
+import { adminGate, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember, seoState, publishSeo, restoreSeo, previewPage } from '../netlify/lib/admin.mjs';
+import { makeGitHub } from '../netlify/lib/github.mjs';
+import { readFileSync } from 'node:fs';
 
 const env = { SUPABASE_SECRET_KEY: 'sb_secret_x' };
 const res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => (body === undefined ? '' : JSON.stringify(body)) });
@@ -144,4 +146,98 @@ test('suppression : appel Auth admin DELETE ; journalisé', async () => {
   assert.equal((await deleteMember(s, admin, UID)).status, 200);
   assert.deepEqual(st.auth.map(a => [a.method, a.id]), [['DELETE', UID]]);
   assert.equal(st.log[0].action, 'membre_supprime'); assert.equal(st.log[0].details.email, 'lea@x.fr');
+});
+
+/* ---------- Pages SEO ---------- */
+const REPO_FILES = ['seo/metiers.json', 'seo/familles.json', 'seo/guides.json', 'seo/bilan.json', 'assets/js/content.js'];
+const API = 'https://api.github.com/repos/admincarpodiem-creator/XMS.CREAT';
+const b64 = (t) => Buffer.from(t, 'utf8').toString('base64');
+
+/** Faux GitHub : un sha par fichier, des anciennes versions par commit. */
+function githubWorld() {
+  const files = Object.fromEntries(REPO_FILES.map((p, i) => [p, { content: readFileSync(new URL('../' + p, import.meta.url), 'utf8'), sha: 'sha' + i }]));
+  const old = { c0ffee: { 'seo/bilan.json': JSON.stringify({ intro: 'Ancienne intro du bilan métier.', pourQui: 'Pour tout le monde.', limites: 'Un outil d’exploration.' }) } };
+  const writes = [];
+  const f = async (url, opts = {}) => {
+    const m = opts.method || 'GET';
+    assert.equal(opts.headers.Authorization, 'Bearer ghp_test');
+    const u = new URL(url);
+    if (u.pathname.startsWith('/repos/admincarpodiem-creator/XMS.CREAT/contents/')) {
+      const path = decodeURIComponent(u.pathname.split('/contents/')[1]);
+      if (m === 'GET') {
+        const ref = u.searchParams.get('ref');
+        if (ref !== 'main') return res(200, { content: b64(old[ref][path]), sha: 'old' });
+        return files[path] ? res(200, { content: b64(files[path].content), sha: files[path].sha }) : res(404, {});
+      }
+      if (m === 'PUT') {
+        const body = JSON.parse(opts.body);
+        if (body.sha !== files[path].sha) return res(409, { message: 'sha mismatch' });
+        files[path] = { content: Buffer.from(body.content, 'base64').toString('utf8'), sha: 'new' + writes.length };
+        writes.push({ path, message: body.message, branch: body.branch });
+        return res(200, { content: { sha: files[path].sha } });
+      }
+    }
+    if (u.pathname === '/repos/admincarpodiem-creator/XMS.CREAT/commits') return res(200, [{ sha: 'c0ffee1234', commit: { message: 'SEO', committer: { date: '2026-12-03T10:00:00Z' } } }]);
+    throw new Error('inattendu ' + m + ' ' + url);
+  };
+  return { files, writes, gh: makeGitHub({ fetch: f, token: 'ghp_test' }) };
+}
+const draft = (files, path, change) => { const d = JSON.parse(files[path].content); change(d); return JSON.stringify(d, null, 1); };
+
+test('état SEO : 4 fichiers lus avec leur sha', async () => {
+  const { gh } = githubWorld();
+  const r = await seoState(gh);
+  assert.deepEqual(Object.keys(r.body.files).sort(), ['seo/bilan.json', 'seo/familles.json', 'seo/guides.json', 'seo/metiers.json']);
+  assert.equal(r.body.files['seo/bilan.json'].sha, 'sha3');
+  assert.ok(r.body.files['seo/metiers.json'].data.vendeur.cvIntro);
+});
+
+test('publication valide : écrite avec le sha connu et le bon message', async () => {
+  const { gh, files, writes } = githubWorld();
+  const s = membersWorld().s;
+  const content = draft(files, 'seo/bilan.json', d => { d.intro = 'Nouvelle intro du bilan métier, plus claire.'; });
+  const r = await publishSeo(s, gh, admin, 'seo/bilan.json', content, 'sha3');
+  assert.equal(r.status, 200);
+  assert.deepEqual(writes, [{ path: 'seo/bilan.json', message: 'SEO : seo/bilan.json modifié depuis l’admin', branch: 'main' }]);
+  assert.ok(files['seo/bilan.json'].content.includes('Nouvelle intro'));
+});
+
+test('JSON mal formé → 400 sans écriture', async () => {
+  const { gh, writes } = githubWorld();
+  const r = await publishSeo(membersWorld().s, gh, admin, 'seo/bilan.json', '{ pas du json', 'sha3');
+  assert.equal(r.status, 400); assert.equal(writes.length, 0);
+});
+
+test('champ manquant (cvIntro de vendeur vide) → 400 avec le nom du métier, sans écriture', async () => {
+  const { gh, files, writes } = githubWorld();
+  const content = draft(files, 'seo/metiers.json', d => { d.vendeur.cvIntro = ''; });
+  const r = await publishSeo(membersWorld().s, gh, admin, 'seo/metiers.json', content, 'sha0');
+  assert.equal(r.status, 400); assert.match(r.body.error, /vendeur/); assert.equal(writes.length, 0);
+});
+
+test('fichier non autorisé (assets/js/app.js) → 400', async () => {
+  const { gh, writes } = githubWorld();
+  assert.equal((await publishSeo(membersWorld().s, gh, admin, 'assets/js/app.js', '{}', 'x')).status, 400);
+  assert.equal(writes.length, 0);
+});
+
+test('sha périmé → 409', async () => {
+  const { gh, files } = githubWorld();
+  const content = draft(files, 'seo/bilan.json', d => { d.intro = 'Autre intro du bilan, assez longue.'; });
+  assert.equal((await publishSeo(membersWorld().s, gh, admin, 'seo/bilan.json', content, 'perime')).status, 409);
+});
+
+test('restauration : contenu de la version choisie, vérifié puis écrit', async () => {
+  const { gh, files, writes } = githubWorld();
+  const r = await restoreSeo(membersWorld().s, gh, admin, 'seo/bilan.json', 'c0ffee', 'sha3');
+  assert.equal(r.status, 200);
+  assert.ok(files['seo/bilan.json'].content.includes('Ancienne intro'));
+  assert.equal(writes[0].message, 'SEO : seo/bilan.json restauré (c0ffee)');
+});
+
+test('aperçu : HTML de /cv/vendeur/ avec le texte du brouillon', async () => {
+  const { gh, files } = githubWorld();
+  const content = draft(files, 'seo/metiers.json', d => { d.vendeur.cvIntro = 'Texte d’aperçu tout neuf pour la page vendeur.'; });
+  const r = await previewPage(gh, 'seo/metiers.json', content, '/cv/vendeur/');
+  assert.equal(r.status, 200); assert.ok(r.body.html.includes('Texte d’aperçu tout neuf'));
 });
