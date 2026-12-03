@@ -257,3 +257,6 @@ footer a{color:inherit}
 .admin-preview{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
 .admin-history li{margin:6px 0}
 .admin-test{margin:0 0 18px;padding:18px}.admin-test h2{margin:0 0 4px;font-size:18px}
+
+/* Recherche d’entreprises : métier réservé aux offres Plus et Pro */
+.plan-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fbe9e4;color:#a84635;font-size:11px;font-weight:700;vertical-align:middle}#companyProfessionOther{margin-top:8px}.company-job-lock{margin:6px 0 0;font-size:12px}#companyProfession:disabled{background:#f3f1ee;color:#8a8f99;cursor:not-allowed}
