@@ -200,3 +200,35 @@ test('admin : onglet SEO & Trafic', async () => {
     assert.deepEqual(s.errors, []);
   } finally { await s.browser.close(); }
 });
+
+test('accueil stable au chargement : décalage de mise en page < 0,1', async () => {
+  const s = await openSite({ session: false, viewport: { width: 390, height: 844 } });
+  try {
+    await s.go('', 1200);
+    // buffered : relit tous les décalages survenus depuis le début du chargement.
+    const cls = await s.page.evaluate(() => new Promise(done => { let t = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) t += e.value; }).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => done(t), 300); }));
+    assert.ok(cls < 0.1, 'CLS ' + cls);
+  } finally { await s.browser.close(); }
+});
+
+test('un seul titre principal : connexion, inscription, candidatures', async () => {
+  let s = await openSite({ session: false });
+  try {
+    for (const h of ['#connexion', '#inscription']) { await s.go(h, 500); assert.equal(await s.page.locator('h1').count(), 1, h); }
+  } finally { await s.browser.close(); }
+  s = await openSite();
+  try { await s.go('#candidatures', 800); assert.equal(await s.page.locator('h1').count(), 1, '#candidatures'); } finally { await s.browser.close(); }
+});
+
+test('page publique, personne déjà connectée : « Mon espace » au lieu de « Se connecter »', async () => {
+  const s = await openSite({ session: false });
+  try {
+    await s.go('cv/vendeur/', 300);
+    assert.equal(await s.page.locator('header a[href="/#connexion"]').count(), 1);
+    await s.page.evaluate(() => localStorage.setItem('sb-nuovivnmfngkghbwhoqr-auth-token', '{"access_token":"x"}'));
+    await s.go('cv/vendeur/', 300);
+    assert.equal(await s.page.locator('header a[href="/#connexion"]').count(), 0);
+    assert.equal(await s.page.locator('header a[href="/#espace"]').count(), 1);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});

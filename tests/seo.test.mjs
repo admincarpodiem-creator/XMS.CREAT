@@ -209,3 +209,23 @@ test('site complet : 82 pages valides', () => {
   assert.equal(pages.length, 82);
   assert.doesNotThrow(() => checkSite(pages));
 });
+
+test('lettre d’exemple : qualités du secteur, pas une liste de compétences', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/serveur/');
+  assert.ok(TEXTS.familles.restauration.qualites?.length > 10);
+  assert.ok(p.body.includes(esc(TEXTS.familles.restauration.qualites)));
+  assert.ok(!/ et [a-zé]+ et /.test(p.body.match(/<div class="seo-letter">[\s\S]*?<\/div>/)[0]));
+});
+
+test('secteur sans qualités : erreur', () => {
+  const t = structuredClone(TEXTS); delete t.familles.vente.qualites;
+  assert.throws(() => lettrePages(DATA, t), /vente/);
+});
+
+test('aperçu de CV : intitulé accordé à la personne de l’exemple', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/vendeur/');
+  assert.ok(p.body.includes(`${esc(TEXTS.metiers.vendeur.exemple.poste)} · ${esc(TEXTS.metiers.vendeur.exemple.ville)}`));
+  assert.ok(!p.body.includes('Vendeur / Vendeuse · '));
+  const t = structuredClone(TEXTS); delete t.metiers.cariste.exemple.poste;
+  assert.throws(() => cvPages(DATA, t), /cariste/);
+});

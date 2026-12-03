@@ -9,12 +9,14 @@ const HOME = { name: 'Accueil', path: '/' };
 const HUB = { name: 'Lettres de motivation', path: '/lettre-de-motivation/' };
 
 /** Remplit le modèle « premier emploi » du site pour un métier. */
-export function exampleLetter(job, data) {
+export function exampleLetter(job, data, texts) {
+  const qualites = texts.familles[job.family]?.qualites;
+  if (!qualites) throw new Error(`Texte « qualites » manquant pour le secteur ${job.family} (seo/familles.json)`);
   const values = {
     poste: job.label,
     entreprise: 'votre entreprise',
     experienceCle: 'mon stage dans ce domaine',
-    qualites: job.skills.slice(0, 2).map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join(' et ')
+    qualites
   };
   return data.LETTERS.debutant[0].paragraphs.map((p) => p.replace(/\{(\w+)\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`Emplacement {${k}} inconnu dans le modèle de lettre`);
@@ -29,7 +31,7 @@ function lettrePage(job, data, texts) {
   const body = `<p class="seo-lead">${esc(t.lettreIntro)}</p>
 ${cta('Écrire ma lettre gratuitement', '/#inscription')}
 <h2>Exemple de lettre de motivation ${esc(name)} (premier emploi)</h2>
-<div class="seo-letter">${exampleLetter(job, data).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="seo-letter">${exampleLetter(job, data, texts).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <p>Sur XMS.CREAT, la lettre se remplit à partir de votre CV, du poste et de l’entreprise visés. Vous l’adaptez ensuite en quelques clics.</p>
 <h2>Ce que le recruteur veut lire</h2>
 <p>${esc(t.lettreRecruteur)}</p>

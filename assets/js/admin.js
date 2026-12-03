@@ -78,13 +78,13 @@
     if (tab === 'metiers') {
       const ids = Object.keys(data); const id = ids.includes(sel) ? sel : ids[0];
       return { id, path: `/cv/${id}/`, html: `<label for="admSel">Métier</label><select id="admSel">${ids.map(k => `<option value="${esc(k)}" ${k === id ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>
-<h3>Page CV</h3>${field(data, `${id}.cvIntro`, 'Introduction', { rows: 4 })}${field(data, `${id}.cvResume`, 'Profil de l’exemple', { kind: 'input' })}${[0, 1, 2].map(i => field(data, `${id}.cvTips.${i}`, `Conseil ${i + 1}`, { rows: 2 })).join('')}${field(data, `${id}.exemple.prenom`, 'Prénom de l’exemple', { kind: 'input' })}${field(data, `${id}.exemple.ville`, 'Ville de l’exemple', { kind: 'input' })}
+<h3>Page CV</h3>${field(data, `${id}.cvIntro`, 'Introduction', { rows: 4 })}${field(data, `${id}.cvResume`, 'Profil de l’exemple', { kind: 'input' })}${[0, 1, 2].map(i => field(data, `${id}.cvTips.${i}`, `Conseil ${i + 1}`, { rows: 2 })).join('')}${field(data, `${id}.exemple.prenom`, 'Prénom de l’exemple', { kind: 'input' })}${field(data, `${id}.exemple.ville`, 'Ville de l’exemple', { kind: 'input' })}${field(data, `${id}.exemple.poste`, 'Intitulé du poste de l’exemple (accordé au prénom)', { kind: 'input' })}
 <h3>Page lettre</h3>${field(data, `${id}.lettreIntro`, 'Introduction')}${field(data, `${id}.lettreRecruteur`, 'Ce que le recruteur veut lire')}${field(data, `${id}.lettreExperimente`, 'Si vous avez déjà de l’expérience')}` };
     }
     if (tab === 'familles') {
       const ids = Object.keys(data); const id = ids.includes(sel) ? sel : ids[0];
       return { id, path: `/entreprises-qui-recrutent/${id}/`, html: `<label for="admSel">Secteur</label><select id="admSel">${ids.map(k => `<option value="${esc(k)}" ${k === id ? 'selected' : ''}>${esc(data[k].label)}</option>`).join('')}</select>
-${field(data, `${id}.label`, 'Nom du secteur', { kind: 'input' })}${field(data, `${id}.intro`, 'Introduction', { rows: 4 })}${field(data, `${id}.ouRecruter`, 'Où recrutent les entreprises (une ligne par élément)', { kind: 'lines', rows: 5 })}` };
+${field(data, `${id}.label`, 'Nom du secteur', { kind: 'input' })}${field(data, `${id}.intro`, 'Introduction', { rows: 4 })}${field(data, `${id}.qualites`, 'Qualités citées dans la lettre d’exemple (ex. « le sens du contact et la rigueur »)', { kind: 'input' })}${field(data, `${id}.ouRecruter`, 'Où recrutent les entreprises (une ligne par élément)', { kind: 'lines', rows: 5 })}` };
     }
     if (tab === 'bilan') return { id: null, path: '/bilan-metier/', html: `${field(data, 'intro', 'Introduction', { rows: 4 })}${field(data, 'pourQui', 'Pour qui ?', { rows: 3 })}${field(data, 'limites', 'Ce que le bilan ne fait pas', { rows: 3 })}` };
     const i = Math.min(Math.max(0, Number(sel) || 0), Math.max(0, data.length - 1)); const g = data[i];

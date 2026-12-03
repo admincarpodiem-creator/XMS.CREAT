@@ -14,7 +14,7 @@ export async function openSite({ session = true, db = { resumes: [], cover_lette
     if (api && (u.hostname.endsWith('.api.gouv.fr') || u.hostname === 'gateway.sumup.com' || u.pathname.startsWith('/api/'))) return r.fulfill(await api(u, r.request()));
     if (u.hostname !== 'xms.test') return r.fulfill({ body: '' });
     const p = path.join(ROOT, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
-    r.fulfill({ body: fs.readFileSync(p), contentType: p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html' });
+    r.fulfill({ body: fs.readFileSync(p), contentType: ({ js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', json: 'application/json', xml: 'application/xml', txt: 'text/plain' })[p.split('.').pop()] || 'text/html' });
   });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));

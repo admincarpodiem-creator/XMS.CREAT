@@ -1,29 +1,101 @@
 {
- "vente": {"label": "Vente et commerce",
+ "vente": {
+  "label": "Vente et commerce",
   "intro": "Le commerce est l’un des secteurs qui embauchent le plus, avec ou sans diplôme. Les besoins augmentent fortement avant les fêtes, pendant les soldes et en saison touristique. C’est aussi un secteur où l’on peut évoluer vite vers des postes de responsable.",
-  "ouRecruter": ["Grandes surfaces et supermarchés, toute l’année et en renfort saisonnier", "Magasins de prêt-à-porter, de sport et de bricolage", "Centres d’appels et services clients", "Commerces de proximité : boulangeries, primeurs, boutiques de quartier"]},
- "restauration": {"label": "Restauration",
+  "ouRecruter": [
+   "Grandes surfaces et supermarchés, toute l’année et en renfort saisonnier",
+   "Magasins de prêt-à-porter, de sport et de bricolage",
+   "Centres d’appels et services clients",
+   "Commerces de proximité : boulangeries, primeurs, boutiques de quartier"
+  ],
+  "qualites": "le sens du contact et la rigueur"
+ },
+ "restauration": {
+  "label": "Restauration",
   "intro": "La restauration recrute en permanence, notamment pour les saisons d’été et d’hiver. Beaucoup de postes sont accessibles sans expérience, et une candidature déposée en personne fonctionne très bien. Les cuisiniers qualifiés sont particulièrement recherchés.",
-  "ouRecruter": ["Restaurants traditionnels et brasseries", "Restauration rapide et chaînes", "Restauration collective : cantines, hôpitaux, entreprises", "Hôtels, campings et stations en saison"]},
- "aide-personne": {"label": "Aide à la personne",
+  "ouRecruter": [
+   "Restaurants traditionnels et brasseries",
+   "Restauration rapide et chaînes",
+   "Restauration collective : cantines, hôpitaux, entreprises",
+   "Hôtels, campings et stations en saison"
+  ],
+  "qualites": "la rapidité et l’esprit d’équipe"
+ },
+ "aide-personne": {
+  "label": "Aide à la personne",
   "intro": "Avec le vieillissement de la population, l’aide à la personne manque de bras dans toute la France. Les employeurs forment souvent eux-mêmes, et l’expérience auprès d’un proche compte. Le permis de conduire est un vrai atout.",
-  "ouRecruter": ["Associations et services d’aide à domicile", "Particuliers employeurs, via le CESU", "Résidences pour personnes âgées", "Crèches, micro-crèches et familles pour la garde d’enfants"]},
- "proprete": {"label": "Propreté et entretien",
+  "ouRecruter": [
+   "Associations et services d’aide à domicile",
+   "Particuliers employeurs, via le CESU",
+   "Résidences pour personnes âgées",
+   "Crèches, micro-crèches et familles pour la garde d’enfants"
+  ],
+  "qualites": "la patience et la discrétion"
+ },
+ "proprete": {
+  "label": "Propreté et entretien",
   "intro": "Les entreprises de propreté recrutent toute l’année, souvent à temps partiel et en horaires décalés. C’est un secteur ouvert aux débutants, où l’on peut évoluer vers chef d’équipe ou responsable de site.",
-  "ouRecruter": ["Entreprises de nettoyage qui interviennent dans les bureaux et les commerces", "Établissements scolaires et collectivités", "Hôpitaux, cliniques et maisons de retraite", "Syndics et gestionnaires d’immeubles"]},
- "btp": {"label": "Bâtiment et travaux publics",
+  "ouRecruter": [
+   "Entreprises de nettoyage qui interviennent dans les bureaux et les commerces",
+   "Établissements scolaires et collectivités",
+   "Hôpitaux, cliniques et maisons de retraite",
+   "Syndics et gestionnaires d’immeubles"
+  ],
+  "qualites": "l’autonomie et le souci du détail"
+ },
+ "btp": {
+  "label": "Bâtiment et travaux publics",
   "intro": "Le bâtiment cherche des bras qualifiés, et aussi des débutants prêts à apprendre. Les entreprises artisanales embauchent beaucoup, souvent par le bouche-à-oreille et les candidatures spontanées. Rénovation énergétique et électricité sont les métiers les plus demandés.",
-  "ouRecruter": ["Artisans et petites entreprises du bâtiment", "Grandes entreprises de construction et leurs sous-traitants", "Agences d’intérim spécialisées dans le BTP", "Entreprises de rénovation énergétique"]},
- "logistique": {"label": "Logistique et transport",
+  "ouRecruter": [
+   "Artisans et petites entreprises du bâtiment",
+   "Grandes entreprises de construction et leurs sous-traitants",
+   "Agences d’intérim spécialisées dans le BTP",
+   "Entreprises de rénovation énergétique"
+  ],
+  "qualites": "le sérieux et le respect de la sécurité"
+ },
+ "logistique": {
+  "label": "Logistique et transport",
   "intro": "Avec le commerce en ligne, la logistique recrute massivement, en intérim comme en CDI. Les CACES et le permis poids lourd ouvrent beaucoup de portes. Les pics d’activité de fin d’année sont une bonne occasion d’entrer dans une entreprise.",
-  "ouRecruter": ["Entrepôts de la grande distribution et du commerce en ligne", "Plateformes de messagerie et de livraison de colis", "Transporteurs routiers", "Agences d’intérim spécialisées en logistique"]},
- "administratif": {"label": "Administratif et accueil",
+  "ouRecruter": [
+   "Entrepôts de la grande distribution et du commerce en ligne",
+   "Plateformes de messagerie et de livraison de colis",
+   "Transporteurs routiers",
+   "Agences d’intérim spécialisées en logistique"
+  ],
+  "qualites": "la précision et la ponctualité"
+ },
+ "administratif": {
+  "label": "Administratif et accueil",
   "intro": "Toutes les organisations ont besoin de personnes organisées pour l’accueil, le secrétariat ou la comptabilité. La maîtrise des outils bureautiques et une bonne expression écrite font la différence. Les cabinets comptables recrutent particulièrement.",
-  "ouRecruter": ["PME et grandes entreprises, tous secteurs", "Cabinets comptables, juridiques et médicaux", "Mairies, administrations et services publics", "Agences d’intérim spécialisées dans le tertiaire"]},
- "sante": {"label": "Santé",
+  "ouRecruter": [
+   "PME et grandes entreprises, tous secteurs",
+   "Cabinets comptables, juridiques et médicaux",
+   "Mairies, administrations et services publics",
+   "Agences d’intérim spécialisées dans le tertiaire"
+  ],
+  "qualites": "l’organisation et la discrétion"
+ },
+ "sante": {
+  "label": "Santé",
   "intro": "Hôpitaux, cliniques et maisons de retraite peinent à recruter des soignants. Les diplômés trouvent rapidement un poste, et certains établissements financent les formations d’aide-soignant pour leurs agents de service.",
-  "ouRecruter": ["Hôpitaux publics et cliniques privées", "Maisons de retraite (EHPAD)", "Services de soins infirmiers à domicile", "Centres de santé et de rééducation"]},
- "informatique": {"label": "Informatique",
+  "ouRecruter": [
+   "Hôpitaux publics et cliniques privées",
+   "Maisons de retraite (EHPAD)",
+   "Services de soins infirmiers à domicile",
+   "Centres de santé et de rééducation"
+  ],
+  "qualites": "l’écoute et la rigueur"
+ },
+ "informatique": {
+  "label": "Informatique",
   "intro": "Le numérique recrute des profils techniques à tous les niveaux, du support aux utilisateurs au développement. Les projets personnels et les formations courtes comptent autant que les diplômes pour un premier poste.",
-  "ouRecruter": ["Entreprises de services numériques (ESN)", "Services informatiques des entreprises et des administrations", "Start-up et éditeurs de logiciels", "Magasins et ateliers de dépannage informatique"]}
+  "ouRecruter": [
+   "Entreprises de services numériques (ESN)",
+   "Services informatiques des entreprises et des administrations",
+   "Start-up et éditeurs de logiciels",
+   "Magasins et ateliers de dépannage informatique"
+  ],
+  "qualites": "la curiosité et la pédagogie"
+ }
 }

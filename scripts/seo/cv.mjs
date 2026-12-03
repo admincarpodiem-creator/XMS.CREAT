@@ -26,7 +26,7 @@ function cvPreview(job, t) {
   const ex = t.exemple;
   return `<figure class="seo-cv" aria-label="Exemple de CV ${esc(job.label)}">
 <p class="seo-cv-name">${esc(ex.prenom)}</p>
-<p class="seo-cv-role">${esc(job.label)} · ${esc(ex.ville)}</p>
+<p class="seo-cv-role">${esc(ex.poste)} · ${esc(ex.ville)}</p>
 <h3>Profil</h3><p>${esc(t.cvResume)}</p>
 <h3>Expérience</h3><ul>${job.missions.slice(0, 3).map((m) => `<li>${esc(m)}</li>`).join('')}${job.achievementsExamples?.[0] ? `<li><strong>${esc(job.achievementsExamples[0])}</strong></li>` : ''}</ul>
 <h3>Compétences</h3><ul class="seo-cv-tags">${job.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -35,6 +35,7 @@ function cvPreview(job, t) {
 
 function cvPage(job, data, texts) {
   const t = metierTexts(texts, job.id, ['cvIntro', 'cvResume', 'cvTips', 'exemple']);
+  if (!t.exemple.prenom || !t.exemple.ville || !t.exemple.poste) throw new Error(`Exemple incomplet (prénom, ville, intitulé du poste) pour le métier ${job.id} (seo/metiers.json)`);
   const name = metierName(job);
   const neighbours = data.JOBS.filter((j) => j.family === job.family && j.id !== job.id);
   const body = `<p class="seo-lead">${esc(t.cvIntro)}</p>
