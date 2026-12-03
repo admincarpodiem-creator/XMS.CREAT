@@ -1,5 +1,6 @@
 import { makeServer } from "../lib/server.mjs";
 import { companiesAccess } from "../lib/companies-access.mjs";
+import { lbbItem } from "../lib/lbb.mjs";
 
 // Entreprises à fort potentiel d'embauche (La Bonne Boîte v2, France Travail).
 // Le secret reste ici : le navigateur n'appelle que /api/entreprises.
@@ -50,11 +51,7 @@ export default async (req: Request) => {
     if (res.status === 401) cached = null;
     if (!res.ok) return json({ error: "upstream", status: res.status }, 502);
     const data = await res.json() as { hits?: number; items?: Record<string, unknown>[] };
-    const items = (data.items || []).map(i => ({
-      siret: i.siret, company_name: i.company_name, office_name: i.office_name, naf_label: i.naf_label,
-      headcount_min: i.headcount_min, headcount_max: i.headcount_max, city: i.city, postcode: i.postcode,
-      is_high_potential: i.is_high_potential,
-    }));
+    const items = (data.items || []).map(i => lbbItem(i)).filter(i => i.siret);
     return json({ hits: data.hits || 0, page, pageSize: PAGE_SIZE, items });
   } catch (e) {
     console.error("La Bonne Boîte", e);

@@ -61,3 +61,42 @@ test('entreprises : La Bonne Boîte en premier, avec badge', async () => {
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('entreprises : garder, retrouver en haut de page, retirer ; recherche mémorisée', async () => {
+  const { browser, page, errors, go } = await openSite({ api: plus(async u => u.hostname.startsWith('geo') ? json('[{"nom":"Lyon","code":"69123","codesPostaux":["69003"]}]') : json(fixture)) });
+  try {
+    await go('#entreprises');
+    assert.match(await page.textContent('#companySaved'), /Garder/);
+    await page.selectOption('#companySector', 'btp');
+    await page.fill('#companyProfession', 'Électricien / Électricienne');
+    await page.fill('#companyLocation', 'Lyon');
+    await page.click('#companySearchForm button[type=submit]');
+    await page.waitForSelector('#companySearchResults [data-keep]');
+    await page.locator('#companySearchResults [data-keep]').first().click();
+    await page.waitForSelector('#companySaved .company-card-saved');
+    assert.equal(await page.textContent('#companySearchResults [data-keep] >> nth=0'), 'Gardée ✓');
+    assert.equal(await page.locator('#companySaved .company-card').count(), 1);
+    assert.match(await page.textContent('#companySaved'), /GRANDE ELEC/);
+    assert.match(await page.textContent('#companySaved'), /Fiche officielle/);
+    const row = await page.evaluate(() => window.__DB.saved_companies[0]);
+    assert.equal(row.name, 'GRANDE ELEC'); assert.equal(row.job, 'Électricien / Électricienne');
+    await page.click('#companySaved [data-unkeep]');
+    await wait(300);
+    assert.equal(await page.locator('#companySaved .company-card').count(), 0);
+    await go('#entreprises');
+    assert.equal(await page.inputValue('#companyLocation'), 'Lyon');
+    assert.equal(await page.inputValue('#companySector'), 'btp');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('entreprises sans pass : les entreprises gardées restent visibles', async () => {
+  const { browser, page, errors, go } = await openSite({ db: { resumes: [], cover_letters: [], saved_companies: [{ id: 's1', siret: '12345678900012', name: 'Boulangerie Martin', address: '69007 Lyon', activity: 'Boulangerie', size: '3 à 5 salariés', hiring: false, job: 'Vendeur', created_at: '2026-12-01T10:00:00Z' }] }, api: async () => ({ status: 200, contentType: 'application/json', body: '{"offer":null}' }) });
+  try {
+    await go('#entreprises', 900);
+    assert.match(await page.textContent('#app'), /Offres Plus et Pro/);
+    assert.match(await page.textContent('#companySaved'), /Boulangerie Martin/);
+    assert.match(await page.textContent('#companySaved'), /restent consultables/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

@@ -37,7 +37,23 @@ ${list('Points présents dans votre CV', a.presents)}${list('À ajouter si c’e
     return out;
   }
 
-  async function mountAnalysis(app, { listResumes, getToken }) {
+  /** Intitulé lisible d’une annonce : sa première ligne utile, coupée proprement. */
+  function adTitle(ad) {
+    const line = String(ad || '').split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).find(l => l.length > 2) || 'Annonce';
+    if (line.length <= 90) return line;
+    const cut = line.slice(0, 90); const sp = cut.lastIndexOf(' ');
+    return (sp > 50 ? cut.slice(0, sp) : cut) + '…';
+  }
+  const dateTimeFr = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const tone = score => score >= 70 ? 'bon' : score >= 45 ? 'moyen' : 'faible';
+
+  function savedAnalysesHtml(rows) {
+    if (!rows.length) return '<p class="hint">Vos analyses seront enregistrées ici pour que vous puissiez les revoir avant un entretien.</p>';
+    return `<div class="an-list">${rows.map(r => `<details class="an-item" data-id="${esc(r.id)}"><summary><span class="an-score score-${tone(r.score)}">${esc(r.score)}</span><span class="an-title"><strong>${esc(r.title)}</strong><span class="hint">${esc(dateTimeFr(r.created_at))}${r.resume_title ? ' · ' + esc(r.resume_title) : ''}</span></span></summary>
+<div class="an-body">${analysisHtml(r.result || { score: r.score, presents: [], manquants: [], conseils: [] })}<div class="row"><button class="btn" type="button" data-reuse>Réutiliser cette annonce</button><button class="btn link" type="button" data-del-an>Supprimer</button></div></div></details>`).join('')}</div>`;
+  }
+
+  async function mountAnalysis(app, { listResumes, getToken, sb }) {
     app.innerHTML = '<section class="card" style="max-width:820px"><div class="eyebrow">Offre Pro</div><h1>Analyse de votre CV face à une offre</h1><p class="hint">Chargement de vos CV…</p></section>';
     const { rows = [] } = await listResumes();
     const options = rows.map(r => `<option value="${esc(r.id)}">${esc(r.title || 'Mon CV')}</option>`).join('');
@@ -45,7 +61,27 @@ ${list('Points présents dans votre CV', a.presents)}${list('À ajouter si c’e
 <p>Collez une annonce : l’IA compare votre CV aux attentes et vous dit quoi renforcer.</p>
 ${rows.length ? `<label for="anCv">CV à analyser</label><select id="anCv">${options}</select>` : '<div class="note">Enregistrez d’abord un CV dans votre espace. <a href="#espace-cv">Créer mon CV</a></div>'}
 <label for="anAd">Texte de l’annonce</label><textarea id="anAd" style="min-height:160px" placeholder="Collez ici l’annonce complète…"></textarea>
-<button class="btn primary" type="button" id="anGo"${rows.length ? '' : ' disabled'}>Analyser mon CV</button><div id="anOut" aria-live="polite"></div></section>`;
+<button class="btn primary" type="button" id="anGo"${rows.length ? '' : ' disabled'}>Analyser mon CV</button><div id="anOut" aria-live="polite"></div>
+<h2 class="an-h">Mes analyses</h2><div id="anSaved"><p class="hint">Chargement…</p></div></section>`;
+    let saved = [];
+    const drawSaved = async () => {
+      const box = app.querySelector('#anSaved');
+      if (!sb) { box.innerHTML = ''; return; }
+      const { data, error } = await sb.from('offer_analyses').select('*').order('created_at', { ascending: false });
+      saved = error ? [] : (data || []);
+      box.innerHTML = error ? '<div class="note">Impossible de charger vos analyses.</div>' : savedAnalysesHtml(saved);
+    };
+    drawSaved();
+    app.querySelector('#anSaved').onclick = async e => {
+      const item = e.target.closest('.an-item'); if (!item) return;
+      const row = saved.find(r => r.id === item.dataset.id); if (!row) return;
+      if (e.target.closest('[data-reuse]')) { const t = app.querySelector('#anAd'); t.value = row.ad; t.focus(); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      const del = e.target.closest('[data-del-an]'); if (!del) return;
+      if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Confirmer la suppression'; del.classList.add('danger'); setTimeout(() => { if (del.isConnected) { delete del.dataset.armed; del.textContent = 'Supprimer'; del.classList.remove('danger'); } }, 5000); return; }
+      const { error } = await sb.from('offer_analyses').delete().eq('id', row.id);
+      if (error) { del.textContent = 'Suppression impossible'; return; }
+      drawSaved();
+    };
     const go = app.querySelector('#anGo');
     go.onclick = async () => {
       const out = app.querySelector('#anOut'), ad = app.querySelector('#anAd').value.trim();
@@ -55,6 +91,11 @@ ${rows.length ? `<label for="anCv">CV à analyser</label><select id="anCv">${opt
       try {
         const r = await postAssist(getToken, { mode: 'analysis', text: resumeText(cv.content), ad });
         out.innerHTML = analysisHtml(r.analysis) + (r.remaining != null ? `<p class="hint">Aides IA restantes : ${r.remaining}.</p>` : '');
+        if (sb) {
+          const { error } = await sb.from('offer_analyses').insert({ resume_title: (cv.title || 'Mon CV').slice(0, 200), title: adTitle(ad), ad: ad.slice(0, 8000), score: r.analysis.score, result: r.analysis });
+          out.insertAdjacentHTML('beforeend', error ? '<p class="hint">Cette analyse n’a pas pu être enregistrée.</p>' : '<p class="hint">Analyse enregistrée dans « Mes analyses ».</p>');
+          if (!error) drawSaved();
+        }
       } catch (e) { out.innerHTML = `<div class="note">${e.html || esc(e.message)}</div>`; } finally { go.disabled = false; }
     };
   }
@@ -140,5 +181,5 @@ ${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (d
     return !error;
   }
 
-  window.XMS_PRO = Object.freeze({ resumeText, analysisHtml, postAssist, mountAnalysis, mountApplications, addFromCompany, STATUSES, statusLabel, rowHtml, normalizeUrl, isDue });
+  window.XMS_PRO = Object.freeze({ resumeText, analysisHtml, adTitle, savedAnalysesHtml, postAssist, mountAnalysis, mountApplications, addFromCompany, STATUSES, statusLabel, rowHtml, normalizeUrl, isDue });
 })();

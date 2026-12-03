@@ -56,14 +56,41 @@ const COMPANY_SECTORS=[['all','Tous les secteurs',[]],['vente','Commerce et vent
 function viewCompanies(){
  if(!user){afterLogin='#entreprises';location.hash='#connexion';return}
  app.innerHTML='<p class="hint">Chargement…</p>';
- XMS_OFFERS.fetchPlan(getToken).then(st=>{if(location.hash!=='#entreprises')return;(st&&(st.offer==='plus'||st.offer==='pro'))?renderCompanies({pro:st.offer==='pro'}):app.innerHTML=companiesInvite()});
+ XMS_OFFERS.fetchPlan(getToken).then(st=>{if(location.hash!=='#entreprises')return;if(st&&(st.offer==='plus'||st.offer==='pro'))renderCompanies({pro:st.offer==='pro'});else{app.innerHTML=companiesInvite();mountSavedCompanies({pro:false,paid:false})}});
 }
-function companiesInvite(){return `<section class="card" style="max-width:980px"><div class="eyebrow">Offres Plus et Pro</div><h1>Trouver les entreprises qui recrutent</h1><div class="note">${XMS_OFFERS.upgradeNote('companies')}</div><p class="hint">Indiquez votre métier et votre ville : XMS.CREAT vous montre les employeurs qui ont le plus de chances d’embaucher près de chez vous, grâce aux données de La Bonne Boîte (France Travail), et prépare votre lettre de candidature spontanée en un clic. À partir de 2,90 € pour 30 jours, sans abonnement.</p></section>`}
+function companiesInvite(){return `<section class="card" style="max-width:980px"><div class="eyebrow">Offres Plus et Pro</div><h1>Trouver les entreprises qui recrutent</h1><div class="note">${XMS_OFFERS.upgradeNote('companies')}</div><p class="hint">Indiquez votre métier et votre ville : XMS.CREAT vous montre les employeurs qui ont le plus de chances d’embaucher près de chez vous, grâce aux données de La Bonne Boîte (France Travail), et prépare votre lettre de candidature spontanée en un clic. À partir de 2,90 € pour 30 jours, sans abonnement.</p></section><div id="companySaved" style="max-width:980px"></div>`}
+const SEARCH_KEY='xms-company-search';
+/** Entreprises gardées : liste en haut de la page Entreprises (consultable même après la fin du pass). */
+async function mountSavedCompanies({pro=false,paid=true,onChange}={}){
+ const box=$('#companySaved');if(!box||!sb)return [];
+ const {data,error}=await sb.from('saved_companies').select('*').order('created_at',{ascending:false});
+ const list=(error?[]:data||[]).map(c=>({...c,mapQuery:[c.name,c.address].filter(Boolean).join(' ')}));
+ if(!list.length){box.innerHTML=paid?'<p class="hint company-saved-empty">Cliquez sur « Garder » dans les résultats pour retrouver une entreprise ici, avec ses coordonnées.</p>':'';if(onChange)onChange(list);return list}
+ box.innerHTML=`<details class="card company-saved" open><summary><h2>Mes entreprises gardées <span class="hint">(${list.length})</span></h2></summary>${paid?'':'<p class="hint">Vos entreprises gardées restent consultables. Pour en garder de nouvelles, il faut un pass Plus ou Pro.</p>'}<div class="company-list">${list.map(c=>XMS_COMPANIES.cardHtml(c,esc,{track:pro,saved:true})).join('')}</div><div id="companySavedMsg" aria-live="polite"></div></details>`;
+ box.onclick=async e=>{
+  const un=e.target.closest('[data-unkeep]');
+  if(un){un.disabled=true;const {error:err}=await sb.from('saved_companies').delete().eq('siret',un.dataset.unkeep);if(err){un.disabled=false;$('#companySavedMsg').innerHTML='<div class="note">Impossible de retirer cette entreprise. Réessayez.</div>';return}mountSavedCompanies({pro,paid,onChange});return}
+  const t=e.target.closest('[data-letter],[data-track]');if(!t)return;
+  const c=list.find(x=>x.siret===(t.dataset.letter||t.dataset.track));if(!c)return;
+  companyCardAction(e,c,c.job);
+ };
+ if(onChange)onChange(list);
+ return list;
+}
+/** Boutons communs d'une carte : lettre, suivi (Pro). Renvoie vrai si un bouton a été traité. */
+async function companyCardAction(e,c,jobTitle){
+ const t=e.target.closest('[data-track]');
+ if(t){t.disabled=true;const ok=sb&&await XMS_PRO.addFromCompany(sb,{company:c.name,jobTitle});if(ok){t.textContent='Ajoutée au suivi ✓'}else{t.disabled=false;const n=document.createElement('div');n.className='note';n.innerHTML=XMS_OFFERS.upgradeNote('applications');t.closest('.company-card').appendChild(n)}return true}
+ if(e.target.closest('[data-letter]')){L=null;try{localStorage.removeItem(LKEY)}catch(err){}XMS_LETTER.startFor({jobTitle:jobTitle||'',company:c.name});location.hash='#espace-lettres';return true}
+ return false;
+}
 function renderCompanies({pro=false}={}){
  const sectorOptions=COMPANY_SECTORS.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
- app.innerHTML=`<section class="company-page"><div class="career-heading"><div class="eyebrow">Votre recherche locale</div><h1>Trouvez des entreprises par métier et localisation</h1><p>Choisissez un secteur, précisez le métier recherché et indiquez une ville ou un code postal pour repérer des employeurs à explorer.</p></div><form class="company-search card" id="companySearchForm"><div class="company-fields"><div><label for="companySector">Secteur d’activité</label><select id="companySector">${sectorOptions}</select></div><div><label for="companyProfession">Métier ou profession</label><input id="companyProfession" name="profession" list="companyJobSuggestions" placeholder="Ex. vendeuse, mécanicien…"><datalist id="companyJobSuggestions">${JOBS.map(j=>`<option value="${esc(j.label)}">`).join('')}</datalist></div><div><label for="companyLocation">Ville, département ou code postal</label><input id="companyLocation" name="location" placeholder="Ex. Lyon, 69000" autocomplete="address-level2" required></div></div><button class="btn primary" type="submit">Rechercher des entreprises <span aria-hidden="true">→</span></button><p class="company-privacy">Sources : La Bonne Boîte (France Travail) et annuaire public des entreprises (État). Seules les entreprises ayant des salariés sont affichées.</p></form><section class="company-results" id="companySearchResults" aria-live="polite" hidden></section><div class="company-guidance"><h2>Quelques conseils pour votre recherche</h2><ul><li>Essayez plusieurs intitulés proches : « vendeur », « conseiller clientèle », « employé commercial ».</li><li>Élargissez la zone à un département ou à une ville voisine si nécessaire.</li><li>Vérifiez sur le site de l’entreprise qu’elle recrute avant d’envoyer votre CV.</li></ul><p>Les résultats sont des pistes d’entreprises, pas des offres d’emploi vérifiées.</p></div></section>`;
+ app.innerHTML=`<section class="company-page"><div class="career-heading"><div class="eyebrow">Votre recherche locale</div><h1>Trouvez des entreprises par métier et localisation</h1><p>Choisissez un secteur, précisez le métier recherché et indiquez une ville ou un code postal pour repérer des employeurs à explorer.</p></div><div id="companySaved"></div><form class="company-search card" id="companySearchForm"><div class="company-fields"><div><label for="companySector">Secteur d’activité</label><select id="companySector">${sectorOptions}</select></div><div><label for="companyProfession">Métier ou profession</label><input type="text" id="companyProfession" name="profession" list="companyJobSuggestions" placeholder="Ex. vendeuse, mécanicien…"><datalist id="companyJobSuggestions">${JOBS.map(j=>`<option value="${esc(j.label)}">`).join('')}</datalist></div><div><label for="companyLocation">Ville, département ou code postal</label><input type="text" id="companyLocation" name="location" placeholder="Ex. Lyon, 69000" autocomplete="address-level2" required></div></div><button class="btn primary" type="submit">Rechercher des entreprises <span aria-hidden="true">→</span></button><p class="company-privacy">Sources : La Bonne Boîte (France Travail) et annuaire public des entreprises (État). Seules les entreprises ayant des salariés sont affichées.</p></form><section class="company-results" id="companySearchResults" aria-live="polite" hidden></section><div class="company-guidance"><h2>Quelques conseils pour votre recherche</h2><ul><li>Essayez plusieurs intitulés proches : « vendeur », « conseiller clientèle », « employé commercial ».</li><li>Élargissez la zone à un département ou à une ville voisine si nécessaire.</li><li>Vérifiez sur le site de l’entreprise qu’elle recrute avant d’envoyer votre CV.</li></ul><p>Les résultats sont des pistes d’entreprises, pas des offres d’emploi vérifiées.</p></div></section>`;
  const form=$('#companySearchForm'),result=$('#companySearchResults');
- let last=null,cards=[],lastSource='';
+ let last=null,cards=[],lastSource='',kept=new Set();
+ mountSavedCompanies({pro,onChange:l=>{kept=new Set(l.map(c=>c.siret));result.querySelectorAll('[data-keep]').forEach(b=>{const k=kept.has(b.dataset.keep);b.disabled=k;b.textContent=k?'Gardée ✓':'Garder'})}});
+ try{const p=JSON.parse(localStorage.getItem(SEARCH_KEY)||'null');if(p){if(p.sectorId&&$('#companySector'))$('#companySector').value=p.sectorId;if(p.profession)$('#companyProfession').value=p.profession;if(p.location)$('#companyLocation').value=p.location}}catch(e){}
  const NBSP=' ';
  const show=html=>{result.hidden=false;result.innerHTML=html};
  const mapsLink=()=>{const q=[last.profession,last.sectorLabel,last.location].filter(Boolean).join(' ');return `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Chercher sur Google${NBSP}Maps <span aria-hidden="true">↗</span></a>`};
@@ -71,7 +98,7 @@ function renderCompanies({pro=false}={}){
  const render=r=>{
   const what=last.profession||last.sectorLabel;
   if(!cards.length)return show(`<div class="company-results-head"><h2>Aucune entreprise avec salariés trouvée ici</h2><p>Essayez une zone plus large (département) ou un autre secteur.</p></div><div class="company-result-actions">${mapsLink()}</div>`);
-  show(`<div class="company-results-head"><div class="eyebrow">Résultats</div><h2>${r.total>cards.length?`${cards.length} sur ${r.total}`:cards.length} entreprise${cards.length>1?'s':''} trouvée${cards.length>1?'s':''}</h2><p>${esc(what)} · ${esc(r.placeLabel)}</p></div><div class="company-list">${cards.map(c=>XMS_COMPANIES.cardHtml(c,esc,{track:pro})).join('')}</div>${r.page<r.totalPages?'<button class="btn" type="button" id="companyMore">Voir plus</button>':''}<p class="hint">${r.source==='lbb'?'Classées par chances d’embauche pour ce métier, d’après les recrutements passés (La Bonne Boîte, France Travail). Badge « Recrute souvent » : fort potentiel d’embauche.':'Les plus grandes entreprises sont affichées en premier.'} Vérifiez sur leur site comment leur adresser une candidature.</p>`);
+  show(`<div class="company-results-head"><div class="eyebrow">Résultats</div><h2>${r.total>cards.length?`${cards.length} sur ${r.total}`:cards.length} entreprise${cards.length>1?'s':''} trouvée${cards.length>1?'s':''}</h2><p>${esc(what)} · ${esc(r.placeLabel)}</p></div><div class="company-list">${cards.map(c=>XMS_COMPANIES.cardHtml(c,esc,{track:pro,keep:true,kept:kept.has(c.siret)})).join('')}</div>${r.page<r.totalPages?'<button class="btn" type="button" id="companyMore">Voir plus</button>':''}<p class="hint">${r.source==='lbb'?'Classées par chances d’embauche pour ce métier, d’après les recrutements passés (La Bonne Boîte, France Travail). Badge « Recrute souvent » : fort potentiel d’embauche.':'Les plus grandes entreprises sont affichées en premier.'} Vérifiez sur leur site comment leur adresser une candidature.</p>`);
   const more=$('#companyMore');if(more)more.onclick=()=>run(r.page+1);
  };
  const run=async page=>{
@@ -80,14 +107,22 @@ function renderCompanies({pro=false}={}){
   catch(e){show(`<div class="company-results-head"><h2>${esc(ERRORS[e.kind]||ERRORS.network)}</h2></div>${e.kind==='network'?`<div class="company-result-actions">${mapsLink()}</div>`:''}`)}
   if(page===1)result.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
- result.onclick=async e=>{const t=e.target.closest('[data-track]');if(t){const c=cards.find(x=>x.siret===t.dataset.track);if(!c)return;t.disabled=true;const ok=sb&&await XMS_PRO.addFromCompany(sb,{company:c.name,jobTitle:last.profession});if(ok){t.textContent='Ajoutée au suivi ✓'}else{t.disabled=false;const n=document.createElement('div');n.className='note';n.innerHTML=XMS_OFFERS.upgradeNote('applications');t.closest('.company-card').appendChild(n)}return}
- const b=e.target.closest('[data-letter]');if(!b)return;const c=cards.find(x=>x.siret===b.dataset.letter);if(!c)return;
-  L=null;try{localStorage.removeItem(LKEY)}catch(err){}XMS_LETTER.startFor({jobTitle:last.profession,company:c.name});location.hash='#espace-lettres'};
+ result.onclick=async e=>{
+  const k=e.target.closest('[data-keep]');
+  if(k){const c=cards.find(x=>x.siret===k.dataset.keep);if(!c)return;k.disabled=true;k.textContent='…';
+   const row={siret:c.siret,name:c.name.slice(0,300),address:(c.address||'').slice(0,300)||null,activity:(c.activity||'').slice(0,200)||null,size:(c.size||'').slice(0,100)||null,hiring:!!c.hiring,job:(last.profession||last.sectorLabel||'').slice(0,200)||null,email:c.email||null,phone:c.phone||null,website:c.website||null};
+   const {error}=await sb.from('saved_companies').insert(row);
+   if(error&&!/duplicate|23505/.test((error.code||'')+(error.message||''))){k.disabled=false;k.textContent='Garder';const n=document.createElement('div');n.className='note';n.textContent='Impossible de garder cette entreprise pour le moment. Vérifiez que votre pass est actif.';k.closest('.company-card').appendChild(n);return}
+   kept.add(c.siret);k.textContent='Gardée ✓';mountSavedCompanies({pro,onChange:l=>{kept=new Set(l.map(x=>x.siret))}});return}
+  const t=e.target.closest('[data-letter],[data-track]');if(!t)return;
+  const c=cards.find(x=>x.siret===(t.dataset.letter||t.dataset.track));if(!c)return;
+  companyCardAction(e,c,last.profession)};
  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;
   const sector=COMPANY_SECTORS.find(x=>x[0]===$('#companySector').value)||COMPANY_SECTORS[0];
   const profession=$('#companyProfession').value.trim(),location=$('#companyLocation').value.trim();
   const job=JOBS.find(j=>j.label.toLowerCase()===profession.toLowerCase());
   last={sectorId:sector[0],sectorLabel:sector[0]==='all'?'':sector[1],jobId:job?job.id:'',profession,location};
+  try{localStorage.setItem(SEARCH_KEY,JSON.stringify({sectorId:sector[0],profession,location}))}catch(e){}
   run(1);
  };
 }
@@ -318,7 +353,7 @@ function viewCgv(){app.innerHTML=XMS_OFFERS.cgvPage()}
 function viewPayment(offer){if(!sb||!user){afterLogin='#paiement-'+offer;location.hash='#connexion';return}
  app.innerHTML=XMS_OFFERS.paymentPageHtml(offer);XMS_OFFERS.mountPayment(app,offer,{getToken})}
 function viewAnalysis(){if(!sb||!user){afterLogin='#espace-analyse';location.hash='#connexion';return}
- app.innerHTML=XMS_LAYOUT.subTabs('espace-analyse')+'<div id="sub"></div>';XMS_PRO.mountAnalysis($('#sub'),{listResumes:()=>listDocs('cv'),getToken})}
+ app.innerHTML=XMS_LAYOUT.subTabs('espace-analyse')+'<div id="sub"></div>';XMS_PRO.mountAnalysis($('#sub'),{listResumes:()=>listDocs('cv'),getToken,sb})}
 function viewApplications(){if(!sb||!user){afterLogin='#candidatures';location.hash='#connexion';return}
  app.innerHTML='<p class="hint">Chargement…</p>';XMS_PRO.mountApplications(app,{sb,isPro,startLetter:(company,jobTitle)=>{L=null;try{localStorage.removeItem(LKEY)}catch(e){}XMS_LETTER.startFor({jobTitle:jobTitle||'',company});location.hash='#espace-lettres'}}).catch(()=>{app.innerHTML='<section class="card" style="max-width:980px"><h1>Suivi de mes candidatures</h1><div class="note">Impossible de charger vos candidatures. Réessayez.</div></section>'})}
 const VIEWS={admin:()=>{XMS_ADMIN.mount(app,{getToken:async()=>{const {data}=await sb.auth.getSession();return data?.session?.access_token||''}})},accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,offres:viewOffers,cgv:viewCgv,'paiement-plus':()=>viewPayment('plus'),'paiement-pro':()=>viewPayment('pro'),'espace-analyse':viewAnalysis,candidatures:viewApplications,

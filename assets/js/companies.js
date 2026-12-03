@@ -184,11 +184,23 @@
       const address = [i.postcode, i.city].filter(Boolean).join(' ');
       const min = i.headcount_min, max = i.headcount_max;
       const size = min != null && max != null ? `${min} à ${max} salariés` : 'Effectif non précisé';
-      return { siret: String(i.siret), name, address, mapQuery: `${name} ${address}`, activity: i.naf_label || 'Activité non précisée', size, sizeRank: max || 0, hiring: !!i.is_high_potential };
+      return { siret: String(i.siret), name, address: i.address || address, mapQuery: `${name} ${i.address || address}`, activity: i.naf_label || 'Activité non précisée', size, sizeRank: max || 0, hiring: !!i.is_high_potential, email: i.email || null, phone: i.phone || null, website: i.website || null };
     });
   }
 
-  const cardHtml = (c, esc, { track = true } = {}) => `<article class="company-card"><div><h3>${esc(c.name)}${c.hiring ? ' <span class="badge-hiring">Recrute souvent</span>' : ''}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button>${track ? `<button class="btn" type="button" data-track="${esc(c.siret)}">Ajouter au suivi</button>` : ''}<a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.mapQuery || c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
+  /** Fiche officielle de l'établissement (annuaire des entreprises de l'État). */
+  const officialUrl = siret => /^\d{14}$/.test(siret) ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}` : /^\d{9}$/.test(siret) ? `https://annuaire-entreprises.data.gouv.fr/entreprise/${siret}` : '';
+  const contactsHtml = (c, esc) => {
+    const bits = [];
+    if (c.phone) bits.push(`<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a>`);
+    if (c.email) bits.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+    if (c.website) bits.push(`<a href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">Site de l’entreprise <span aria-hidden="true">↗</span></a>`);
+    const off = officialUrl(c.siret);
+    if (off) bits.push(`<a href="${esc(off)}" target="_blank" rel="noopener noreferrer">Fiche officielle <span aria-hidden="true">↗</span></a>`);
+    return bits.length ? `<p class="company-contacts">${bits.join('<span aria-hidden="true"> · </span>')}</p>` : '';
+  };
+  /** Carte d'entreprise. keep : bouton « Garder » ; kept : déjà gardée ; saved : carte de la liste gardée (bouton « Retirer »). */
+  const cardHtml = (c, esc, { track = true, keep = false, kept = false, saved = false } = {}) => `<article class="company-card${saved ? ' company-card-saved' : ''}" data-siret="${esc(c.siret)}"><div><h3>${esc(c.name)}${c.hiring ? ' <span class="badge-hiring">Recrute souvent</span>' : ''}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)}${c.size ? ' · ' + esc(c.size) : ''}${saved && c.job ? ' · recherche « ' + esc(c.job) + ' »' : ''}</p>${contactsHtml(c, esc)}</div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button>${keep ? `<button class="btn" type="button" data-keep="${esc(c.siret)}"${kept ? ' disabled' : ''}>${kept ? 'Gardée ✓' : 'Garder'}</button>` : ''}${track ? `<button class="btn" type="button" data-track="${esc(c.siret)}">Ajouter au suivi</button>` : ''}<a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.mapQuery || c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a>${saved ? `<button class="btn link" type="button" data-unkeep="${esc(c.siret)}">Retirer</button>` : ''}</div></article>`;
 
-  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml, romeFor, lbbCards });
+  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml, romeFor, lbbCards, officialUrl });
 })();

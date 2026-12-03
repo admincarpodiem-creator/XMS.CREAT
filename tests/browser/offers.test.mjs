@@ -117,3 +117,31 @@ test('mon compte : rappels de relance cochés par défaut, désactivables', asyn
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('analyse d’offre : enregistrée, revue, annonce réutilisée, suppression confirmée', async () => {
+  const cv = { id: 'cv1', title: 'CV vendeur', level: 'experience', template_id: null, updated_at: '2026-12-01T10:00:00Z', content: { targetJob: { title: 'Vendeur' }, experiences: [], skills: ['Accueil'] } };
+  const analysis = { score: 64, presents: ['Accueil client'], manquants: ['Encaissement'], conseils: ['Mettre en avant la caisse'] };
+  const ad = 'Vendeur H/F — Boulangerie Martin\nCDI à Lyon, accueil des clients et encaissement, travail le samedi.';
+  const { browser, page, errors, go } = await openSite({ db: { resumes: [cv], cover_letters: [], offer_analyses: [] }, api: async u => u.pathname === '/api/assist' ? { status: 200, contentType: 'application/json', body: JSON.stringify({ analysis, remaining: 150 }) } : { status: 200, contentType: 'application/json', body: '{"offer":"pro"}' } });
+  try {
+    await go('#espace-analyse', 900);
+    assert.match(await page.textContent('#anSaved'), /enregistrées ici/);
+    await page.fill('#anAd', ad);
+    await page.click('#anGo');
+    await page.waitForSelector('#anSaved .an-item');
+    assert.match(await page.textContent('#anOut'), /Analyse enregistrée/);
+    const row = await page.evaluate(() => window.__DB.offer_analyses[0]);
+    assert.equal(row.title, 'Vendeur H/F — Boulangerie Martin'); assert.equal(row.score, 64); assert.equal(row.resume_title, 'CV vendeur');
+    await page.fill('#anAd', '');
+    await page.click('#anSaved .an-item summary');
+    assert.match(await page.textContent('#anSaved .an-body'), /Encaissement/);
+    await page.click('#anSaved [data-reuse]');
+    assert.equal(await page.inputValue('#anAd'), ad);
+    await page.click('#anSaved [data-del-an]');
+    assert.equal(await page.textContent('#anSaved [data-del-an]'), 'Confirmer la suppression');
+    await page.click('#anSaved [data-del-an]'); await wait(300);
+    assert.equal(await page.locator('#anSaved .an-item').count(), 0);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
