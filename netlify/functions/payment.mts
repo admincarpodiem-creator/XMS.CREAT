@@ -1,6 +1,6 @@
 // Offres et paiement SumUp : démarrer un paiement, le confirmer, rappel SumUp, offre en cours.
 import { json, makeServer } from "../lib/server.mjs";
-import { OFFERS } from "../lib/plans.mjs";
+import { isOffer } from "../lib/plans.mjs";
 
 const salesOpen = () => (process.env.SALES_OPEN || "").trim() === "true";
 
@@ -30,8 +30,8 @@ export default async (req: Request) => {
     if (path === "/api/paiement") {
       if (!salesOpen()) return json({ error: "Les offres payantes ouvrent très bientôt." }, 503);
       const body = await req.json().catch(() => ({})) as { offer?: string };
-      if (!body.offer || !(body.offer in OFFERS)) return json({ error: "Offre inconnue." }, 400);
-      const started = await s.startOrder(user, body.offer, url.origin);
+      if (!isOffer(body.offer)) return json({ error: "Offre inconnue." }, 400);
+      const started = await s.startOrder(user, body.offer as string, url.origin);
       return json(started);
     }
 

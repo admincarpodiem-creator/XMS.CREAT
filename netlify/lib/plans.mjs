@@ -7,6 +7,8 @@ export const FREE_AI = 3;
 const FEATURES = { reformulate: [null, 'plus', 'pro'], letter: ['plus', 'pro'], analysis: ['pro'], applications: ['pro'] };
 const DAY = 86_400_000;
 
+/** Vrai seulement pour une offre vendue (« plus », « pro ») ; jamais pour une propriété héritée comme « constructor ». */
+export const isOffer = x => typeof x === 'string' && Object.hasOwn(OFFERS, x);
 export const priceLabel = offer => (OFFERS[offer].amountCents / 100).toFixed(2).replace('.', ',') + ' €';
 export const aiLimit = plan => (plan && OFFERS[plan] ? OFFERS[plan].ai : FREE_AI);
 export const allows = (plan, feature) => (FEATURES[feature] || []).includes(plan || null);

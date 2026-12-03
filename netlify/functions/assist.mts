@@ -40,19 +40,24 @@ export default async (req: Request) => {
     }
 
     // Offre et quota. Sans clé serveur, seule la reformulation reste possible (comportement d’avant les offres).
-    let quota: { used: number; limit: number } | null = null;
-    if (process.env.SUPABASE_SECRET_KEY) {
-      const current = await s.plan(caller.id);
-      if (!allows(current.offer, KIND[mode])) return json({ error: "upgrade", feature: KIND[mode] }, 402);
-      quota = await s.aiUsage(caller.id, current);
-      if (quota.used >= quota.limit) return json({ error: "quota", ...quota }, 402);
-    } else if (KIND[mode] !== "reformulate") {
-      return json({ error: "upgrade", feature: KIND[mode] }, 402);
-    }
     if (!process.env.OPENAI_BASE_URL || !process.env.OPENAI_API_KEY) {
       return json({ error: "L’assistant IA n’est pas activé pour ce site Netlify." }, 503);
     }
+    let current: { offer: string | null } | null = null;
+    if (process.env.SUPABASE_SECRET_KEY) {
+      current = await s.plan(caller.id);
+      if (!allows(current.offer, KIND[mode])) return json({ error: "upgrade", feature: KIND[mode] }, 402);
+    } else if (KIND[mode] !== "reformulate") {
+      return json({ error: "upgrade", feature: KIND[mode] }, 402);
+    }
+    // Le quota est réservé AVANT l'appel : des demandes envoyées en même temps ne peuvent pas le dépasser.
+    let quota: { ok: boolean; id?: number; used: number; limit: number } | null = null;
+    if (current) {
+      quota = await s.reserveAi(caller.id, current, KIND[mode]);
+      if (!quota.ok) return json({ error: "quota", used: quota.used, limit: quota.limit }, 402);
+    }
     recent.push(now); recentCalls.set(caller.id, recent);
+    try {
 
     const client = new OpenAI({ timeout: 30000, maxRetries: 0 });
     const user = mode === "letter" ? `LETTRE :\n${body.text.trim()}\n\nANNONCE :\n${ad}` : mode === "analysis" ? `CV :\n${body.text.trim()}\n\nANNONCE :\n${ad}` : body.text.trim();
@@ -63,15 +68,19 @@ export default async (req: Request) => {
       messages: [{ role: "system", content: prompt(mode) }, { role: "user", content: user }],
     });
     const text = completion.choices[0]?.message?.content?.trim();
-    if (!text) return json({ error: "Aucune proposition reçue. Réessayez." }, 502);
-    if (quota) await s.db("ai_usage", { method: "POST", body: { user_id: caller.id, kind: KIND[mode] }, prefer: "return=minimal" });
-    const remaining = quota ? Math.max(0, quota.limit - quota.used - 1) : null;
+    if (!text) throw new Error("réponse vide");
+    const remaining = quota ? Math.max(0, quota.limit - quota.used) : null;
     if (mode === "analysis") {
       const a = JSON.parse(text) as { score?: number; presents?: string[]; manquants?: string[]; conseils?: string[] };
       const list = (x: unknown) => (Array.isArray(x) ? x.filter(v => typeof v === "string").slice(0, 8).map(v => v.slice(0, 120)) : []);
       return json({ analysis: { score: Math.max(0, Math.min(100, Math.round(Number(a.score) || 0))), presents: list(a.presents), manquants: list(a.manquants), conseils: list(a.conseils).slice(0, 3) }, remaining });
     }
     return json({ text: text.slice(0, mode === "letter" ? 6000 : 2400), remaining });
+    } catch (error) {
+      // L'IA n'a rien produit d'utilisable : la personne récupère son utilisation.
+      if (quota?.id) await s.releaseAi(quota.id).catch(() => {});
+      throw error;
+    }
   } catch (error) {
     console.error("XMS AI assist failed", error);
     return json({ error: "La demande a échoué. Réessayez plus tard." }, 502);
