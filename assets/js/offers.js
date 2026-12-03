@@ -10,7 +10,8 @@
   const FEATURES = [
     ['CV et lettres illimités, PDF sans filigrane', true, true, true],
     ['Tous les modèles actuels et les exemples', true, true, true],
-    ['Bilan métier et recherche d’entreprises (La Bonne Boîte)', true, true, true],
+    ['Bilan métier et recherche d’entreprises par secteur (La Bonne Boîte)', true, true, true],
+    ['Recherche d’entreprises par métier', false, true, true],
     ['Aide IA pour reformuler votre CV', '3 au total', '50 par pass', '200 par pass'],
     ['Lettre adaptée à une annonce par l’IA', false, true, true],
     ['Analyse de votre CV face à une offre', false, false, true],
