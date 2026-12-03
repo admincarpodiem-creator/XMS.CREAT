@@ -260,3 +260,6 @@ footer a{color:inherit}
 
 /* Recherche d’entreprises : métier réservé aux offres Plus et Pro */
 .plan-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fbe9e4;color:#a84635;font-size:11px;font-weight:700;vertical-align:middle}#companyProfessionOther{margin-top:8px}.company-job-lock{margin:6px 0 0;font-size:12px}#companyProfession:disabled{background:#f3f1ee;color:#8a8f99;cursor:not-allowed}
+
+/* Bandeau cookies */
+.cookie-banner{position:fixed;z-index:1000;left:16px;right:16px;bottom:16px;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;padding:16px 18px;background:#fff;border:1px solid #e2ddd6;border-radius:14px;box-shadow:0 10px 30px rgba(20,27,45,.15);font-size:14px;line-height:1.5}.cookie-banner p{margin:0}.cookie-actions{display:flex;gap:8px;flex-shrink:0}@media(max-width:600px){.cookie-banner{flex-direction:column;align-items:stretch}.cookie-actions .btn{flex:1;justify-content:center}}@media print{.cookie-banner{display:none}}
