@@ -164,3 +164,39 @@ test('membre ordinaire sur #admin : accès réservé, pas de lien Admin', async 
     assert.match(await s.page.locator('#app').innerText(), /Accès réservé/);
   } finally { await s.browser.close(); }
 });
+
+test('mesure anonyme : un signal par page vue, une seule par redirection', async () => {
+  const hits = [];
+  const api = async (u, req) => { if (u.pathname === '/api/v') hits.push(JSON.parse(req.postData() || '{}').p); return { status: 204, body: '' }; };
+  const s = await openSite({ session: false, api });
+  try {
+    await s.go('', 600);
+    await s.go('#offres', 600);
+    await s.go('#bilan', 600);
+    await s.go('#admin', 600);
+    // Visiteur sur #admin : renvoyé vers la connexion, une seule page vue comptée pour cet écran.
+    assert.deepEqual(hits.slice(-3), ['#offres', '#bilan', '#connexion']);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});
+
+test('admin : onglet SEO & Trafic', async () => {
+  const api = async (u) => {
+    if (u.pathname === '/api/mon-offre') return { body: JSON.stringify({ offer: null }), contentType: 'application/json' };
+    if (u.pathname === '/api/admin/membres') return { body: JSON.stringify({ total: 0, page: 1, pageSize: 50, members: [] }), contentType: 'application/json' };
+    if (u.pathname === '/api/admin/trafic') return { body: JSON.stringify({ days: Number(u.searchParams.get('jours')), total: 4992, previous: 0, daily: [{ day: '2026-12-02', views: 1634 }, { day: '2026-12-03', views: 153 }], pages: [{ path: '/cv/vendeur/', views: 40 }], sources: [{ source: 'Google', views: 30 }] }), contentType: 'application/json' };
+    return { status: 204, body: '' };
+  };
+  const s = await openSite({ session: { access_token: 't', user: { id: '11111111-1111-4111-8111-111111111111', email: 'admintech@xms-creat.fr', app_metadata: { role: 'admin' } } }, api });
+  try {
+    await s.go('#admin', 1000);
+    await s.page.click('[data-tab="trafic"]');
+    await wait(500);
+    const text = await s.page.locator('#app').innerText();
+    assert.match(text, /Pages vues/); assert.match(text, /4\s?992/); assert.match(text, /02\/12/); assert.match(text, /Google/);
+    await s.page.click('[data-days="30"]');
+    await wait(500);
+    assert.match(await s.page.locator('#app').innerText(), /30 derniers jours/);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});

@@ -26,3 +26,8 @@ test('pied de page de l’accueil : liens vers les pages publiques', async () =>
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   for (const href of ['/cv/', '/lettre-de-motivation/', '/entreprises-qui-recrutent/', '/guides/', '/bilan-metier/']) assert.ok(html.includes(`href="${href}"`), href);
 });
+
+test('accueil : script de mesure anonyme chargé', async () => {
+  const { readFileSync } = await import('node:fs');
+  assert.ok(readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('<script src="/assets/js/stats.js" defer></script>'));
+});

@@ -19,6 +19,10 @@ test('renderPage : canonical, titre, un seul h1, JSON-LD', () => {
   assert.ok(renderPage(page({ kind: 'article' }), BASE).includes('"@type":"Article"'));
 });
 
+test('pages SEO : script de mesure anonyme chargé', () => {
+  assert.ok(renderPage(page(), BASE).includes('<script src="/assets/js/stats.js" defer></script>'));
+});
+
 test('esc : le texte n’est jamais du HTML', () => {
   assert.equal(esc('Hygiène <HACCP> & "sécurité"'), 'Hygiène &lt;HACCP&gt; &amp; &quot;sécurité&quot;');
   const html = renderPage(page({ h1: 'Hygiène <HACCP> & "sécurité"' }), BASE);

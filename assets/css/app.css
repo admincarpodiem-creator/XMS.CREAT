@@ -257,3 +257,16 @@ footer a{color:inherit}
 .admin-preview{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
 .admin-history li{margin:6px 0}
 .admin-test{margin:0 0 18px;padding:18px}.admin-test h2{margin:0 0 4px;font-size:18px}
+/* Admin : SEO & Trafic */
+.trafic-head{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.trafic-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.trafic-card,.trafic-box{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px}
+.trafic-card-title{margin:0;font-weight:600;color:var(--muted)}.trafic-card-value{margin:6px 0;font-size:40px;font-weight:800;letter-spacing:-.03em}
+.trafic-box{margin:0 0 14px}.trafic-box h2{font-size:18px;margin:0 0 14px}
+.trafic-bars{display:grid;gap:8px;align-items:end;overflow-x:auto}
+.trafic-bar{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:28px}
+.trafic-val{font-size:12px;font-weight:700;color:var(--muted)}.trafic-day{font-size:12px;color:var(--muted)}
+.trafic-track{width:100%;height:160px;display:flex;align-items:flex-end;background:#f2f3f6;border-radius:10px;overflow:hidden}
+.trafic-fill{width:100%;background:var(--acc);border-radius:8px 8px 0 0}
+.trafic-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.trafic-list{margin:0;padding-left:20px}.trafic-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}

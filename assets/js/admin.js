@@ -9,7 +9,31 @@
   const offerLabel = m => (m.offer ? `${OFFER[m.offer]} → ${date(m.ends_at)}` : 'Essentiel');
 
   /* ---------- Rendu (fonctions pures, testées) ---------- */
-  const tabs = cur => `<div class="admin-tabs" role="tablist"><button class="btn ${cur === 'membres' ? 'primary' : 'ghost'}" data-tab="membres">Membres</button><button class="btn ${cur === 'seo' ? 'primary' : 'ghost'}" data-tab="seo">Pages SEO</button></div>`;
+  const tabs = cur => `<div class="admin-tabs" role="tablist">${[['membres', 'Membres'], ['trafic', 'SEO & Trafic'], ['seo', 'Pages SEO']].map(([k, l]) => `<button class="btn ${cur === k ? 'primary' : 'ghost'}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+
+  /* ---------- SEO & Trafic ---------- */
+  const SCREENS = { '/': 'Accueil', '/#accueil': 'Accueil', '/#offres': 'Offres', '/#bilan': 'Bilan métier (test)', '/#inscription': 'Inscription', '/#connexion': 'Connexion', '/#cgv': 'CGV', '/#mentions': 'Mentions légales', '/#confidentialite': 'Confidentialité', '/#espace': 'Espace de travail', '/#espace-cv': 'Mes CV', '/#espace-lettres': 'Mes lettres', '/#entreprises': 'Entreprises', '/#candidatures': 'Candidatures', '/#compte': 'Mon compte' };
+  const n = x => Number(x || 0).toLocaleString('fr-FR');
+  const dayFr = d => { const [, mm, dd] = String(d).split('-'); return `${dd}/${mm}`; };
+  function evolution(total, previous) {
+    if (!previous) return { value: '—', note: 'Comparaison disponible après la première période' };
+    const pct = Math.round(((total - previous) / previous) * 100);
+    return { value: (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct) + ' %', note: 'Par rapport à la période précédente' };
+  }
+  function trafficHtml(t) {
+    const ev = evolution(t.total, t.previous);
+    const daily = t.daily || [];
+    const max = Math.max(1, ...daily.map(d => d.views));
+    const bars = daily.map(d => `<div class="trafic-bar"><span class="trafic-val">${n(d.views)}</span><div class="trafic-track"><div class="trafic-fill" style="height:${Math.max(2, Math.round((d.views / max) * 100))}%"></div></div><span class="trafic-day">${dayFr(d.day)}</span></div>`).join('');
+    const list = (rows, label) => rows && rows.length ? `<ol class="trafic-list">${rows.map(r => `<li><span>${esc(label(r))}</span><strong>${n(r.views)}</strong></li>`).join('')}</ol>` : '<p class="hint">Pas encore de données.</p>';
+    const card = (title, value, note) => `<div class="trafic-card"><p class="trafic-card-title">${title}</p><p class="trafic-card-value">${value}</p><p class="hint">${note}</p></div>`;
+    return `<div class="row trafic-head"><div class="admin-tabs" role="group" aria-label="Période"><button class="btn ${t.days === 7 ? 'primary' : 'ghost'}" data-days="7">7 jours</button><button class="btn ${t.days === 30 ? 'primary' : 'ghost'}" data-days="30">30 jours</button></div><button class="btn ghost" data-refresh>Actualiser</button></div>
+<p class="hint">Pages vues sur xms-creat.fr, comptées de façon anonyme (sans cookie ni adresse IP). Robots exclus.</p>
+<div class="trafic-cards">${card('Pages vues', n(t.total), `Sur les ${t.days} derniers jours`)}${card('Période précédente', n(t.previous), 'Pages vues sur la période comparable')}${card('Évolution', ev.value, ev.note)}</div>
+<section class="trafic-box"><h2>Évolution quotidienne <small class="hint">Pages vues · heure de Paris</small></h2><div class="trafic-bars" style="grid-template-columns:repeat(${Math.max(1, daily.length)},minmax(0,1fr))">${bars}</div></section>
+<div class="trafic-cols"><section class="trafic-box"><h2>Pages les plus consultées</h2>${list(t.pages, r => SCREENS[r.path] ? `${SCREENS[r.path]} (${r.path})` : r.path)}</section>
+<section class="trafic-box"><h2>Sources d’arrivée</h2>${list(t.sources, r => r.source)}</section></div>`;
+  }
 
   const testAccessHtml = cur => `<section class="card admin-test"><h2>Mon accès de test</h2><p class="hint">Essayez le site comme un client, sans payer. Le choix s’applique à votre propre compte ; vos éventuels pass achetés restent actifs.</p><div class="row">${['essentiel', 'plus', 'pro'].map(k => `<button class="btn ${k === cur ? 'primary' : 'ghost'}" aria-pressed="${k === cur}" data-test-plan="${k}">${k === 'essentiel' ? 'Essentiel' : OFFER[k]}</button>`).join('')}</div><div id="admTestMsg" aria-live="polite"></div></section>`;
 
@@ -98,7 +122,17 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
       }; });
     }
     const msg = (text, okMsg) => { const m = app.querySelector('#admMsg'); if (m) m.innerHTML = `<div class="${okMsg ? 'okmsg' : 'note'}">${esc(text)}</div>`; };
-    const bindTabs = () => app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; st.tab === 'membres' ? showList() : showSeo(); }; });
+    const bindTabs = () => app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; st.tab === 'membres' ? showList() : st.tab === 'trafic' ? showTraffic() : showSeo(); }; });
+    st.days = 7;
+    async function showTraffic() {
+      app.innerHTML = shell('<p>Chargement…</p>'); bindTabs(); showTestAccess();
+      const r = await api('trafic?jours=' + st.days);
+      if (r.status === 403 || r.status === 401) { app.innerHTML = deniedHtml(); return; }
+      if (r.status !== 200) { app.querySelector('#admBody').innerHTML = `<div class="note">${esc(r.data.error || 'Erreur.')}</div>`; return; }
+      app.querySelector('#admBody').innerHTML = trafficHtml(r.data);
+      app.querySelectorAll('[data-days]').forEach(b => { b.onclick = () => { st.days = Number(b.dataset.days); showTraffic(); }; });
+      app.querySelector('[data-refresh]').onclick = showTraffic;
+    }
 
     async function showList() {
       app.innerHTML = shell('<p>Chargement…</p>'); bindTabs();
@@ -203,5 +237,5 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
     showList();
   }
 
-  window.XMS_ADMIN = Object.freeze({ mount, testAccessHtml, membersHtml, memberHtml, deniedHtml, seoFormHtml });
+  window.XMS_ADMIN = Object.freeze({ mount, trafficHtml, testAccessHtml, membersHtml, memberHtml, deniedHtml, seoFormHtml });
 })();
