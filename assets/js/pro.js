@@ -59,26 +59,45 @@ ${rows.length ? `<label for="anCv">CV à analyser</label><select id="anCv">${opt
     };
   }
 
-  function rowHtml(a) {
-    return `<tr data-id="${esc(a.id)}"><td><strong>${esc(a.company)}</strong>${a.job_title ? `<br><span class="hint">${esc(a.job_title)}</span>` : ''}</td>
+  /** Lien d’annonce : ajoute https:// si besoin, refuse le reste. */
+  function normalizeUrl(v) {
+    const t = String(v || '').trim();
+    if (!t) return null;
+    const u = /^https?:\/\//i.test(t) ? t : 'https://' + t;
+    try { const x = new URL(u); return /^https?:$/.test(x.protocol) && x.hostname.includes('.') ? u.slice(0, 500) : undefined; } catch (e) { return undefined; }
+  }
+  const isDue = (a, today) => !!(a.follow_up_on && a.follow_up_on <= today && !['refus', 'acceptee'].includes(a.status));
+
+  function rowHtml(a, today = new Date().toISOString().slice(0, 10)) {
+    const due = isDue(a, today);
+    const filled = [a.job_url, a.contact, a.notes].filter(Boolean).length;
+    const link = a.job_url ? ` <a href="${esc(a.job_url)}" target="_blank" rel="noopener noreferrer" class="ap-link">Annonce <span aria-hidden="true">↗</span></a>` : '';
+    return `<tr data-id="${esc(a.id)}"${due ? ' class="ap-due"' : ''}><td><strong>${esc(a.company)}</strong>${a.job_title ? `<br><span class="hint">${esc(a.job_title)}</span>` : ''}${link}</td>
 <td><select data-field="status" aria-label="Statut">${STATUSES.map(([id, l]) => `<option value="${id}"${id === a.status ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
-<td>${esc(dateFr(a.applied_on))}</td><td><input type="date" data-field="follow_up_on" value="${esc(a.follow_up_on || '')}" aria-label="Date de relance"></td>
-<td><button class="btn link" type="button" data-del>Supprimer</button></td></tr>`;
+<td>${esc(dateFr(a.applied_on))}</td><td><input type="date" data-field="follow_up_on" value="${esc(a.follow_up_on || '')}" aria-label="Date de relance">${due ? '<br><span class="ap-due-tag">À relancer</span>' : ''}</td>
+<td class="ap-actions"><button class="btn link" type="button" data-more aria-expanded="false">Détails${filled ? ` (${filled})` : ''}</button><button class="btn link" type="button" data-letter>Lettre</button><button class="btn link" type="button" data-del>Supprimer</button></td></tr>
+<tr class="ap-details" data-for="${esc(a.id)}" hidden><td colspan="5"><div class="ap-details-grid">
+<div><label for="apUrl-${esc(a.id)}">Lien de l’annonce</label><input id="apUrl-${esc(a.id)}" data-field="job_url" type="url" maxlength="500" value="${esc(a.job_url || '')}" placeholder="https://…"></div>
+<div><label for="apCt-${esc(a.id)}">Contact</label><input id="apCt-${esc(a.id)}" data-field="contact" maxlength="300" value="${esc(a.contact || '')}" placeholder="Nom, e-mail ou téléphone du recruteur"></div>
+<div class="ap-notes"><label for="apNt-${esc(a.id)}">Notes</label><textarea id="apNt-${esc(a.id)}" data-field="notes" maxlength="4000" placeholder="Questions posées en entretien, personne rencontrée, prochaine étape…">${esc(a.notes || '')}</textarea></div>
+</div><p class="hint" data-saved aria-live="polite"></p></td></tr>`;
   }
 
-  async function mountApplications(app, { sb, isPro }) {
+  async function mountApplications(app, { sb, isPro, startLetter }) {
     const pro = await isPro();
     const { data = [], error } = await sb.from('applications').select('*').order('created_at', { ascending: false });
     const today = new Date().toISOString().slice(0, 10);
-    const due = (data || []).filter(a => a.follow_up_on && a.follow_up_on <= today && !['refus', 'acceptee'].includes(a.status));
+    const due = (data || []).filter(a => isDue(a, today));
+    const counts = STATUSES.map(([id, l]) => [l, (data || []).filter(a => a.status === id).length]).filter(([, n]) => n);
     app.innerHTML = `<section class="card" style="max-width:980px"><div class="eyebrow">Offre Pro</div><h1>Suivi de mes candidatures</h1>
 ${pro ? '' : `<div class="note">${XMS_OFFERS.upgradeNote('applications')}</div>`}
-${due.length ? `<div class="okmsg">${due.length} relance${due.length > 1 ? 's' : ''} à faire aujourd’hui.</div>` : ''}
+${due.length ? `<div class="okmsg">${due.length} relance${due.length > 1 ? 's' : ''} à faire : ${due.map(a => esc(a.company)).join(', ')}.</div>` : ''}
+${counts.length ? `<p class="ap-summary">${counts.map(([l, n]) => `<span>${esc(l)} : <strong>${n}</strong></span>`).join('')}</p>` : ''}
 ${pro ? `<form id="apForm" class="ap-form"><div><label for="apCo">Entreprise</label><input id="apCo" required maxlength="200"></div><div><label for="apJob">Poste</label><input id="apJob" maxlength="200"></div><div><label for="apDate">Envoyée le</label><input id="apDate" type="date" value="${today}"></div><button class="btn primary" type="submit">Ajouter</button></form>` : ''}
-${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (data || []).length ? `<table class="ap-table"><thead><tr><th>Entreprise</th><th>Statut</th><th>Envoyée le</th><th>Relance</th><th></th></tr></thead><tbody>${data.map(rowHtml).join('')}</tbody></table>` : '<p class="hint">Aucune candidature pour l’instant. Ajoutez-en depuis ce formulaire ou depuis la page Entreprises.</p>'}
+${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (data || []).length ? `<table class="ap-table"><thead><tr><th>Entreprise</th><th>Statut</th><th>Envoyée le</th><th>Relance</th><th></th></tr></thead><tbody>${data.map(a => rowHtml(a, today)).join('')}</tbody></table>` : '<p class="hint">Aucune candidature pour l’instant. Ajoutez-en depuis ce formulaire ou depuis la page Entreprises.</p>'}
 <div id="apMsg" aria-live="polite"></div></section>`;
     const msg = t => { app.querySelector('#apMsg').innerHTML = `<div class="note">${t}</div>`; };
-    const reload = () => mountApplications(app, { sb, isPro });
+    const reload = () => mountApplications(app, { sb, isPro, startLetter });
     const form = app.querySelector('#apForm');
     if (form) form.onsubmit = async e => {
       e.preventDefault();
@@ -87,9 +106,31 @@ ${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (d
       reload();
     };
     app.querySelectorAll('tr[data-id]').forEach(tr => {
-      const id = tr.dataset.id;
-      tr.querySelectorAll('[data-field]').forEach(el => { el.onchange = async () => { const { error: err } = await sb.from('applications').update({ [el.dataset.field]: el.value || null }).eq('id', id); if (err) msg('Modification impossible. Vérifiez que votre pass Pro est actif.'); }; });
-      tr.querySelector('[data-del]').onclick = async () => { const { error: err } = await sb.from('applications').delete().eq('id', id); if (err) return msg('Suppression impossible.'); reload(); };
+      const id = tr.dataset.id, a = data.find(x => x.id === id);
+      const details = app.querySelector(`tr.ap-details[data-for="${CSS.escape(id)}"]`);
+      const saved = details.querySelector('[data-saved]');
+      [...tr.querySelectorAll('[data-field]'), ...details.querySelectorAll('[data-field]')].forEach(el => {
+        el.onchange = async () => {
+          let value = el.value.trim() || null;
+          if (el.dataset.field === 'job_url') { value = normalizeUrl(el.value); if (value === undefined) { saved.textContent = 'Ce lien ne semble pas valide.'; return; } if (value) el.value = value; }
+          const { error: err } = await sb.from('applications').update({ [el.dataset.field]: value }).eq('id', id);
+          if (err) return msg('Modification impossible. Vérifiez que votre pass Pro est actif.');
+          if (details.contains(el)) saved.textContent = 'Enregistré.';
+          if (el.dataset.field === 'status' || el.dataset.field === 'follow_up_on' || el.dataset.field === 'job_url') reload();
+        };
+      });
+      const more = tr.querySelector('[data-more]');
+      more.onclick = () => { details.hidden = !details.hidden; more.setAttribute('aria-expanded', String(!details.hidden)); if (!details.hidden) details.querySelector('input').focus(); };
+      tr.querySelector('[data-letter]').onclick = () => startLetter && startLetter(a.company, a.job_title);
+      const del = tr.querySelector('[data-del]');
+      let timer;
+      del.onclick = async () => {
+        if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Confirmer la suppression'; del.classList.add('danger'); timer = setTimeout(() => { delete del.dataset.armed; del.textContent = 'Supprimer'; del.classList.remove('danger'); }, 5000); return; }
+        clearTimeout(timer);
+        const { error: err } = await sb.from('applications').delete().eq('id', id);
+        if (err) return msg('Suppression impossible.');
+        reload();
+      };
     });
   }
 
@@ -99,5 +140,5 @@ ${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (d
     return !error;
   }
 
-  window.XMS_PRO = Object.freeze({ resumeText, analysisHtml, postAssist, mountAnalysis, mountApplications, addFromCompany, STATUSES, statusLabel });
+  window.XMS_PRO = Object.freeze({ resumeText, analysisHtml, postAssist, mountAnalysis, mountApplications, addFromCompany, STATUSES, statusLabel, rowHtml, normalizeUrl, isDue });
 })();

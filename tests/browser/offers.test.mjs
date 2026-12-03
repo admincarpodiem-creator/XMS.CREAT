@@ -74,3 +74,28 @@ test('candidatures sans Pro : invitation, pas de formulaire', async () => {
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('candidatures Pro : relance due, détails, suppression confirmée', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const db = { resumes: [], cover_letters: [], applications: [
+    { id: 'a1', company: 'Boulangerie Martin', job_title: 'Vendeur', status: 'envoyee', applied_on: '2026-11-20', follow_up_on: today, job_url: 'https://exemple.fr/offre', contact: 'Mme Durand', notes: 'Rappeler mardi' },
+    { id: 'a2', company: 'Hôtel du Parc', job_title: null, status: 'entretien', applied_on: '2026-11-25', follow_up_on: null, job_url: null, contact: null, notes: null }
+  ] };
+  const { browser, page, errors, go } = await openSite({ db });
+  try {
+    await page.addInitScript('window.__RPC={has_pro:true}');
+    await go('#candidatures', 900);
+    const t = await page.textContent('#app');
+    assert.match(t, /1 relance à faire : Boulangerie Martin/);
+    assert.match(t, /À relancer/); assert.match(t, /Entretien : 1/);
+    assert.equal(await page.locator('tr.ap-details[data-for="a1"]').isVisible(), false);
+    await page.click('tr[data-id="a1"] [data-more]');
+    assert.equal(await page.locator('tr.ap-details[data-for="a1"]').isVisible(), true);
+    assert.equal(await page.inputValue('#apCt-a1'), 'Mme Durand');
+    await page.click('tr[data-id="a2"] [data-del]');
+    assert.equal(await page.textContent('tr[data-id="a2"] [data-del]'), 'Confirmer la suppression');
+    assert.equal(await page.locator('tr[data-id="a2"]').count(), 1);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

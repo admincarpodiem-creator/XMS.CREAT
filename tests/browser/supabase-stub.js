@@ -12,5 +12,5 @@ function q(table){let rows=()=>DB[table];let filt=[],op='select',payload=null,si
   else {DB[table]=rows().filter(r=>!m(r));out=[]}
   return {data:single?out[0]||null:out,error:single&&!out[0]?{message:'none'}:null}}).then(res,rej)}};return b}
 window.supabase={createClient(){return {auth:{onAuthStateChange(cb){window.__cb=cb;setTimeout(()=>cb(window.__SESSION?'INITIAL_SESSION':'INITIAL_SESSION',window.__SESSION||null),window.__AUTHDELAY||30);return {data:{subscription:{unsubscribe(){}}}}},
- getSession:async()=>({data:{session:window.__SESSION}}),signOut:async()=>{window.__SESSION=null;window.__cb('SIGNED_OUT',null)}},from:q,rpc:async()=>({})}}};
+ getSession:async()=>({data:{session:window.__SESSION}}),signOut:async()=>{window.__SESSION=null;window.__cb('SIGNED_OUT',null)}},from:q,rpc:async n=>({data:(window.__RPC||{})[n]})}}};
 })();
