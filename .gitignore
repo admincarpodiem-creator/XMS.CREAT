@@ -7,3 +7,12 @@ node_modules/
 .DS_Store
 Thumbs.db
 .superpowers/
+
+# Pages publiques fabriquées par scripts/build-seo.mjs
+/cv/
+/lettre-de-motivation/
+/entreprises-qui-recrutent/
+/bilan-metier/
+/guides/
+/sitemap.xml
+/robots.txt

@@ -1,0 +1,74 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { esc, pageTitle, renderPage, checkSite, sitemapXml, robotsTxt, writeSite } from '../scripts/seo/lib.mjs';
+
+const BASE = 'https://xms-creat.fr';
+const page = (o = {}) => ({ path: '/cv/', title: 'Exemples de CV · XMS.CREAT', description: 'Des exemples de CV par métier.', h1: 'Exemples de CV', crumbs: [{ name: 'Accueil', path: '/' }, { name: 'CV', path: '/cv/' }], body: '<p>Bonjour</p>', kind: 'page', ...o });
+const count = (s, re) => (s.match(re) || []).length;
+
+test('renderPage : canonical, titre, un seul h1, JSON-LD', () => {
+  const html = renderPage(page(), BASE);
+  assert.ok(html.includes('<link rel="canonical" href="https://xms-creat.fr/cv/">'));
+  assert.ok(html.includes('<title>Exemples de CV · XMS.CREAT</title>'));
+  assert.equal(count(html, /<h1[\s>]/g), 1);
+  assert.ok(html.includes('"@type":"BreadcrumbList"'));
+  assert.ok(!html.includes('"@type":"Article"'));
+  assert.ok(renderPage(page({ kind: 'article' }), BASE).includes('"@type":"Article"'));
+});
+
+test('esc : le texte n’est jamais du HTML', () => {
+  assert.equal(esc('Hygiène <HACCP> & "sécurité"'), 'Hygiène &lt;HACCP&gt; &amp; &quot;sécurité&quot;');
+  const html = renderPage(page({ h1: 'Hygiène <HACCP> & "sécurité"' }), BASE);
+  assert.ok(html.includes('Hygiène &lt;HACCP&gt; &amp; &quot;sécurité&quot;'));
+  assert.ok(!html.includes('<HACCP>'));
+});
+
+test('pageTitle retire le suffixe si trop long', () => {
+  assert.equal(pageTitle('x'.repeat(55)), 'x'.repeat(55));
+  assert.equal(pageTitle('Exemple'), 'Exemple · XMS.CREAT');
+});
+
+test('checkSite : doublon, longueur, h1 dans le corps, lien cassé', () => {
+  const b = page({ path: '/guides/', title: 'Guides · XMS.CREAT', description: 'Autre description.' });
+  assert.doesNotThrow(() => checkSite([page(), b]));
+  assert.throws(() => checkSite([page(), page({ title: 'Autre' })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ title: 'x'.repeat(61) })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ description: 'x'.repeat(156) })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ body: '<h1>Deux</h1>' })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ body: '<a href="/cv/inexistant/">x</a>' })]), /\/cv\/inexistant\//);
+  assert.doesNotThrow(() => checkSite([page({ body: '<a href="/">a</a><a href="/#bilan">b</a><a href="/assets/img/x.svg">c</a>' })]));
+});
+
+test('sitemap et robots', () => {
+  const xml = sitemapXml([page(), page({ path: '/guides/' })], BASE, '2026-12-03');
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/</loc>'));
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/cv/</loc>'));
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/guides/</loc>'));
+  assert.equal(count(xml, /<loc>/g), 3);
+  assert.ok(xml.includes('<lastmod>2026-12-03</lastmod>'));
+  assert.equal(robotsTxt(BASE), 'User-agent: *\nAllow: /\nSitemap: https://xms-creat.fr/sitemap.xml\n');
+});
+
+test('writeSite efface les anciennes pages', () => {
+  const root = mkdtempSync(join(tmpdir(), 'seo-'));
+  mkdirSync(join(root, 'cv/ancien'), { recursive: true });
+  writeFileSync(join(root, 'cv/ancien/index.html'), 'vieux');
+  writeSite(root, [page(), page({ path: '/cv/vendeur/' })], BASE, '2026-12-03');
+  assert.ok(!existsSync(join(root, 'cv/ancien')));
+  assert.ok(existsSync(join(root, 'cv/index.html')));
+  assert.ok(existsSync(join(root, 'cv/vendeur/index.html')));
+  assert.ok(existsSync(join(root, 'sitemap.xml')));
+  assert.ok(existsSync(join(root, 'robots.txt')));
+});
+
+test('writeSite refuse d’écrire hors des dossiers fabriqués', () => {
+  const root = mkdtempSync(join(tmpdir(), 'seo-'));
+  assert.throws(() => writeSite(root, [page({ path: '/assets/' })], BASE, '2026-12-03'), /\/assets\//);
+});
+
+test('checkSite : description en double', () => {
+  assert.throws(() => checkSite([page(), page({ path: '/guides/', title: 'Guides' })]), /description/i);
+});
