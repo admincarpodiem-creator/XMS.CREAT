@@ -28,3 +28,7 @@ test('offres et CGV publiques ; paiement, analyse et candidatures réservés', (
     assert.deepEqual(r('#' + p, false), { view: 'connexion', redirect: '#connexion', after: '#' + p });
   assert.deepEqual(r('#offres', true), { view: 'offres' });
 });
+test('#admin réservé aux comptes', () => {
+  assert.deepEqual(r('#admin', false), { view: 'connexion', redirect: '#connexion', after: '#admin' });
+  assert.deepEqual(r('#admin', true), { view: 'admin' });
+});

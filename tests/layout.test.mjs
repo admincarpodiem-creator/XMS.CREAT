@@ -36,3 +36,8 @@ test('menu : Candidatures et Offres ; onglet Analyse dans l’espace', () => {
   const t = XMS_LAYOUT.subTabs('espace-analyse');
   assert.deepEqual(current(t), ['#espace-analyse']);
 });
+test('menu : lien Admin seulement pour un admin', () => {
+  assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: true, current: 'espace', isAdmin: true })).includes('#admin'));
+  assert.ok(!hrefs(XMS_LAYOUT.header({ loggedIn: true, current: 'espace' })).includes('#admin'));
+  assert.ok(!hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil', isAdmin: true })).includes('#admin'));
+});
