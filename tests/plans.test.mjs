@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OFFERS, FREE_AI, passWindow, aiLimit, allows, priceLabel } from '../netlify/lib/plans.mjs';
+import { OFFERS, FREE_AI, passWindow, aiLimit, allows, priceLabel, isOffer } from '../netlify/lib/plans.mjs';
 
 const D = s => new Date(s);
 test('offres : prix fixés côté serveur', () => {
@@ -31,4 +31,9 @@ test('droits par offre', () => {
   assert.ok(allows('plus', 'letter')); assert.ok(!allows('plus', 'analysis')); assert.ok(!allows('plus', 'applications'));
   assert.ok(allows('pro', 'letter') && allows('pro', 'analysis') && allows('pro', 'applications'));
   assert.ok(!allows('pro', 'inconnu'));
+});
+
+test('offre reconnue : seulement plus et pro, jamais une propriété héritée', () => {
+  assert.equal(isOffer('plus'), true); assert.equal(isOffer('pro'), true);
+  for (const x of ['constructor', 'toString', '__proto__', 'hasOwnProperty', '', undefined, 3]) assert.equal(isOffer(x), false, String(x));
 });
