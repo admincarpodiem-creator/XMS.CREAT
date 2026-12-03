@@ -20,3 +20,9 @@ test('fiche : pas de contenu de CV, actions présentes', () => {
   assert.match(html, /Offrir un pass/); assert.match(html, /Bloquer/); assert.match(html, /Supprimer/);
   assert.match(html, /Marquer remboursée/); assert.match(html, /2,90/);
 });
+
+test('accès de test : trois choix, offre en cours marquée', () => {
+  const html = XMS_ADMIN.testAccessHtml('plus');
+  for (const l of ['Essentiel', 'Plus', 'Pro']) assert.match(html, new RegExp(`data-test-plan="${l.toLowerCase()}"`));
+  assert.match(html, /aria-pressed="true"[^>]*data-test-plan="plus"|data-test-plan="plus"[^>]*aria-pressed="true"/);
+});

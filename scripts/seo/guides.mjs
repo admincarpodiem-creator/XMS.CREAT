@@ -55,7 +55,7 @@ ${cta('Faire mon bilan gratuitement', '/#bilan')}
 <p>${esc(b.pourQui)}</p>
 <h2>Ce que le bilan ne fait pas</h2>
 <p>${esc(b.limites)}</p>
-<h2>Les univers de métiers</h2>
+<h2>Des métiers à explorer, par secteur</h2>
 ${univers}
 <section class="seo-box"><h2>Découvrez vos pistes</h2><p>Faites le bilan, puis créez le CV adapté au métier qui vous attire.</p>${cta('Faire mon bilan', '/#bilan')}</section>`,
     kind: 'page'

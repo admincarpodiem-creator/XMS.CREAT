@@ -17,6 +17,6 @@ export async function openSite({ session = true, db = { resumes: [], cover_lette
   });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
-  await page.addInitScript(`window.__SESSION=${session ? "{user:{id:'u',email:'a@b.c',user_metadata:{first_name:'Léa'}}}" : 'null'};window.__DB=${JSON.stringify(db)};window.__DELAY=${delay};window.__AUTHDELAY=${authDelay};`);
+  await page.addInitScript(`window.__SESSION=${typeof session === 'object' && session ? JSON.stringify(session) : session ? "{user:{id:'u',email:'a@b.c',user_metadata:{first_name:'Léa'}}}" : 'null'};window.__DB=${JSON.stringify(db)};window.__DELAY=${delay};window.__AUTHDELAY=${authDelay};`);
   return { browser, page, errors, go: async (hash, ms = 500) => { await page.goto('http://xms.test/' + hash); await wait(ms); } };
 }

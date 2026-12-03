@@ -19,6 +19,22 @@ export async function logAction(server, adminId, action, targetUserId = null, de
   await server.db('admin_actions', { method: 'POST', body: { admin_id: adminId, action, target_user_id: targetUserId, details }, prefer: 'return=minimal' });
 }
 
+/* ---------- Accès de test de l'administrateur ---------- */
+const TEST_DAYS = 365;
+
+/** Donne à l'admin l'offre choisie, sans paiement, pour essayer le site comme un client.
+    Remplace ses précédents pass offerts ; ses pass achetés ne sont jamais touchés. */
+export async function setTestPlan(server, admin, offer) {
+  if (offer !== 'essentiel' && !isOffer(offer)) return { status: 400, body: { error: 'Offre inconnue.' } };
+  await server.db(`passes?user_id=eq.${admin.id}&order_id=is.null`, { method: 'DELETE' });
+  if (offer !== 'essentiel') {
+    const start = new Date();
+    await server.db('passes', { method: 'POST', body: { user_id: admin.id, offer, order_id: null, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + TEST_DAYS * 86_400_000).toISOString() }, prefer: 'return=minimal' });
+  }
+  await logAction(server, admin.id, 'acces_test', admin.id, { offer });
+  return { status: 200, body: { offer } };
+}
+
 /* ---------- Membres ---------- */
 
 export const PAGE_SIZE = 50;

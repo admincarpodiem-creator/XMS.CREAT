@@ -11,6 +11,8 @@
   /* ---------- Rendu (fonctions pures, testées) ---------- */
   const tabs = cur => `<div class="admin-tabs" role="tablist"><button class="btn ${cur === 'membres' ? 'primary' : 'ghost'}" data-tab="membres">Membres</button><button class="btn ${cur === 'seo' ? 'primary' : 'ghost'}" data-tab="seo">Pages SEO</button></div>`;
 
+  const testAccessHtml = cur => `<section class="card admin-test"><h2>Mon accès de test</h2><p class="hint">Essayez le site comme un client, sans payer. Le choix s’applique à votre propre compte ; vos éventuels pass achetés restent actifs.</p><div class="row">${['essentiel', 'plus', 'pro'].map(k => `<button class="btn ${k === cur ? 'primary' : 'ghost'}" aria-pressed="${k === cur}" data-test-plan="${k}">${k === 'essentiel' ? 'Essentiel' : OFFER[k]}</button>`).join('')}</div><div id="admTestMsg" aria-live="polite"></div></section>`;
+
   const deniedHtml = () => '<div class="wrap admin"><h1>Accès réservé</h1><p>Cette page est réservée à l’administrateur du site.</p></div>';
 
   function membersHtml(d, q) {
@@ -82,7 +84,19 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
       return { status: r.status, data };
     };
     const st = { tab: 'membres', q: '', page: 1, seo: null, seoTab: 'metiers', sel: null };
-    const shell = inner => `<div class="wrap admin"><h1>Administration</h1>${tabs(st.tab)}<div id="admBody">${inner}</div></div>`;
+    const shell = inner => `<div class="wrap admin"><h1>Administration</h1><div id="admTest"></div>${tabs(st.tab)}<div id="admBody">${inner}</div></div>`;
+    async function showTestAccess(note) {
+      const box = app.querySelector('#admTest'); if (!box) return;
+      const token = await getToken();
+      const r = await fetch('/api/mon-offre', { headers: { Authorization: 'Bearer ' + token } }).then(x => x.json()).catch(() => ({}));
+      box.innerHTML = testAccessHtml(r.offer || 'essentiel');
+      if (note) box.querySelector('#admTestMsg').innerHTML = `<div class="okmsg">${esc(note)}</div>`;
+      box.querySelectorAll('[data-test-plan]').forEach(b => { b.onclick = async () => {
+        const x = await api('mon-acces', { method: 'POST', body: { offer: b.dataset.testPlan } });
+        if (x.status !== 200) { box.querySelector('#admTestMsg').innerHTML = `<div class="note">${esc(x.data.error || 'Changement impossible.')}</div>`; return; }
+        showTestAccess(`Votre compte est maintenant en ${b.textContent}. Rechargez la page pour voir le site comme un client ${b.textContent}.`);
+      }; });
+    }
     const msg = (text, okMsg) => { const m = app.querySelector('#admMsg'); if (m) m.innerHTML = `<div class="${okMsg ? 'okmsg' : 'note'}">${esc(text)}</div>`; };
     const bindTabs = () => app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; st.tab === 'membres' ? showList() : showSeo(); }; });
 
@@ -90,6 +104,7 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
       app.innerHTML = shell('<p>Chargement…</p>'); bindTabs();
       const r = await api(`membres?q=${encodeURIComponent(st.q)}&page=${st.page}`);
       if (r.status === 403 || r.status === 401) { app.innerHTML = deniedHtml(); return; }
+      showTestAccess();
       if (r.status !== 200) { app.querySelector('#admBody').innerHTML = `<div class="note">${esc(r.data.error || 'Erreur.')}</div>`; return; }
       app.querySelector('#admBody').innerHTML = membersHtml(r.data, st.q);
       app.querySelector('#admSearch').onsubmit = e => { e.preventDefault(); st.q = app.querySelector('#admQ').value.trim(); st.page = 1; showList(); };
@@ -118,6 +133,7 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
         if (r.status !== 200) { app.querySelector('#admBody').innerHTML = `<div class="note">${esc(r.data.error || 'Erreur.')}</div>`; return; }
         st.seo = r.data.files;
       }
+      showTestAccess();
       renderSeo(note);
     }
 
@@ -187,5 +203,5 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
     showList();
   }
 
-  window.XMS_ADMIN = Object.freeze({ mount, membersHtml, memberHtml, deniedHtml, seoFormHtml });
+  window.XMS_ADMIN = Object.freeze({ mount, testAccessHtml, membersHtml, memberHtml, deniedHtml, seoFormHtml });
 })();

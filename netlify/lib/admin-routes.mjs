@@ -1,6 +1,6 @@
 // Routage de /api/admin/… : contrôle d'accès, contrôle d'origine, puis l'action demandée.
 import { json } from './server.mjs';
-import { adminGate, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember, seoState, previewPage, publishSeo, restoreSeo, seoHistory } from './admin.mjs';
+import { adminGate, setTestPlan, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember, seoState, previewPage, publishSeo, restoreSeo, seoHistory } from './admin.mjs';
 
 const out = (r) => json(r.body, r.status);
 
@@ -19,6 +19,7 @@ export async function route(req, { server, gh }) {
     const body = m === 'POST' ? await req.json().catch(() => ({})) : {};
     let p;
 
+    if (path === '/api/admin/mon-acces' && m === 'POST') return out(await setTestPlan(server, admin, body.offer));
     if (path === '/api/admin/membres' && m === 'GET') return out(await listMembers(server, url.searchParams.get('q') || '', url.searchParams.get('page') || 1));
     if ((p = path.match(/^\/api\/admin\/membres\/([^/]+)$/))) {
       if (m === 'GET') return out(await getMember(server, p[1]));
