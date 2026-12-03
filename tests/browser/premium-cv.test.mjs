@@ -63,3 +63,19 @@ test('personnalisation Pro : couleur, police, ordre, rubrique masquée, retour a
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('modèles faciles à trouver : bandeau sur Mes CV, raccourci depuis le brouillon et l’assistant', async () => {
+  const { browser, page, errors, go } = await site(null);
+  try {
+    await go('#espace-cv', 700);
+    assert.match(await page.textContent('.tpl-teaser'), /3 modèles premium/);
+    await page.evaluate(c => localStorage.setItem('xms.creat.draft', JSON.stringify(c)), cv.content);
+    await page.reload(); await wait(900);
+    await page.click('.resume-card [data-mode="template"]');
+    await page.waitForSelector('[data-tpl="int-P1"]');
+    await page.click('[data-mode="wizard"] >> nth=0'); await wait(300);
+    await page.click('.cv-meta [data-mode="template"]');
+    await page.waitForSelector('[data-tpl="int-P3"]');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

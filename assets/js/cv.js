@@ -153,7 +153,8 @@ function modeClick(ev){const b=ev.target.closest('[data-mode]');if(b){ev.prevent
 function viewHome(){
  const gen=++homeGen;
  app.innerHTML=head()+`<div class="ex-head"><div><h1 class="cv-h">Mes CV</h1><p class="hint">Reprenez un CV enregistré, partez d’un exemple ou créez-en un nouveau.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="examples">Voir des exemples</button><button class="btn primary" type="button" data-act="new-cv">Nouveau CV</button></div></div>
- ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><button class="btn primary" type="button" data-act="resume">Reprendre</button></div>`:''}
+ ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="template">Choisir le modèle</button><button class="btn primary" type="button" data-act="resume">Reprendre</button></div></div>`:''}
+ <div class="tpl-teaser"><div><strong>Nouveau : 3 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Parcours et Atout, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
  <h2 class="ws-title">Enregistrés dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
  ctx.list().then(res=>{if(gen!==homeGen||mode!=='home')return;const box=app.querySelector('#homeList');if(!box)return;
   if(res.error){box.innerHTML='<p class="note">Impossible de charger vos CV. Vérifiez votre connexion.</p>';return}
@@ -229,7 +230,7 @@ function viewWizard(){
  const steps=STEPS[R.level];stepIdx=Math.min(stepIdx,steps.length-1);const s=steps[stepIdx];
  const t=tplFor(R);
  app.innerHTML=head()+`<div class="studio"><div>
-  <div class="row cv-meta"><span aria-live="polite">Étape ${stepIdx+1} sur ${steps.length} · Niveau ${LEVELS[R.level].name} <button class="btn link" type="button" data-mode="level">changer</button></span><button class="btn link" type="button" data-mode="examples">Voir des exemples de CV</button></div>
+  <div class="row cv-meta"><span aria-live="polite">Étape ${stepIdx+1} sur ${steps.length} · Niveau ${LEVELS[R.level].name} <button class="btn link" type="button" data-mode="level">changer</button></span><span><button class="btn link" type="button" data-mode="template">Choisir le modèle</button> · <button class="btn link" type="button" data-mode="examples">Voir des exemples de CV</button></span></div>
   <div class="progress" aria-hidden="true"><i style="width:${(stepIdx+1)/steps.length*100}%"></i></div>
   <h1 class="cv-h">${STEP_TITLES[s]}</h1>
   <form id="stepForm" class="card" novalidate>${stepBody(s)}</form>
