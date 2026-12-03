@@ -150,3 +150,27 @@ test('titre trop long : forme masculine seule, sans suffixe', () => {
   const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/employe-restauration-rapide/');
   assert.equal(p.title, 'Lettre de motivation équipier en restauration rapide');
 });
+
+import { entreprisesPages } from '../scripts/seo/entreprises.mjs';
+
+test('une page par famille de métiers', () => {
+  const fams = [...new Set(DATA.JOBS.map((j) => j.family))];
+  const pages = entreprisesPages(DATA, TEXTS);
+  assert.equal(pages.length, fams.length + 1);
+  for (const f of fams) assert.ok(byPath(pages, `/entreprises-qui-recrutent/${f}/`), f);
+});
+
+test('page secteur : métiers et outil', () => {
+  const p = byPath(entreprisesPages(DATA, TEXTS), '/entreprises-qui-recrutent/btp/');
+  assert.ok(p.body.includes('href="/cv/macon/"'));
+  assert.ok(p.body.includes('href="/lettre-de-motivation/macon/"'));
+  assert.ok(p.body.includes('href="/#entreprises"'));
+});
+
+test('famille sans texte : erreur', () => {
+  assert.throws(() => entreprisesPages(DATA, without('familles', 'logistique')), /logistique/);
+});
+
+test('page d’entrée CV : libellés de secteur', () => {
+  assert.ok(byPath(cvPages(DATA, TEXTS), '/cv/').body.includes(esc(TEXTS.familles.btp.label)));
+});
