@@ -50,3 +50,35 @@ test('page de désinscription : bouton en POST, valeurs échappées', () => {
   assert.match(stopPage({ done: true }), /ne recevrez plus/);
   assert.match(stopPage({ error: true }), /lien n’est pas valide/);
 });
+
+import { passEmailFor, runPassReminders, parisDayIn, validSig } from '../netlify/lib/followups.mjs';
+
+test('fin de pass : contenu selon l’offre, date à Paris, lien de désinscription propre', () => {
+  const pro = passEmailFor({ user_id: 'u1', email: 'a@b.fr', first_name: 'Léa', offer: 'pro', ends_at: '2026-12-06T23:30:00Z' }, { site, secret });
+  assert.equal(pro.subject, 'Votre pass Pro se termine lundi 7 décembre'); // 0 h 30 à Paris = le 7
+  assert.match(pro.text, /suivi des candidatures/); assert.match(pro.text, /2,90 €/); assert.match(pro.text, /5,90 €/);
+  assert.ok(pro.text.includes(site + '/#offres'));
+  assert.ok(pro.text.includes(unsubUrl(secret, 'u1', site, 'pass'))); assert.match(unsubUrl(secret, 'u1', site, 'pass'), /&t=pass$/);
+  const plus = passEmailFor({ user_id: 'u1', email: 'a@b.fr', first_name: null, offer: 'plus', ends_at: '2026-12-06T10:00:00Z' }, { site, secret });
+  assert.match(plus.subject, /pass Plus se termine dimanche 6 décembre/);
+  assert.doesNotMatch(plus.text, /suivi des candidatures/); assert.match(plus.text, /recherche d’entreprises/);
+});
+
+test('signatures : une désinscription « relance » ne vaut pas pour « fin de pass »', async () => {
+  assert.equal(validSig(secret, 'u1', unsubSig(secret, 'u1'), 'pass'), false);
+  assert.equal(validSig(secret, 'u1', unsubSig(secret, 'u1', 'pass'), 'pass'), true);
+  assert.equal(validSig(secret, 'u1', unsubSig(secret, 'u1'), 'autre'), false);
+  const calls = []; const db = async (p, o) => { calls.push([p, o]); return null; };
+  assert.equal(await stopFollowups({ db, secret, uid: 'u1', sig: unsubSig(secret, 'u1', 'pass'), kind: 'pass' }), true);
+  assert.deepEqual(calls[0], ['profiles?id=eq.u1', { method: 'PATCH', body: { pass_emails: false } }]);
+  assert.match(stopPage({ uid: 'u1', sig: 'x', kind: 'pass' }), /t=pass/);
+});
+
+test('fins de pass du jour : J+3 à Paris, envois isolés', async () => {
+  assert.equal(parisDayIn(3, new Date('2026-12-03T23:30:00Z')), '2026-12-07');
+  const calls = [], sent = [];
+  const db = async (p, o) => { calls.push([p, o]); return [{ user_id: 'u1', email: 'a@b.fr', offer: 'pro', ends_at: '2026-12-06T10:00:00Z' }, { user_id: 'u2', email: '', offer: 'plus', ends_at: '2026-12-06T10:00:00Z' }, { user_id: 'u3', email: 'x@y.fr', offer: 'plus', ends_at: '2026-12-06T10:00:00Z' }]; };
+  const r = await runPassReminders({ db, secret, site, day: '2026-12-06', log: () => {}, send: async m => { if (m.to === 'x@y.fr') throw new Error('smtp'); sent.push(m.to); } });
+  assert.deepEqual(calls[0], ['rpc/ending_passes', { method: 'POST', body: { day: '2026-12-06' } }]);
+  assert.deepEqual(sent, ['a@b.fr']); assert.deepEqual(r, { sent: 1, failed: 1, skipped: 1 });
+});

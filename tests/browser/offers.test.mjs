@@ -101,15 +101,19 @@ test('candidatures Pro : relance due, détails, suppression confirmée', async (
 });
 
 test('mon compte : rappels de relance cochés par défaut, désactivables', async () => {
-  const { browser, page, errors, go } = await openSite({ db: { resumes: [], cover_letters: [], profiles: [{ id: 'u', followup_emails: true }] }, api: async () => ({ status: 200, contentType: 'application/json', body: '{"offer":"pro","ends_at":"2027-01-01T00:00:00Z"}' }) });
+  const { browser, page, errors, go } = await openSite({ db: { resumes: [], cover_letters: [], profiles: [{ id: 'u', followup_emails: true, pass_emails: true }] }, api: async () => ({ status: 200, contentType: 'application/json', body: '{"offer":"pro","ends_at":"2027-01-01T00:00:00Z"}' }) });
   try {
     await go('#compte', 900);
     assert.equal(await page.isChecked('#followupMails'), true);
     await page.click('#followupMails'); await page.waitForTimeout(200);
     assert.equal(await page.evaluate(() => window.__DB.profiles[0].followup_emails), false);
-    assert.match(await page.textContent('#followMsg'), /désactivés/);
+    assert.match(await page.textContent('#followMsg'), /désactivé/);
+    assert.equal(await page.isChecked('#passMails'), true);
+    await page.click('#passMails'); await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => window.__DB.profiles[0].pass_emails), false);
     await go('#compte', 900);
     assert.equal(await page.isChecked('#followupMails'), false);
+    assert.equal(await page.isChecked('#passMails'), false);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
