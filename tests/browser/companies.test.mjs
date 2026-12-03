@@ -14,7 +14,7 @@ test('entreprises : liste dans la page puis lettre préremplie', async () => {
   try {
     await go('#entreprises');
     await page.selectOption('#companySector', 'btp');
-    await page.fill('#companyProfession', 'Électricien / Électricienne');
+    await page.selectOption('#companyJob', 'electricien');
     await page.fill('#companyLocation', 'Lyon');
     await page.click('#companySearchForm button[type=submit]');
     await page.waitForSelector('.company-card');
@@ -49,7 +49,7 @@ test('entreprises : La Bonne Boîte en premier, avec badge', async () => {
     await page.addInitScript("if(window.__SESSION)window.__SESSION.access_token='jeton-test'");
     await go('#entreprises');
     await page.selectOption('#companySector', 'btp');
-    await page.fill('#companyProfession', 'Électricien / Électricienne');
+    await page.selectOption('#companyJob', 'electricien');
     await page.fill('#companyLocation', 'Lyon');
     await page.click('#companySearchForm button[type=submit]');
     await page.waitForSelector('.company-card');
@@ -68,7 +68,7 @@ test('entreprises : garder, retrouver en haut de page, retirer ; recherche mémo
     await go('#entreprises');
     assert.match(await page.textContent('#companySaved'), /Garder/);
     await page.selectOption('#companySector', 'btp');
-    await page.fill('#companyProfession', 'Électricien / Électricienne');
+    await page.selectOption('#companyJob', 'electricien');
     await page.fill('#companyLocation', 'Lyon');
     await page.click('#companySearchForm button[type=submit]');
     await page.waitForSelector('#companySearchResults [data-keep]');
@@ -86,6 +86,7 @@ test('entreprises : garder, retrouver en haut de page, retirer ; recherche mémo
     await go('#entreprises');
     assert.equal(await page.inputValue('#companyLocation'), 'Lyon');
     assert.equal(await page.inputValue('#companySector'), 'btp');
+    assert.equal(await page.inputValue('#companyJob'), 'electricien');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
@@ -97,6 +98,32 @@ test('entreprises sans pass : les entreprises gardées restent visibles', async 
     assert.match(await page.textContent('#app'), /Offres Plus et Pro/);
     assert.match(await page.textContent('#companySaved'), /Boulangerie Martin/);
     assert.match(await page.textContent('#companySaved'), /restent consultables/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('entreprises : le choix du secteur filtre les métiers proposés ; « Autre métier » permet de saisir', async () => {
+  const seen = [];
+  const { browser, page, errors, go } = await openSite({ api: plus(async u => { seen.push(u.href); return u.hostname.startsWith('geo') ? json('[{"nom":"Lyon","code":"69123","codesPostaux":["69003"]}]') : json(fixture); }) });
+  try {
+    await go('#entreprises');
+    const labels = async () => (await page.locator('#companyJob option').allTextContents()).filter(t => !/Choisissez|Tous les métiers|Autre métier/.test(t));
+    assert.equal((await labels()).length, 31);
+    assert.ok(await page.locator('#companyJob optgroup').count() >= 8);
+    await page.selectOption('#companySector', 'restauration');
+    assert.deepEqual(await labels(), ['Serveur / Serveuse', 'Commis de cuisine', 'Cuisinier / Cuisinière', 'Plongeur / Plongeuse', 'Équipier / Équipière en restauration rapide']);
+    await page.selectOption('#companyJob', 'cuisinier');
+    await page.selectOption('#companySector', 'btp');
+    assert.equal(await page.inputValue('#companyJob'), '');          // métier d'un autre secteur : remis à zéro
+    assert.ok((await labels()).includes('Plombier / Plombière'));
+    assert.equal(await page.isHidden('#companyProfession'), true);
+    await page.selectOption('#companyJob', '__autre');
+    assert.equal(await page.isVisible('#companyProfession'), true);
+    await page.fill('#companyProfession', 'Carreleur');
+    await page.fill('#companyLocation', 'Lyon');
+    await page.click('#companySearchForm button[type=submit]');
+    await page.waitForSelector('.company-card');
+    assert.ok(seen.some(u => u.includes('activite_principale=41.20A')));  // secteur BTP utilisé pour un métier libre
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

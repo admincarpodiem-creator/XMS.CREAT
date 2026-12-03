@@ -84,13 +84,25 @@ async function companyCardAction(e,c,jobTitle){
  if(e.target.closest('[data-letter]')){L=null;try{localStorage.removeItem(LKEY)}catch(err){}XMS_LETTER.startFor({jobTitle:jobTitle||'',company:c.name});location.hash='#espace-lettres';return true}
  return false;
 }
+/** Métiers proposés selon le secteur choisi (tous les métiers, rangés par secteur, pour « Tous les secteurs »). */
+function jobOptions(sectorId,selected=''){
+ const opt=j=>`<option value="${esc(j.id)}"${j.id===selected?' selected':''}>${esc(j.label)}</option>`;
+ const sec=COMPANY_SECTORS.find(x=>x[0]===sectorId);
+ const body=sec&&sec[0]!=='all'?JOBS.filter(j=>sec[2].includes(j.family)).map(opt).join(''):COMPANY_SECTORS.filter(x=>x[0]!=='all').map(([,label,fams])=>{const js=JOBS.filter(j=>fams.includes(j.family));return js.length?`<optgroup label="${esc(label)}">${js.map(opt).join('')}</optgroup>`:''}).join('');
+ return `<option value="">${sec&&sec[0]!=='all'?'Tous les métiers du secteur':'Choisissez un métier'}</option>${body}<option value="__autre"${selected==='__autre'?' selected':''}>Autre métier (à saisir)</option>`;
+}
 function renderCompanies({pro=false}={}){
  const sectorOptions=COMPANY_SECTORS.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
- app.innerHTML=`<section class="company-page"><div class="career-heading"><div class="eyebrow">Votre recherche locale</div><h1>Trouvez des entreprises par métier et localisation</h1><p>Choisissez un secteur, précisez le métier recherché et indiquez une ville ou un code postal pour repérer des employeurs à explorer.</p></div><div id="companySaved"></div><form class="company-search card" id="companySearchForm"><div class="company-fields"><div><label for="companySector">Secteur d’activité</label><select id="companySector">${sectorOptions}</select></div><div><label for="companyProfession">Métier ou profession</label><input type="text" id="companyProfession" name="profession" list="companyJobSuggestions" placeholder="Ex. vendeuse, mécanicien…"><datalist id="companyJobSuggestions">${JOBS.map(j=>`<option value="${esc(j.label)}">`).join('')}</datalist></div><div><label for="companyLocation">Ville, département ou code postal</label><input type="text" id="companyLocation" name="location" placeholder="Ex. Lyon, 69000" autocomplete="address-level2" required></div></div><button class="btn primary" type="submit">Rechercher des entreprises <span aria-hidden="true">→</span></button><p class="company-privacy">Sources : La Bonne Boîte (France Travail) et annuaire public des entreprises (État). Seules les entreprises ayant des salariés sont affichées.</p></form><section class="company-results" id="companySearchResults" aria-live="polite" hidden></section><div class="company-guidance"><h2>Quelques conseils pour votre recherche</h2><ul><li>Essayez plusieurs intitulés proches : « vendeur », « conseiller clientèle », « employé commercial ».</li><li>Élargissez la zone à un département ou à une ville voisine si nécessaire.</li><li>Vérifiez sur le site de l’entreprise qu’elle recrute avant d’envoyer votre CV.</li></ul><p>Les résultats sont des pistes d’entreprises, pas des offres d’emploi vérifiées.</p></div></section>`;
+ app.innerHTML=`<section class="company-page"><div class="career-heading"><div class="eyebrow">Votre recherche locale</div><h1>Trouvez des entreprises par métier et localisation</h1><p>Choisissez un secteur, précisez le métier recherché et indiquez une ville ou un code postal pour repérer des employeurs à explorer.</p></div><div id="companySaved"></div><form class="company-search card" id="companySearchForm"><div class="company-fields"><div><label for="companySector">Secteur d’activité</label><select id="companySector">${sectorOptions}</select></div><div><label for="companyJob">Métier ou profession</label><select id="companyJob">${jobOptions('all')}</select><input type="text" id="companyProfession" name="profession" aria-label="Autre métier" placeholder="Saisissez le métier recherché" maxlength="80" hidden></div><div><label for="companyLocation">Ville, département ou code postal</label><input type="text" id="companyLocation" name="location" placeholder="Ex. Lyon, 69000" autocomplete="address-level2" required></div></div><button class="btn primary" type="submit">Rechercher des entreprises <span aria-hidden="true">→</span></button><p class="company-privacy">Sources : La Bonne Boîte (France Travail) et annuaire public des entreprises (État). Seules les entreprises ayant des salariés sont affichées.</p></form><section class="company-results" id="companySearchResults" aria-live="polite" hidden></section><div class="company-guidance"><h2>Quelques conseils pour votre recherche</h2><ul><li>Essayez plusieurs intitulés proches : « vendeur », « conseiller clientèle », « employé commercial ».</li><li>Élargissez la zone à un département ou à une ville voisine si nécessaire.</li><li>Vérifiez sur le site de l’entreprise qu’elle recrute avant d’envoyer votre CV.</li></ul><p>Les résultats sont des pistes d’entreprises, pas des offres d’emploi vérifiées.</p></div></section>`;
  const form=$('#companySearchForm'),result=$('#companySearchResults');
  let last=null,cards=[],lastSource='',kept=new Set();
  mountSavedCompanies({pro,onChange:l=>{kept=new Set(l.map(c=>c.siret));result.querySelectorAll('[data-keep]').forEach(b=>{const k=kept.has(b.dataset.keep);b.disabled=k;b.textContent=k?'Gardée ✓':'Garder'})}});
- try{const p=JSON.parse(localStorage.getItem(SEARCH_KEY)||'null');if(p){if(p.sectorId&&$('#companySector'))$('#companySector').value=p.sectorId;if(p.profession)$('#companyProfession').value=p.profession;if(p.location)$('#companyLocation').value=p.location}}catch(e){}
+ const jobSel=$('#companyJob'),jobTxt=$('#companyProfession'),secSel=$('#companySector');
+ const syncJob=()=>{const autre=jobSel.value==='__autre';jobTxt.hidden=!autre;jobTxt.required=autre;if(!autre)jobTxt.value=''};
+ const setSector=(id,keep)=>{const cur=keep===undefined?jobSel.value:keep;jobSel.innerHTML=jobOptions(id);if([...jobSel.options].some(o=>o.value===cur))jobSel.value=cur;syncJob()};
+ secSel.onchange=()=>setSector(secSel.value);
+ jobSel.onchange=()=>{syncJob();if(jobSel.value==='__autre')jobTxt.focus()};
+ try{const p=JSON.parse(localStorage.getItem(SEARCH_KEY)||'null');if(p){if(p.sectorId)secSel.value=p.sectorId;const j=JOBS.find(x=>x.label===p.profession);setSector(secSel.value,j?j.id:p.profession?'__autre':'');if(!j&&p.profession){jobSel.value='__autre';syncJob();jobTxt.value=p.profession}if(p.location)$('#companyLocation').value=p.location}}catch(e){}
  const NBSP=' ';
  const show=html=>{result.hidden=false;result.innerHTML=html};
  const mapsLink=()=>{const q=[last.profession,last.sectorLabel,last.location].filter(Boolean).join(' ');return `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Chercher sur Google${NBSP}Maps <span aria-hidden="true">↗</span></a>`};
@@ -119,8 +131,9 @@ function renderCompanies({pro=false}={}){
   companyCardAction(e,c,last.profession)};
  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;
   const sector=COMPANY_SECTORS.find(x=>x[0]===$('#companySector').value)||COMPANY_SECTORS[0];
-  const profession=$('#companyProfession').value.trim(),location=$('#companyLocation').value.trim();
-  const job=JOBS.find(j=>j.label.toLowerCase()===profession.toLowerCase());
+  const picked=JOBS.find(j=>j.id===$('#companyJob').value);
+  const profession=picked?picked.label:$('#companyJob').value==='__autre'?$('#companyProfession').value.trim():'',location=$('#companyLocation').value.trim();
+  const job=picked||JOBS.find(j=>j.label.toLowerCase()===profession.toLowerCase());
   last={sectorId:sector[0],sectorLabel:sector[0]==='all'?'':sector[1],jobId:job?job.id:'',profession,location};
   try{localStorage.setItem(SEARCH_KEY,JSON.stringify({sectorId:sector[0],profession,location}))}catch(e){}
   run(1);
