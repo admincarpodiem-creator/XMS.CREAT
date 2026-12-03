@@ -15,7 +15,7 @@
   <section class="pub-hero">
     <div class="pub-copy">
       <h1>Trouvez votre prochain emploi, de A à Z.</h1>
-      <p class="pub-lead">Bilan métier, CV, lettre de motivation, entreprises qui recrutent près de chez vous et suivi de vos candidatures : tout au même endroit, gratuitement.</p>
+      <p class="pub-lead">Bilan métier, CV, lettre de motivation, entreprises qui recrutent près de chez vous et suivi de vos candidatures : tout au même endroit. CV et lettres gratuits, pour toujours.</p>
       <div class="row"><a class="btn primary big" href="#inscription">Commencer gratuitement</a><a class="btn ghost big" href="#offres">Voir les offres</a></div>
       <p class="pub-trust">✓ Sans abonnement · ✓ Vos données restent privées · ✓ Hébergé en Europe · Déjà inscrit ? <a href="#connexion">Se connecter</a></p>
     </div>
@@ -29,8 +29,8 @@
   <section class="pub-edge">
     <div><div class="eyebrow">Ce que les autres sites de CV ne font pas</div>
       <h2>Postulez là où vous avez le plus de chances d’être embauché.</h2>
-      <p>Indiquez votre métier et votre ville : XMS.CREAT vous montre les entreprises qui recrutent le plus pour ce métier autour de chez vous, grâce aux données publiques de La Bonne Boîte (France Travail). En un clic, votre lettre de candidature spontanée est prête.</p>
-      <a class="btn primary" href="#inscription">Trouver qui recrute près de chez moi</a></div>
+      <p>Indiquez votre métier et votre ville : XMS.CREAT vous montre les entreprises qui recrutent le plus pour ce métier autour de chez vous, grâce aux données publiques de La Bonne Boîte (France Travail). En un clic, votre lettre de candidature spontanée est prête. Inclus dans les offres Plus et Pro.</p>
+      <a class="btn primary" href="#offres">Voir les offres</a></div>
   </section>
   <section class="pub-price">
     <h2>Honnête sur les prix.</h2>

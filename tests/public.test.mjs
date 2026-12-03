@@ -31,3 +31,13 @@ test('accueil : script de mesure anonyme chargé', async () => {
   const { readFileSync } = await import('node:fs');
   assert.ok(readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('<script src="/assets/js/stats.js" defer></script>'));
 });
+
+test('offres : recherche d’entreprises réservée à Plus et Pro dans le tableau', async () => {
+  const { loadScripts } = await import('./helpers/load.mjs');
+  const { XMS_OFFERS } = loadScripts(['assets/js/offers.js']);
+  const html = XMS_OFFERS.offersPage(false);
+  const row = html.match(/<tr><th scope="row">Recherche d’entreprises[^<]*<\/th>(.*?)<\/tr>/);
+  assert.ok(row, 'ligne dédiée');
+  assert.match(row[1], /^<td><span class="no"/);
+  assert.equal((row[1].match(/class="ok"/g) || []).length, 2);
+});

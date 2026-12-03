@@ -164,12 +164,13 @@
       const p = new URLSearchParams({ rome: romes.join(','), citycode: town.code, distance: '10', page: String(page) });
       try {
         const res = await fetchFn('/api/entreprises?' + p.toString(), { headers: { Authorization: 'Bearer ' + token } });
+        if (res && res.status === 402) throw fail('upgrade'); // réservé aux offres Plus et Pro
         if (res && res.ok) {
           const body = await res.json();
           const cards = lbbCards(body);
           if (cards.length || page > 1) return { source: 'lbb', cards, page, totalPages: Math.ceil((body.hits || 0) / (body.pageSize || 25)), total: body.hits || 0, placeLabel };
         }
-      } catch (e) { /* secours : annuaire */ }
+      } catch (e) { if (e && e.kind === 'upgrade') throw e; /* secours : annuaire */ }
       if (page > 1) page = 1;
     }
     if (!naf.length && !q) throw fail('empty-query');

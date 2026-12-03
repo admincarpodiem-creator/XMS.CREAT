@@ -232,3 +232,17 @@ test('page publique, personne déjà connectée : « Mon espace » au lieu de «
     assert.deepEqual(s.errors, []);
   } finally { await s.browser.close(); }
 });
+
+test('entreprises : Essentiel invité à passer à Plus ; Plus voit la recherche', async () => {
+  for (const [offer, invite] of [[null, true], ['plus', false]]) {
+    const api = async (u) => u.pathname === '/api/mon-offre' ? { body: JSON.stringify({ offer, ai: { used: 0, limit: 3 }, salesOpen: true }), contentType: 'application/json' } : { status: 204, body: '' };
+    const s = await openSite({ api });
+    try {
+      await s.go('#entreprises', 900);
+      assert.equal(await s.page.locator('#companySearchForm').count(), invite ? 0 : 1, String(offer));
+      if (invite) { assert.match(await s.page.locator('#app').innerText(), /Plus et Pro/); assert.equal(await s.page.locator('#app a[href="#offres"]').count() > 0, true); }
+      assert.equal(await s.page.locator('h1').count(), 1);
+      assert.deepEqual(s.errors, []);
+    } finally { await s.browser.close(); }
+  }
+});

@@ -1,8 +1,9 @@
+import { makeServer } from "../lib/server.mjs";
+import { companiesAccess } from "../lib/companies-access.mjs";
+
 // Entreprises à fort potentiel d'embauche (La Bonne Boîte v2, France Travail).
 // Le secret reste ici : le navigateur n'appelle que /api/entreprises.
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-const SUPABASE_URL = "https://nuovivnmfngkghbwhoqr.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fLaD6dHj3xl1iIT52cd9Tw_WrfHM256";
 const TOKEN_URL = "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire";
 const LBB_URL = "https://api.francetravail.io/partenaire/labonneboite/v2/recherche";
 const PAGE_SIZE = 25;
@@ -27,11 +28,10 @@ async function franceTravailToken(): Promise<string> {
 
 export default async (req: Request) => {
   const url = new URL(req.url);
-  const accessToken = req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
-  if (!accessToken) return json({ error: "login" }, 401);
-  const auth = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${accessToken}` } }).catch(() => null);
-  const caller = auth && auth.ok ? await auth.json().catch(() => ({})) as { id?: string } : {};
-  if (!caller.id) return json({ error: "login" }, 401);
+  // Session valide ET offre Plus ou Pro (vérifiée côté serveur).
+  const access = await companiesAccess(makeServer(), req).catch(() => ({ ok: false, status: 502, body: { error: "server" } }));
+  if (!access.ok) return json(access.body, access.status);
+  const caller = { id: access.userId };
   const now = Date.now(), recent = (recentCalls.get(caller.id) || []).filter(t => now - t < 60_000);
   if (recent.length >= 20) return json({ error: "rate" }, 429);
   recent.push(now); recentCalls.set(caller.id, recent);

@@ -229,3 +229,8 @@ test('aperçu de CV : intitulé accordé à la personne de l’exemple', () => {
   const t = structuredClone(TEXTS); delete t.metiers.cariste.exemple.poste;
   assert.throws(() => cvPages(DATA, t), /cariste/);
 });
+
+test('pages entreprises : réservé aux offres Plus et Pro, dit clairement', () => {
+  const p = byPath(entreprisesPages(DATA, TEXTS), '/entreprises-qui-recrutent/btp/');
+  assert.match(p.body, /offres Plus et Pro/);
+});
