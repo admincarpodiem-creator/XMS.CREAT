@@ -37,3 +37,9 @@ test('offre reconnue : seulement plus et pro, jamais une propriété héritée',
   assert.equal(isOffer('plus'), true); assert.equal(isOffer('pro'), true);
   for (const x of ['constructor', 'toString', '__proto__', 'hasOwnProperty', '', undefined, 3]) assert.equal(isOffer(x), false, String(x));
 });
+
+test('recherche d’entreprises : Plus et Pro seulement', () => {
+  assert.equal(allows(null, 'companies'), false);
+  assert.equal(allows('plus', 'companies'), true);
+  assert.equal(allows('pro', 'companies'), true);
+});

@@ -4,7 +4,7 @@ export const OFFERS = Object.freeze({
   pro: Object.freeze({ id: 'pro', name: 'Pro', amountCents: 590, days: 30, ai: 200 })
 });
 export const FREE_AI = 3;
-const FEATURES = { reformulate: [null, 'plus', 'pro'], letter: ['plus', 'pro'], analysis: ['pro'], applications: ['pro'] };
+const FEATURES = { reformulate: [null, 'plus', 'pro'], letter: ['plus', 'pro'], analysis: ['pro'], applications: ['pro'], companies: ['plus', 'pro'] };
 const DAY = 86_400_000;
 
 /** Vrai seulement pour une offre vendue (« plus », « pro ») ; jamais pour une propriété héritée comme « constructor ». */

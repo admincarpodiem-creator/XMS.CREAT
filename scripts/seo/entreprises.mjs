@@ -13,7 +13,7 @@ const SPONTANEE = `<h2>La candidature spontanée, simplement</h2>
 <li>Adaptez votre lettre à chaque entreprise : une phrase sur ce qu’elle fait et pourquoi elle vous intéresse.</li>
 <li>Envoyez votre candidature, puis relancez une semaine plus tard par téléphone ou par mail.</li>
 </ol>
-<p>XMS.CREAT s’appuie sur les données de France Travail (La Bonne Boîte) pour vous montrer les entreprises qui ont le plus de chances de recruter dans votre métier, autour de votre ville. Vous pouvez écrire votre lettre pour l’une d’elles en un clic.</p>`;
+<p>Avec les offres Plus et Pro, XMS.CREAT s’appuie sur les données de France Travail (La Bonne Boîte) pour vous montrer les entreprises qui ont le plus de chances de recruter dans votre métier, autour de votre ville. Vous pouvez écrire votre lettre pour l’une d’elles en un clic.</p>`;
 
 function familyTexts(texts, f) {
   const t = texts.familles[f];
@@ -32,7 +32,7 @@ ${cta('Voir les entreprises près de chez moi', '/#entreprises')}
 ${SPONTANEE}
 <h2>Les métiers du secteur</h2>
 <ul class="seo-links">${jobs.map((j) => `<li><a href="/cv/${esc(j.id)}/">${esc(j.label)}<small>Exemple de CV</small></a></li><li><a href="/lettre-de-motivation/${esc(j.id)}/">${esc(j.label)}<small>Lettre de motivation</small></a></li>`).join('')}</ul>
-<section class="seo-box"><h2>Trouvez les entreprises qui recrutent autour de vous</h2><p>Indiquez votre métier et votre ville : vous voyez les entreprises qui embauchent le plus, et vous pouvez leur écrire directement.</p>${cta('Voir les entreprises', '/#entreprises')}</section>`;
+<section class="seo-box"><h2>Trouvez les entreprises qui recrutent autour de vous</h2><p>Indiquez votre métier et votre ville : vous voyez les entreprises qui embauchent le plus, et vous pouvez leur écrire directement. Inclus dans les offres Plus et Pro, dès 2,90 € pour 30 jours.</p>${cta('Voir les entreprises', '/#entreprises')}</section>`;
   return {
     path: `/entreprises-qui-recrutent/${f}/`,
     title: pageTitle(`Entreprises qui recrutent : ${label}`),
