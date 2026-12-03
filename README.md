@@ -43,6 +43,11 @@ python -m http.server 8000
 
 Ouvrir ensuite `http://localhost:8000`. Les redirections locales doivent être autorisées dans **Supabase → Authentication → URL Configuration** pour tester l’authentification.
 
+## Tests
+
+- `npm test` : tests unitaires (Node 22).
+- `npm run test:browser` : parcours réels dans Chrome sans écran, avec un faux Supabase. Nécessite Playwright (`PLAYWRIGHT_MODULE` peut pointer vers son `index.mjs`, `CHROME_PATH` vers Chrome).
+
 ## Supabase
 
 Le projet utilise Supabase dans la région UE. Appliquer les migrations dans l’ordre :

@@ -1,0 +1,21 @@
+/* Lance le vrai site dans Chrome sans écran, avec un faux Supabase. Nécessite Playwright (variable PLAYWRIGHT_MODULE). */
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const stub = fs.readFileSync(new URL('./supabase-stub.js', import.meta.url), 'utf8');
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+export const wait = ms => new Promise(r => setTimeout(r, ms));
+export async function openSite({ session = true, db = { resumes: [], cover_letters: [] }, delay = 10, authDelay = 30, viewport } = {}) {
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  const ctx = await browser.newContext(viewport ? { viewport } : {});
+  await ctx.route('**/*', async r => {
+    const u = new URL(r.request().url());
+    if (u.hostname === 'cdn.jsdelivr.net') return r.fulfill({ body: stub, contentType: 'text/javascript' });
+    if (u.hostname !== 'xms.test') return r.fulfill({ body: '' });
+    const p = path.join(ROOT, u.pathname === '/' ? '/index.html' : u.pathname);
+    r.fulfill({ body: fs.readFileSync(p), contentType: p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html' });
+  });
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(`window.__SESSION=${session ? "{user:{id:'u',email:'a@b.c',user_metadata:{first_name:'Léa'}}}" : 'null'};window.__DB=${JSON.stringify(db)};window.__DELAY=${delay};window.__AUTHDELAY=${authDelay};`);
+  return { browser, page, errors, go: async (hash, ms = 500) => { await page.goto('http://xms.test/' + hash); await wait(ms); } };
+}
