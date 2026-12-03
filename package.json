@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "nodemailer": "6.10.1",
     "openai": "7.68.0"
   },
   "scripts": {

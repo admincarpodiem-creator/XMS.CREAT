@@ -2,7 +2,7 @@
 (()=>{
 const DB=window.__DB||(window.__DB={resumes:[],cover_letters:[]});
 const delay=()=>new Promise(r=>setTimeout(r,window.__DELAY||10));
-function q(table){let rows=()=>DB[table];let filt=[],op='select',payload=null,single=false,sel=false;
+function q(table){let rows=()=>DB[table]||(DB[table]=[]);let filt=[],op='select',payload=null,single=false,sel=false;
  const b={select(){sel=true;return b},order(){return b},eq(k,v){filt.push([k,v]);return b},single(){single=true;return b},
  insert(p){op='insert';payload=p;return b},update(p){op='update';payload=p;return b},delete(){op='delete';return b},
  then(res,rej){return delay().then(()=>{if(window.__FAIL===op)return {data:null,error:{message:'échec simulé'}};let out;const m=r=>filt.every(([k,v])=>r[k]===v);
