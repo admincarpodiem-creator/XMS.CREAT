@@ -69,6 +69,23 @@ function viewCompanies(){
 }
 function viewCvTab(){XMS_CV.mount({list:()=>listDocs('cv'),open:openResume,reset:()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}},makeLetter:()=>{L=null;try{localStorage.removeItem(LKEY)}catch(e){}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'},app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
 function viewLetterTab(){XMS_LETTER.mount({list:()=>listDocs('letter'),open:openLetter,app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
+function legalNotice(){
+ const g=(window.XMS_CONFIG&&XMS_CONFIG.legal)||{};const v=x=>x?esc(x):'<em>à compléter</em>';
+ return `<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1>
+ <h2>Éditeur du site</h2>
+ <p>Le site xms-creat.fr est édité par ${v(g.editorName)}, entrepreneur individuel (EI), sous le nom commercial XMS.CREAT.<br>
+ Adresse : ${v(g.address)}<br>
+ Contact : ${g.email?`<a href="mailto:${esc(g.email)}">${esc(g.email)}</a>`:v('')}<br>
+ SIRET : ${g.siret?esc(g.siret):'en cours d’immatriculation'}<br>
+ Directeur de la publication : ${v(g.editorName)}</p>
+ <h2>Hébergement</h2>
+ <p>Site hébergé par Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis — <a href="https://www.netlify.com" rel="noopener">netlify.com</a>.<br>
+ Comptes et documents enregistrés hébergés dans l’Union européenne par Supabase, Inc. — <a href="https://supabase.com" rel="noopener">supabase.com</a>.</p>
+ <h2>Propriété intellectuelle</h2>
+ <p>Les textes, modèles et éléments graphiques du site sont la propriété de l’éditeur, sauf mention contraire. Les CV et lettres que vous créez restent les vôtres : vous pouvez les utiliser librement.</p>
+ <h2>Données personnelles</h2>
+ <p>Le traitement de vos données est décrit dans la <a href="#confidentialite">politique de confidentialité</a>. Pour exercer vos droits (accès, rectification, suppression), utilisez « Mon compte » ou écrivez à l’adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p></div>`;
+}
 function viewLegal(which){
  app.innerHTML=which==='confidentialite'?`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Confidentialité</h1>
  <p>Les brouillons restent dans le navigateur de cet appareil tant que vous ne choisissez pas de les enregistrer dans votre espace.</p>
@@ -78,7 +95,7 @@ function viewLegal(which){
  <p>Les règles de sécurité de la base limitent chaque compte à ses propres CV et lettres. Depuis « Mon compte », vous pouvez exporter vos données ou supprimer votre compte et les données associées. Vous pouvez révoquer l’accès Drive depuis votre compte Google.</p>
  <p>Les recherches d’entreprises sont ouvertes sur Google Maps ou Google uniquement lorsque vous cliquez sur un lien de résultat. Les termes recherchés (métier, secteur et localisation) sont alors transmis à Google. XMS.CREAT ne les enregistre pas.</p><p>Aucun traceur publicitaire, aucun cookie de mesure d’audience.</p>
  <p>Vous pouvez tout effacer à tout moment :</p><button class="btn" id="wipe">Effacer mes données sur cet appareil</button><div id="wiped" aria-live="polite"></div></div>`
- :`<div class="card" style="max-width:760px"><h1 style="font-size:32px">Mentions légales</h1><p>Éditeur du site : à compléter (nom, adresse, contact).</p><p>Hébergeur : à compléter.</p></div>`;
+ :legalNotice();
  if($('#wipe'))$('#wipe').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}R=null;L=null;$('#wiped').innerHTML='<div class="okmsg">Vos données ont été effacées.</div>'};
 }
 /* =================== COMPTES (Supabase) =================== */
