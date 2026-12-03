@@ -19,7 +19,9 @@ test('visiteur : connexion et création de compte, pas de menu privé', () => {
   const h = XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' });
   assert.ok(hrefs(h).includes('#connexion'));
   assert.ok(hrefs(h).includes('#inscription'));
-  assert.ok(!hrefs(h).includes('#bilan'));
+});
+test('visiteur : lien Bilan métier', () => {
+  assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' })).includes('#bilan'));
 });
 test('onglets de l’espace : seul l’onglet Lettres est actif', () => {
   const h = XMS_LAYOUT.subTabs('espace-lettres');
@@ -33,4 +35,9 @@ test('menu : Candidatures et Offres ; onglet Analyse dans l’espace', () => {
   assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' })).includes('#offres'));
   const t = XMS_LAYOUT.subTabs('espace-analyse');
   assert.deepEqual(current(t), ['#espace-analyse']);
+});
+test('menu : lien Admin seulement pour un admin', () => {
+  assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: true, current: 'espace', isAdmin: true })).includes('#admin'));
+  assert.ok(!hrefs(XMS_LAYOUT.header({ loggedIn: true, current: 'espace' })).includes('#admin'));
+  assert.ok(!hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil', isAdmin: true })).includes('#admin'));
 });

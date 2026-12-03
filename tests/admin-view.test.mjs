@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadScripts } from './helpers/load.mjs';
+
+const { XMS_ADMIN } = loadScripts(['assets/js/admin.js']);
+
+test('rendu liste : e-mail échappé, offre et compteurs', () => {
+  const html = XMS_ADMIN.membersHtml({ total: 1, page: 1, pageSize: 50, members: [{ id: 'u1', email: '<b>@x', first_name: 'Léa', created_at: '2026-12-01T10:00:00Z', offer: 'pro', ends_at: '2027-01-01T00:00:00Z', resumes: 3, letters: 2, ai: 14, banned_until: null }] }, '');
+  assert.ok(html.includes('&lt;b&gt;@x')); assert.ok(!html.includes('<b>@x'));
+  assert.match(html, /Pro/); assert.match(html, />3</); assert.match(html, />14</);
+  assert.match(html, /1 membre/);
+});
+
+test('rendu 403 : Accès réservé', () => {
+  assert.match(XMS_ADMIN.deniedHtml(), /Accès réservé/);
+});
+
+test('fiche : pas de contenu de CV, actions présentes', () => {
+  const html = XMS_ADMIN.memberHtml({ member: { id: 'u1', email: 'lea@x.fr', first_name: 'Léa', created_at: '2026-12-01T10:00:00Z', offer: null, ends_at: null, resumes: 1, letters: 0, ai: 0, banned_until: null }, orders: [{ id: 'o1', offer: 'plus', amount_cents: 290, status: 'PAID', created_at: '2026-12-02T10:00:00Z' }], passes: [] });
+  assert.match(html, /Offrir un pass/); assert.match(html, /Bloquer/); assert.match(html, /Supprimer/);
+  assert.match(html, /Marquer remboursée/); assert.match(html, /2,90/);
+});

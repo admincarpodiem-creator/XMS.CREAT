@@ -1,0 +1,498 @@
+{
+ "vendeur": {
+  "exemple": {
+   "prenom": "Emma",
+   "ville": "Lyon"
+  },
+  "cvIntro": "Un recruteur en magasin lit un CV de vendeur en moins d’une minute. Il cherche trois choses : le contact avec les clients, la fiabilité en caisse et l’envie de vendre. Même sans expérience en boutique, un job d’été, du bénévolat ou un stage d’accueil comptent. Voici un exemple de CV vendeur ou vendeuse, les compétences à mettre en avant et nos conseils pour le rendre efficace.",
+  "cvResume": "Souriante et à l’écoute, j’aime conseiller les clients et faire vivre un rayon.",
+  "cvTips": [
+   "Indiquez le type de magasin (prêt-à-porter, sport, alimentaire) : chaque enseigne veut voir que vous connaissez son univers.",
+   "Chiffrez dès que possible : un objectif dépassé, un panier moyen, un nombre de clients servis par jour.",
+   "Précisez vos disponibilités, surtout le samedi et pendant les soldes : c’est souvent le premier critère de tri."
+  ],
+  "lettreIntro": "En magasin, la lettre de motivation est souvent lue en même temps que le CV, parfois directement en boutique. Elle doit montrer votre goût du contact et votre connaissance de l’enseigne en quelques lignes.",
+  "lettreRecruteur": "Le responsable de magasin veut sentir que vous aimez conseiller, que vous connaissez ses produits et que vous serez disponible aux moments forts : samedis, soldes, fêtes. Citez un rayon ou une gamme de l’enseigne pour prouver votre intérêt.",
+  "lettreExperimente": "Mettez en avant un résultat : objectif dépassé, panier moyen, fidélisation. Expliquez ce que vous apporterez au magasin, par exemple la formation des nouveaux vendeurs ou l’animation d’un rayon."
+ },
+ "caissier": {
+  "exemple": {
+   "prenom": "Inès",
+   "ville": "Marseille"
+  },
+  "cvIntro": "Pour un poste de caissier ou de caissière, le recruteur veut être rassuré sur deux points : vous êtes rigoureux avec l’argent et vous restez aimable même quand la file s’allonge. Un CV court et clair suffit, à condition de montrer ces qualités avec des faits. Découvrez un exemple de CV caissier, les compétences attendues et nos conseils.",
+  "cvResume": "Rigoureuse et patiente, je tiens ma caisse avec précision et un mot gentil pour chaque client.",
+  "cvTips": [
+   "Mentionnez l’absence d’écart de caisse si c’est votre cas : c’est la preuve de rigueur la plus parlante.",
+   "Citez le type de caisse ou de logiciel utilisé et les moyens de paiement gérés (carte, espèces, chèques, titres-restaurant).",
+   "Montrez votre calme en période d’affluence : fêtes de fin d’année, rentrée, soldes."
+  ],
+  "lettreIntro": "Pour un poste en caisse, la lettre peut être très courte. Elle doit surtout rassurer : vous êtes rigoureux, ponctuel et aimable avec les clients.",
+  "lettreRecruteur": "Le recruteur cherche une personne de confiance avec l’argent et souriante aux heures d’affluence. Dites que vous comptez juste, que vous restez calme quand la file s’allonge et précisez vos disponibilités.",
+  "lettreExperimente": "Citez votre ancienneté en caisse, l’absence d’écart et les responsabilités déjà prises : ouverture et fermeture de caisse, gestion du coffre, formation des nouveaux."
+ },
+ "conseiller-clientele": {
+  "exemple": {
+   "prenom": "Karim",
+   "ville": "Lille"
+  },
+  "cvIntro": "Le métier de conseiller clientèle repose sur l’écoute, la clarté au téléphone et le sens de la solution. Votre CV doit montrer que vous savez gérer un client mécontent sans perdre votre calme, et utiliser les outils du centre de contact. Voici un exemple de CV conseiller ou conseillère clientèle, avec les compétences clés et nos conseils.",
+  "cvResume": "À l’écoute et patient, je transforme une réclamation en client satisfait.",
+  "cvTips": [
+   "Précisez les canaux que vous maîtrisez : téléphone, mail, chat, réseaux sociaux.",
+   "Donnez un indicateur : taux de satisfaction, nombre d’appels par jour, délai de réponse.",
+   "Citez le secteur (banque, énergie, télécom, assurance) : les recruteurs aiment un candidat qui connaît déjà leurs produits."
+  ],
+  "lettreIntro": "La lettre d’un conseiller clientèle est déjà un test : elle doit être claire, aimable et sans faute, comme une réponse à un client.",
+  "lettreRecruteur": "Le recruteur veut lire votre sens de l’écoute et votre capacité à trouver une solution. Racontez en une phrase une situation où vous avez calmé un client mécontent.",
+  "lettreExperimente": "Donnez vos indicateurs (satisfaction, appels traités) et le secteur que vous connaissez. Proposez ce que vous apportez : vente additionnelle, tutorat des nouveaux, suivi des dossiers complexes."
+ },
+ "employe-libre-service": {
+  "exemple": {
+   "prenom": "Thomas",
+   "ville": "Rennes"
+  },
+  "cvIntro": "En grande surface, l’employé de libre-service fait tourner le magasin : réception, mise en rayon, dates de péremption, propreté. Le recruteur cherche quelqu’un de fiable, ponctuel et organisé. Pas besoin de diplôme particulier, mais un CV qui montre votre sérieux fait la différence. Voici un exemple de CV et nos conseils.",
+  "cvResume": "Organisé et ponctuel, je garde un rayon plein, propre et à jour.",
+  "cvTips": [
+   "Indiquez les rayons que vous connaissez : frais, épicerie, liquides, droguerie.",
+   "Montrez que vous savez travailler tôt le matin et porter des charges en sécurité.",
+   "Mentionnez la vérification des dates et la rotation des produits : c’est un vrai savoir-faire."
+  ],
+  "lettreIntro": "En grande surface, une lettre courte et directe suffit. Elle accompagne souvent une candidature spontanée déposée à l’accueil du magasin.",
+  "lettreRecruteur": "Le chef de rayon cherche quelqu’un de ponctuel, qui travaille vite et proprement, tôt le matin. Dites que vous êtes à l’aise avec le port de charges et attentif aux dates.",
+  "lettreExperimente": "Citez les rayons tenus, les commandes que vous avez peut-être passées et les améliorations apportées à un rayon. Montrez que vous pouvez évoluer vers chef de rayon."
+ },
+ "serveur": {
+  "exemple": {
+   "prenom": "Lucas",
+   "ville": "Bordeaux"
+  },
+  "cvIntro": "Un restaurateur qui recrute un serveur ou une serveuse veut savoir combien de couverts vous savez tenir, si vous êtes à l’aise avec les clients et si vous travaillez bien en équipe. Votre CV doit le dire vite et clairement. Voici un exemple de CV serveur, les compétences à mettre en avant et nos conseils.",
+  "cvResume": "Dynamique et souriant, j’assure un service rapide et soigné, même en plein coup de feu.",
+  "cvTips": [
+   "Indiquez le type d’établissement (brasserie, restaurant traditionnel, gastronomique, saisonnier) et le nombre de couverts.",
+   "Citez les langues que vous parlez, même un peu : c’est un vrai plus dans les zones touristiques.",
+   "Mentionnez le port de plateau, le service au vin ou la tenue de caisse si vous les maîtrisez."
+  ],
+  "lettreIntro": "En restauration, beaucoup de recrutements se font en déposant son CV sur place. Une lettre courte, jointe au CV ou envoyée par mail, montre votre sérieux.",
+  "lettreRecruteur": "Le restaurateur veut savoir si vous êtes à l’aise avec les clients, rapide et fiable en équipe. Parlez de son établissement : sa carte, son ambiance, sa clientèle.",
+  "lettreExperimente": "Indiquez le nombre de couverts tenus, le type d’établissement et vos atouts : service au vin, langues, gestion d’un rang. Proposez votre aide pour la saison ou la formation des extras."
+ },
+ "commis-cuisine": {
+  "exemple": {
+   "prenom": "Sami",
+   "ville": "Nantes"
+  },
+  "cvIntro": "Le commis de cuisine est le premier pas dans le métier. Le chef ne s’attend pas à un grand parcours : il veut voir de la motivation, le respect de l’hygiène et de la rapidité. Un CAP, une formation courte ou même un stage suffisent pour commencer. Voici un exemple de CV commis de cuisine et nos conseils.",
+  "cvResume": "Motivé et volontaire, je veux apprendre auprès d’une brigade exigeante.",
+  "cvTips": [
+   "Mentionnez la formation HACCP ou les règles d’hygiène que vous appliquez : c’est indispensable.",
+   "Décrivez la mise en place que vous savez faire : légumes, sauces de base, desserts simples.",
+   "Indiquez le nombre de couverts du service : il montre le rythme que vous supportez."
+  ],
+  "lettreIntro": "Pour un premier poste en cuisine, la lettre compte autant que le CV : elle montre votre envie d’apprendre.",
+  "lettreRecruteur": "Le chef cherche de la motivation, de la ponctualité et le respect des règles d’hygiène. Dites ce qui vous attire dans sa cuisine et que vous êtes prêt à apprendre vite.",
+  "lettreExperimente": "Si vous avez déjà travaillé en brigade, citez le nombre de couverts et les postes occupés. Montrez que vous visez le poste de cuisinier ou de chef de partie."
+ },
+ "cuisinier": {
+  "exemple": {
+   "prenom": "Julien",
+   "ville": "Toulouse"
+  },
+  "cvIntro": "Pour un poste de cuisinier ou de cuisinière, le recruteur veut connaître votre style de cuisine, votre organisation pendant le service et votre gestion des stocks. Votre CV doit montrer votre autonomie et, si possible, votre capacité à encadrer. Voici un exemple de CV cuisinier et nos conseils pour le rédiger.",
+  "cvResume": "Cuisinier passionné, j’allie régularité, créativité et maîtrise des coûts.",
+  "cvTips": [
+   "Précisez votre spécialité et le type de cuisine : traditionnelle, collective, bistronomique, gastronomique.",
+   "Mettez en avant la gestion : commandes fournisseurs, coût matière, baisse du gaspillage.",
+   "Indiquez le poste tenu (chef de partie, second, chef) et la taille de l’équipe encadrée."
+  ],
+  "lettreIntro": "La lettre d’un cuisinier doit parler de cuisine : votre style, vos produits, votre organisation pendant le service.",
+  "lettreRecruteur": "Le recruteur veut savoir si votre cuisine correspond à la sienne et si vous tenez un service seul. Évoquez sa carte et ce que vous aimeriez y apporter.",
+  "lettreExperimente": "Mettez en avant la gestion : coût matière, gaspillage réduit, commandes, encadrement des commis. Une carte créée ou un service réorganisé sont de bons exemples."
+ },
+ "plongeur": {
+  "exemple": {
+   "prenom": "Moussa",
+   "ville": "Paris"
+  },
+  "cvIntro": "Le plongeur est indispensable au bon déroulement d’un service. Le recruteur cherche quelqu’un de rapide, organisé et qui respecte l’hygiène. C’est un bon métier pour débuter en restauration, et votre CV peut rester simple. Voici un exemple de CV plongeur ou plongeuse et nos conseils.",
+  "cvResume": "Rapide et fiable, je garde la plonge et la cuisine propres pendant tout le service.",
+  "cvTips": [
+   "Mentionnez le volume de vaisselle ou le nombre de couverts : ça donne une idée de votre rythme.",
+   "Indiquez votre disponibilité le soir, le week-end et les jours fériés.",
+   "Si vous aidez parfois en cuisine (épluchage, mise en place), dites-le : c’est une porte vers le poste de commis."
+  ],
+  "lettreIntro": "Pour un poste de plongeur, quelques lignes suffisent. La lettre montre surtout que vous êtes fiable et disponible.",
+  "lettreRecruteur": "Le restaurant cherche une personne rapide, propre et présente aux heures de service. Dites que vous êtes disponible le soir et le week-end, et que vous aimez le travail en équipe.",
+  "lettreExperimente": "Citez le volume de couverts et les autres tâches que vous prenez en charge : mise en place, épluchage, nettoyage de fin de service. Dites si vous souhaitez évoluer vers commis."
+ },
+ "employe-restauration-rapide": {
+  "exemple": {
+   "prenom": "Chloé",
+   "ville": "Montpellier"
+  },
+  "cvIntro": "En restauration rapide, tout va vite : préparation, encaissement, nettoyage. Le manager recrute avant tout une attitude : souriante, rapide et prête à travailler en équipe. C’est souvent un premier emploi, compatible avec des études. Voici un exemple de CV équipier ou équipière et nos conseils.",
+  "cvResume": "Énergique et souriante, j’aime le travail en équipe et le rythme soutenu.",
+  "cvTips": [
+   "Donnez vos disponibilités précises (soirs, week-ends, vacances) : c’est le premier critère pour un emploi étudiant.",
+   "Citez les postes tenus : comptoir, cuisine, drive, salle.",
+   "Une distinction comme « équipier du mois » mérite sa place dans le CV."
+  ],
+  "lettreIntro": "En restauration rapide, la candidature se fait souvent en ligne ou au comptoir. Une lettre de quelques lignes vous démarque, surtout pour un premier emploi.",
+  "lettreRecruteur": "Le manager cherche de l’énergie, le sourire et des disponibilités claires. Indiquez vos créneaux et que vous aimez le travail en équipe et le rythme soutenu.",
+  "lettreExperimente": "Citez les postes tenus et vos responsabilités : ouverture, fermeture, formation des nouveaux. Une évolution vers le poste de responsable d’équipe est un bon objectif à mentionner."
+ },
+ "aide-domicile": {
+  "exemple": {
+   "prenom": "Fatima",
+   "ville": "Strasbourg"
+  },
+  "cvIntro": "Une aide à domicile entre chez des personnes âgées ou fragiles. Les employeurs, souvent des associations ou des services d’aide, cherchent avant tout la confiance, la discrétion et l’autonomie. Votre CV doit inspirer cette confiance. Voici un exemple de CV aide à domicile et nos conseils.",
+  "cvResume": "Attentive et discrète, j’aide les personnes à rester bien chez elles.",
+  "cvTips": [
+   "Indiquez le nombre de personnes suivies et le type de public (personnes âgées, en situation de handicap, familles).",
+   "Précisez si vous avez le permis et une voiture : les trajets entre domiciles en dépendent souvent.",
+   "Valorisez l’expérience familiale si vous avez aidé un proche : c’est une vraie compétence."
+  ],
+  "lettreIntro": "Pour une aide à domicile, la lettre doit inspirer confiance. Les employeurs veulent sentir votre sens des autres et votre discrétion.",
+  "lettreRecruteur": "Le recruteur cherche quelqu’un de fiable, autonome et respectueux de l’intimité des personnes. Expliquez pourquoi vous aimez aider et comment vous gérez votre organisation entre plusieurs domiciles.",
+  "lettreExperimente": "Donnez le nombre de personnes suivies et le type d’accompagnement. Mentionnez vos formations et votre lien avec les familles et les équipes."
+ },
+ "auxiliaire-vie": {
+  "exemple": {
+   "prenom": "Nadia",
+   "ville": "Nice"
+  },
+  "cvIntro": "L’auxiliaire de vie accompagne les gestes du quotidien : toilette, repas, déplacements. Le recruteur cherche de la bienveillance, mais aussi de la rigueur dans les transmissions aux familles et à l’équipe. Un diplôme (DEAES) est un plus, pas toujours une obligation. Voici un exemple de CV et nos conseils.",
+  "cvResume": "Bienveillante et rigoureuse, j’accompagne chaque personne dans le respect de ses habitudes.",
+  "cvTips": [
+   "Mentionnez vos diplômes ou formations (DEAES, gestes et postures, premiers secours).",
+   "Précisez les situations accompagnées : perte d’autonomie, maladie d’Alzheimer, handicap, fin de vie.",
+   "Montrez comment vous transmettez les informations : cahier de liaison, appels aux familles."
+  ],
+  "lettreIntro": "La lettre d’une auxiliaire de vie doit montrer votre bienveillance, mais aussi votre professionnalisme.",
+  "lettreRecruteur": "L’employeur veut lire votre respect des habitudes de chaque personne et votre rigueur dans les transmissions. Une phrase sur une situation vécue vaut mieux qu’une liste de qualités.",
+  "lettreExperimente": "Citez votre diplôme, les publics accompagnés et les situations délicates gérées. Proposez votre aide pour accueillir de nouveaux collègues."
+ },
+ "garde-enfants": {
+  "exemple": {
+   "prenom": "Clara",
+   "ville": "Grenoble"
+  },
+  "cvIntro": "Les parents qui cherchent une garde d’enfants veulent avant tout être rassurés. Votre CV doit montrer votre expérience avec les enfants, votre sens des responsabilités et vos idées d’activités. Babysitting, colonies, aide aux devoirs : tout compte. Voici un exemple de CV garde d’enfants et nos conseils.",
+  "cvResume": "Patiente et créative, je veille à la sécurité des enfants tout en les faisant grandir.",
+  "cvTips": [
+   "Indiquez l’âge des enfants gardés et la durée de chaque garde.",
+   "Mentionnez le BAFA, le PSC1 (premiers secours) ou un CAP Accompagnant éducatif petite enfance.",
+   "Proposez des références : un ancien employeur joignable rassure énormément les parents."
+  ],
+  "lettreIntro": "Pour une garde d’enfants, la lettre s’adresse souvent directement aux parents. Elle doit être chaleureuse et rassurante.",
+  "lettreRecruteur": "Les parents veulent savoir que leurs enfants seront en sécurité et qu’ils passeront de bons moments. Parlez de vos activités préférées avec les enfants et de vos disponibilités.",
+  "lettreExperimente": "Citez les âges gardés, la durée des gardes et vos formations (BAFA, premiers secours). Proposez des références joignables."
+ },
+ "agent-entretien": {
+  "exemple": {
+   "prenom": "Rachid",
+   "ville": "Toulouse"
+  },
+  "cvIntro": "Un agent d’entretien travaille souvent seul, tôt le matin ou le soir. Le recruteur cherche donc quelqu’un d’autonome, ponctuel et soigneux, qui connaît les produits et les machines. Voici un exemple de CV agent d’entretien, les compétences à mettre en avant et nos conseils.",
+  "cvResume": "Autonome et soigneux, je laisse des locaux propres et accueillants.",
+  "cvTips": [
+   "Précisez les lieux entretenus : bureaux, écoles, commerces, immeubles, hôpitaux.",
+   "Citez les machines utilisées : autolaveuse, monobrosse, aspirateur dorsal.",
+   "Indiquez vos horaires possibles : beaucoup de postes sont en horaires décalés."
+  ],
+  "lettreIntro": "Pour un poste d’agent d’entretien, une lettre simple et claire suffit. Elle montre que vous êtes sérieux et autonome.",
+  "lettreRecruteur": "Le recruteur cherche quelqu’un de ponctuel, soigneux et capable de travailler seul. Dites que vous connaissez les produits et que vous respectez les consignes de sécurité.",
+  "lettreExperimente": "Citez les surfaces entretenues, les machines utilisées et les lieux où vous avez travaillé. Montrez que vous pouvez encadrer une petite équipe si besoin."
+ },
+ "macon": {
+  "exemple": {
+   "prenom": "Antoine",
+   "ville": "Clermont-Ferrand"
+  },
+  "cvIntro": "Pour un poste de maçon ou de maçonne, le chef de chantier veut savoir ce que vous savez faire de vos mains : murs, fondations, coffrage, lecture de plans. Votre CV doit lister ces savoir-faire concrètement et rappeler votre sérieux sur la sécurité. Voici un exemple de CV maçon et nos conseils.",
+  "cvResume": "Maçon soigneux, je monte des ouvrages solides dans le respect des plans et des délais.",
+  "cvTips": [
+   "Listez les ouvrages réalisés : maisons individuelles, rénovation, gros œuvre, petits collectifs.",
+   "Mentionnez vos habilitations et le permis B : ils facilitent l’embauche.",
+   "Indiquez votre niveau (ouvrier, compagnon, chef d’équipe) : c’est ce qui fixe le salaire."
+  ],
+  "lettreIntro": "Dans le bâtiment, la lettre est courte et concrète. Elle doit dire ce que vous savez faire sur un chantier.",
+  "lettreRecruteur": "Le chef d’entreprise veut savoir si vous êtes autonome, sérieux sur la sécurité et disponible rapidement. Citez les types d’ouvrages que vous savez réaliser.",
+  "lettreExperimente": "Donnez des chantiers précis et votre niveau (compagnon, chef d’équipe). Montrez que vous savez guider un apprenti ou un manœuvre."
+ },
+ "electricien": {
+  "exemple": {
+   "prenom": "Yanis",
+   "ville": "Lyon"
+  },
+  "cvIntro": "Un électricien ou une électricienne doit prouver sa maîtrise technique et le respect des normes. Le recruteur cherche votre habilitation électrique, votre connaissance de la NF C 15-100 et vos types de chantiers. Voici un exemple de CV électricien et nos conseils pour le rédiger.",
+  "cvResume": "Électricien rigoureux, je réalise des installations sûres et conformes aux normes.",
+  "cvTips": [
+   "Indiquez votre niveau d’habilitation électrique (B1V, BR, BC…) avec sa date de validité.",
+   "Précisez le type de chantiers : neuf, rénovation, tertiaire, industriel, dépannage.",
+   "Citez les équipements maîtrisés : domotique, bornes de recharge, photovoltaïque."
+  ],
+  "lettreIntro": "La lettre d’un électricien doit rassurer sur la sécurité et la conformité de votre travail.",
+  "lettreRecruteur": "Le recruteur veut lire votre habilitation, votre connaissance des normes et le type de chantiers que vous préférez. Citez une installation dont vous êtes fier.",
+  "lettreExperimente": "Mettez en avant les chantiers menés en autonomie, les mises aux normes et les nouvelles techniques maîtrisées : bornes de recharge, photovoltaïque, domotique."
+ },
+ "plombier": {
+  "exemple": {
+   "prenom": "Hugo",
+   "ville": "Nantes"
+  },
+  "cvIntro": "Plombier ou plombière, votre CV doit rassurer sur deux points : votre technique (pose, soudure, chauffage) et votre relation avec les clients chez qui vous intervenez. Les employeurs cherchent aussi l’autonomie en dépannage. Voici un exemple de CV plombier et nos conseils.",
+  "cvResume": "Plombier autonome, je trouve la panne vite et j’explique clairement mon intervention.",
+  "cvTips": [
+   "Séparez installation et dépannage : ce ne sont pas les mêmes postes.",
+   "Mentionnez le chauffage et les énergies renouvelables (pompe à chaleur, chauffe-eau thermodynamique) si vous les connaissez.",
+   "Chiffrez vos interventions : nombre par an, type de clients."
+  ],
+  "lettreIntro": "Pour un plombier, la lettre doit montrer votre technique et votre aisance avec les clients.",
+  "lettreRecruteur": "L’entreprise cherche quelqu’un d’autonome en dépannage et de soigneux chez les clients. Dites que vous savez expliquer une intervention simplement.",
+  "lettreExperimente": "Citez votre volume d’interventions, vos compétences en chauffage et en énergies renouvelables, et votre capacité à gérer un chantier seul."
+ },
+ "peintre": {
+  "exemple": {
+   "prenom": "Diego",
+   "ville": "Marseille"
+  },
+  "cvIntro": "Le peintre en bâtiment est jugé sur la qualité de ses finitions. Votre CV doit montrer que vous savez préparer un support, choisir les bons produits et laisser un chantier propre. Voici un exemple de CV peintre en bâtiment, les compétences clés et nos conseils.",
+  "cvResume": "Peintre minutieux, je soigne chaque finition, de la préparation au nettoyage du chantier.",
+  "cvTips": [
+   "Décrivez les supports travaillés : plâtre, bois, façade, métal.",
+   "Mentionnez les revêtements posés : papier peint, toile de verre, sols souples.",
+   "Proposez des photos de chantiers sur demande : c’est la meilleure preuve de votre travail."
+  ],
+  "lettreIntro": "Pour un peintre en bâtiment, la lettre doit parler de qualité de finition et de propreté.",
+  "lettreRecruteur": "Le recruteur veut lire votre soin du détail et votre respect des délais. Citez les supports et les techniques que vous maîtrisez.",
+  "lettreExperimente": "Décrivez un chantier important et proposez des photos de vos réalisations. Indiquez si vous savez gérer un chantier seul ou encadrer."
+ },
+ "manoeuvre": {
+  "exemple": {
+   "prenom": "Kevin",
+   "ville": "Lille"
+  },
+  "cvIntro": "Le manœuvre aide les ouvriers qualifiés sur le chantier. C’est souvent une première étape dans le bâtiment, accessible sans diplôme. Le recruteur cherche de la ponctualité, de la force, et surtout le respect des règles de sécurité. Voici un exemple de CV manœuvre et nos conseils.",
+  "cvResume": "Ponctuel et volontaire, j’aide l’équipe à avancer en toute sécurité.",
+  "cvTips": [
+   "Indiquez que vous avez vos équipements de protection et le permis B si c’est le cas.",
+   "Mentionnez l’absence d’accident : c’est un argument fort sur un chantier.",
+   "Dites quel métier vous aimeriez apprendre ensuite : les entreprises aiment former les manœuvres motivés."
+  ],
+  "lettreIntro": "Pour un poste de manœuvre, la lettre montre surtout votre motivation et votre sérieux.",
+  "lettreRecruteur": "L’entreprise cherche quelqu’un de ponctuel, en forme et attentif à la sécurité. Dites que vous êtes prêt à apprendre et quel métier du bâtiment vous intéresse.",
+  "lettreExperimente": "Citez les chantiers sur lesquels vous avez travaillé et les tâches que vous faites seul. Montrez votre envie de passer ouvrier qualifié."
+ },
+ "preparateur-commandes": {
+  "exemple": {
+   "prenom": "Mehdi",
+   "ville": "Orléans"
+  },
+  "cvIntro": "En entrepôt, le préparateur de commandes est jugé sur sa rapidité et sa précision. Votre CV doit montrer votre rythme, votre taux d’erreur et les outils que vous savez utiliser. C’est un métier qui recrute beaucoup, en intérim comme en CDI. Voici un exemple de CV et nos conseils.",
+  "cvResume": "Rapide et précis, je prépare les commandes sans erreur et dans les délais.",
+  "cvTips": [
+   "Donnez votre productivité si vous la connaissez (colis ou lignes par heure) et votre taux d’erreur.",
+   "Citez les outils : scanner, commande vocale, transpalette électrique.",
+   "Mentionnez le travail en horaires décalés ou en froid si vous l’avez déjà fait."
+  ],
+  "lettreIntro": "En logistique, la lettre est courte. Elle accompagne souvent une candidature en intérim ou en CDI.",
+  "lettreRecruteur": "Le recruteur cherche de la rapidité, de la précision et de la fiabilité. Dites que vous êtes à l’aise avec le scanner et les horaires décalés.",
+  "lettreExperimente": "Citez votre productivité, votre taux d’erreur et les outils utilisés. Proposez votre aide pour former les intérimaires."
+ },
+ "cariste": {
+  "exemple": {
+   "prenom": "Bruno",
+   "ville": "Le Havre"
+  },
+  "cvIntro": "Pour un poste de cariste, le recruteur regarde d’abord vos CACES et leur date de validité. Ensuite, il veut savoir si vous travaillez en sécurité et si vous connaissez les logiciels d’entrepôt. Voici un exemple de CV cariste, les compétences à mettre et nos conseils.",
+  "cvResume": "Cariste prudent, je manipule les charges avec précision et sans casse.",
+  "cvTips": [
+   "Listez chaque CACES (1, 3, 5…) avec sa date d’obtention : sans eux, le CV n’est pas lu.",
+   "Indiquez la hauteur de stockage maîtrisée et le type de marchandises.",
+   "Citez le logiciel d’entrepôt utilisé : c’est un vrai plus."
+  ],
+  "lettreIntro": "Pour un cariste, la lettre doit mentionner vos CACES dès les premières lignes.",
+  "lettreRecruteur": "Le responsable d’entrepôt veut un cariste prudent et précis. Dites que la sécurité passe avant la vitesse, et que vous connaissez les logiciels d’entrepôt.",
+  "lettreExperimente": "Citez vos années de conduite, la hauteur de stockage et l’absence de casse. Montrez que vous pouvez évoluer vers chef d’équipe."
+ },
+ "chauffeur-livreur": {
+  "exemple": {
+   "prenom": "Samir",
+   "ville": "Bordeaux"
+  },
+  "cvIntro": "Un chauffeur livreur représente l’entreprise auprès des clients. Le recruteur vérifie votre permis, votre ponctualité et votre organisation des tournées. Votre CV doit aussi montrer votre sens du service. Voici un exemple de CV chauffeur livreur ou chauffeuse livreuse et nos conseils.",
+  "cvResume": "Ponctuel et organisé, je livre chaque client à l’heure avec le sourire.",
+  "cvTips": [
+   "Indiquez vos permis (B, C, CE) et vos FIMO ou FCO si vous en avez.",
+   "Précisez le type de livraisons : colis, messagerie, alimentaire, matériaux.",
+   "Chiffrez vos tournées : nombre de livraisons par jour, kilomètres."
+  ],
+  "lettreIntro": "La lettre d’un chauffeur livreur doit montrer votre fiabilité et votre sens du service.",
+  "lettreRecruteur": "L’entreprise veut un chauffeur ponctuel, prudent et aimable avec les clients. Indiquez vos permis et votre connaissance du secteur géographique.",
+  "lettreExperimente": "Citez le nombre de livraisons par jour, le type de marchandises et l’absence d’incident. Proposez votre connaissance des tournées comme atout."
+ },
+ "magasinier": {
+  "exemple": {
+   "prenom": "Olivier",
+   "ville": "Metz"
+  },
+  "cvIntro": "Le magasinier garantit qu’un stock est juste et bien rangé. Le recruteur cherche de la rigueur, de l’organisation et de l’aisance avec l’informatique. Votre CV doit montrer comment vous rendez un entrepôt plus efficace. Voici un exemple de CV magasinier ou magasinière et nos conseils.",
+  "cvResume": "Méthodique, je tiens un stock juste et un entrepôt où tout se retrouve vite.",
+  "cvTips": [
+   "Mentionnez les inventaires réalisés et la fiabilité du stock obtenue.",
+   "Citez le logiciel de gestion de stock utilisé (ERP, WMS).",
+   "Indiquez vos CACES si vous conduisez des chariots."
+  ],
+  "lettreIntro": "Pour un magasinier, la lettre doit montrer votre rigueur et votre sens de l’organisation.",
+  "lettreRecruteur": "Le recruteur veut un stock juste et un entrepôt bien rangé. Dites que vous êtes méthodique et à l’aise avec le logiciel de stock.",
+  "lettreExperimente": "Citez une réorganisation réalisée, les inventaires menés et la fiabilité du stock obtenue."
+ },
+ "secretaire": {
+  "exemple": {
+   "prenom": "Sophie",
+   "ville": "Dijon"
+  },
+  "cvIntro": "Une secrétaire organise le quotidien d’un service : accueil, agendas, courriers, classement. Le recruteur cherche de l’organisation, une bonne expression écrite et la maîtrise des outils bureautiques. Voici un exemple de CV secrétaire, les compétences clés et nos conseils.",
+  "cvResume": "Organisée et souriante, je facilite le quotidien de l’équipe et des visiteurs.",
+  "cvTips": [
+   "Précisez le secteur : médical, juridique, scolaire, entreprise.",
+   "Citez vos logiciels : traitement de texte, tableur, agenda partagé, logiciel métier.",
+   "Montrez une amélioration concrète : un classement numérique, un délai de réponse réduit."
+  ],
+  "lettreIntro": "La lettre d’une secrétaire est un échantillon de son travail : elle doit être bien écrite, claire et sans faute.",
+  "lettreRecruteur": "Le recruteur cherche de l’organisation, de la discrétion et une bonne présentation. Citez le secteur qui vous intéresse et les outils que vous maîtrisez.",
+  "lettreExperimente": "Mettez en avant une amélioration apportée : classement numérique, agenda partagé, délai de réponse. Indiquez le nombre de personnes que vous assistiez."
+ },
+ "assistant-administratif": {
+  "exemple": {
+   "prenom": "Léa",
+   "ville": "Bordeaux"
+  },
+  "cvIntro": "L’assistant ou l’assistante administrative est le pilier de l’organisation d’une équipe. Le recruteur veut voir votre rigueur sur les factures et les dossiers, votre aisance avec les outils et votre capacité à gérer plusieurs tâches. Voici un exemple de CV et nos conseils.",
+  "cvResume": "Assistante organisée, j’assure le suivi des dossiers et facilite le quotidien de l’équipe.",
+  "cvTips": [
+   "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis.",
+   "Indiquez votre niveau sur Excel ou un tableur (tableaux croisés, formules).",
+   "Précisez si vous gérez plusieurs responsables ou services : c’est une vraie compétence d’organisation."
+  ],
+  "lettreIntro": "Pour un poste d’assistant administratif, la lettre doit être soignée et organisée, comme votre travail.",
+  "lettreRecruteur": "Le recruteur veut lire votre rigueur et votre capacité à gérer plusieurs tâches. Citez un exemple concret de dossier mené de bout en bout.",
+  "lettreExperimente": "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis. Montrez votre autonomie et votre aisance avec les outils."
+ },
+ "comptable": {
+  "exemple": {
+   "prenom": "Nicolas",
+   "ville": "Paris"
+  },
+  "cvIntro": "Pour un poste de comptable, le recruteur veut savoir jusqu’où vous allez : saisie, rapprochements, TVA, bilan. Votre CV doit être précis sur votre périmètre, vos logiciels et le type d’entreprises suivies. Voici un exemple de CV comptable et nos conseils.",
+  "cvResume": "Comptable rigoureux, je tiens une comptabilité fiable et je respecte chaque échéance.",
+  "cvTips": [
+   "Indiquez votre périmètre exact : saisie seule, révision, jusqu’au bilan.",
+   "Citez vos logiciels comptables : c’est souvent un critère de tri.",
+   "Précisez le type de clients ou de structures : cabinet, PME, grand groupe, associations."
+  ],
+  "lettreIntro": "La lettre d’un comptable doit être précise : périmètre, logiciels, type d’entreprises suivies.",
+  "lettreRecruteur": "Le recruteur veut savoir jusqu’où vous allez dans la comptabilité et si vous respectez les échéances. Dites ce qui vous intéresse dans son entreprise ou son cabinet.",
+  "lettreExperimente": "Citez votre portefeuille, les clôtures réalisées et une amélioration de processus. Montrez votre capacité à conseiller."
+ },
+ "agent-accueil": {
+  "exemple": {
+   "prenom": "Julie",
+   "ville": "Lyon"
+  },
+  "cvIntro": "L’agent d’accueil est la première image d’une entreprise ou d’un service public. Le recruteur cherche une bonne présentation, du calme et de la diplomatie, même face à des visiteurs pressés. Voici un exemple de CV agent d’accueil, les compétences clés et nos conseils.",
+  "cvResume": "Calme et accueillante, je renseigne chaque visiteur avec le sourire.",
+  "cvTips": [
+   "Indiquez le volume d’accueil : nombre de visiteurs ou d’appels par jour.",
+   "Mentionnez les langues parlées, même partiellement.",
+   "Précisez le type de lieu : entreprise, mairie, hôpital, salon, hôtel."
+  ],
+  "lettreIntro": "Pour un agent d’accueil, la lettre doit refléter votre amabilité et votre sens du service.",
+  "lettreRecruteur": "Le recruteur cherche une personne calme, souriante et organisée. Dites que vous aimez renseigner et que vous gardez votre calme face aux personnes pressées.",
+  "lettreExperimente": "Citez le volume d’accueil, les langues parlées et le type de lieu. Indiquez les tâches administratives que vous gérez aussi."
+ },
+ "aide-soignant": {
+  "exemple": {
+   "prenom": "Aïcha",
+   "ville": "Rouen"
+  },
+  "cvIntro": "L’aide-soignant ou l’aide-soignante travaille au plus près des patients, en équipe avec les infirmiers. Le recruteur vérifie votre diplôme (DEAS), vos services d’exercice et votre qualité de soin. Voici un exemple de CV aide-soignant, les compétences attendues et nos conseils.",
+  "cvResume": "Aide-soignante attentive, je prends soin de chaque patient avec douceur et rigueur.",
+  "cvTips": [
+   "Indiquez votre diplôme d’État (DEAS) et son année d’obtention.",
+   "Listez les services : gériatrie, EHPAD, chirurgie, médecine, soins à domicile.",
+   "Précisez votre rythme : jour, nuit, 12 heures."
+  ],
+  "lettreIntro": "Pour un poste d’aide-soignant, la lettre doit montrer votre attention aux patients et votre travail en équipe.",
+  "lettreRecruteur": "L’établissement veut lire votre diplôme, votre service préféré et votre sens du soin. Dites pourquoi ce service ou cet établissement vous attire.",
+  "lettreExperimente": "Citez les services où vous avez travaillé, votre rythme (jour, nuit) et vos responsabilités : tutorat, référent. Montrez votre stabilité."
+ },
+ "infirmier": {
+  "exemple": {
+   "prenom": "Camille",
+   "ville": "Lille"
+  },
+  "cvIntro": "Un CV d’infirmier ou d’infirmière doit aller droit au but : diplôme, services, compétences techniques. Le recruteur regarde aussi votre capacité à coordonner avec l’équipe médicale et à transmettre. Voici un exemple de CV infirmier et nos conseils pour le rédiger.",
+  "cvResume": "Infirmière rigoureuse, j’assure des soins sûrs et une écoute attentive des patients.",
+  "cvTips": [
+   "Indiquez votre diplôme d’État et votre numéro RPPS ou d’inscription à l’Ordre.",
+   "Listez les services et les soins techniques maîtrisés.",
+   "Valorisez un projet : protocole, tutorat, formation de l’équipe."
+  ],
+  "lettreIntro": "La lettre d’un infirmier doit rester sobre et précise : diplôme, services, projet.",
+  "lettreRecruteur": "Le recruteur veut savoir pourquoi vous choisissez ce service et ce que vous y apporterez. Montrez votre rigueur et votre lien avec l’équipe médicale.",
+  "lettreExperimente": "Citez vos spécialités et un projet mené : protocole, éducation thérapeutique, tutorat. Indiquez si vous visez une spécialisation."
+ },
+ "ash": {
+  "exemple": {
+   "prenom": "Mariam",
+   "ville": "Limoges"
+  },
+  "cvIntro": "L’agent de service hospitalier (ASH) garantit l’hygiène des chambres et des locaux, et participe à la vie du service. Le recruteur cherche la connaissance des protocoles d’hygiène et un bon travail en équipe. C’est aussi une porte vers le métier d’aide-soignant. Voici un exemple de CV et nos conseils.",
+  "cvResume": "Discrète et rigoureuse, j’applique les protocoles d’hygiène pour le confort et la sécurité des patients.",
+  "cvTips": [
+   "Mentionnez les protocoles de bionettoyage que vous connaissez.",
+   "Précisez le type d’établissement : hôpital, clinique, EHPAD.",
+   "Si vous visez le métier d’aide-soignant, dites-le : beaucoup d’établissements financent la formation."
+  ],
+  "lettreIntro": "Pour un poste d’agent de service hospitalier, la lettre doit montrer votre rigueur sur l’hygiène et votre esprit d’équipe.",
+  "lettreRecruteur": "L’établissement cherche une personne discrète, fiable et respectueuse des protocoles. Dites que vous comprenez l’importance de l’hygiène pour les patients.",
+  "lettreExperimente": "Citez les établissements où vous avez travaillé et votre connaissance des protocoles. Indiquez si vous souhaitez devenir aide-soignant."
+ },
+ "developpeur-web": {
+  "exemple": {
+   "prenom": "Lucas",
+   "ville": "Rennes"
+  },
+  "cvIntro": "Pour un développeur ou une développeuse web, le recruteur veut voir vos technologies, vos projets et, si possible, un lien vers votre code. Votre CV doit être clair et sans jargon inutile. Voici un exemple de CV développeur web, les compétences clés et nos conseils.",
+  "cvResume": "Développeur web, je conçois des sites rapides, accessibles et faciles à maintenir.",
+  "cvTips": [
+   "Ajoutez un lien vers vos projets (GitHub, portfolio) : c’est souvent plus lu que le CV.",
+   "Regroupez vos technologies par type (langages, frameworks, outils) plutôt qu’en une longue liste.",
+   "Donnez un impact : nombre d’utilisateurs, temps de chargement gagné."
+  ],
+  "lettreIntro": "La lettre d’un développeur web peut être courte, mais elle doit parler du produit de l’entreprise.",
+  "lettreRecruteur": "Le recruteur veut savoir pourquoi son projet vous intéresse et ce que vous avez déjà construit. Mettez un lien vers vos projets.",
+  "lettreExperimente": "Citez un projet en production, son impact et votre rôle dans l’équipe. Montrez votre souci de la qualité : tests, accessibilité, performance."
+ },
+ "technicien-support": {
+  "exemple": {
+   "prenom": "Noah",
+   "ville": "Lille"
+  },
+  "cvIntro": "Le technicien support informatique aide les utilisateurs au quotidien. Le recruteur cherche vos compétences techniques, mais aussi votre pédagogie et votre patience. Votre CV doit montrer les deux. Voici un exemple de CV technicien ou technicienne support et nos conseils.",
+  "cvResume": "Technicien support patient, je résous les pannes et j’explique les solutions simplement.",
+  "cvTips": [
+   "Citez les systèmes et outils maîtrisés : Windows, macOS, Active Directory, outil de tickets.",
+   "Donnez des chiffres : tickets par jour, temps de résolution, nombre de postes gérés.",
+   "Mentionnez vos certifications si vous en avez (A+, ITIL, Microsoft)."
+  ],
+  "lettreIntro": "Pour un technicien support, la lettre doit montrer vos compétences techniques et votre sens du service.",
+  "lettreRecruteur": "Le recruteur veut un technicien patient et pédagogue avec les utilisateurs. Citez les environnements que vous connaissez.",
+  "lettreExperimente": "Donnez vos indicateurs : tickets traités, temps de résolution, nombre de postes. Montrez votre autonomie et votre envie d’évoluer vers l’administration système."
+ }
+}

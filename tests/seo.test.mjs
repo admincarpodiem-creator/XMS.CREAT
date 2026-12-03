@@ -1,0 +1,207 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { esc, pageTitle, renderPage, checkSite, sitemapXml, robotsTxt, writeSite } from '../scripts/seo/lib.mjs';
+
+const BASE = 'https://xms-creat.fr';
+const page = (o = {}) => ({ path: '/cv/', title: 'Exemples de CV · XMS.CREAT', description: 'Des exemples de CV par métier.', h1: 'Exemples de CV', crumbs: [{ name: 'Accueil', path: '/' }, { name: 'CV', path: '/cv/' }], body: '<p>Bonjour</p>', kind: 'page', ...o });
+const count = (s, re) => (s.match(re) || []).length;
+
+test('renderPage : canonical, titre, un seul h1, JSON-LD', () => {
+  const html = renderPage(page(), BASE);
+  assert.ok(html.includes('<link rel="canonical" href="https://xms-creat.fr/cv/">'));
+  assert.ok(html.includes('<title>Exemples de CV · XMS.CREAT</title>'));
+  assert.equal(count(html, /<h1[\s>]/g), 1);
+  assert.ok(html.includes('"@type":"BreadcrumbList"'));
+  assert.ok(!html.includes('"@type":"Article"'));
+  assert.ok(renderPage(page({ kind: 'article' }), BASE).includes('"@type":"Article"'));
+});
+
+test('esc : le texte n’est jamais du HTML', () => {
+  assert.equal(esc('Hygiène <HACCP> & "sécurité"'), 'Hygiène &lt;HACCP&gt; &amp; &quot;sécurité&quot;');
+  const html = renderPage(page({ h1: 'Hygiène <HACCP> & "sécurité"' }), BASE);
+  assert.ok(html.includes('Hygiène &lt;HACCP&gt; &amp; &quot;sécurité&quot;'));
+  assert.ok(!html.includes('<HACCP>'));
+});
+
+test('pageTitle retire le suffixe si trop long', () => {
+  assert.equal(pageTitle('x'.repeat(55)), 'x'.repeat(55));
+  assert.equal(pageTitle('Exemple'), 'Exemple · XMS.CREAT');
+});
+
+test('checkSite : doublon, longueur, h1 dans le corps, lien cassé', () => {
+  const b = page({ path: '/guides/', title: 'Guides · XMS.CREAT', description: 'Autre description.' });
+  assert.doesNotThrow(() => checkSite([page(), b]));
+  assert.throws(() => checkSite([page(), page({ title: 'Autre' })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ title: 'x'.repeat(61) })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ description: 'x'.repeat(156) })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ body: '<h1>Deux</h1>' })]), /\/cv\//);
+  assert.throws(() => checkSite([page({ body: '<a href="/cv/inexistant/">x</a>' })]), /\/cv\/inexistant\//);
+  assert.doesNotThrow(() => checkSite([page({ body: '<a href="/">a</a><a href="/#bilan">b</a><a href="/assets/img/x.svg">c</a>' })]));
+});
+
+test('sitemap et robots', () => {
+  const xml = sitemapXml([page(), page({ path: '/guides/' })], BASE, '2026-12-03');
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/</loc>'));
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/cv/</loc>'));
+  assert.ok(xml.includes('<loc>https://xms-creat.fr/guides/</loc>'));
+  assert.equal(count(xml, /<loc>/g), 3);
+  assert.ok(xml.includes('<lastmod>2026-12-03</lastmod>'));
+  assert.equal(robotsTxt(BASE), 'User-agent: *\nAllow: /\nSitemap: https://xms-creat.fr/sitemap.xml\n');
+});
+
+test('writeSite efface les anciennes pages', () => {
+  const root = mkdtempSync(join(tmpdir(), 'seo-'));
+  mkdirSync(join(root, 'cv/ancien'), { recursive: true });
+  writeFileSync(join(root, 'cv/ancien/index.html'), 'vieux');
+  writeSite(root, [page(), page({ path: '/cv/vendeur/' })], BASE, '2026-12-03');
+  assert.ok(!existsSync(join(root, 'cv/ancien')));
+  assert.ok(existsSync(join(root, 'cv/index.html')));
+  assert.ok(existsSync(join(root, 'cv/vendeur/index.html')));
+  assert.ok(existsSync(join(root, 'sitemap.xml')));
+  assert.ok(existsSync(join(root, 'robots.txt')));
+});
+
+test('writeSite refuse d’écrire hors des dossiers fabriqués', () => {
+  const root = mkdtempSync(join(tmpdir(), 'seo-'));
+  assert.throws(() => writeSite(root, [page({ path: '/assets/' })], BASE, '2026-12-03'), /\/assets\//);
+});
+
+test('checkSite : description en double', () => {
+  assert.throws(() => checkSite([page(), page({ path: '/guides/', title: 'Guides' })]), /description/i);
+});
+
+/* ---------- Pages réelles ---------- */
+import { loadSiteData, loadTexts } from '../scripts/seo/lib.mjs';
+import { cvPages, metierName } from '../scripts/seo/cv.mjs';
+
+const ROOT = new URL('../', import.meta.url).pathname;
+const DATA = loadSiteData(ROOT);
+const TEXTS = loadTexts(ROOT);
+const byPath = (pages, p) => pages.find((x) => x.path === p);
+const without = (key, id) => ({ ...TEXTS, [key]: Object.fromEntries(Object.entries(TEXTS[key]).filter(([k]) => k !== id)) });
+
+test('une page CV par métier, plus la page d’entrée', () => {
+  const pages = cvPages(DATA, TEXTS);
+  assert.equal(pages.length, DATA.JOBS.length + 1);
+  assert.ok(byPath(pages, '/cv/vendeur/'));
+  assert.ok(byPath(pages, '/cv/'));
+});
+
+test('page CV : contenu tiré du métier', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/vendeur/');
+  const job = DATA.JOBS.find((j) => j.id === 'vendeur');
+  for (const s of job.skills) assert.ok(p.body.includes(esc(s)), s);
+  for (const t of TEXTS.metiers.vendeur.cvTips) assert.ok(p.body.includes(esc(t)), t);
+  assert.ok(p.body.includes('href="/#inscription"'));
+});
+
+test('page CV : liens vers la lettre et les métiers voisins', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/vendeur/');
+  assert.ok(p.body.includes('href="/lettre-de-motivation/vendeur/"'));
+  assert.ok(p.body.includes('href="/cv/caissier/"'));
+});
+
+test('texte manquant : erreur qui nomme le métier', () => {
+  assert.throws(() => cvPages(DATA, without('metiers', 'plombier')), /plombier/);
+});
+
+test('titres CV dans la limite', () => {
+  const pages = cvPages(DATA, TEXTS);
+  for (const p of pages) assert.ok(p.title.length <= 60 && p.description.length <= 155, p.path);
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length);
+  assert.equal(new Set(pages.map((p) => p.description)).size, pages.length);
+  assert.equal(metierName(DATA.JOBS.find((j) => j.id === 'ash')), 'agent de service hospitalier (ASH)');
+  assert.equal(byPath(pages, '/cv/assistant-administratif/').h1, 'Exemple de CV Assistant(e) administratif(ve)');
+});
+
+import { lettrePages } from '../scripts/seo/lettre.mjs';
+
+test('une page lettre par métier, plus la page d’entrée', () => {
+  const pages = lettrePages(DATA, TEXTS);
+  assert.equal(pages.length, DATA.JOBS.length + 1);
+  assert.ok(byPath(pages, '/lettre-de-motivation/'));
+  assert.ok(byPath(pages, '/lettre-de-motivation/serveur/'));
+});
+
+test('lettre d’exemple remplie, sans accolade restante', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/serveur/');
+  assert.ok(p.body.includes('Serveur'));
+  assert.ok(!p.body.includes('{'));
+  assert.ok(p.body.includes('href="/cv/serveur/"'));
+  assert.ok(p.body.includes(esc(TEXTS.metiers.serveur.lettreRecruteur)));
+});
+
+test('texte lettre manquant : erreur qui nomme le métier', () => {
+  const t = structuredClone(TEXTS);
+  delete t.metiers.cariste.lettreIntro;
+  assert.throws(() => lettrePages(DATA, t), /cariste/);
+});
+
+test('titres lettre dans la limite et uniques', () => {
+  const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS)];
+  for (const p of pages) assert.ok(p.title.length <= 60 && p.description.length <= 155, p.path);
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length);
+});
+
+test('titre trop long : forme masculine seule, sans suffixe', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/employe-restauration-rapide/');
+  assert.equal(p.title, 'Lettre de motivation équipier en restauration rapide');
+});
+
+import { entreprisesPages } from '../scripts/seo/entreprises.mjs';
+
+test('une page par famille de métiers', () => {
+  const fams = [...new Set(DATA.JOBS.map((j) => j.family))];
+  const pages = entreprisesPages(DATA, TEXTS);
+  assert.equal(pages.length, fams.length + 1);
+  for (const f of fams) assert.ok(byPath(pages, `/entreprises-qui-recrutent/${f}/`), f);
+});
+
+test('page secteur : métiers et outil', () => {
+  const p = byPath(entreprisesPages(DATA, TEXTS), '/entreprises-qui-recrutent/btp/');
+  assert.ok(p.body.includes('href="/cv/macon/"'));
+  assert.ok(p.body.includes('href="/lettre-de-motivation/macon/"'));
+  assert.ok(p.body.includes('href="/#entreprises"'));
+});
+
+test('famille sans texte : erreur', () => {
+  assert.throws(() => entreprisesPages(DATA, without('familles', 'logistique')), /logistique/);
+});
+
+test('page d’entrée CV : libellés de secteur', () => {
+  assert.ok(byPath(cvPages(DATA, TEXTS), '/cv/').body.includes(esc(TEXTS.familles.btp.label)));
+});
+
+import { guidesPages, inlineLinks } from '../scripts/seo/guides.mjs';
+
+test('6 guides, page d’entrée et bilan', () => {
+  const pages = guidesPages(DATA, TEXTS);
+  assert.equal(pages.length, 8);
+  const guides = pages.filter((p) => p.path.startsWith('/guides/') && p.path !== '/guides/');
+  assert.equal(guides.length, 6);
+  for (const g of guides) {
+    assert.equal(g.kind, 'article');
+    assert.ok(renderPage(g, BASE).includes('"@type":"Article"'), g.path);
+  }
+  assert.ok(byPath(pages, '/guides/candidature-spontanee/'));
+});
+
+test('lien de guide converti et vérifié', () => {
+  assert.equal(inlineLinks('Voir [voir l’exemple](/cv/vendeur/) & <b>'), 'Voir <a href="/cv/vendeur/">voir l’exemple</a> &amp; &lt;b&gt;');
+  assert.throws(() => checkSite([page({ body: inlineLinks('[x](/cv/inexistant/)') })]), /\/cv\/inexistant\//);
+});
+
+test('bilan : univers et métiers, bouton vers #bilan', () => {
+  const p = byPath(guidesPages(DATA, TEXTS), '/bilan-metier/');
+  for (const f of Object.values(TEXTS.familles)) assert.ok(p.body.includes(esc(f.label)), f.label);
+  assert.ok(p.body.includes('href="/#bilan"'));
+});
+
+test('site complet : 82 pages valides', () => {
+  const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS), ...entreprisesPages(DATA, TEXTS), ...guidesPages(DATA, TEXTS)];
+  assert.equal(pages.length, 82);
+  assert.doesNotThrow(() => checkSite(pages));
+});

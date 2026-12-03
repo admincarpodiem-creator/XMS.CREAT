@@ -291,7 +291,7 @@ function viewAccount(){
  $('#delacc').onclick=async()=>{const {error}=await sb.rpc('delete_my_account');if(error){$('#accMsg').innerHTML='<div class="note">Suppression impossible. Réessayez.</div>';return}
   R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}flash='Votre compte et toutes vos données ont été supprimés.';location.hash='#accueil';await sb.auth.signOut()};
 }
-function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({loggedIn:!!user,current:(location.hash||'#accueil').slice(1)})}
+function renderNav(){const t=$('#top');if(t)t.innerHTML=XMS_LAYOUT.header({loggedIn:!!user,isAdmin:user?.app_metadata?.role==='admin',current:(location.hash||'#accueil').slice(1)})}
 let started=false;
 function start(){if(started)return;started=true;route()}
 if(sb){
@@ -312,7 +312,7 @@ function viewAnalysis(){if(!sb||!user){afterLogin='#espace-analyse';location.has
  app.innerHTML=XMS_LAYOUT.subTabs('espace-analyse')+'<div id="sub"></div>';XMS_PRO.mountAnalysis($('#sub'),{listResumes:()=>listDocs('cv'),getToken})}
 function viewApplications(){if(!sb||!user){afterLogin='#candidatures';location.hash='#connexion';return}
  app.innerHTML='<p class="hint">Chargement…</p>';XMS_PRO.mountApplications(app,{sb,isPro}).catch(()=>{app.innerHTML='<div class="card note">Impossible de charger vos candidatures. Réessayez.</div>'})}
-const VIEWS={accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,offres:viewOffers,cgv:viewCgv,'paiement-plus':()=>viewPayment('plus'),'paiement-pro':()=>viewPayment('pro'),'espace-analyse':viewAnalysis,candidatures:viewApplications,
+const VIEWS={admin:()=>{XMS_ADMIN.mount(app,{getToken:async()=>{const {data}=await sb.auth.getSession();return data?.session?.access_token||''}})},accueil:()=>{app.innerHTML=XMS_VIEWS.publicPage()},espace:viewWorkspace,'espace-cv':viewCvTab,'espace-lettres':viewLetterTab,bilan:viewCareerQuiz,entreprises:viewCompanies,compte:viewAccount,offres:viewOffers,cgv:viewCgv,'paiement-plus':()=>viewPayment('plus'),'paiement-pro':()=>viewPayment('pro'),'espace-analyse':viewAnalysis,candidatures:viewApplications,
  confidentialite:()=>viewLegal('confidentialite'),mentions:()=>viewLegal('mentions'),connexion:viewLogin,inscription:viewLogin,recuperation:viewPasswordRecovery};
 function route(){
  renderGen++;

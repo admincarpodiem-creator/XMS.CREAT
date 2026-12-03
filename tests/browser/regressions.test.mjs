@@ -108,3 +108,28 @@ test('choix du niveau : lien vers les exemples de CV', async () => {
     assert.ok(await s.page.$('[data-mode=examples]'));
   } finally { await s.browser.close(); }
 });
+
+test('bilan sans compte de bout en bout', async () => {
+  const s = await openSite({ session: false });
+  try {
+    await s.go('#bilan', 800);
+    assert.equal(await s.page.evaluate(() => location.hash), '#bilan');
+    const n = await s.page.locator('fieldset.career-question').count();
+    for (let i = 0; i < n; i++) await s.page.locator(`input[name="career-${i}"]`).first().check();
+    await s.page.click('#careerSubmit');
+    await wait(300);
+    assert.match(await s.page.locator('#app').innerText(), /Vos pistes à explorer/);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});
+
+test('page CV lisible à 360 px', async () => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync('node', ['scripts/build-seo.mjs'], { cwd: new URL('../../', import.meta.url) });
+  const s = await openSite({ session: false, viewport: { width: 360, height: 740 } });
+  try {
+    await s.go('cv/vendeur/', 300);
+    assert.equal(await s.page.locator('h1').count(), 1);
+    assert.ok(await s.page.evaluate(() => document.documentElement.scrollWidth <= 360));
+  } finally { await s.browser.close(); }
+});

@@ -1,0 +1,74 @@
+/* Pages « Lettre de motivation » : une par métier, plus la page d'entrée. */
+import { esc, pageTitle, cta, builders } from './lib.mjs';
+
+// Si le titre complet ne tient pas, on garde la forme courte (« équipier » au lieu de « équipier / équipière »).
+const fitTitle = (full, short) => (pageTitle(full).length <= 60 ? pageTitle(full) : pageTitle(short));
+import { metierName, metierTexts, familyLabel, families, linkList } from './cv.mjs';
+
+const HOME = { name: 'Accueil', path: '/' };
+const HUB = { name: 'Lettres de motivation', path: '/lettre-de-motivation/' };
+
+/** Remplit le modèle « premier emploi » du site pour un métier. */
+export function exampleLetter(job, data) {
+  const values = {
+    poste: job.label,
+    entreprise: 'votre entreprise',
+    experienceCle: 'mon stage dans ce domaine',
+    qualites: job.skills.slice(0, 2).map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join(' et ')
+  };
+  return data.LETTERS.debutant[0].paragraphs.map((p) => p.replace(/\{(\w+)\}/g, (m, k) => {
+    if (!(k in values)) throw new Error(`Emplacement {${k}} inconnu dans le modèle de lettre`);
+    return values[k];
+  }));
+}
+
+function lettrePage(job, data, texts) {
+  const t = metierTexts(texts, job.id, ['lettreIntro', 'lettreRecruteur', 'lettreExperimente']);
+  const name = metierName(job);
+  const neighbours = data.JOBS.filter((j) => j.family === job.family && j.id !== job.id);
+  const body = `<p class="seo-lead">${esc(t.lettreIntro)}</p>
+${cta('Écrire ma lettre gratuitement', '/#inscription')}
+<h2>Exemple de lettre de motivation ${esc(name)} (premier emploi)</h2>
+<div class="seo-letter">${exampleLetter(job, data).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<p>Sur XMS.CREAT, la lettre se remplit à partir de votre CV, du poste et de l’entreprise visés. Vous l’adaptez ensuite en quelques clics.</p>
+<h2>Ce que le recruteur veut lire</h2>
+<p>${esc(t.lettreRecruteur)}</p>
+<h2>Si vous avez déjà de l’expérience</h2>
+<p>${esc(t.lettreExperimente)}</p>
+<section class="seo-box"><h2>Votre lettre, prête en quelques minutes</h2><p>Indiquez le poste et l’entreprise : la lettre se construit à partir de votre profil. Vous la modifiez librement, puis vous la téléchargez en PDF.</p>${cta('Écrire ma lettre', '/#inscription')}</section>
+<h2>Pour aller plus loin</h2>
+${linkList([
+  { href: `/cv/${job.id}/`, label: `Exemple de CV ${name}` },
+  { href: `/entreprises-qui-recrutent/${job.family}/`, label: `Entreprises qui recrutent : ${familyLabel(texts, job.family).toLowerCase()}` },
+  { href: '/guides/candidature-spontanee/', label: 'Réussir une candidature spontanée' },
+  ...neighbours.map((j) => ({ href: `/lettre-de-motivation/${j.id}/`, label: `Lettre de motivation ${metierName(j)}` }))
+])}`;
+  return {
+    path: `/lettre-de-motivation/${job.id}/`,
+    title: fitTitle(`Lettre de motivation ${name}`, `Lettre de motivation ${name.replace(/ \/ \S+/, '')}`),
+    description: `Exemple de lettre de motivation ${name}, ce que le recruteur attend et nos conseils. Écrivez la vôtre gratuitement.`,
+    h1: `Lettre de motivation ${job.label}`,
+    crumbs: [HOME, HUB, { name: job.label, path: `/lettre-de-motivation/${job.id}/` }],
+    body,
+    kind: 'page'
+  };
+}
+
+function lettreHub(data, texts) {
+  const groups = families(data.JOBS).map((f) => `<section class="seo-group"><h2>${esc(familyLabel(texts, f))}</h2>${linkList(data.JOBS.filter((j) => j.family === f).map((j) => ({ href: `/lettre-de-motivation/${j.id}/`, label: j.label })))}</section>`).join('\n');
+  return {
+    path: '/lettre-de-motivation/',
+    title: pageTitle('Exemples de lettre de motivation'),
+    description: `${data.JOBS.length} exemples de lettre de motivation par métier, pour un premier emploi ou avec de l’expérience. Écrivez la vôtre gratuitement.`,
+    h1: 'Exemples de lettre de motivation par métier',
+    crumbs: [HOME, HUB],
+    body: `<p class="seo-lead">Une bonne lettre de motivation est courte, précise et écrite pour une entreprise en particulier. Choisissez votre métier pour voir un exemple et savoir ce que le recruteur attend.</p>
+${cta('Écrire ma lettre gratuitement', '/#inscription')}
+${groups}`,
+    kind: 'page'
+  };
+}
+
+export const lettrePages = (data, texts) => [lettreHub(data, texts), ...data.JOBS.map((j) => lettrePage(j, data, texts))];
+
+builders.push(lettrePages);
