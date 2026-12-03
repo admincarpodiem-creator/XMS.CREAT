@@ -24,6 +24,29 @@ const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
 const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 
 
+/* ---------- Personnalisation (offre Pro) : couleur, police, ordre et rubriques masquées ---------- */
+const FONTS={moderne:{label:'Moderne',css:"Inter,Arial,sans-serif"},classique:{label:'Classique',css:"'Source Serif 4',Georgia,serif"},douce:{label:'Douce',css:"Nunito,Arial,sans-serif"}};
+const PALETTE=['#0f1b3d','#1f4e79','#3a5ba0','#0e7c66','#2d6a4f','#6d3fa0','#7a1f2b','#a34f36','#d9483a','#37474f'];
+const SECTION_LABELS={summary:'Présentation',achievements:'Réalisations clés',experiences:'Expériences',skills:'Compétences',education:'Formation',qualities:'Qualités',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d’intérêt'};
+const isHex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+/** Teinte claire assortie : la couleur mélangée à 86 % de blanc. */
+const tint=hex=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*.14+255*.86).toString(16).padStart(2,'0')).join('');
+/** Ordre des rubriques : réglage du client (rubriques connues seulement), complété par l'ordre du modèle, sans les rubriques masquées. */
+function orderFor(r,{withHidden=false}={}){
+ const base=SECTION_ORDER[r.level]||SECTION_ORDER.intermediaire,cu=r.custom||{};
+ const mine=Array.isArray(cu.order)?cu.order.filter((k,i,a)=>base.includes(k)&&a.indexOf(k)===i):[];
+ const all=[...mine,...base.filter(k=>!mine.includes(k))];
+ const hidden=Array.isArray(cu.hidden)?cu.hidden:[];
+ return withHidden?all:all.filter(k=>!hidden.includes(k));
+}
+/** Modèle avec la couleur et la police choisies. */
+function themed(t,r){
+ const cu=r.custom||{};const out={...t};
+ if(isHex(cu.c1)){out.c1=cu.c1;out.c2=tint(cu.c1)}
+ out.font=FONTS[cu.font]?FONTS[cu.font].css:'';
+ return out;
+}
+
 /* ---------- Rendu des modèles (inchangé) ---------- */
 function sectionHtml(key,r){
  const h=t=>`<h4>${t}</h4>`;
@@ -41,13 +64,15 @@ function sectionHtml(key,r){
  }return'';
 }
 function cvHtml(r,t){
+ t=themed(t,r);
  const id=r.identity,name=esc((id.firstName+' '+id.lastName).trim()||'Prénom Nom'),job=esc(r.targetJob.title);
  const contact=[id.phone,id.email,id.city].filter(Boolean).map(esc);
  const photo=id.showPhoto&&id.photoDataUrl?`<img class="photo" src="${id.photoDataUrl}" alt="">`:'';
- const order=SECTION_ORDER[r.level];
+ const order=orderFor(r);
  const SIDE=['skills','qualities','languages','licence','interests'];
- const style=`--c1:${t.c1};--c2:${t.c2}`;
+ const style=`--c1:${t.c1};--c2:${t.c2}${t.font?';font-family:'+t.font:''}`;
  const fixed=t.maxPages===1?' fixed':'';
+ if(t.layout==='D'||t.layout==='E'||t.layout==='F')return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
  if(t.layout==='A'){
   const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
@@ -59,6 +84,49 @@ function cvHtml(r,t){
   return `<div class="page${fixed}"><div class="cv L-B ${t.cls}" style="${style}"><div class="band"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div><div class="body"><div>${main}</div><div>${side}</div></div></div></div>`;
  }
  return `<div class="page${fixed}"><div class="cv L-C ${t.cls}" style="${style}"><div class="head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div>${order.map(k=>sectionHtml(k,r)).join('')}</div></div>`;
+}
+/* ---------- Modèles premium (Signature, Parcours, Atout) ---------- */
+const period=e=>[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd’hui':'')].filter(Boolean).join(' – ');
+const LANG_DOTS=[[/natif|maternel|bilingue|\bc2\b/,5],[/courant|avance|\bc1\b/,4],[/intermediaire|professionnel|\bb2\b|\bb1\b/,3],[/scolaire|notions|debutant|base|\ba2\b|\ba1\b/,2]];
+const langDots=lv=>{const n=norm(lv);for(const [re,d] of LANG_DOTS)if(re.test(n))return d;return 0};
+const initials=id=>((id.firstName||'').trim()[0]||'')+((id.lastName||'').trim()[0]||'');
+/** Sections des modèles premium : expériences et formation mises en forme selon la variante, le reste comme les modèles classiques. */
+function premiumSection(key,r,variant){
+ const h=t=>`<h4>${t}</h4>`;
+ const item=(when,title,sub,missions)=>variant==='cols'
+  ?`<div class="xp p-row"><div class="p-when">${esc(when)}</div><div><div class="t">${esc(title)}</div>${sub?`<div class="m">${esc(sub)}</div>`:''}${missions}</div></div>`
+  :`<div class="xp p-item">${when?`<span class="p-when">${esc(when)}</span>`:''}<div class="t">${esc(title)}</div>${sub?`<div class="m">${esc(sub)}</div>`:''}${missions}</div>`;
+ if(key==='experiences'&&variant!=='plain'){const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
+  return `<section class="p-xp">${h(r.level==='debutant'?'Expériences':'Expérience professionnelle')}${x.map(e=>item(period(e),e.title||e.employer,[e.title?e.employer:'',e.city].filter(Boolean).join(' · '),(e.missions||[]).filter(Boolean).length?`<ul>${e.missions.filter(Boolean).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'')).join('')}</section>`}
+ if(key==='education'&&variant!=='plain'){const x=r.education.filter(e=>e.title);if(!x.length)return'';
+  return `<section class="p-xp">${h('Formation')}${x.map(e=>item(e.year||'',e.title,e.school||'','')).join('')}</section>`}
+ if(key==='languages'){const x=r.languages.filter(l=>l.name);if(!x.length)return'';
+  return `<section>${h('Langues')}<div class="p-langs">${x.map(l=>{const d=langDots(l.level);return `<div><span>${esc(l.name)}</span>${d?`<span class="p-dots" aria-label="${esc(l.level)}">${'<i class="on"></i>'.repeat(d)}${'<i></i>'.repeat(5-d)}</span>`:`<span class="m">${esc(l.level||'')}</span>`}</div>`}).join('')}</div></section>`}
+ if(key==='skills'&&r.skills.length)return `<section>${h('Compétences')}<div class="tags p-skills">${r.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>`;
+ if(key==='achievements'&&variant==='wins'){const a=r.achievements.filter(x=>x.trim());return a.length?`<section>${h('Réalisations clés')}<div class="p-wins">${a.map(x=>`<div><b aria-hidden="true">✓</b><span>${esc(x)}</span></div>`).join('')}</div></section>`:''}
+ return sectionHtml(key,r);
+}
+function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
+ const order=orderFor(r);
+ const SIDE=['skills','qualities','languages','licence','interests'];
+ if(t.layout==='D'){
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>premiumSection(k,r,'cols')).join('');
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,'plain')).join('');
+  return `<div class="page${fixed}"><div class="cv L-D ${t.cls}" style="${style}"><header class="p-head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</div>${photo}</header><div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div><div class="p-body"><div class="p-main">${main}</div><aside class="p-side">${side}</aside></div></div></div>`;
+ }
+ if(t.layout==='E'){
+  const main=order.filter(k=>!SIDE.includes(k)).map(k=>premiumSection(k,r,'line')).join('');
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,'plain')).join('');
+  const ini=esc(initials(r.identity).toUpperCase())||'·';
+  return `<div class="page${fixed}"><div class="cv L-E ${t.cls}" style="${style}"><header class="p-head">${photo||`<div class="p-mono">${ini}</div>`}<div class="p-id"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</div><div class="p-contact">${contact.map(c=>`<div>${c}</div>`).join('')}</div></header><div class="p-body"><div class="p-main">${main}</div><aside class="p-side">${side}</aside></div></div></div>`;
+ }
+ // F : Atout
+ const pitch=r.summary.trim()?`<div class="p-pitch"><span aria-hidden="true">“</span><p>${esc(r.summary)}</p></div>`:'';
+ const main=order.filter(k=>!SIDE.includes(k)&&k!=='summary').map(k=>premiumSection(k,r,'wins')).join('');
+ const side=order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,'plain')).join('');
+ const ico=['☎','✉','⌂'],raw=[r.identity.phone,r.identity.email,r.identity.city];
+ const contacts=raw.map((c,i)=>c?`<div><b aria-hidden="true">${ico[i]}</b>${esc(c)}</div>`:'').join('');
+ return `<div class="page${fixed}"><div class="cv L-F ${t.cls}" style="${style}"><header class="p-head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</div>${photo}</header>${pitch}<div class="p-body"><aside class="p-side"><section><h4>Contact</h4><div class="p-contact">${contacts}</div></section>${side}</aside><div class="p-main">${main}</div></div></div></div>`;
 }
 function measure(html){
  const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0';box.innerHTML=html.replace(' fixed','');
@@ -220,29 +288,66 @@ function bindWizard(s){
  const go=d=>{stepIdx+=d;if(stepIdx>=steps.length){stepIdx=steps.length-1;show('template');return}viewWizard();window.scrollTo(0,0);$('#stepForm input,#stepForm textarea')?.focus({preventScroll:true})};
  $('#next').onclick=()=>go(1);$('#skip').onclick=()=>go(1);if($('#prev'))$('#prev').onclick=()=>go(-1);
 }
+/* Offre du compte (null, 'plus' ou 'pro'), lue une fois par visite de l'écran Modèle. */
+let PLAN,planAsked=false;
+const paid=()=>PLAN==='plus'||PLAN==='pro';
+const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
+function customHtml(){
+ if(PLAN!=='pro')return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2><p class="hint">Avec l’offre Pro, choisissez la couleur, la police et l’ordre des rubriques de n’importe quel modèle.</p><a class="btn" href="#offres">Voir l’offre Pro</a></section>`;
+ const cu=R.custom||{},cur=isHex(cu.c1)?cu.c1.toLowerCase():'';
+ const hidden=Array.isArray(cu.hidden)?cu.hidden:[];
+ const keys=orderFor(R,{withHidden:true});
+ return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2>
+ <div class="cust-row"><span class="cust-l">Couleur</span><div class="cust-sw" role="group" aria-label="Couleur">${PALETTE.map(c=>`<button type="button" class="dot" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}" aria-pressed="${cur===c}"></button>`).join('')}<label class="dot-free" title="Autre couleur"><input type="color" id="cuColor" value="${cur||'#1f4e79'}" aria-label="Autre couleur"><span>Autre</span></label></div></div>
+ <div class="cust-row"><span class="cust-l">Police</span><div class="cust-fonts" role="group" aria-label="Police">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="choice cust-f-${k}" data-font="${k}" aria-pressed="${(cu.font||'')===k}">${f.label}</button>`).join('')}</div></div>
+ <div class="cust-row cust-top"><span class="cust-l">Rubriques</span><ol class="cust-sec">${keys.map((k,i)=>`<li${hidden.includes(k)?' class="off"':''}><label><input type="checkbox" data-show="${k}"${hidden.includes(k)?'':' checked'}> ${SECTION_LABELS[k]}</label><span><button type="button" class="btn link" data-up="${k}" aria-label="Monter ${SECTION_LABELS[k]}"${i===0?' disabled':''}>↑</button><button type="button" class="btn link" data-down="${k}" aria-label="Descendre ${SECTION_LABELS[k]}"${i===keys.length-1?' disabled':''}>↓</button></span></li>`).join('')}</ol></div>
+ <p class="hint">Dans les modèles à deux colonnes, l’ordre s’applique à l’intérieur de chaque colonne.</p>
+ ${R.custom?'<button type="button" class="btn link" data-reset>Revenir au modèle d’origine</button>':''}</section>`;
+}
+function bindCustom(){
+ const set=fn=>{R.custom={...(R.custom||{})};fn(R.custom);persist();viewTemplate()};
+ app.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>set(c=>{c.c1=b.dataset.color}));
+ const ci=$('#cuColor');if(ci)ci.onchange=()=>{if(isHex(ci.value))set(c=>{c.c1=ci.value.toLowerCase()})};
+ app.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>set(c=>{c.font=b.dataset.font}));
+ app.querySelectorAll('[data-show]').forEach(b=>b.onchange=()=>set(c=>{const h=new Set(c.hidden||[]);b.checked?h.delete(b.dataset.show):h.add(b.dataset.show);c.hidden=[...h]}));
+ const move=(k,d)=>set(c=>{const o=orderFor(R,{withHidden:true}),i=o.indexOf(k),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];c.order=o});
+ app.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>move(b.dataset.up,-1));
+ app.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>move(b.dataset.down,1));
+ const rs=app.querySelector('[data-reset]');if(rs)rs.onclick=()=>{delete R.custom;persist();viewTemplate()};
+}
 function viewTemplate(){
  if(!R){show('level');return}
+ if(!planAsked){planAsked=true;Promise.resolve(ctx.plan?ctx.plan():null).then(p=>{PLAN=p||null}).catch(()=>{PLAN=null}).then(()=>{if(mode==='template')viewTemplate()})}
  const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
+ // Un modèle premium choisi pendant un pass reste utilisable ensuite pour ce CV.
+ if(t.premium&&paid()&&R.unlockedTpl!==t.id){R.unlockedTpl=t.id;persist()}
+ const locked=t.premium&&!paid()&&R.unlockedTpl!==t.id;
  const html=cvHtml(R,t);const pages=measure(html);const tooLong=pages>t.maxPages;
+ const btn=x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}">${swatch(x)}${esc(x.name)}${x.premium&&!paid()?' <span class="badge-plus">Plus</span>':''}</button>`;
  app.innerHTML=head()+`<div class="studio"><div><h1 class="cv-h">Choisissez votre modèle</h1>
- <p class="lead">4 modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
- <div class="tplpick" role="group" aria-label="Modèles">${list.map(x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}"><span class="sw" style="background:linear-gradient(90deg,${x.c1} ${x.layout==='A'?'32%':'100%'},${x.c2} 0)"></span>${esc(x.name)}</button>`).join('')}</div>
+ <p class="lead">Des modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
+ <h2 class="tpl-group">Modèles classiques</h2><div class="tplpick" role="group" aria-label="Modèles classiques">${list.filter(x=>!x.premium).map(btn).join('')}</div>
+ ${list.some(x=>x.premium)?`<h2 class="tpl-group">Modèles premium <span class="badge-plus">Plus</span></h2><div class="tplpick" role="group" aria-label="Modèles premium">${list.filter(x=>x.premium).map(btn).join('')}</div>`:''}
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <button class="btn link" type="button" data-mode="wizard">Modifier mon CV</button></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
- <div class="row" style="margin-top:14px"><button class="btn primary" id="dl">Télécharger en PDF</button><button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><button class="btn ghost" type="button" data-act="make-letter">Faire ma lettre</button></div>
+ ${locked?`<div class="note">Le modèle ${esc(t.name)} est inclus dans les offres Plus et Pro. Vous pouvez le regarder avec votre CV ; pour le télécharger, il faut un pass.</div>`:''}
+ <div class="row" style="margin-top:14px">${locked?'<a class="btn primary" href="#offres">Disponible avec Plus · Voir les offres</a>':'<button class="btn primary" id="dl">Télécharger en PDF</button>'}<button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><button class="btn ghost" type="button" data-act="make-letter">Faire ma lettre</button></div>
  <p id="saveMsg" aria-live="polite"></p>
  <p class="hint">Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l’aperçu pour obtenir le PDF.</p>
+ ${PLAN===undefined?'':customHtml()}
  </div><div class="previewwrap"><div class="pv"><div class="pvin" id="pv"></div></div></div></div>`;
  $('#pv').innerHTML=html.replace(' fixed','');scalePreview();
  app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{R.templateId=b.dataset.tpl;persist();viewTemplate()});
- $('#dl').onclick=()=>ctx.print(html);
+ const dl=$('#dl');if(dl)dl.onclick=()=>ctx.print(html);
+ if(PLAN==='pro')bindCustom();
  $('#saveCv').onclick=async()=>{
   const m=$('#saveMsg');m.textContent='Enregistrement…';const ok=await ctx.save();m.innerHTML=ok?'<span class="okmsg" style="display:inline-block;margin:0">CV enregistré dans votre espace de travail.</span>':'<span class="note" style="display:inline-block;margin:0">Échec de l’enregistrement. Votre CV reste sur cet appareil, réessayez.</span>'};
 }
 
 function mount(c){
+ planAsked=false;PLAN=undefined;
  ctx=c;app=c.app;mode=pending||'home';pending=null;
  render0();window.scrollTo(0,0);
 }
 const setMode=m=>{pending=m;stepIdx=0};
-window.XMS_CV=Object.freeze({cvHtml,sectionHtml,tplFor,measure,mount,setMode,scalePreview,emptyResume,suggestLevel,searchJobs,getJob,STEPS,SECTION_ORDER});
+window.XMS_CV=Object.freeze({cvHtml,orderFor,themed,tint,FONTS,PALETTE,SECTION_LABELS,sectionHtml,tplFor,measure,mount,setMode,scalePreview,emptyResume,suggestLevel,searchJobs,getJob,STEPS,SECTION_ORDER});
 })();

@@ -9,7 +9,9 @@
   };
   const FEATURES = [
     ['CV et lettres illimités, PDF sans filigrane', true, true, true],
-    ['Tous les modèles actuels et les exemples', true, true, true],
+    ['12 modèles classiques et tous les exemples', true, true, true],
+    ['Modèles premium : Signature, Parcours, Atout', false, true, true],
+    ['Personnalisation des CV : couleur, police, ordre des rubriques', false, false, true],
     ['Bilan métier', true, true, true],
     ['Recherche d’entreprises qui recrutent (La Bonne Boîte)', false, true, true],
     ['Aide IA pour reformuler votre CV', '3 au total', '50 par pass', '200 par pass'],

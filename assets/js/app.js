@@ -126,7 +126,7 @@ function renderCompanies({pro=false}={}){
   run(1);
  };
 }
-function viewCvTab(){XMS_CV.mount({list:()=>listDocs('cv'),open:openResume,reset:()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}},makeLetter:()=>{L=null;try{localStorage.removeItem(LKEY)}catch(e){}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'},app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
+function viewCvTab(){XMS_CV.mount({plan:()=>user?XMS_OFFERS.fetchPlan(getToken).then(st=>st&&st.offer||null):Promise.resolve(null),list:()=>listDocs('cv'),open:openResume,reset:()=>{R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}},makeLetter:()=>{L=null;try{localStorage.removeItem(LKEY)}catch(e){}XMS_LETTER.setMode('edit');location.hash='#espace-lettres'},app,getR:()=>R,setR:v=>{R=v},setL:v=>{L=v;try{v?save(LKEY,v):localStorage.removeItem(LKEY)}catch(e){}},persist,save:saveResume,print:printPage,session:()=>({sb,user})})}
 function viewLetterTab(){XMS_LETTER.mount({list:()=>listDocs('letter'),open:openLetter,app,getR:()=>R,setR:v=>{R=v},getL:()=>L,setL:v=>{L=v;save(LKEY,L)},persist,save:saveLetter,print:printPage,session:()=>({sb,user})})}
 function legalNotice(){
  const g=(window.XMS_CONFIG&&XMS_CONFIG.legal)||{};const v=x=>x?esc(x):'<em>à compléter</em>';
