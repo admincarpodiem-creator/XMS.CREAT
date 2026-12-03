@@ -87,7 +87,7 @@
   }
 
   const inPlace = (e, place) => place && (
-    (place.code_postal && e.code_postal === place.code_postal) ||
+    (place.code_postal && place.code_postal.split(',').includes(e.code_postal)) ||
     (place.departement && String(e.code_postal || '').startsWith(place.departement.replace(/^2[AB]$/, '20'))) ||
     (place.code_commune && e.commune === place.code_commune));
 
@@ -106,5 +106,30 @@
     return cards.sort((a, b) => b.sizeRank - a.sizeRank);
   }
 
-  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel });
+  const fail = kind => Object.assign(new Error(kind), { kind });
+  async function getJson(url, fetchFn) {
+    let res;
+    try { res = await fetchFn(url, { headers: { Accept: 'application/json' } }); } catch (e) { throw fail('network'); }
+    if (!res || !res.ok) throw fail('network');
+    try { return await res.json(); } catch (e) { throw fail('network'); }
+  }
+
+  async function search({ sectorId = 'all', jobId = '', profession = '', location = '', page = 1 }, fetchFn) {
+    const naf = nafFor(sectorId, jobId);
+    const q = String(profession || '').trim();
+    if (!naf.length && !q) throw fail('empty-query');
+    let place = parseLocation(location), placeLabel = String(location || '').trim();
+    if (!place) throw fail('place-not-found');
+    if (place.city) {
+      const p = new URLSearchParams({ nom: place.city, fields: 'nom,code,codesPostaux', boost: 'population', limit: '1' });
+      const towns = await getJson(GEO + '?' + p.toString(), fetchFn);
+      if (!Array.isArray(towns) || !towns.length) throw fail('place-not-found');
+      const cps = towns[0].codesPostaux || [];
+      place = cps.length ? { code_postal: cps.join(',') } : { code_commune: towns[0].code }; placeLabel = towns[0].nom;
+    }
+    const json = await getJson(buildSearchUrl({ naf, q, place, page }), fetchFn);
+    return { cards: toCards(json, place), page, totalPages: json.total_pages || 0, total: json.total_results || 0, placeLabel };
+  }
+
+  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search });
 })();

@@ -42,3 +42,27 @@ test('cartes : doublons retirés, tri par taille, siège si aucun établissement
   assert.equal(cards[1].activity, C.NAF_LABELS['43.21A']);
   assert.equal(C.sizeLabel('12'), '20 à 49 salariés'); assert.equal(C.sizeLabel('53'), '500 salariés et plus'); assert.equal(C.sizeLabel('NN'), 'Effectif non précisé');
 });
+
+const ok = body => ({ ok: true, status: 200, json: async () => body });
+const fakeFetch = responses => { const urls = []; const f = async u => { urls.push(u); const r = responses.shift(); if (r instanceof Error) throw r; return r; }; f.urls = urls; return f; };
+const rejectsKind = (p, kind) => assert.rejects(p, e => e.kind === kind);
+
+test('ville : commune trouvée puis recherche par code commune', async () => {
+  const f = fakeFetch([ok([{ nom: 'Lyon', code: '69123', codesPostaux: ['69001', '69003'] }]), ok(fixture())]);
+  const r = await C.search({ sectorId: 'btp', jobId: 'electricien', profession: 'Électricien', location: 'Lyon' }, f);
+  assert.ok(f.urls[0].startsWith('https://geo.api.gouv.fr/communes?'));
+  assert.ok(f.urls[1].includes('code_postal=69001%2C69003'));
+  assert.equal(r.placeLabel, 'Lyon'); assert.equal(r.total, 3); assert.equal(r.totalPages, 1); assert.equal(r.cards.length, 2);
+});
+test('ville introuvable', () => rejectsKind(C.search({ sectorId: 'btp', location: 'Lyonn' }, fakeFetch([ok([])])), 'place-not-found'));
+test('service indisponible ou limite atteinte', async () => {
+  await rejectsKind(C.search({ sectorId: 'btp', location: '69003' }, fakeFetch([{ ok: false, status: 429 }])), 'network');
+  await rejectsKind(C.search({ sectorId: 'btp', location: '69003' }, fakeFetch([new Error('hors ligne')])), 'network');
+});
+test('ni secteur ni métier', () => rejectsKind(C.search({ sectorId: 'all', profession: '', location: '69003' }, fakeFetch([])), 'empty-query'));
+test('métier libre inconnu : recherche texte', async () => {
+  const f = fakeFetch([ok({ results: [], total_results: 0, total_pages: 0 })]);
+  const r = await C.search({ sectorId: 'all', profession: 'fleuriste', location: '69' }, f);
+  assert.ok(f.urls[0].includes('q=fleuriste') && f.urls[0].includes('departement=69'));
+  assert.equal(r.cards.length, 0);
+});
