@@ -74,3 +74,8 @@ test('carte : nom échappé, bouton lettre, lien plan', () => {
   assert.ok(h.includes('data-letter="1"'));
   assert.ok(h.includes('https://www.openstreetmap.org/search?query=1%20RUE%20X%2069003%20LYON'));
 });
+
+test('établissement local fermé : entreprise écartée', () => {
+  const json = { results: [{ siren: '3', nom_complet: 'FERMEE ICI', tranche_effectif_salarie: '32', siege: { siret: '33', adresse: 'PARIS', code_postal: '75008' }, matching_etablissements: [{ siret: '31', adresse: 'LYON', code_postal: '69007', etat_administratif: 'F' }] }] };
+  assert.equal(C.toCards(json, { code_postal: '69007' }).length, 0);
+});

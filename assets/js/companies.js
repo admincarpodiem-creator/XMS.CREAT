@@ -94,7 +94,8 @@
   function toCards(json, place) {
     const seen = new Set(), cards = [];
     for (const r of (json && json.results) || []) {
-      const list = (r.matching_etablissements || []).filter(e => e.etat_administratif !== 'F');
+      const all = r.matching_etablissements || [], list = all.filter(e => e.etat_administratif !== 'F');
+      if (all.length && !list.length) continue; // seul l’établissement de la zone est fermé
       const e = list.find(x => inPlace(x, place)) || list[0] || r.siege || {};
       const siret = e.siret || r.siren;
       if (!siret || seen.has(siret)) continue;
