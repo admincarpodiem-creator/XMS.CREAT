@@ -1,0 +1,11 @@
+{"results":[
+ {"siren":"111111111","nom_complet":"PETITE ELEC","activite_principale":"43.21A","tranche_effectif_salarie":"01",
+  "siege":{"siret":"11111111100011","adresse":"1 RUE A 69003 LYON","code_postal":"69003","departement":"69","commune":"69383","activite_principale":"43.21A","tranche_effectif_salarie":"01"},
+  "matching_etablissements":[{"siret":"11111111100011","adresse":"1 RUE A 69003 LYON","code_postal":"69003","commune":"69383","activite_principale":"43.21A","tranche_effectif_salarie":"01","etat_administratif":"A"}]},
+ {"siren":"222222222","nom_complet":"GRANDE ELEC","activite_principale":"43.21A","tranche_effectif_salarie":"12",
+  "siege":{"siret":"22222222200022","adresse":"9 AVENUE B 75008 PARIS","code_postal":"75008","departement":"75","commune":"75108","activite_principale":"43.21A","tranche_effectif_salarie":"12"},
+  "matching_etablissements":[]},
+ {"siren":"111111111","nom_complet":"PETITE ELEC","activite_principale":"43.21A","tranche_effectif_salarie":"01",
+  "siege":{"siret":"11111111100011","adresse":"1 RUE A 69003 LYON","code_postal":"69003","departement":"69","commune":"69383","activite_principale":"43.21A","tranche_effectif_salarie":"01"},
+  "matching_etablissements":[{"siret":"11111111100011","adresse":"1 RUE A 69003 LYON","code_postal":"69003","commune":"69383","activite_principale":"43.21A","tranche_effectif_salarie":"01","etat_administratif":"A"}]}
+],"total_results":3,"page":1,"per_page":25,"total_pages":1}
