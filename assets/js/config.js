@@ -4,9 +4,9 @@ window.XMS_CONFIG = Object.freeze({
   googleDriveClientId: '895113985736-cil7fi06iog3agrnlb5ca2hks4qq18i7.apps.googleusercontent.com',
   // Mentions légales : à remplir. Une valeur vide s'affiche « à compléter ».
   legal: Object.freeze({
-    editorName: '',        // Prénom NOM, tel que déclaré à l'INPI
+    editorName: 'Anthony DEYMIER',
     address: '59, rue de Ponthieu, Bureau 326, 75008 Paris', // Domiciliation
-    email: 'contact@xms-creat.fr',
+    email: 'admintech@xms-creat.fr',
     siret: ''              // Vide = « en cours d'immatriculation »
   })
 });
