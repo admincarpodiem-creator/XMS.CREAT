@@ -8,10 +8,11 @@ const r = (h, l) => ({ ...XMS_ROUTES.resolve(h, l) });
 test('visiteur sans adresse : page publique', () => assert.deepEqual(r('', false), { view: 'accueil' }));
 test('connecté sur l’accueil : renvoyé vers l’espace', () => assert.deepEqual(r('#accueil', true), { view: 'espace', redirect: '#espace' }));
 test('visiteur sur l’onglet CV : connexion puis retour', () => assert.deepEqual(r('#espace-cv', false), { view: 'connexion', redirect: '#connexion', after: '#espace-cv' }));
-test('Bilan et Entreprises réservés aux comptes', () => {
-  assert.deepEqual(r('#bilan', false), { view: 'connexion', redirect: '#connexion', after: '#bilan' });
+test('Bilan ouvert aux visiteurs', () => assert.deepEqual(r('#bilan', false), { view: 'bilan' }));
+test('Entreprises réservées aux comptes', () => {
   assert.deepEqual(r('#entreprises', false), { view: 'connexion', redirect: '#connexion', after: '#entreprises' });
 });
+test('connecté sur l’inscription : renvoyé vers le CV', () => assert.deepEqual(r('#inscription', true), { view: 'espace-cv', redirect: '#espace-cv' }));
 test('ancienne adresse, connecté : nouvelle adresse', () => assert.deepEqual(r('#assistant', true), { view: 'espace-cv', redirect: '#espace-cv' }));
 test('ancienne adresse, visiteur : connexion puis nouvelle adresse', () => assert.deepEqual(r('#tableau', false), { view: 'connexion', redirect: '#connexion', after: '#espace' }));
 test('pages légales ouvertes à tous', () => assert.deepEqual(r('#mentions', false), { view: 'mentions' }));
