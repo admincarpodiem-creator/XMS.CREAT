@@ -97,6 +97,7 @@ export function renderPage(page, base) {
 <link rel="stylesheet" href="/assets/css/app.css">
 <link rel="stylesheet" href="/assets/css/seo.css">
 <script src="/assets/js/stats.js" defer></script>
+<script src="/assets/js/seo-nav.js" defer></script>
 ${ld.join('\n')}
 </head>
 <body class="seo">

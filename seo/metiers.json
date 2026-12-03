@@ -2,7 +2,8 @@
  "vendeur": {
   "exemple": {
    "prenom": "Emma",
-   "ville": "Lyon"
+   "ville": "Lyon",
+   "poste": "Vendeuse"
   },
   "cvIntro": "Un recruteur en magasin lit un CV de vendeur en moins d’une minute. Il cherche trois choses : le contact avec les clients, la fiabilité en caisse et l’envie de vendre. Même sans expérience en boutique, un job d’été, du bénévolat ou un stage d’accueil comptent. Voici un exemple de CV vendeur ou vendeuse, les compétences à mettre en avant et nos conseils pour le rendre efficace.",
   "cvResume": "Souriante et à l’écoute, j’aime conseiller les clients et faire vivre un rayon.",
@@ -18,7 +19,8 @@
  "caissier": {
   "exemple": {
    "prenom": "Inès",
-   "ville": "Marseille"
+   "ville": "Marseille",
+   "poste": "Caissière"
   },
   "cvIntro": "Pour un poste de caissier ou de caissière, le recruteur veut être rassuré sur deux points : vous êtes rigoureux avec l’argent et vous restez aimable même quand la file s’allonge. Un CV court et clair suffit, à condition de montrer ces qualités avec des faits. Découvrez un exemple de CV caissier, les compétences attendues et nos conseils.",
   "cvResume": "Rigoureuse et patiente, je tiens ma caisse avec précision et un mot gentil pour chaque client.",
@@ -34,7 +36,8 @@
  "conseiller-clientele": {
   "exemple": {
    "prenom": "Karim",
-   "ville": "Lille"
+   "ville": "Lille",
+   "poste": "Conseiller clientèle"
   },
   "cvIntro": "Le métier de conseiller clientèle repose sur l’écoute, la clarté au téléphone et le sens de la solution. Votre CV doit montrer que vous savez gérer un client mécontent sans perdre votre calme, et utiliser les outils du centre de contact. Voici un exemple de CV conseiller ou conseillère clientèle, avec les compétences clés et nos conseils.",
   "cvResume": "À l’écoute et patient, je transforme une réclamation en client satisfait.",
@@ -50,7 +53,8 @@
  "employe-libre-service": {
   "exemple": {
    "prenom": "Thomas",
-   "ville": "Rennes"
+   "ville": "Rennes",
+   "poste": "Employé libre-service"
   },
   "cvIntro": "En grande surface, l’employé de libre-service fait tourner le magasin : réception, mise en rayon, dates de péremption, propreté. Le recruteur cherche quelqu’un de fiable, ponctuel et organisé. Pas besoin de diplôme particulier, mais un CV qui montre votre sérieux fait la différence. Voici un exemple de CV et nos conseils.",
   "cvResume": "Organisé et ponctuel, je garde un rayon plein, propre et à jour.",
@@ -66,7 +70,8 @@
  "serveur": {
   "exemple": {
    "prenom": "Lucas",
-   "ville": "Bordeaux"
+   "ville": "Bordeaux",
+   "poste": "Serveur"
   },
   "cvIntro": "Un restaurateur qui recrute un serveur ou une serveuse veut savoir combien de couverts vous savez tenir, si vous êtes à l’aise avec les clients et si vous travaillez bien en équipe. Votre CV doit le dire vite et clairement. Voici un exemple de CV serveur, les compétences à mettre en avant et nos conseils.",
   "cvResume": "Dynamique et souriant, j’assure un service rapide et soigné, même en plein coup de feu.",
@@ -82,7 +87,8 @@
  "commis-cuisine": {
   "exemple": {
    "prenom": "Sami",
-   "ville": "Nantes"
+   "ville": "Nantes",
+   "poste": "Commis de cuisine"
   },
   "cvIntro": "Le commis de cuisine est le premier pas dans le métier. Le chef ne s’attend pas à un grand parcours : il veut voir de la motivation, le respect de l’hygiène et de la rapidité. Un CAP, une formation courte ou même un stage suffisent pour commencer. Voici un exemple de CV commis de cuisine et nos conseils.",
   "cvResume": "Motivé et volontaire, je veux apprendre auprès d’une brigade exigeante.",
@@ -98,7 +104,8 @@
  "cuisinier": {
   "exemple": {
    "prenom": "Julien",
-   "ville": "Toulouse"
+   "ville": "Toulouse",
+   "poste": "Cuisinier"
   },
   "cvIntro": "Pour un poste de cuisinier ou de cuisinière, le recruteur veut connaître votre style de cuisine, votre organisation pendant le service et votre gestion des stocks. Votre CV doit montrer votre autonomie et, si possible, votre capacité à encadrer. Voici un exemple de CV cuisinier et nos conseils pour le rédiger.",
   "cvResume": "Cuisinier passionné, j’allie régularité, créativité et maîtrise des coûts.",
@@ -114,7 +121,8 @@
  "plongeur": {
   "exemple": {
    "prenom": "Moussa",
-   "ville": "Paris"
+   "ville": "Paris",
+   "poste": "Plongeur"
   },
   "cvIntro": "Le plongeur est indispensable au bon déroulement d’un service. Le recruteur cherche quelqu’un de rapide, organisé et qui respecte l’hygiène. C’est un bon métier pour débuter en restauration, et votre CV peut rester simple. Voici un exemple de CV plongeur ou plongeuse et nos conseils.",
   "cvResume": "Rapide et fiable, je garde la plonge et la cuisine propres pendant tout le service.",
@@ -130,7 +138,8 @@
  "employe-restauration-rapide": {
   "exemple": {
    "prenom": "Chloé",
-   "ville": "Montpellier"
+   "ville": "Montpellier",
+   "poste": "Équipière en restauration rapide"
   },
   "cvIntro": "En restauration rapide, tout va vite : préparation, encaissement, nettoyage. Le manager recrute avant tout une attitude : souriante, rapide et prête à travailler en équipe. C’est souvent un premier emploi, compatible avec des études. Voici un exemple de CV équipier ou équipière et nos conseils.",
   "cvResume": "Énergique et souriante, j’aime le travail en équipe et le rythme soutenu.",
@@ -146,7 +155,8 @@
  "aide-domicile": {
   "exemple": {
    "prenom": "Fatima",
-   "ville": "Strasbourg"
+   "ville": "Strasbourg",
+   "poste": "Aide à domicile"
   },
   "cvIntro": "Une aide à domicile entre chez des personnes âgées ou fragiles. Les employeurs, souvent des associations ou des services d’aide, cherchent avant tout la confiance, la discrétion et l’autonomie. Votre CV doit inspirer cette confiance. Voici un exemple de CV aide à domicile et nos conseils.",
   "cvResume": "Attentive et discrète, j’aide les personnes à rester bien chez elles.",
@@ -162,7 +172,8 @@
  "auxiliaire-vie": {
   "exemple": {
    "prenom": "Nadia",
-   "ville": "Nice"
+   "ville": "Nice",
+   "poste": "Auxiliaire de vie"
   },
   "cvIntro": "L’auxiliaire de vie accompagne les gestes du quotidien : toilette, repas, déplacements. Le recruteur cherche de la bienveillance, mais aussi de la rigueur dans les transmissions aux familles et à l’équipe. Un diplôme (DEAES) est un plus, pas toujours une obligation. Voici un exemple de CV et nos conseils.",
   "cvResume": "Bienveillante et rigoureuse, j’accompagne chaque personne dans le respect de ses habitudes.",
@@ -178,7 +189,8 @@
  "garde-enfants": {
   "exemple": {
    "prenom": "Clara",
-   "ville": "Grenoble"
+   "ville": "Grenoble",
+   "poste": "Garde d’enfants"
   },
   "cvIntro": "Les parents qui cherchent une garde d’enfants veulent avant tout être rassurés. Votre CV doit montrer votre expérience avec les enfants, votre sens des responsabilités et vos idées d’activités. Babysitting, colonies, aide aux devoirs : tout compte. Voici un exemple de CV garde d’enfants et nos conseils.",
   "cvResume": "Patiente et créative, je veille à la sécurité des enfants tout en les faisant grandir.",
@@ -194,7 +206,8 @@
  "agent-entretien": {
   "exemple": {
    "prenom": "Rachid",
-   "ville": "Toulouse"
+   "ville": "Toulouse",
+   "poste": "Agent d’entretien"
   },
   "cvIntro": "Un agent d’entretien travaille souvent seul, tôt le matin ou le soir. Le recruteur cherche donc quelqu’un d’autonome, ponctuel et soigneux, qui connaît les produits et les machines. Voici un exemple de CV agent d’entretien, les compétences à mettre en avant et nos conseils.",
   "cvResume": "Autonome et soigneux, je laisse des locaux propres et accueillants.",
@@ -210,7 +223,8 @@
  "macon": {
   "exemple": {
    "prenom": "Antoine",
-   "ville": "Clermont-Ferrand"
+   "ville": "Clermont-Ferrand",
+   "poste": "Maçon"
   },
   "cvIntro": "Pour un poste de maçon ou de maçonne, le chef de chantier veut savoir ce que vous savez faire de vos mains : murs, fondations, coffrage, lecture de plans. Votre CV doit lister ces savoir-faire concrètement et rappeler votre sérieux sur la sécurité. Voici un exemple de CV maçon et nos conseils.",
   "cvResume": "Maçon soigneux, je monte des ouvrages solides dans le respect des plans et des délais.",
@@ -226,7 +240,8 @@
  "electricien": {
   "exemple": {
    "prenom": "Yanis",
-   "ville": "Lyon"
+   "ville": "Lyon",
+   "poste": "Électricien"
   },
   "cvIntro": "Un électricien ou une électricienne doit prouver sa maîtrise technique et le respect des normes. Le recruteur cherche votre habilitation électrique, votre connaissance de la NF C 15-100 et vos types de chantiers. Voici un exemple de CV électricien et nos conseils pour le rédiger.",
   "cvResume": "Électricien rigoureux, je réalise des installations sûres et conformes aux normes.",
@@ -242,7 +257,8 @@
  "plombier": {
   "exemple": {
    "prenom": "Hugo",
-   "ville": "Nantes"
+   "ville": "Nantes",
+   "poste": "Plombier"
   },
   "cvIntro": "Plombier ou plombière, votre CV doit rassurer sur deux points : votre technique (pose, soudure, chauffage) et votre relation avec les clients chez qui vous intervenez. Les employeurs cherchent aussi l’autonomie en dépannage. Voici un exemple de CV plombier et nos conseils.",
   "cvResume": "Plombier autonome, je trouve la panne vite et j’explique clairement mon intervention.",
@@ -258,7 +274,8 @@
  "peintre": {
   "exemple": {
    "prenom": "Diego",
-   "ville": "Marseille"
+   "ville": "Marseille",
+   "poste": "Peintre en bâtiment"
   },
   "cvIntro": "Le peintre en bâtiment est jugé sur la qualité de ses finitions. Votre CV doit montrer que vous savez préparer un support, choisir les bons produits et laisser un chantier propre. Voici un exemple de CV peintre en bâtiment, les compétences clés et nos conseils.",
   "cvResume": "Peintre minutieux, je soigne chaque finition, de la préparation au nettoyage du chantier.",
@@ -274,7 +291,8 @@
  "manoeuvre": {
   "exemple": {
    "prenom": "Kevin",
-   "ville": "Lille"
+   "ville": "Lille",
+   "poste": "Manœuvre"
   },
   "cvIntro": "Le manœuvre aide les ouvriers qualifiés sur le chantier. C’est souvent une première étape dans le bâtiment, accessible sans diplôme. Le recruteur cherche de la ponctualité, de la force, et surtout le respect des règles de sécurité. Voici un exemple de CV manœuvre et nos conseils.",
   "cvResume": "Ponctuel et volontaire, j’aide l’équipe à avancer en toute sécurité.",
@@ -290,7 +308,8 @@
  "preparateur-commandes": {
   "exemple": {
    "prenom": "Mehdi",
-   "ville": "Orléans"
+   "ville": "Orléans",
+   "poste": "Préparateur de commandes"
   },
   "cvIntro": "En entrepôt, le préparateur de commandes est jugé sur sa rapidité et sa précision. Votre CV doit montrer votre rythme, votre taux d’erreur et les outils que vous savez utiliser. C’est un métier qui recrute beaucoup, en intérim comme en CDI. Voici un exemple de CV et nos conseils.",
   "cvResume": "Rapide et précis, je prépare les commandes sans erreur et dans les délais.",
@@ -306,7 +325,8 @@
  "cariste": {
   "exemple": {
    "prenom": "Bruno",
-   "ville": "Le Havre"
+   "ville": "Le Havre",
+   "poste": "Cariste"
   },
   "cvIntro": "Pour un poste de cariste, le recruteur regarde d’abord vos CACES et leur date de validité. Ensuite, il veut savoir si vous travaillez en sécurité et si vous connaissez les logiciels d’entrepôt. Voici un exemple de CV cariste, les compétences à mettre et nos conseils.",
   "cvResume": "Cariste prudent, je manipule les charges avec précision et sans casse.",
@@ -322,7 +342,8 @@
  "chauffeur-livreur": {
   "exemple": {
    "prenom": "Samir",
-   "ville": "Bordeaux"
+   "ville": "Bordeaux",
+   "poste": "Chauffeur livreur"
   },
   "cvIntro": "Un chauffeur livreur représente l’entreprise auprès des clients. Le recruteur vérifie votre permis, votre ponctualité et votre organisation des tournées. Votre CV doit aussi montrer votre sens du service. Voici un exemple de CV chauffeur livreur ou chauffeuse livreuse et nos conseils.",
   "cvResume": "Ponctuel et organisé, je livre chaque client à l’heure avec le sourire.",
@@ -338,7 +359,8 @@
  "magasinier": {
   "exemple": {
    "prenom": "Olivier",
-   "ville": "Metz"
+   "ville": "Metz",
+   "poste": "Magasinier"
   },
   "cvIntro": "Le magasinier garantit qu’un stock est juste et bien rangé. Le recruteur cherche de la rigueur, de l’organisation et de l’aisance avec l’informatique. Votre CV doit montrer comment vous rendez un entrepôt plus efficace. Voici un exemple de CV magasinier ou magasinière et nos conseils.",
   "cvResume": "Méthodique, je tiens un stock juste et un entrepôt où tout se retrouve vite.",
@@ -354,7 +376,8 @@
  "secretaire": {
   "exemple": {
    "prenom": "Sophie",
-   "ville": "Dijon"
+   "ville": "Dijon",
+   "poste": "Secrétaire"
   },
   "cvIntro": "Une secrétaire organise le quotidien d’un service : accueil, agendas, courriers, classement. Le recruteur cherche de l’organisation, une bonne expression écrite et la maîtrise des outils bureautiques. Voici un exemple de CV secrétaire, les compétences clés et nos conseils.",
   "cvResume": "Organisée et souriante, je facilite le quotidien de l’équipe et des visiteurs.",
@@ -370,7 +393,8 @@
  "assistant-administratif": {
   "exemple": {
    "prenom": "Léa",
-   "ville": "Bordeaux"
+   "ville": "Bordeaux",
+   "poste": "Assistante administrative"
   },
   "cvIntro": "L’assistant ou l’assistante administrative est le pilier de l’organisation d’une équipe. Le recruteur veut voir votre rigueur sur les factures et les dossiers, votre aisance avec les outils et votre capacité à gérer plusieurs tâches. Voici un exemple de CV et nos conseils.",
   "cvResume": "Assistante organisée, j’assure le suivi des dossiers et facilite le quotidien de l’équipe.",
@@ -386,7 +410,8 @@
  "comptable": {
   "exemple": {
    "prenom": "Nicolas",
-   "ville": "Paris"
+   "ville": "Paris",
+   "poste": "Comptable"
   },
   "cvIntro": "Pour un poste de comptable, le recruteur veut savoir jusqu’où vous allez : saisie, rapprochements, TVA, bilan. Votre CV doit être précis sur votre périmètre, vos logiciels et le type d’entreprises suivies. Voici un exemple de CV comptable et nos conseils.",
   "cvResume": "Comptable rigoureux, je tiens une comptabilité fiable et je respecte chaque échéance.",
@@ -402,7 +427,8 @@
  "agent-accueil": {
   "exemple": {
    "prenom": "Julie",
-   "ville": "Lyon"
+   "ville": "Lyon",
+   "poste": "Agente d’accueil"
   },
   "cvIntro": "L’agent d’accueil est la première image d’une entreprise ou d’un service public. Le recruteur cherche une bonne présentation, du calme et de la diplomatie, même face à des visiteurs pressés. Voici un exemple de CV agent d’accueil, les compétences clés et nos conseils.",
   "cvResume": "Calme et accueillante, je renseigne chaque visiteur avec le sourire.",
@@ -418,7 +444,8 @@
  "aide-soignant": {
   "exemple": {
    "prenom": "Aïcha",
-   "ville": "Rouen"
+   "ville": "Rouen",
+   "poste": "Aide-soignante"
   },
   "cvIntro": "L’aide-soignant ou l’aide-soignante travaille au plus près des patients, en équipe avec les infirmiers. Le recruteur vérifie votre diplôme (DEAS), vos services d’exercice et votre qualité de soin. Voici un exemple de CV aide-soignant, les compétences attendues et nos conseils.",
   "cvResume": "Aide-soignante attentive, je prends soin de chaque patient avec douceur et rigueur.",
@@ -434,7 +461,8 @@
  "infirmier": {
   "exemple": {
    "prenom": "Camille",
-   "ville": "Lille"
+   "ville": "Lille",
+   "poste": "Infirmière"
   },
   "cvIntro": "Un CV d’infirmier ou d’infirmière doit aller droit au but : diplôme, services, compétences techniques. Le recruteur regarde aussi votre capacité à coordonner avec l’équipe médicale et à transmettre. Voici un exemple de CV infirmier et nos conseils pour le rédiger.",
   "cvResume": "Infirmière rigoureuse, j’assure des soins sûrs et une écoute attentive des patients.",
@@ -450,7 +478,8 @@
  "ash": {
   "exemple": {
    "prenom": "Mariam",
-   "ville": "Limoges"
+   "ville": "Limoges",
+   "poste": "Agente de service hospitalier"
   },
   "cvIntro": "L’agent de service hospitalier (ASH) garantit l’hygiène des chambres et des locaux, et participe à la vie du service. Le recruteur cherche la connaissance des protocoles d’hygiène et un bon travail en équipe. C’est aussi une porte vers le métier d’aide-soignant. Voici un exemple de CV et nos conseils.",
   "cvResume": "Discrète et rigoureuse, j’applique les protocoles d’hygiène pour le confort et la sécurité des patients.",
@@ -466,7 +495,8 @@
  "developpeur-web": {
   "exemple": {
    "prenom": "Lucas",
-   "ville": "Rennes"
+   "ville": "Rennes",
+   "poste": "Développeur web"
   },
   "cvIntro": "Pour un développeur ou une développeuse web, le recruteur veut voir vos technologies, vos projets et, si possible, un lien vers votre code. Votre CV doit être clair et sans jargon inutile. Voici un exemple de CV développeur web, les compétences clés et nos conseils.",
   "cvResume": "Développeur web, je conçois des sites rapides, accessibles et faciles à maintenir.",
@@ -482,7 +512,8 @@
  "technicien-support": {
   "exemple": {
    "prenom": "Noah",
-   "ville": "Lille"
+   "ville": "Lille",
+   "poste": "Technicien support"
   },
   "cvIntro": "Le technicien support informatique aide les utilisateurs au quotidien. Le recruteur cherche vos compétences techniques, mais aussi votre pédagogie et votre patience. Votre CV doit montrer les deux. Voici un exemple de CV technicien ou technicienne support et nos conseils.",
   "cvResume": "Technicien support patient, je résous les pannes et j’explique les solutions simplement.",
