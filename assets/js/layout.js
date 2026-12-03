@@ -4,7 +4,7 @@
     `<a href="${href}"${cls ? ` class="${cls}"` : ''}${active ? ' aria-current="page"' : ''}>${label}</a>`;
 
   function header({ loggedIn, current }) {
-    const logo = `<a class="logo" href="${loggedIn ? '#espace' : '#accueil'}" aria-label="XMS.CREAT, accueil">XMS<span>.</span>CREAT</a>`;
+    const logo = `<a class="logo" href="${loggedIn ? '#espace' : '#accueil'}" aria-label="XMS.CREAT, accueil"><img src="/assets/img/xms-creat-logo.svg" alt="" width="164" height="32"></a>`;
     if (!loggedIn) {
       return `${logo}<div class="top-actions">${link('#offres', 'Offres', current === 'offres', 'btn ghost')}${link('#connexion', 'Se connecter', current === 'connexion', 'btn ghost')}${link('#inscription', 'Créer un compte', current === 'inscription', 'btn primary')}</div>`;
     }
