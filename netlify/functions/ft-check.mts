@@ -4,8 +4,9 @@ const API = "https://api.francetravail.io/partenaire/labonneboite/v2/recherche";
 const out = (b: unknown) => new Response(JSON.stringify(b, null, 2), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
 export default async () => {
-  const id = process.env.FT_CLIENT_ID || "", secret = process.env.FT_CLIENT_SECRET || "";
-  const report: Record<string, unknown> = { idPresent: !!id, idPrefix: id.slice(0, 4), secretPresent: !!secret, secretLength: secret.length };
+  const rawId = process.env.FT_CLIENT_ID || "", rawSecret = process.env.FT_CLIENT_SECRET || "";
+  const id = rawId.trim(), secret = rawSecret.trim();
+  const report: Record<string, unknown> = { idPresent: !!id, idPrefix: id.slice(0, 4), secretPresent: !!secret, secretLength: secret.length, idLength: id.length, idHadSpaces: rawId !== id, secretHadSpaces: rawSecret !== secret, idMatchesChat: id === "PAR_xmscreat_41a2974ed24090f7774ce1613c1602b2c10f011eba4f7ae93825aae2b38e3d05" };
   if (!id || !secret) return out(report);
   let token = "";
   for (const scope of ["api_labonneboitev2 search office", "api_labonneboitev2"]) {
