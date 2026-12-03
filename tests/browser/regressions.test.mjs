@@ -246,3 +246,27 @@ test('entreprises : Essentiel invité à passer à Plus ; Plus voit la recherche
     } finally { await s.browser.close(); }
   }
 });
+
+test('admin : « Mon accès de test » s’affiche sans attendre la liste des membres, et ne clignote pas entre onglets', async () => {
+  const offerCalls = [];
+  const api = async (u) => {
+    if (u.pathname === '/api/mon-offre') { offerCalls.push(1); return { body: JSON.stringify({ offer: 'plus' }), contentType: 'application/json' }; }
+    if (u.pathname === '/api/admin/membres') { await wait(2000); return { body: JSON.stringify({ total: 0, page: 1, pageSize: 50, members: [] }), contentType: 'application/json' }; }
+    if (u.pathname.startsWith('/api/admin/trafic')) return { body: JSON.stringify({ days: 7, total: 0, previous: 0, daily: [], pages: [], sources: [] }), contentType: 'application/json' };
+    return { status: 404, body: '{}' };
+  };
+  const s = await openSite({ session: { access_token: 't', user: { id: '11111111-1111-4111-8111-111111111111', email: 'a@x.fr', app_metadata: { role: 'admin' } } }, api });
+  try {
+    await s.go('#admin', 700);
+    // La liste des membres met 2 s ; le bloc d'accès doit déjà être là, avec la bonne offre.
+    assert.equal(await s.page.locator('#admTest [data-test-plan]').count(), 3);
+    assert.equal(await s.page.getAttribute('#admTest [data-test-plan="plus"]', 'aria-pressed'), 'true');
+    await wait(1800);
+    await s.page.click('[data-tab="trafic"]');
+    // Changement d'onglet : bloc affiché immédiatement, sans nouveau chargement.
+    assert.equal(await s.page.locator('#admTest [data-test-plan]').count(), 3);
+    await wait(300);
+    assert.equal(offerCalls.length, 1);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});

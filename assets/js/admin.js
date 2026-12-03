@@ -108,19 +108,23 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
       return { status: r.status, data };
     };
     const st = { tab: 'membres', q: '', page: 1, seo: null, seoTab: 'metiers', sel: null };
-    const shell = inner => `<div class="wrap admin"><h1>Administration</h1><div id="admTest"></div>${tabs(st.tab)}<div id="admBody">${inner}</div></div>`;
-    async function showTestAccess(note) {
-      const box = app.querySelector('#admTest'); if (!box) return;
-      const token = await getToken();
-      const r = await fetch('/api/mon-offre', { headers: { Authorization: 'Bearer ' + token } }).then(x => x.json()).catch(() => ({}));
-      box.innerHTML = testAccessHtml(r.offer || 'essentiel');
+    // Offre de l'administrateur : chargée une fois, en même temps que la première liste, puis gardée entre les onglets.
+    const shell = inner => `<div class="wrap admin"><h1>Administration</h1><div id="admTest">${st.testOffer ? testAccessHtml(st.testOffer) : '<section class="card admin-test"><h2>Mon accès de test</h2><p class="hint">Chargement de votre accès…</p></section>'}</div>${tabs(st.tab)}<div id="admBody">${inner}</div></div>`;
+    let offerP = null;
+    const loadOffer = () => offerP || (offerP = getToken().then(token => fetch('/api/mon-offre', { headers: { Authorization: 'Bearer ' + token } })).then(x => x.json()).then(r => { st.testOffer = r.offer || 'essentiel'; }).catch(() => { st.testOffer = 'essentiel'; }));
+    function bindTestAccess(note) {
+      const box = app.querySelector('#admTest'); if (!box || !st.testOffer) return;
+      box.innerHTML = testAccessHtml(st.testOffer);
       if (note) box.querySelector('#admTestMsg').innerHTML = `<div class="okmsg">${esc(note)}</div>`;
       box.querySelectorAll('[data-test-plan]').forEach(b => { b.onclick = async () => {
+        b.disabled = true;
         const x = await api('mon-acces', { method: 'POST', body: { offer: b.dataset.testPlan } });
-        if (x.status !== 200) { box.querySelector('#admTestMsg').innerHTML = `<div class="note">${esc(x.data.error || 'Changement impossible.')}</div>`; return; }
-        showTestAccess(`Votre compte est maintenant en ${b.textContent}. Rechargez la page pour voir le site comme un client ${b.textContent}.`);
+        if (x.status !== 200) { b.disabled = false; box.querySelector('#admTestMsg').innerHTML = `<div class="note">${esc(x.data.error || 'Changement impossible.')}</div>`; return; }
+        st.testOffer = b.dataset.testPlan;
+        bindTestAccess(`Votre compte est maintenant en ${b.textContent}. Rechargez la page pour voir le site comme un client ${b.textContent}.`);
       }; });
     }
+    const showTestAccess = () => (st.testOffer ? Promise.resolve() : loadOffer()).then(() => bindTestAccess());
     const msg = (text, okMsg) => { const m = app.querySelector('#admMsg'); if (m) m.innerHTML = `<div class="${okMsg ? 'okmsg' : 'note'}">${esc(text)}</div>`; };
     const bindTabs = () => app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; st.tab === 'membres' ? showList() : st.tab === 'trafic' ? showTraffic() : showSeo(); }; });
     st.days = 7;
@@ -135,10 +139,9 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
     }
 
     async function showList() {
-      app.innerHTML = shell('<p>Chargement…</p>'); bindTabs();
+      app.innerHTML = shell('<p>Chargement…</p>'); bindTabs(); showTestAccess();
       const r = await api(`membres?q=${encodeURIComponent(st.q)}&page=${st.page}`);
       if (r.status === 403 || r.status === 401) { app.innerHTML = deniedHtml(); return; }
-      showTestAccess();
       if (r.status !== 200) { app.querySelector('#admBody').innerHTML = `<div class="note">${esc(r.data.error || 'Erreur.')}</div>`; return; }
       app.querySelector('#admBody').innerHTML = membersHtml(r.data, st.q);
       app.querySelector('#admSearch').onsubmit = e => { e.preventDefault(); st.q = app.querySelector('#admQ').value.trim(); st.page = 1; showList(); };
@@ -160,14 +163,13 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
     }
 
     async function showSeo(note) {
-      app.innerHTML = shell('<p>Chargement…</p>'); bindTabs();
+      app.innerHTML = shell('<p>Chargement…</p>'); bindTabs(); showTestAccess();
       if (!st.seo) {
         const r = await api('seo');
         if (r.status === 403 || r.status === 401) { app.innerHTML = deniedHtml(); return; }
         if (r.status !== 200) { app.querySelector('#admBody').innerHTML = `<div class="note">${esc(r.data.error || 'Erreur.')}</div>`; return; }
         st.seo = r.data.files;
       }
-      showTestAccess();
       renderSeo(note);
     }
 
