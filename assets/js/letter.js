@@ -36,7 +36,7 @@
   }
 
   /* ---------- Éditeur ---------- */
-  let ctx = null, app = null, mode = 'home', pending = null, homeGen = 0;
+  let ctx = null, app = null, mode = 'home', pending = null, pendingTarget = null, homeGen = 0;
   const blankLetter = level => ({ schemaVersion: 1, level, target: { jobTitle: '', company: '', adText: '' }, templateId: LETTERS[level][0].id, paragraphs: ['', '', ''], sender: { firstName: '', lastName: '', city: '', phone: '', email: '' } });
 
   function scale() {
@@ -76,7 +76,7 @@
       XMS_EXAMPLES.bind(app, 'letter', ctx, () => { mode = ctx.getL() ? 'edit' : 'home'; view(); });
       return;
     }
-    if (!L) { L = CV ? { ...buildLetter(CV, { jobTitle: CV.targetJob.title, company: '', adText: '' }, LETTERS[CV.level][0].id), fromCv: true } : blankLetter('intermediaire'); ctx.setL(L); }
+    if (!L) { L = freshLetter(CV, pendingTarget || {}); pendingTarget = null; ctx.setL(L); }
     if (L.fromCv === undefined) L.fromCv = !L.sender; // brouillon d’avant la refonte : construit à partir du CV
     const R = L.fromCv ? CV : null; // le CV ne sert qu’aux lettres construites à partir de lui
     const legacy = "Votre recherche d\u0027un(e) ce poste correspond pleinement à mon parcours et à mes ambitions, et c\u0027est avec intérêt que je souhaite rejoindre votre entreprise."; // ancien texte exact, à reconnaître tel quel
@@ -130,6 +130,13 @@
 
   function mount(c) { ctx = c; app = c.app; mode = pending || 'home'; pending = null; view(); window.scrollTo(0, 0); }
   const setMode = m => { pending = m; };
+  // Nouvelle lettre, à partir du CV s’il existe, éventuellement pour un poste et une entreprise donnés.
+  function freshLetter(CV, target = {}) {
+    const jobTitle = (target.jobTitle || '').trim(), company = (target.company || '').trim();
+    if (CV) return { ...buildLetter(CV, { jobTitle: jobTitle || CV.targetJob.title, company, adText: '' }, LETTERS[CV.level][0].id), fromCv: true };
+    const l = blankLetter('intermediaire'); l.target = { ...l.target, jobTitle, company }; return l;
+  }
+  const startFor = target => { pendingTarget = target || {}; pending = 'edit'; };
 
-  window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale, blankLetter });
+  window.XMS_LETTER = Object.freeze({ buildLetter, letterHtml, keyExperience, joinQualities, mount, setMode, scale, blankLetter, freshLetter, startFor });
 })();

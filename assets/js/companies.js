@@ -131,5 +131,7 @@
     return { cards: toCards(json, place), page, totalPages: json.total_pages || 0, total: json.total_results || 0, placeLabel };
   }
 
-  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search });
+  const cardHtml = (c, esc) => `<article class="company-card"><div><h3>${esc(c.name)}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button><a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
+
+  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml });
 })();

@@ -203,3 +203,9 @@ footer a{color:inherit}
 .ex-thumb{cursor:default}
 .ex-confirm{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff}
 .resume-card{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;margin:0 0 8px}.resume-card p{margin:2px 0 0}
+.company-list{display:grid;gap:12px;margin:14px 0}
+.company-card{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.company-card h3{margin:0 0 4px;font-size:17px}.company-card p{margin:2px 0}
+.company-card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#companyMore{margin:4px 0 12px}
+@media(max-width:720px){.company-card{flex-direction:column;align-items:stretch}.company-card-actions{display:grid}.company-card-actions .btn{width:100%;justify-content:center}}

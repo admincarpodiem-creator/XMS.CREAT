@@ -66,3 +66,11 @@ test('métier libre inconnu : recherche texte', async () => {
   assert.ok(f.urls[0].includes('q=fleuriste') && f.urls[0].includes('departement=69'));
   assert.equal(r.cards.length, 0);
 });
+
+test('carte : nom échappé, bouton lettre, lien plan', () => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const h = C.cardHtml({ siret: '1', name: 'A<b>&C', address: '1 RUE X 69003 LYON', activity: 'Plomberie', size: '3 à 5 salariés' }, esc);
+  assert.ok(h.includes('A&lt;b&gt;&amp;C') && !h.includes('A<b>'));
+  assert.ok(h.includes('data-letter="1"'));
+  assert.ok(h.includes('https://www.openstreetmap.org/search?query=1%20RUE%20X%2069003%20LYON'));
+});
