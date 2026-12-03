@@ -10,7 +10,10 @@
    "Indiquez le type de magasin (prêt-à-porter, sport, alimentaire) : chaque enseigne veut voir que vous connaissez son univers.",
    "Chiffrez dès que possible : un objectif dépassé, un panier moyen, un nombre de clients servis par jour.",
    "Précisez vos disponibilités, surtout le samedi et pendant les soldes : c’est souvent le premier critère de tri."
-  ]
+  ],
+  "lettreIntro": "En magasin, la lettre de motivation est souvent lue en même temps que le CV, parfois directement en boutique. Elle doit montrer votre goût du contact et votre connaissance de l’enseigne en quelques lignes.",
+  "lettreRecruteur": "Le responsable de magasin veut sentir que vous aimez conseiller, que vous connaissez ses produits et que vous serez disponible aux moments forts : samedis, soldes, fêtes. Citez un rayon ou une gamme de l’enseigne pour prouver votre intérêt.",
+  "lettreExperimente": "Mettez en avant un résultat : objectif dépassé, panier moyen, fidélisation. Expliquez ce que vous apporterez au magasin, par exemple la formation des nouveaux vendeurs ou l’animation d’un rayon."
  },
  "caissier": {
   "exemple": {
@@ -23,7 +26,10 @@
    "Mentionnez l’absence d’écart de caisse si c’est votre cas : c’est la preuve de rigueur la plus parlante.",
    "Citez le type de caisse ou de logiciel utilisé et les moyens de paiement gérés (carte, espèces, chèques, titres-restaurant).",
    "Montrez votre calme en période d’affluence : fêtes de fin d’année, rentrée, soldes."
-  ]
+  ],
+  "lettreIntro": "Pour un poste en caisse, la lettre peut être très courte. Elle doit surtout rassurer : vous êtes rigoureux, ponctuel et aimable avec les clients.",
+  "lettreRecruteur": "Le recruteur cherche une personne de confiance avec l’argent et souriante aux heures d’affluence. Dites que vous comptez juste, que vous restez calme quand la file s’allonge et précisez vos disponibilités.",
+  "lettreExperimente": "Citez votre ancienneté en caisse, l’absence d’écart et les responsabilités déjà prises : ouverture et fermeture de caisse, gestion du coffre, formation des nouveaux."
  },
  "conseiller-clientele": {
   "exemple": {
@@ -36,7 +42,10 @@
    "Précisez les canaux que vous maîtrisez : téléphone, mail, chat, réseaux sociaux.",
    "Donnez un indicateur : taux de satisfaction, nombre d’appels par jour, délai de réponse.",
    "Citez le secteur (banque, énergie, télécom, assurance) : les recruteurs aiment un candidat qui connaît déjà leurs produits."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un conseiller clientèle est déjà un test : elle doit être claire, aimable et sans faute, comme une réponse à un client.",
+  "lettreRecruteur": "Le recruteur veut lire votre sens de l’écoute et votre capacité à trouver une solution. Racontez en une phrase une situation où vous avez calmé un client mécontent.",
+  "lettreExperimente": "Donnez vos indicateurs (satisfaction, appels traités) et le secteur que vous connaissez. Proposez ce que vous apportez : vente additionnelle, tutorat des nouveaux, suivi des dossiers complexes."
  },
  "employe-libre-service": {
   "exemple": {
@@ -49,7 +58,10 @@
    "Indiquez les rayons que vous connaissez : frais, épicerie, liquides, droguerie.",
    "Montrez que vous savez travailler tôt le matin et porter des charges en sécurité.",
    "Mentionnez la vérification des dates et la rotation des produits : c’est un vrai savoir-faire."
-  ]
+  ],
+  "lettreIntro": "En grande surface, une lettre courte et directe suffit. Elle accompagne souvent une candidature spontanée déposée à l’accueil du magasin.",
+  "lettreRecruteur": "Le chef de rayon cherche quelqu’un de ponctuel, qui travaille vite et proprement, tôt le matin. Dites que vous êtes à l’aise avec le port de charges et attentif aux dates.",
+  "lettreExperimente": "Citez les rayons tenus, les commandes que vous avez peut-être passées et les améliorations apportées à un rayon. Montrez que vous pouvez évoluer vers chef de rayon."
  },
  "serveur": {
   "exemple": {
@@ -62,7 +74,10 @@
    "Indiquez le type d’établissement (brasserie, restaurant traditionnel, gastronomique, saisonnier) et le nombre de couverts.",
    "Citez les langues que vous parlez, même un peu : c’est un vrai plus dans les zones touristiques.",
    "Mentionnez le port de plateau, le service au vin ou la tenue de caisse si vous les maîtrisez."
-  ]
+  ],
+  "lettreIntro": "En restauration, beaucoup de recrutements se font en déposant son CV sur place. Une lettre courte, jointe au CV ou envoyée par mail, montre votre sérieux.",
+  "lettreRecruteur": "Le restaurateur veut savoir si vous êtes à l’aise avec les clients, rapide et fiable en équipe. Parlez de son établissement : sa carte, son ambiance, sa clientèle.",
+  "lettreExperimente": "Indiquez le nombre de couverts tenus, le type d’établissement et vos atouts : service au vin, langues, gestion d’un rang. Proposez votre aide pour la saison ou la formation des extras."
  },
  "commis-cuisine": {
   "exemple": {
@@ -75,7 +90,10 @@
    "Mentionnez la formation HACCP ou les règles d’hygiène que vous appliquez : c’est indispensable.",
    "Décrivez la mise en place que vous savez faire : légumes, sauces de base, desserts simples.",
    "Indiquez le nombre de couverts du service : il montre le rythme que vous supportez."
-  ]
+  ],
+  "lettreIntro": "Pour un premier poste en cuisine, la lettre compte autant que le CV : elle montre votre envie d’apprendre.",
+  "lettreRecruteur": "Le chef cherche de la motivation, de la ponctualité et le respect des règles d’hygiène. Dites ce qui vous attire dans sa cuisine et que vous êtes prêt à apprendre vite.",
+  "lettreExperimente": "Si vous avez déjà travaillé en brigade, citez le nombre de couverts et les postes occupés. Montrez que vous visez le poste de cuisinier ou de chef de partie."
  },
  "cuisinier": {
   "exemple": {
@@ -88,7 +106,10 @@
    "Précisez votre spécialité et le type de cuisine : traditionnelle, collective, bistronomique, gastronomique.",
    "Mettez en avant la gestion : commandes fournisseurs, coût matière, baisse du gaspillage.",
    "Indiquez le poste tenu (chef de partie, second, chef) et la taille de l’équipe encadrée."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un cuisinier doit parler de cuisine : votre style, vos produits, votre organisation pendant le service.",
+  "lettreRecruteur": "Le recruteur veut savoir si votre cuisine correspond à la sienne et si vous tenez un service seul. Évoquez sa carte et ce que vous aimeriez y apporter.",
+  "lettreExperimente": "Mettez en avant la gestion : coût matière, gaspillage réduit, commandes, encadrement des commis. Une carte créée ou un service réorganisé sont de bons exemples."
  },
  "plongeur": {
   "exemple": {
@@ -101,7 +122,10 @@
    "Mentionnez le volume de vaisselle ou le nombre de couverts : ça donne une idée de votre rythme.",
    "Indiquez votre disponibilité le soir, le week-end et les jours fériés.",
    "Si vous aidez parfois en cuisine (épluchage, mise en place), dites-le : c’est une porte vers le poste de commis."
-  ]
+  ],
+  "lettreIntro": "Pour un poste de plongeur, quelques lignes suffisent. La lettre montre surtout que vous êtes fiable et disponible.",
+  "lettreRecruteur": "Le restaurant cherche une personne rapide, propre et présente aux heures de service. Dites que vous êtes disponible le soir et le week-end, et que vous aimez le travail en équipe.",
+  "lettreExperimente": "Citez le volume de couverts et les autres tâches que vous prenez en charge : mise en place, épluchage, nettoyage de fin de service. Dites si vous souhaitez évoluer vers commis."
  },
  "employe-restauration-rapide": {
   "exemple": {
@@ -114,7 +138,10 @@
    "Donnez vos disponibilités précises (soirs, week-ends, vacances) : c’est le premier critère pour un emploi étudiant.",
    "Citez les postes tenus : comptoir, cuisine, drive, salle.",
    "Une distinction comme « équipier du mois » mérite sa place dans le CV."
-  ]
+  ],
+  "lettreIntro": "En restauration rapide, la candidature se fait souvent en ligne ou au comptoir. Une lettre de quelques lignes vous démarque, surtout pour un premier emploi.",
+  "lettreRecruteur": "Le manager cherche de l’énergie, le sourire et des disponibilités claires. Indiquez vos créneaux et que vous aimez le travail en équipe et le rythme soutenu.",
+  "lettreExperimente": "Citez les postes tenus et vos responsabilités : ouverture, fermeture, formation des nouveaux. Une évolution vers le poste de responsable d’équipe est un bon objectif à mentionner."
  },
  "aide-domicile": {
   "exemple": {
@@ -127,7 +154,10 @@
    "Indiquez le nombre de personnes suivies et le type de public (personnes âgées, en situation de handicap, familles).",
    "Précisez si vous avez le permis et une voiture : les trajets entre domiciles en dépendent souvent.",
    "Valorisez l’expérience familiale si vous avez aidé un proche : c’est une vraie compétence."
-  ]
+  ],
+  "lettreIntro": "Pour une aide à domicile, la lettre doit inspirer confiance. Les employeurs veulent sentir votre sens des autres et votre discrétion.",
+  "lettreRecruteur": "Le recruteur cherche quelqu’un de fiable, autonome et respectueux de l’intimité des personnes. Expliquez pourquoi vous aimez aider et comment vous gérez votre organisation entre plusieurs domiciles.",
+  "lettreExperimente": "Donnez le nombre de personnes suivies et le type d’accompagnement. Mentionnez vos formations et votre lien avec les familles et les équipes."
  },
  "auxiliaire-vie": {
   "exemple": {
@@ -140,7 +170,10 @@
    "Mentionnez vos diplômes ou formations (DEAES, gestes et postures, premiers secours).",
    "Précisez les situations accompagnées : perte d’autonomie, maladie d’Alzheimer, handicap, fin de vie.",
    "Montrez comment vous transmettez les informations : cahier de liaison, appels aux familles."
-  ]
+  ],
+  "lettreIntro": "La lettre d’une auxiliaire de vie doit montrer votre bienveillance, mais aussi votre professionnalisme.",
+  "lettreRecruteur": "L’employeur veut lire votre respect des habitudes de chaque personne et votre rigueur dans les transmissions. Une phrase sur une situation vécue vaut mieux qu’une liste de qualités.",
+  "lettreExperimente": "Citez votre diplôme, les publics accompagnés et les situations délicates gérées. Proposez votre aide pour accueillir de nouveaux collègues."
  },
  "garde-enfants": {
   "exemple": {
@@ -153,7 +186,10 @@
    "Indiquez l’âge des enfants gardés et la durée de chaque garde.",
    "Mentionnez le BAFA, le PSC1 (premiers secours) ou un CAP Accompagnant éducatif petite enfance.",
    "Proposez des références : un ancien employeur joignable rassure énormément les parents."
-  ]
+  ],
+  "lettreIntro": "Pour une garde d’enfants, la lettre s’adresse souvent directement aux parents. Elle doit être chaleureuse et rassurante.",
+  "lettreRecruteur": "Les parents veulent savoir que leurs enfants seront en sécurité et qu’ils passeront de bons moments. Parlez de vos activités préférées avec les enfants et de vos disponibilités.",
+  "lettreExperimente": "Citez les âges gardés, la durée des gardes et vos formations (BAFA, premiers secours). Proposez des références joignables."
  },
  "agent-entretien": {
   "exemple": {
@@ -166,7 +202,10 @@
    "Précisez les lieux entretenus : bureaux, écoles, commerces, immeubles, hôpitaux.",
    "Citez les machines utilisées : autolaveuse, monobrosse, aspirateur dorsal.",
    "Indiquez vos horaires possibles : beaucoup de postes sont en horaires décalés."
-  ]
+  ],
+  "lettreIntro": "Pour un poste d’agent d’entretien, une lettre simple et claire suffit. Elle montre que vous êtes sérieux et autonome.",
+  "lettreRecruteur": "Le recruteur cherche quelqu’un de ponctuel, soigneux et capable de travailler seul. Dites que vous connaissez les produits et que vous respectez les consignes de sécurité.",
+  "lettreExperimente": "Citez les surfaces entretenues, les machines utilisées et les lieux où vous avez travaillé. Montrez que vous pouvez encadrer une petite équipe si besoin."
  },
  "macon": {
   "exemple": {
@@ -179,7 +218,10 @@
    "Listez les ouvrages réalisés : maisons individuelles, rénovation, gros œuvre, petits collectifs.",
    "Mentionnez vos habilitations et le permis B : ils facilitent l’embauche.",
    "Indiquez votre niveau (ouvrier, compagnon, chef d’équipe) : c’est ce qui fixe le salaire."
-  ]
+  ],
+  "lettreIntro": "Dans le bâtiment, la lettre est courte et concrète. Elle doit dire ce que vous savez faire sur un chantier.",
+  "lettreRecruteur": "Le chef d’entreprise veut savoir si vous êtes autonome, sérieux sur la sécurité et disponible rapidement. Citez les types d’ouvrages que vous savez réaliser.",
+  "lettreExperimente": "Donnez des chantiers précis et votre niveau (compagnon, chef d’équipe). Montrez que vous savez guider un apprenti ou un manœuvre."
  },
  "electricien": {
   "exemple": {
@@ -192,7 +234,10 @@
    "Indiquez votre niveau d’habilitation électrique (B1V, BR, BC…) avec sa date de validité.",
    "Précisez le type de chantiers : neuf, rénovation, tertiaire, industriel, dépannage.",
    "Citez les équipements maîtrisés : domotique, bornes de recharge, photovoltaïque."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un électricien doit rassurer sur la sécurité et la conformité de votre travail.",
+  "lettreRecruteur": "Le recruteur veut lire votre habilitation, votre connaissance des normes et le type de chantiers que vous préférez. Citez une installation dont vous êtes fier.",
+  "lettreExperimente": "Mettez en avant les chantiers menés en autonomie, les mises aux normes et les nouvelles techniques maîtrisées : bornes de recharge, photovoltaïque, domotique."
  },
  "plombier": {
   "exemple": {
@@ -205,7 +250,10 @@
    "Séparez installation et dépannage : ce ne sont pas les mêmes postes.",
    "Mentionnez le chauffage et les énergies renouvelables (pompe à chaleur, chauffe-eau thermodynamique) si vous les connaissez.",
    "Chiffrez vos interventions : nombre par an, type de clients."
-  ]
+  ],
+  "lettreIntro": "Pour un plombier, la lettre doit montrer votre technique et votre aisance avec les clients.",
+  "lettreRecruteur": "L’entreprise cherche quelqu’un d’autonome en dépannage et de soigneux chez les clients. Dites que vous savez expliquer une intervention simplement.",
+  "lettreExperimente": "Citez votre volume d’interventions, vos compétences en chauffage et en énergies renouvelables, et votre capacité à gérer un chantier seul."
  },
  "peintre": {
   "exemple": {
@@ -218,7 +266,10 @@
    "Décrivez les supports travaillés : plâtre, bois, façade, métal.",
    "Mentionnez les revêtements posés : papier peint, toile de verre, sols souples.",
    "Proposez des photos de chantiers sur demande : c’est la meilleure preuve de votre travail."
-  ]
+  ],
+  "lettreIntro": "Pour un peintre en bâtiment, la lettre doit parler de qualité de finition et de propreté.",
+  "lettreRecruteur": "Le recruteur veut lire votre soin du détail et votre respect des délais. Citez les supports et les techniques que vous maîtrisez.",
+  "lettreExperimente": "Décrivez un chantier important et proposez des photos de vos réalisations. Indiquez si vous savez gérer un chantier seul ou encadrer."
  },
  "manoeuvre": {
   "exemple": {
@@ -231,7 +282,10 @@
    "Indiquez que vous avez vos équipements de protection et le permis B si c’est le cas.",
    "Mentionnez l’absence d’accident : c’est un argument fort sur un chantier.",
    "Dites quel métier vous aimeriez apprendre ensuite : les entreprises aiment former les manœuvres motivés."
-  ]
+  ],
+  "lettreIntro": "Pour un poste de manœuvre, la lettre montre surtout votre motivation et votre sérieux.",
+  "lettreRecruteur": "L’entreprise cherche quelqu’un de ponctuel, en forme et attentif à la sécurité. Dites que vous êtes prêt à apprendre et quel métier du bâtiment vous intéresse.",
+  "lettreExperimente": "Citez les chantiers sur lesquels vous avez travaillé et les tâches que vous faites seul. Montrez votre envie de passer ouvrier qualifié."
  },
  "preparateur-commandes": {
   "exemple": {
@@ -244,7 +298,10 @@
    "Donnez votre productivité si vous la connaissez (colis ou lignes par heure) et votre taux d’erreur.",
    "Citez les outils : scanner, commande vocale, transpalette électrique.",
    "Mentionnez le travail en horaires décalés ou en froid si vous l’avez déjà fait."
-  ]
+  ],
+  "lettreIntro": "En logistique, la lettre est courte. Elle accompagne souvent une candidature en intérim ou en CDI.",
+  "lettreRecruteur": "Le recruteur cherche de la rapidité, de la précision et de la fiabilité. Dites que vous êtes à l’aise avec le scanner et les horaires décalés.",
+  "lettreExperimente": "Citez votre productivité, votre taux d’erreur et les outils utilisés. Proposez votre aide pour former les intérimaires."
  },
  "cariste": {
   "exemple": {
@@ -257,7 +314,10 @@
    "Listez chaque CACES (1, 3, 5…) avec sa date d’obtention : sans eux, le CV n’est pas lu.",
    "Indiquez la hauteur de stockage maîtrisée et le type de marchandises.",
    "Citez le logiciel d’entrepôt utilisé : c’est un vrai plus."
-  ]
+  ],
+  "lettreIntro": "Pour un cariste, la lettre doit mentionner vos CACES dès les premières lignes.",
+  "lettreRecruteur": "Le responsable d’entrepôt veut un cariste prudent et précis. Dites que la sécurité passe avant la vitesse, et que vous connaissez les logiciels d’entrepôt.",
+  "lettreExperimente": "Citez vos années de conduite, la hauteur de stockage et l’absence de casse. Montrez que vous pouvez évoluer vers chef d’équipe."
  },
  "chauffeur-livreur": {
   "exemple": {
@@ -270,7 +330,10 @@
    "Indiquez vos permis (B, C, CE) et vos FIMO ou FCO si vous en avez.",
    "Précisez le type de livraisons : colis, messagerie, alimentaire, matériaux.",
    "Chiffrez vos tournées : nombre de livraisons par jour, kilomètres."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un chauffeur livreur doit montrer votre fiabilité et votre sens du service.",
+  "lettreRecruteur": "L’entreprise veut un chauffeur ponctuel, prudent et aimable avec les clients. Indiquez vos permis et votre connaissance du secteur géographique.",
+  "lettreExperimente": "Citez le nombre de livraisons par jour, le type de marchandises et l’absence d’incident. Proposez votre connaissance des tournées comme atout."
  },
  "magasinier": {
   "exemple": {
@@ -283,7 +346,10 @@
    "Mentionnez les inventaires réalisés et la fiabilité du stock obtenue.",
    "Citez le logiciel de gestion de stock utilisé (ERP, WMS).",
    "Indiquez vos CACES si vous conduisez des chariots."
-  ]
+  ],
+  "lettreIntro": "Pour un magasinier, la lettre doit montrer votre rigueur et votre sens de l’organisation.",
+  "lettreRecruteur": "Le recruteur veut un stock juste et un entrepôt bien rangé. Dites que vous êtes méthodique et à l’aise avec le logiciel de stock.",
+  "lettreExperimente": "Citez une réorganisation réalisée, les inventaires menés et la fiabilité du stock obtenue."
  },
  "secretaire": {
   "exemple": {
@@ -296,7 +362,10 @@
    "Précisez le secteur : médical, juridique, scolaire, entreprise.",
    "Citez vos logiciels : traitement de texte, tableur, agenda partagé, logiciel métier.",
    "Montrez une amélioration concrète : un classement numérique, un délai de réponse réduit."
-  ]
+  ],
+  "lettreIntro": "La lettre d’une secrétaire est un échantillon de son travail : elle doit être bien écrite, claire et sans faute.",
+  "lettreRecruteur": "Le recruteur cherche de l’organisation, de la discrétion et une bonne présentation. Citez le secteur qui vous intéresse et les outils que vous maîtrisez.",
+  "lettreExperimente": "Mettez en avant une amélioration apportée : classement numérique, agenda partagé, délai de réponse. Indiquez le nombre de personnes que vous assistiez."
  },
  "assistant-administratif": {
   "exemple": {
@@ -309,7 +378,10 @@
    "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis.",
    "Indiquez votre niveau sur Excel ou un tableur (tableaux croisés, formules).",
    "Précisez si vous gérez plusieurs responsables ou services : c’est une vraie compétence d’organisation."
-  ]
+  ],
+  "lettreIntro": "Pour un poste d’assistant administratif, la lettre doit être soignée et organisée, comme votre travail.",
+  "lettreRecruteur": "Le recruteur veut lire votre rigueur et votre capacité à gérer plusieurs tâches. Citez un exemple concret de dossier mené de bout en bout.",
+  "lettreExperimente": "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis. Montrez votre autonomie et votre aisance avec les outils."
  },
  "comptable": {
   "exemple": {
@@ -322,7 +394,10 @@
    "Indiquez votre périmètre exact : saisie seule, révision, jusqu’au bilan.",
    "Citez vos logiciels comptables : c’est souvent un critère de tri.",
    "Précisez le type de clients ou de structures : cabinet, PME, grand groupe, associations."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un comptable doit être précise : périmètre, logiciels, type d’entreprises suivies.",
+  "lettreRecruteur": "Le recruteur veut savoir jusqu’où vous allez dans la comptabilité et si vous respectez les échéances. Dites ce qui vous intéresse dans son entreprise ou son cabinet.",
+  "lettreExperimente": "Citez votre portefeuille, les clôtures réalisées et une amélioration de processus. Montrez votre capacité à conseiller."
  },
  "agent-accueil": {
   "exemple": {
@@ -335,7 +410,10 @@
    "Indiquez le volume d’accueil : nombre de visiteurs ou d’appels par jour.",
    "Mentionnez les langues parlées, même partiellement.",
    "Précisez le type de lieu : entreprise, mairie, hôpital, salon, hôtel."
-  ]
+  ],
+  "lettreIntro": "Pour un agent d’accueil, la lettre doit refléter votre amabilité et votre sens du service.",
+  "lettreRecruteur": "Le recruteur cherche une personne calme, souriante et organisée. Dites que vous aimez renseigner et que vous gardez votre calme face aux personnes pressées.",
+  "lettreExperimente": "Citez le volume d’accueil, les langues parlées et le type de lieu. Indiquez les tâches administratives que vous gérez aussi."
  },
  "aide-soignant": {
   "exemple": {
@@ -348,7 +426,10 @@
    "Indiquez votre diplôme d’État (DEAS) et son année d’obtention.",
    "Listez les services : gériatrie, EHPAD, chirurgie, médecine, soins à domicile.",
    "Précisez votre rythme : jour, nuit, 12 heures."
-  ]
+  ],
+  "lettreIntro": "Pour un poste d’aide-soignant, la lettre doit montrer votre attention aux patients et votre travail en équipe.",
+  "lettreRecruteur": "L’établissement veut lire votre diplôme, votre service préféré et votre sens du soin. Dites pourquoi ce service ou cet établissement vous attire.",
+  "lettreExperimente": "Citez les services où vous avez travaillé, votre rythme (jour, nuit) et vos responsabilités : tutorat, référent. Montrez votre stabilité."
  },
  "infirmier": {
   "exemple": {
@@ -361,7 +442,10 @@
    "Indiquez votre diplôme d’État et votre numéro RPPS ou d’inscription à l’Ordre.",
    "Listez les services et les soins techniques maîtrisés.",
    "Valorisez un projet : protocole, tutorat, formation de l’équipe."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un infirmier doit rester sobre et précise : diplôme, services, projet.",
+  "lettreRecruteur": "Le recruteur veut savoir pourquoi vous choisissez ce service et ce que vous y apporterez. Montrez votre rigueur et votre lien avec l’équipe médicale.",
+  "lettreExperimente": "Citez vos spécialités et un projet mené : protocole, éducation thérapeutique, tutorat. Indiquez si vous visez une spécialisation."
  },
  "ash": {
   "exemple": {
@@ -374,7 +458,10 @@
    "Mentionnez les protocoles de bionettoyage que vous connaissez.",
    "Précisez le type d’établissement : hôpital, clinique, EHPAD.",
    "Si vous visez le métier d’aide-soignant, dites-le : beaucoup d’établissements financent la formation."
-  ]
+  ],
+  "lettreIntro": "Pour un poste d’agent de service hospitalier, la lettre doit montrer votre rigueur sur l’hygiène et votre esprit d’équipe.",
+  "lettreRecruteur": "L’établissement cherche une personne discrète, fiable et respectueuse des protocoles. Dites que vous comprenez l’importance de l’hygiène pour les patients.",
+  "lettreExperimente": "Citez les établissements où vous avez travaillé et votre connaissance des protocoles. Indiquez si vous souhaitez devenir aide-soignant."
  },
  "developpeur-web": {
   "exemple": {
@@ -387,7 +474,10 @@
    "Ajoutez un lien vers vos projets (GitHub, portfolio) : c’est souvent plus lu que le CV.",
    "Regroupez vos technologies par type (langages, frameworks, outils) plutôt qu’en une longue liste.",
    "Donnez un impact : nombre d’utilisateurs, temps de chargement gagné."
-  ]
+  ],
+  "lettreIntro": "La lettre d’un développeur web peut être courte, mais elle doit parler du produit de l’entreprise.",
+  "lettreRecruteur": "Le recruteur veut savoir pourquoi son projet vous intéresse et ce que vous avez déjà construit. Mettez un lien vers vos projets.",
+  "lettreExperimente": "Citez un projet en production, son impact et votre rôle dans l’équipe. Montrez votre souci de la qualité : tests, accessibilité, performance."
  },
  "technicien-support": {
   "exemple": {
@@ -400,6 +490,9 @@
    "Citez les systèmes et outils maîtrisés : Windows, macOS, Active Directory, outil de tickets.",
    "Donnez des chiffres : tickets par jour, temps de résolution, nombre de postes gérés.",
    "Mentionnez vos certifications si vous en avez (A+, ITIL, Microsoft)."
-  ]
+  ],
+  "lettreIntro": "Pour un technicien support, la lettre doit montrer vos compétences techniques et votre sens du service.",
+  "lettreRecruteur": "Le recruteur veut un technicien patient et pédagogue avec les utilisateurs. Citez les environnements que vous connaissez.",
+  "lettreExperimente": "Donnez vos indicateurs : tickets traités, temps de résolution, nombre de postes. Montrez votre autonomie et votre envie d’évoluer vers l’administration système."
  }
 }

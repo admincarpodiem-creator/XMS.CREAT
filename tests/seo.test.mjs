@@ -116,3 +116,37 @@ test('titres CV dans la limite', () => {
   assert.equal(metierName(DATA.JOBS.find((j) => j.id === 'ash')), 'agent de service hospitalier (ASH)');
   assert.equal(byPath(pages, '/cv/assistant-administratif/').h1, 'Exemple de CV Assistant(e) administratif(ve)');
 });
+
+import { lettrePages } from '../scripts/seo/lettre.mjs';
+
+test('une page lettre par métier, plus la page d’entrée', () => {
+  const pages = lettrePages(DATA, TEXTS);
+  assert.equal(pages.length, DATA.JOBS.length + 1);
+  assert.ok(byPath(pages, '/lettre-de-motivation/'));
+  assert.ok(byPath(pages, '/lettre-de-motivation/serveur/'));
+});
+
+test('lettre d’exemple remplie, sans accolade restante', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/serveur/');
+  assert.ok(p.body.includes('Serveur'));
+  assert.ok(!p.body.includes('{'));
+  assert.ok(p.body.includes('href="/cv/serveur/"'));
+  assert.ok(p.body.includes(esc(TEXTS.metiers.serveur.lettreRecruteur)));
+});
+
+test('texte lettre manquant : erreur qui nomme le métier', () => {
+  const t = structuredClone(TEXTS);
+  delete t.metiers.cariste.lettreIntro;
+  assert.throws(() => lettrePages(DATA, t), /cariste/);
+});
+
+test('titres lettre dans la limite et uniques', () => {
+  const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS)];
+  for (const p of pages) assert.ok(p.title.length <= 60 && p.description.length <= 155, p.path);
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length);
+});
+
+test('titre trop long : forme masculine seule, sans suffixe', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/employe-restauration-rapide/');
+  assert.equal(p.title, 'Lettre de motivation équipier en restauration rapide');
+});
