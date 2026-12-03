@@ -5,7 +5,7 @@ window.XMS_CONFIG = Object.freeze({
   // Mentions légales : à remplir. Une valeur vide s'affiche « à compléter ».
   legal: Object.freeze({
     editorName: '',        // Prénom NOM, tel que déclaré à l'INPI
-    address: '',           // Adresse de la société de domiciliation
+    address: '59, rue de Ponthieu, Bureau 326, 75008 Paris', // Domiciliation
     email: 'contact@xms-creat.fr',
     siret: ''              // Vide = « en cours d'immatriculation »
   })
