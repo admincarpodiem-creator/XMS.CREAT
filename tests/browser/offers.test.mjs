@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openSite, wait } from './harness.mjs';
+
+const json = (body, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
+// Faux widget SumUp : affiche un bouton qui déclenche « success ».
+const SDK = `window.SumUpCard={mount(o){const el=document.getElementById(o.id);el.innerHTML='<button id="fakePay">Valider la carte</button>';el.querySelector('#fakePay').onclick=()=>o.onResponse('success',{});window.__mounted=o.checkoutId}}`;
+
+test('offres visibles sans compte', async () => {
+  const { browser, page, errors, go } = await openSite({ session: false });
+  try {
+    await go('#offres');
+    const t = await page.textContent('#app');
+    for (const n of ['Essentiel', 'Plus', 'Pro', '2,90 €', '5,90 €']) assert.ok(t.includes(n), n);
+    assert.equal(await page.locator('a[href="#paiement-plus"]').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('paiement Plus : cases obligatoires, widget, confirmation serveur', async () => {
+  const calls = [];
+  const { browser, page, errors, go } = await openSite({ api: async u => {
+    calls.push(u.pathname);
+    if (u.hostname === 'gateway.sumup.com') return { status: 200, contentType: 'text/javascript', body: SDK };
+    if (u.pathname === '/api/paiement') return json({ checkoutId: 'chk_123456', amountCents: 290 });
+    if (u.pathname === '/api/paiement/confirmer') return json({ status: 'PAID', offer: 'plus', ends_at: '2027-01-02T10:00:00Z' });
+    return json({});
+  } });
+  try {
+    await page.addInitScript("if(window.__SESSION)window.__SESSION.access_token='jeton-test'");
+    await go('#paiement-plus');
+    await page.click('#payStart');
+    assert.match(await page.textContent('#payMsg'), /Cochez les deux cases/);
+    assert.ok(!calls.includes('/api/paiement'));
+    await page.check('#payCgv'); await page.check('#payWaiver');
+    await page.click('#payStart');
+    await page.waitForSelector('#fakePay');
+    assert.equal(await page.evaluate(() => window.__mounted), 'chk_123456');
+    await page.click('#fakePay');
+    await page.waitForSelector('#payMsg .okmsg');
+    assert.match(await page.textContent('#payMsg'), /pass Plus est actif jusqu’au 2 janvier 2027/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('paiement fermé : message clair', async () => {
+  const { browser, page, go } = await openSite({ api: async u => u.pathname === '/api/paiement' ? json({ error: 'Les offres payantes ouvrent très bientôt.' }, 503) : json({}) });
+  try {
+    await page.addInitScript("if(window.__SESSION)window.__SESSION.access_token='jeton-test'");
+    await go('#paiement-pro');
+    await page.check('#payCgv'); await page.check('#payWaiver'); await page.click('#payStart');
+    await page.waitForFunction(() => /ouvrent très bientôt/.test(document.querySelector('#payMsg').textContent));
+    assert.equal(await page.isDisabled('#payStart'), false);
+  } finally { await browser.close(); }
+});
+
+test('mon compte : encart de l’offre', async () => {
+  const { browser, page, errors, go } = await openSite({ api: async u => u.pathname === '/api/mon-offre' ? json({ offer: 'pro', ends_at: '2027-01-02T10:00:00Z', ai: { used: 2, limit: 200 } }) : json({}) });
+  try {
+    await page.addInitScript("if(window.__SESSION)window.__SESSION.access_token='jeton-test'");
+    await go('#compte', 800);
+    await page.waitForFunction(() => /Pro/.test(document.querySelector('#planBox').textContent));
+    assert.match(await page.textContent('#planBox'), /Pro jusqu’au 2 janvier 2027[\s\S]*2 utilisées sur 200/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('candidatures sans Pro : invitation, pas de formulaire', async () => {
+  const { browser, page, errors, go } = await openSite({ db: { resumes: [], cover_letters: [], applications: [] } });
+  try {
+    await go('#candidatures', 800);
+    assert.match(await page.textContent('#app'), /offre Pro/);
+    assert.equal(await page.locator('#apForm').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

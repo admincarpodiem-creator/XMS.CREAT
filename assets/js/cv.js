@@ -194,10 +194,10 @@ function bindWizard(s){
    const {sb,user}=ctx.session();if(!sb||!user){status.textContent='Connectez-vous pour utiliser cet outil.';return}
    const label=b.textContent;b.disabled=true;b.textContent='Reformulation…';status.textContent='';
    try{const {data,error}=await sb.auth.getSession();if(error||!data.session?.access_token)throw new Error('Session expirée. Reconnectez-vous.');
-    const response=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${data.session.access_token}`},body:JSON.stringify({mode:mission===null?'summary':'mission',text})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Assistant temporairement indisponible.');
+    const response=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${data.session.access_token}`},body:JSON.stringify({mode:mission===null?'summary':'mission',text})});const result=await response.json().catch(()=>({}));if(!response.ok){const e=new Error(result.error||'Assistant temporairement indisponible.');if(window.XMS_OFFERS)e.html=XMS_OFFERS.assistError(result);throw e}
     if(mission===null){R.summary=result.text;field.value=result.text}else{R.experiences[mission].missions=result.text.split('\n').map(x=>x.trim()).filter(Boolean);field.value=R.experiences[mission].missions.join('\n')}
     persist();refreshPreview();consent.checked=false;status.textContent='Proposition ajoutée : relisez-la et modifiez-la si besoin.';
-   }catch(error){status.textContent=error.message||'La reformulation a échoué.'}finally{b.disabled=false;b.textContent=label}return}
+   }catch(error){if(error.html)status.innerHTML=error.html;else status.textContent=error.message||'La reformulation a échoué.'}finally{b.disabled=false;b.textContent=label}return}
   if(d.addm){const ms=R.experiences[+d.addm].missions;if(!has(ms,d.v))ms.push(d.v);changed(true)}
   if(d.addach){if(!has(R.achievements,d.addach))R.achievements.push(d.addach);changed(true)}
   if(d.reph){const [i,from,to]=d.reph.split('|');R.experiences[+i].missions=R.experiences[+i].missions.map(m=>m.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[\u0027’]/g,"[\u0027’]"),'i'),to));changed(true)}

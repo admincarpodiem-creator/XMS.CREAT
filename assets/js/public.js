@@ -16,7 +16,7 @@
       <h1>Le CV et la lettre qui donnent envie de vous rencontrer.</h1>
       <p class="pub-lead">Un guide pas à pas, des modèles professionnels et des conseils adaptés à votre métier. Vos documents sont prêts en PDF en quelques minutes.</p>
       <div class="row"><a class="btn primary big" href="#inscription">Créer mon compte gratuitement</a><a class="btn ghost big" href="#connexion">Se connecter</a></div>
-      <p class="pub-trust">Gratuit · Vos données restent privées · Hébergé en Europe</p>
+      <p class="pub-trust">Gratuit · Vos données restent privées · Hébergé en Europe · <a href="#offres">Options dès 2,90 €, sans abonnement</a></p>
     </div>
     <div class="pub-art" aria-hidden="true">${sheet('a')}${sheet('b')}${sheet('c')}</div>
   </section>

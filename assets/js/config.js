@@ -7,6 +7,7 @@ window.XMS_CONFIG = Object.freeze({
     editorName: 'Anthony DEYMIER',
     address: '59, rue de Ponthieu, Bureau 326, 75008 Paris', // Domiciliation
     email: 'admintech@xms-creat.fr',
+    mediator: '',          // Médiateur de la consommation (nom et site), obligatoire avant les ventes
     siret: ''              // Vide = « en cours d'immatriculation »
   })
 });

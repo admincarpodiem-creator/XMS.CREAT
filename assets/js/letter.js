@@ -93,6 +93,7 @@
  ${senderFields}
  <div class="two"><div><label for="lj">Poste visé</label><input id="lj" type="text" value="${esc(L.target.jobTitle)}"></div><div><label for="lc">Entreprise <span class="hint">(facultatif)</span></label><input id="lc" type="text" value="${esc(L.target.company)}"></div></div>
  <label for="la">Texte de l’annonce <span class="hint">(facultatif, pour vous aider à adapter la lettre)</span></label><textarea id="la" style="min-height:70px">${esc(L.target.adText || '')}</textarea>
+ <button class="btn ghost" type="button" id="ladapt">Adapter ma lettre à l’annonce avec l’IA</button><span class="badge-hiring">Plus</span><div id="ladaptMsg" aria-live="polite"></div>
  <label>Modèle de lettre</label><div class="chips">${tpls.map(t => `<button class="chip ${t.id === L.templateId ? 'on' : ''}" data-lt="${t.id}" aria-pressed="${t.id === L.templateId}">${esc(t.name)}</button>`).join('')}</div>
  <button class="btn ghost" id="regen" style="margin-top:12px" ${CV ? '' : 'disabled title="Créez d’abord votre CV"'}>Remplir avec mon CV</button>
  <h2 class="ws-title">Vos paragraphes <span class="hint">modifiez-les librement</span></h2>
@@ -118,7 +119,22 @@
       if (b.dataset.lt) { if (R) L = { ...buildLetter(R, target(), b.dataset.lt), fromCv: true, remoteId: L.remoteId }; else L.templateId = b.dataset.lt; ctx.setL(L); view(); }
       if (b.id === 'regen' && CV) { L = { ...buildLetter(CV, target(), L.templateId), fromCv: true, remoteId: L.remoteId }; ctx.setL(L); view(); }
       if (b.id === 'addp') { L.paragraphs.push(''); ctx.setL(L); view(); }
+      if (b.id === 'ladapt') adapt(b);
     });
+    async function adapt(b) {
+      const m = $('#ladaptMsg'), ad = $('#la').value.trim(), text = L.paragraphs.filter(Boolean).join('\n\n');
+      if (ad.length < 30) { m.innerHTML = '<div class="note">Collez d’abord le texte de l’annonce ci-dessus.</div>'; return; }
+      if (text.length < 8) { m.innerHTML = '<div class="note">Écrivez ou remplissez d’abord votre lettre.</div>'; return; }
+      const { sb } = ctx.session(); if (!sb || !window.XMS_PRO) { m.innerHTML = '<div class="note">Connectez-vous pour utiliser cet outil.</div>'; return; }
+      b.disabled = true; m.innerHTML = '<p class="hint">Adaptation en cours…</p>';
+      try {
+        const getToken = async () => (await sb.auth.getSession()).data?.session?.access_token || null;
+        const r = await XMS_PRO.postAssist(getToken, { mode: 'letter', text, ad });
+        const paras = r.text.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+        if (paras.length) { L.paragraphs = paras; ctx.setL(L); view(); $('#ladaptMsg').innerHTML = `<div class="okmsg">Lettre adaptée : relisez-la et corrigez-la si besoin.${r.remaining != null ? ` Aides IA restantes : ${r.remaining}.` : ''}</div>`; return; }
+        m.innerHTML = '<div class="note">Aucune proposition reçue. Réessayez.</div>';
+      } catch (e) { m.innerHTML = `<div class="note">${e.html || esc(e.message)}</div>`; } finally { b.disabled = false; }
+    }
     $('#lex').onclick = () => { mode = 'examples'; view(); window.scrollTo(0, 0); };
     $('#ldl').onclick = () => ctx.print(letterHtml(L, R));
     $('#saveL').onclick = async () => {
