@@ -241,3 +241,40 @@ test('aperçu : HTML de /cv/vendeur/ avec le texte du brouillon', async () => {
   const r = await previewPage(gh, 'seo/metiers.json', content, '/cv/vendeur/');
   assert.equal(r.status, 200); assert.ok(r.body.html.includes('Texte d’aperçu tout neuf'));
 });
+
+/* ---------- Routage ---------- */
+import { route } from '../netlify/lib/admin-routes.mjs';
+
+test('route : non admin → 403 sur /api/admin/membres', async () => {
+  const r = await route(req('member'), { server: membersWorld().s, gh: null });
+  assert.equal(r.status, 403); assert.deepEqual(await r.json(), { error: 'Accès réservé.' });
+});
+
+test('route : POST sans bonne origine → 403', async () => {
+  const r = await route(req('admin', { method: 'POST', origin: 'https://evil.example', path: `/api/admin/membres/${UID}/bloquer`, body: { blocked: true } }), { server: membersWorld().s, gh: null });
+  assert.equal(r.status, 403);
+});
+
+test('route : chemin inconnu → 404', async () => {
+  const r = await route(req('admin', { path: '/api/admin/nimporte' }), { server: membersWorld().s, gh: null });
+  assert.equal(r.status, 404);
+});
+
+test('sans jeton GitHub : SEO 503, membres toujours disponibles', async () => {
+  const { s } = membersWorld();
+  const seo = await route(req('admin', { path: '/api/admin/seo' }), { server: s, gh: null });
+  assert.equal(seo.status, 503); assert.deepEqual(await seo.json(), { error: 'Publication non configurée.' });
+  const m = await route(req('admin', { path: '/api/admin/membres?q=lea&page=1' }), { server: s, gh: null });
+  assert.equal(m.status, 200); assert.equal((await m.json()).total, 51);
+});
+
+test('route : actions membres reliées', async () => {
+  const { s, st } = membersWorld({ orders: [{ id: 'o1', user_id: UID, status: 'PAID' }] });
+  const post = (path, body) => route(req('admin', { method: 'POST', path, body }), { server: s, gh: null });
+  assert.equal((await post(`/api/admin/membres/${UID}/pass`, { offer: 'plus', days: 10 })).status, 201);
+  assert.equal((await post('/api/admin/commandes/o1/rembourser', {})).status, 200);
+  assert.equal((await post(`/api/admin/membres/${UID}/bloquer`, { blocked: true })).status, 200);
+  const del = await route(req('admin', { method: 'DELETE', path: `/api/admin/membres/${UID}` }), { server: s, gh: null });
+  assert.equal(del.status, 200);
+  assert.deepEqual(st.log.map(l => l.action), ['pass_offert', 'commande_remboursee', 'membre_bloque', 'membre_supprime']);
+});
