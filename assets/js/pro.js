@@ -53,15 +53,16 @@ ${list('Points présents dans votre CV', a.presents)}${list('À ajouter si c’e
 <div class="an-body">${analysisHtml(r.result || { score: r.score, presents: [], manquants: [], conseils: [] })}<div class="row"><button class="btn" type="button" data-reuse>Réutiliser cette annonce</button><button class="btn link" type="button" data-del-an>Supprimer</button></div></div></details>`).join('')}</div>`;
   }
 
-  async function mountAnalysis(app, { listResumes, getToken, sb }) {
+  async function mountAnalysis(app, { listResumes, getToken, sb, isPro }) {
     app.innerHTML = '<section class="card" style="max-width:820px"><div class="eyebrow">Offre Pro</div><h1>Analyse de votre CV face à une offre</h1><p class="hint">Chargement de vos CV…</p></section>';
-    const { rows = [] } = await listResumes();
+    const [{ rows = [] }, pro] = await Promise.all([listResumes(), isPro ? isPro().catch(() => false) : true]);
     const options = rows.map(r => `<option value="${esc(r.id)}">${esc(r.title || 'Mon CV')}</option>`).join('');
     app.innerHTML = `<section class="card" style="max-width:820px"><div class="eyebrow">Offre Pro</div><h1>Analyse de votre CV face à une offre</h1>
 <p>Collez une annonce : l’IA compare votre CV aux attentes et vous dit quoi renforcer.</p>
+${pro ? '' : `<div class="note">${XMS_OFFERS.upgradeNote('analysis')}</div>`}
 ${rows.length ? `<label for="anCv">CV à analyser</label><select id="anCv">${options}</select>` : '<div class="note">Enregistrez d’abord un CV dans votre espace. <a href="#espace-cv">Créer mon CV</a></div>'}
 <label for="anAd">Texte de l’annonce</label><textarea id="anAd" style="min-height:160px" placeholder="Collez ici l’annonce complète…"></textarea>
-<button class="btn primary" type="button" id="anGo"${rows.length ? '' : ' disabled'}>Analyser mon CV</button><div id="anOut" aria-live="polite"></div>
+<button class="btn primary" type="button" id="anGo"${rows.length && pro ? '' : ' disabled'}>Analyser mon CV</button><div id="anOut" aria-live="polite"></div>
 <h2 class="an-h">Mes analyses</h2><div id="anSaved"><p class="hint">Chargement…</p></div></section>`;
     let saved = [];
     const drawSaved = async () => {
@@ -109,18 +110,19 @@ ${rows.length ? `<label for="anCv">CV à analyser</label><select id="anCv">${opt
   }
   const isDue = (a, today) => !!(a.follow_up_on && a.follow_up_on <= today && !['refus', 'acceptee'].includes(a.status));
 
-  function rowHtml(a, today = new Date().toISOString().slice(0, 10)) {
+  function rowHtml(a, today = new Date().toISOString().slice(0, 10), { ro = false } = {}) {
+    const dis = ro ? ' disabled' : '';
     const due = isDue(a, today);
     const filled = [a.job_url, a.contact, a.notes].filter(Boolean).length;
     const link = a.job_url ? ` <a href="${esc(a.job_url)}" target="_blank" rel="noopener noreferrer" class="ap-link">Annonce <span aria-hidden="true">↗</span></a>` : '';
     return `<tr data-id="${esc(a.id)}"${due ? ' class="ap-due"' : ''}><td><strong>${esc(a.company)}</strong>${a.job_title ? `<br><span class="hint">${esc(a.job_title)}</span>` : ''}${link}</td>
-<td><select data-field="status" aria-label="Statut">${STATUSES.map(([id, l]) => `<option value="${id}"${id === a.status ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
-<td>${esc(dateFr(a.applied_on))}</td><td><input type="date" data-field="follow_up_on" value="${esc(a.follow_up_on || '')}" aria-label="Date de relance">${due ? '<br><span class="ap-due-tag">À relancer</span>' : ''}</td>
+<td><select data-field="status" aria-label="Statut"${dis}>${STATUSES.map(([id, l]) => `<option value="${id}"${id === a.status ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
+<td>${esc(dateFr(a.applied_on))}</td><td><input type="date" data-field="follow_up_on" value="${esc(a.follow_up_on || '')}" aria-label="Date de relance"${dis}>${due ? '<br><span class="ap-due-tag">À relancer</span>' : ''}</td>
 <td class="ap-actions"><button class="btn link" type="button" data-more aria-expanded="false">Détails${filled ? ` (${filled})` : ''}</button><button class="btn link" type="button" data-letter>Lettre</button><button class="btn link" type="button" data-del>Supprimer</button></td></tr>
 <tr class="ap-details" data-for="${esc(a.id)}" hidden><td colspan="5"><div class="ap-details-grid">
-<div><label for="apUrl-${esc(a.id)}">Lien de l’annonce</label><input id="apUrl-${esc(a.id)}" data-field="job_url" type="url" maxlength="500" value="${esc(a.job_url || '')}" placeholder="https://…"></div>
-<div><label for="apCt-${esc(a.id)}">Contact</label><input id="apCt-${esc(a.id)}" data-field="contact" maxlength="300" value="${esc(a.contact || '')}" placeholder="Nom, e-mail ou téléphone du recruteur"></div>
-<div class="ap-notes"><label for="apNt-${esc(a.id)}">Notes</label><textarea id="apNt-${esc(a.id)}" data-field="notes" maxlength="4000" placeholder="Questions posées en entretien, personne rencontrée, prochaine étape…">${esc(a.notes || '')}</textarea></div>
+<div><label for="apUrl-${esc(a.id)}">Lien de l’annonce</label><input id="apUrl-${esc(a.id)}" data-field="job_url" type="url" maxlength="500"${dis} value="${esc(a.job_url || '')}" placeholder="https://…"></div>
+<div><label for="apCt-${esc(a.id)}">Contact</label><input id="apCt-${esc(a.id)}" data-field="contact" maxlength="300"${dis} value="${esc(a.contact || '')}" placeholder="Nom, e-mail ou téléphone du recruteur"></div>
+<div class="ap-notes"><label for="apNt-${esc(a.id)}">Notes</label><textarea id="apNt-${esc(a.id)}" data-field="notes" maxlength="4000"${dis} placeholder="Questions posées en entretien, personne rencontrée, prochaine étape…">${esc(a.notes || '')}</textarea></div>
 </div><p class="hint" data-saved aria-live="polite"></p></td></tr>`;
   }
 
@@ -135,7 +137,7 @@ ${pro ? '' : `<div class="note">${XMS_OFFERS.upgradeNote('applications')}</div>`
 ${due.length ? `<div class="okmsg">${due.length} relance${due.length > 1 ? 's' : ''} à faire : ${due.map(a => esc(a.company)).join(', ')}.</div>` : ''}
 ${counts.length ? `<p class="ap-summary">${counts.map(([l, n]) => `<span>${esc(l)} : <strong>${n}</strong></span>`).join('')}</p>` : ''}
 ${pro ? `<form id="apForm" class="ap-form"><div><label for="apCo">Entreprise</label><input id="apCo" required maxlength="200"></div><div><label for="apJob">Poste</label><input id="apJob" maxlength="200"></div><div><label for="apDate">Envoyée le</label><input id="apDate" type="date" value="${today}"></div><button class="btn primary" type="submit">Ajouter</button></form>` : ''}
-${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (data || []).length ? `<table class="ap-table"><thead><tr><th>Entreprise</th><th>Statut</th><th>Envoyée le</th><th>Relance</th><th></th></tr></thead><tbody>${data.map(a => rowHtml(a, today)).join('')}</tbody></table>` : '<p class="hint">Aucune candidature pour l’instant. Ajoutez-en depuis ce formulaire ou depuis la page Entreprises.</p>'}
+${error ? '<div class="note">Impossible de charger vos candidatures.</div>' : (data || []).length ? `<table class="ap-table"><thead><tr><th>Entreprise</th><th>Statut</th><th>Envoyée le</th><th>Relance</th><th></th></tr></thead><tbody>${data.map(a => rowHtml(a, today, { ro: !pro })).join('')}</tbody></table>` : '<p class="hint">Aucune candidature pour l’instant. Ajoutez-en depuis ce formulaire ou depuis la page Entreprises.</p>'}
 <div id="apMsg" aria-live="polite"></div></section>`;
     const msg = t => { app.querySelector('#apMsg').innerHTML = `<div class="note">${t}</div>`; };
     const reload = () => mountApplications(app, { sb, isPro, startLetter });

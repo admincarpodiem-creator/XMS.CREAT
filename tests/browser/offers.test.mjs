@@ -124,6 +124,7 @@ test('analyse d’offre : enregistrée, revue, annonce réutilisée, suppression
   const ad = 'Vendeur H/F — Boulangerie Martin\nCDI à Lyon, accueil des clients et encaissement, travail le samedi.';
   const { browser, page, errors, go } = await openSite({ db: { resumes: [cv], cover_letters: [], offer_analyses: [] }, api: async u => u.pathname === '/api/assist' ? { status: 200, contentType: 'application/json', body: JSON.stringify({ analysis, remaining: 150 }) } : { status: 200, contentType: 'application/json', body: '{"offer":"pro"}' } });
   try {
+    await page.addInitScript('window.__RPC={has_pro:true}');
     await go('#espace-analyse', 900);
     assert.match(await page.textContent('#anSaved'), /enregistrées ici/);
     await page.fill('#anAd', ad);
@@ -142,6 +143,33 @@ test('analyse d’offre : enregistrée, revue, annonce réutilisée, suppression
     await page.click('#anSaved [data-del-an]'); await wait(300);
     assert.equal(await page.locator('#anSaved .an-item').count(), 0);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('analyse d’offre sans Pro : prévenu tout de suite, bouton désactivé', async () => {
+  const cv = { id: 'cv1', title: 'CV', updated_at: '2026-12-01T10:00:00Z', content: { experiences: [] } };
+  const { browser, page, errors, go } = await openSite({ db: { resumes: [cv], cover_letters: [], offer_analyses: [] } });
+  try {
+    await go('#espace-analyse', 900);
+    assert.match(await page.textContent('#sub'), /incluse dans l’offre Pro/);
+    assert.equal(await page.isDisabled('#anGo'), true);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('candidatures après la fin du pass : consultables, non modifiables, suppression possible', async () => {
+  const db = { resumes: [], cover_letters: [], applications: [{ id: 'a1', company: 'Hôtel du Parc', job_title: null, status: 'envoyee', applied_on: '2026-11-25', follow_up_on: null, job_url: null, contact: 'M. Roux', notes: 'Rappeler' }] };
+  const { browser, page, errors, go } = await openSite({ db });
+  try {
+    await go('#candidatures', 900);
+    assert.match(await page.textContent('#app'), /Hôtel du Parc/);
+    assert.equal(await page.isDisabled('tr[data-id="a1"] select[data-field="status"]'), true);
+    assert.equal(await page.isDisabled('tr[data-id="a1"] input[data-field="follow_up_on"]'), true);
+    await page.click('tr[data-id="a1"] [data-more]');
+    assert.equal(await page.isDisabled('#apCt-a1'), true);
+    assert.equal(await page.inputValue('#apCt-a1'), 'M. Roux');
+    assert.equal(await page.isDisabled('tr[data-id="a1"] [data-del]'), false);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

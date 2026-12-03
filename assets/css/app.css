@@ -350,3 +350,6 @@ footer a{color:inherit}
 .cust-sec .btn.link{min-height:0;height:auto;line-height:1.2;padding:3px 6px}.cust-sec{gap:3px}.cust-sec li{min-height:0}
 .tpl-teaser{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:14px 0;padding:14px 16px;border:1px dashed #d58b7d;border-radius:12px;background:#fff8f5}.tpl-teaser p{margin:4px 0 0}
 @media(max-width:720px){.tpl-teaser{flex-direction:column;align-items:stretch}}
+@media(max-width:720px){nav.main{scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:0 0 auto}}
+nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{display:none}
+@media(max-width:520px){.top-actions{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}.top-actions .btn{flex:0 0 auto}}

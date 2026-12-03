@@ -40,3 +40,11 @@ test('CV en texte pour l’analyse ; résultat échappé', () => {
   const h = P.analysisHtml({ score: 72, presents: ['<i>x</i>'], manquants: [], conseils: ['Ajouter'] });
   assert.ok(h.includes('&lt;i&gt;') && h.includes('72'));
 });
+
+test('CGV : règles de cumul des pass identiques à passWindow, fin de pass détaillée', () => {
+  const h = O.cgvPage();
+  assert.match(h, /un pass Plus acheté pendant un pass Plus ou Pro, prend effet à la fin du pass en cours/);
+  assert.match(h, /un pass Pro acheté pendant un pass Plus prend effet immédiatement/);
+  assert.match(h, /3 jours avant la fin/);
+  assert.match(h, /restent consultables, sans ajout ni modification/);
+});

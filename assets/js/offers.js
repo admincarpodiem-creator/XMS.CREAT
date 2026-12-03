@@ -13,11 +13,11 @@
     ['Modèles premium : Signature, Parcours, Atout', false, true, true],
     ['Personnalisation des CV : couleur, police, ordre des rubriques', false, false, true],
     ['Bilan métier', true, true, true],
-    ['Recherche d’entreprises qui recrutent (La Bonne Boîte)', false, true, true],
+    ['Recherche d’entreprises qui recrutent (La Bonne Boîte) et entreprises gardées', false, true, true],
     ['Aide IA pour reformuler votre CV', '3 au total', '50 par pass', '200 par pass'],
     ['Lettre adaptée à une annonce par l’IA', false, true, true],
-    ['Analyse de votre CV face à une offre', false, false, true],
-    ['Suivi de vos candidatures', false, false, true]
+    ['Analyse de votre CV face à une offre, avec historique', false, false, true],
+    ['Suivi de vos candidatures et rappels de relance par e-mail', false, false, true]
   ];
   const cell = v => v === true ? '<span class="ok" aria-label="Inclus">✓</span>' : v === false ? '<span class="no" aria-label="Non inclus">—</span>' : esc(v);
   const dateFr = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -135,8 +135,8 @@
 <h2>1. Vendeur</h2><p>${esc(g.editorName || 'à compléter')}, entrepreneur individuel (EI), nom commercial XMS.CREAT, ${esc(g.address || 'adresse à compléter')}. SIRET : ${g.siret ? esc(g.siret) : 'en cours d’immatriculation'}. Contact : ${esc(g.email || '')}. TVA non applicable, art. 293 B du CGI.</p>
 <h2>2. Objet</h2><p>Les présentes conditions s’appliquent à l’achat, sur xms-creat.fr, des pass Plus et Pro donnant accès à des fonctions supplémentaires du service. L’offre Essentiel est gratuite et sans durée limitée.</p>
 <h2>3. Offres et prix</h2><p>Pass Plus : 2,90 € TTC. Pass Pro : 5,90 € TTC. Chaque pass donne accès aux fonctions de l’offre pendant 30 jours à compter de son activation, dans les limites indiquées sur la page Offres (nombre d’aides IA notamment). Le prix payé est celui affiché au moment de la commande.</p>
-<h2>4. Aucun renouvellement</h2><p>Un pass est un achat unique. Il n’est jamais renouvelé automatiquement et aucun moyen de paiement n’est conservé. À la fin des 30 jours, le compte revient à l’offre Essentiel ; les CV et lettres restent accessibles.</p>
-<h2>5. Commande et paiement</h2><p>La commande se fait depuis l’espace client. Le paiement par carte est traité par SumUp ; XMS.CREAT n’a jamais accès aux données bancaires. La commande est définitive une fois le paiement confirmé par SumUp. Un pass acheté alors qu’un pass de même offre est actif prend effet à la fin de celui-ci ; un pass Pro acheté pendant un pass Plus prend effet immédiatement.</p>
+<h2>4. Aucun renouvellement</h2><p>Un pass est un achat unique. Il n’est jamais renouvelé automatiquement et aucun moyen de paiement n’est conservé. Un e-mail prévient le client 3 jours avant la fin. À la fin des 30 jours, le compte revient à l’offre Essentiel : les CV et lettres restent accessibles, y compris ceux réalisés avec un modèle premium ou personnalisés pendant le pass ; les candidatures, entreprises gardées et analyses restent consultables, sans ajout ni modification.</p>
+<h2>5. Commande et paiement</h2><p>La commande se fait depuis l’espace client. Le paiement par carte est traité par SumUp ; XMS.CREAT n’a jamais accès aux données bancaires. La commande est définitive une fois le paiement confirmé par SumUp. Un pass Pro acheté pendant un pass Pro, ou un pass Plus acheté pendant un pass Plus ou Pro, prend effet à la fin du pass en cours ; un pass Pro acheté pendant un pass Plus prend effet immédiatement.</p>
 <h2>6. Droit de rétractation</h2><p>Le pass donne accès à un contenu numérique fourni immédiatement. Conformément à l’article L221-28 13° du Code de la consommation, le client demande expressément cet accès immédiat et renonce à son droit de rétractation en cochant la case prévue avant le paiement. En cas de problème technique empêchant l’utilisation du pass, contactez-nous : nous trouverons une solution, y compris un remboursement.</p>
 <h2>7. Aide par intelligence artificielle</h2><p>Les propositions de l’IA sont des suggestions à relire. Elles ne doivent contenir que des informations vraies, que le client reste seul responsable de vérifier avant d’envoyer ses documents. XMS.CREAT ne garantit pas l’obtention d’un entretien ou d’un emploi.</p>
 <h2>8. Disponibilité</h2><p>Le service est accessible en ligne, sauf maintenance ou incident. Une interruption de plus de 48 heures pendant un pass donne droit, sur demande, à une prolongation équivalente.</p>

@@ -6,7 +6,7 @@ const seo = [...sitemap.matchAll(/<loc>https:\/\/xms-creat\.fr\/([^<]*)<\/loc>/g
 const guest = ['', '#offres', '#bilan', '#cgv', '#mentions', '#confidentialite', '#connexion', '#inscription'];
 const member = ['#espace', '#espace-cv', '#espace-lettres', '#espace-analyse', '#entreprises', '#candidatures', '#compte', '#offres', '#bilan'];
 const api = async (u) => {
-  if (u.pathname === '/api/mon-offre') return { body: JSON.stringify({ offer: null, ai: { used: 0, limit: 3 }, salesOpen: true }), contentType: 'application/json' };
+  if (u.pathname === '/api/mon-offre') return { body: JSON.stringify({ offer: process.env.OFFER || null, ai: { used: 0, limit: 3 }, salesOpen: true }), contentType: 'application/json' };
   return { status: 204, body: '' };
 };
 const out = [];
@@ -18,12 +18,14 @@ async function check(s, label, w) {
     broken: [...document.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth === 0 && !/fonts|google/.test(i.src)).map(i => i.src).slice(0, 3),
     unlabeled: [...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(el => !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')).map(el => el.id || el.name || el.type).slice(0, 5),
     emptyLinks: [...document.querySelectorAll('a,button')].filter(el => !el.textContent.trim() && !el.getAttribute('aria-label') && !el.querySelector('img[alt]:not([alt=""])')).length,
-    title: document.title
+    title: document.title,
+    overlap: [...document.querySelectorAll('nav a, .btn, .choice')].filter(x => x.offsetParent && getComputedStyle(x).overflow === 'visible' && x.scrollWidth > x.clientWidth + 2).map(x => x.textContent.trim().slice(0, 25)).slice(0, 3)
   }), w);
   const errs = s.errors.splice(0).filter(e => !/fonts\.g|ERR_FAILED|net::/.test(String(e)));
   const issues = [];
   if (r.overflow) issues.push(`déborde (${r.overflow}px)`);
   if (r.h1 !== 1) issues.push(`${r.h1} h1`);
+  if (r.overlap.length) issues.push('texte qui déborde de son bouton ou lien: ' + r.overlap.join(', '));
   if (r.noAlt) issues.push(`${r.noAlt} img sans alt`);
   if (r.broken.length) issues.push('images cassées ' + r.broken.join(','));
   if (r.unlabeled.length) issues.push('champs sans libellé: ' + r.unlabeled.join(','));
