@@ -4,12 +4,13 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const stub = fs.readFileSync(new URL('./supabase-stub.js', import.meta.url), 'utf8');
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 export const wait = ms => new Promise(r => setTimeout(r, ms));
-export async function openSite({ session = true, db = { resumes: [], cover_letters: [] }, delay = 10, authDelay = 30, viewport } = {}) {
+export async function openSite({ session = true, db = { resumes: [], cover_letters: [] }, delay = 10, authDelay = 30, viewport, api } = {}) {
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const ctx = await browser.newContext(viewport ? { viewport } : {});
   await ctx.route('**/*', async r => {
     const u = new URL(r.request().url());
     if (u.hostname === 'cdn.jsdelivr.net') return r.fulfill({ body: stub, contentType: 'text/javascript' });
+    if (api && (u.hostname.endsWith('.api.gouv.fr') || u.pathname.startsWith('/api/'))) return r.fulfill(await api(u));
     if (u.hostname !== 'xms.test') return r.fulfill({ body: '' });
     const p = path.join(ROOT, u.pathname === '/' ? '/index.html' : u.pathname);
     r.fulfill({ body: fs.readFileSync(p), contentType: p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html' });

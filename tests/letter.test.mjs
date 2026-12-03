@@ -29,3 +29,14 @@ test('paragraphe dangereux échappé', () => {
   const h = letterHtml(l, resume());
   assert.ok(!h.includes('<script>')); assert.ok(h.includes('&lt;script&gt;'));
 });
+
+test('lettre préparée pour une entreprise trouvée', () => {
+  const { freshLetter } = w.XMS_LETTER;
+  const withCv = freshLetter(resume(), { jobTitle: 'Électricien', company: 'ELEC 69' });
+  assert.equal(withCv.target.company, 'ELEC 69'); assert.equal(withCv.target.jobTitle, 'Électricien');
+  assert.ok(withCv.paragraphs.join(' ').includes('ELEC 69'));
+  const noCv = freshLetter(null, { jobTitle: 'Électricien', company: 'ELEC 69' });
+  assert.equal(noCv.target.company, 'ELEC 69');
+  assert.ok(letterHtml(noCv, null).includes('ELEC 69'));
+  assert.equal(freshLetter(resume()).target.company, '');
+});
