@@ -79,3 +79,59 @@ test('établissement local fermé : entreprise écartée', () => {
   const json = { results: [{ siren: '3', nom_complet: 'FERMEE ICI', tranche_effectif_salarie: '32', siege: { siret: '33', adresse: 'PARIS', code_postal: '75008' }, matching_etablissements: [{ siret: '31', adresse: 'LYON', code_postal: '69007', etat_administratif: 'F' }] }] };
   assert.equal(C.toCards(json, { code_postal: '69007' }).length, 0);
 });
+
+// --- La Bonne Boîte ---
+const lbbBody = { hits: 30, page: 1, pageSize: 25, items: [
+  { siret: '40989907700245', company_name: 'INEO NUCLEAIRE', office_name: '', naf_label: 'Travaux d’installation électrique', headcount_min: 50, headcount_max: 99, city: 'Lyon', postcode: '69007', is_high_potential: true },
+  { siret: '12345678900011', company_name: 'PETIT ARTISAN', office_name: 'AGENCE LYON', naf_label: 'Travaux d’installation électrique', headcount_min: 1, headcount_max: 2, city: 'Lyon', postcode: '69003', is_high_potential: false }
+] };
+const geoLyon = ok([{ nom: 'Lyon', code: '69123', codesPostaux: ['69003'] }]);
+const token = async () => 'jeton';
+
+test('codes métier France Travail : métier, secteur, inconnu', () => {
+  assert.deepEqual(plain(C.romeFor('btp', 'electricien')), ['F1602']);
+  const btp = C.romeFor('btp'); assert.ok(btp.includes('F1602') && btp.includes('F1703'));
+  assert.ok(C.romeFor('all', 'vendeur').length > 0);
+  assert.deepEqual(plain(C.romeFor('all')), []);
+  for (const id of ['vendeur','caissier','serveur','aide-domicile','agent-entretien','macon','cariste','secretaire','aide-soignant','developpeur-web']) assert.ok(C.romeFor('all', id).length, id);
+});
+test('cartes La Bonne Boîte : ordre conservé, badge, taille', () => {
+  const cards = C.lbbCards(lbbBody);
+  assert.equal(cards.length, 2); assert.equal(cards[0].name, 'INEO NUCLEAIRE'); assert.equal(cards[0].hiring, true);
+  assert.equal(cards[0].size, '50 à 99 salariés'); assert.equal(cards[0].address, '69007 Lyon');
+  assert.equal(cards[1].name, 'PETIT ARTISAN — AGENCE LYON'); assert.equal(cards[1].size, '1 à 2 salariés');
+});
+test('recherche : La Bonne Boîte en premier', async () => {
+  const f = fakeFetch([geoLyon, ok(lbbBody)]);
+  const r = await C.search({ sectorId: 'btp', jobId: 'electricien', location: 'Lyon' }, f, { getToken: token });
+  assert.equal(r.source, 'lbb'); assert.equal(r.total, 30); assert.equal(r.totalPages, 2);
+  assert.ok(f.urls[1].startsWith('/api/entreprises?') && f.urls[1].includes('rome=F1602') && f.urls[1].includes('citycode=69123'));
+});
+test('recherche : code postal → commune pour La Bonne Boîte', async () => {
+  const f = fakeFetch([geoLyon, ok(lbbBody)]);
+  await C.search({ sectorId: 'btp', jobId: 'electricien', location: '69003' }, f, { getToken: token });
+  assert.ok(f.urls[0].includes('codePostal=69003')); assert.ok(f.urls[1].includes('citycode=69123'));
+});
+test('recherche : La Bonne Boîte indisponible ou vide → annuaire', async () => {
+  const f1 = fakeFetch([geoLyon, { ok: false, status: 502 }, ok(fixture())]);
+  const r1 = await C.search({ sectorId: 'btp', jobId: 'electricien', location: 'Lyon' }, f1, { getToken: token });
+  assert.equal(r1.source, 'annuaire'); assert.ok(f1.urls[2].startsWith('https://recherche-entreprises.api.gouv.fr/'));
+  const f2 = fakeFetch([geoLyon, ok({ hits: 0, items: [] }), ok(fixture())]);
+  assert.equal((await C.search({ sectorId: 'btp', jobId: 'electricien', location: 'Lyon' }, f2, { getToken: token })).source, 'annuaire');
+});
+test('recherche : département ou sans session → annuaire directement', async () => {
+  const f = fakeFetch([ok(fixture())]);
+  assert.equal((await C.search({ sectorId: 'btp', jobId: 'electricien', location: '69' }, f, { getToken: token })).source, 'annuaire');
+  const g = fakeFetch([geoLyon, ok(fixture())]);
+  assert.equal((await C.search({ sectorId: 'btp', jobId: 'electricien', location: 'Lyon' }, g, { getToken: async () => null })).source, 'annuaire');
+});
+test('page suivante : même source', async () => {
+  const f = fakeFetch([geoLyon, ok({ ...lbbBody, page: 2 })]);
+  const r = await C.search({ sectorId: 'btp', jobId: 'electricien', location: 'Lyon', page: 2, source: 'lbb' }, f, { getToken: token });
+  assert.ok(f.urls[1].includes('page=2')); assert.equal(r.source, 'lbb');
+});
+test('carte : badge recrute souvent et plan avec le nom', () => {
+  const esc = s => String(s ?? '');
+  const h = C.cardHtml({ siret: '1', name: 'INEO', address: '69007 Lyon', mapQuery: 'INEO 69007 Lyon', activity: 'x', size: 'y', hiring: true }, esc);
+  assert.ok(h.includes('Recrute souvent')); assert.ok(h.includes('query=INEO%2069007%20Lyon'));
+});

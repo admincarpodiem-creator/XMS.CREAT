@@ -47,6 +47,24 @@
     'aide-soignant': HEALTH, ash: HEALTH, infirmier: HEALTH,
     'developpeur-web': ['62.01Z', '62.02A', '63.11Z', '63.12Z'], 'technicien-support': ['62.02B', '62.03Z', '62.09Z', '95.11Z']
   };
+  // Codes métier France Travail (ROME) pour La Bonne Boîte.
+  const ROME = {
+    vendeur: ['D1214', 'D1211', 'D1106'], caissier: ['D1505'], 'conseiller-clientele': ['D1401', 'D1408'], 'employe-libre-service': ['D1507'],
+    serveur: ['G1803'], 'commis-cuisine': ['G1602'], cuisinier: ['G1602'], plongeur: ['G1605'], 'employe-restauration-rapide': ['G1603'],
+    'aide-domicile': ['K1304', 'K1302'], 'auxiliaire-vie': ['K1302'], 'garde-enfants': ['K1303'], 'agent-entretien': ['K2204'],
+    macon: ['F1703'], electricien: ['F1602'], plombier: ['F1603'], peintre: ['F1606'], manoeuvre: ['F1704'],
+    'preparateur-commandes': ['N1103'], cariste: ['N1101'], 'chauffeur-livreur': ['N4105'], magasinier: ['N1103'],
+    secretaire: ['M1607'], 'assistant-administratif': ['M1602'], comptable: ['M1203'], 'agent-accueil': ['M1601'],
+    'aide-soignant': ['J1501'], infirmier: ['J1506'], ash: ['J1301'], 'developpeur-web': ['M1805'], 'technicien-support': ['I1401']
+  };
+  const SECTOR_FAMILIES = { vente: ['vente'], restauration: ['restauration'], care: ['aide-personne', 'sante'], btp: ['btp'], proprete: ['proprete'], logistique: ['logistique'], administratif: ['administratif'], informatique: ['informatique'] };
+  function romeFor(sectorId, jobId) {
+    if (jobId && ROME[jobId]) return [...ROME[jobId]];
+    const fams = SECTOR_FAMILIES[sectorId];
+    if (!fams) return [];
+    const jobs = (window.XMS_DATA?.JOBS || []).filter(j => fams.includes(j.family));
+    return [...new Set(jobs.flatMap(j => ROME[j.id] || []))];
+  }
   // Famille de chaque métier de content.js, pour les métiers sans codes propres.
   const familyOf = id => (window.XMS_DATA?.JOBS || []).find(j => j.id === id)?.family;
 
@@ -115,24 +133,61 @@
     try { return await res.json(); } catch (e) { throw fail('network'); }
   }
 
-  async function search({ sectorId = 'all', jobId = '', profession = '', location = '', page = 1 }, fetchFn) {
-    const naf = nafFor(sectorId, jobId);
-    const q = String(profession || '').trim();
-    if (!naf.length && !q) throw fail('empty-query');
-    let place = parseLocation(location), placeLabel = String(location || '').trim();
-    if (!place) throw fail('place-not-found');
-    if (place.city) {
-      const p = new URLSearchParams({ nom: place.city, fields: 'nom,code,codesPostaux', boost: 'population', limit: '1' });
-      const towns = await getJson(GEO + '?' + p.toString(), fetchFn);
-      if (!Array.isArray(towns) || !towns.length) throw fail('place-not-found');
-      const cps = towns[0].codesPostaux || [];
-      place = cps.length ? { code_postal: cps.join(',') } : { code_commune: towns[0].code }; placeLabel = towns[0].nom;
-    }
-    const json = await getJson(buildSearchUrl({ naf, q, place, page }), fetchFn);
-    return { cards: toCards(json, place), page, totalPages: json.total_pages || 0, total: json.total_results || 0, placeLabel };
+  async function geoCommune(place, fetchFn) {
+    const p = place.city ? { nom: place.city } : { codePostal: place.code_postal.split(',')[0] };
+    const q = new URLSearchParams({ ...p, fields: 'nom,code,codesPostaux', boost: 'population', limit: '1' });
+    const towns = await getJson(GEO + '?' + q.toString(), fetchFn);
+    return Array.isArray(towns) && towns.length ? towns[0] : null;
   }
 
-  const cardHtml = (c, esc) => `<article class="company-card"><div><h3>${esc(c.name)}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button><a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
+  async function annuaire({ naf, q, place, placeLabel, page }, fetchFn) {
+    const json = await getJson(buildSearchUrl({ naf, q, place, page }), fetchFn);
+    return { source: 'annuaire', cards: toCards(json, place), page, totalPages: json.total_pages || 0, total: json.total_results || 0, placeLabel };
+  }
 
-  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml });
+  async function search({ sectorId = 'all', jobId = '', profession = '', location = '', page = 1, source = '' }, fetchFn, { getToken } = {}) {
+    const naf = nafFor(sectorId, jobId), romes = romeFor(sectorId, jobId);
+    const q = String(profession || '').trim();
+    if (!naf.length && !romes.length && !q) throw fail('empty-query');
+    let place = parseLocation(location), placeLabel = String(location || '').trim();
+    if (!place) throw fail('place-not-found');
+    const tryLbb = romes.length && !place.departement && source !== 'annuaire' && getToken;
+    const token = tryLbb ? await getToken().catch(() => null) : null;
+    let town = null;
+    if (place.city || (token && place.code_postal)) {
+      town = await geoCommune(place, fetchFn);
+      if (!town && place.city) throw fail('place-not-found');
+      if (town) placeLabel = place.city ? town.nom : `${town.nom} (${place.code_postal})`;
+      if (town && place.city) { const cps = town.codesPostaux || []; place = cps.length ? { code_postal: cps.join(',') } : { code_commune: town.code }; }
+    }
+    if (token && town) {
+      const p = new URLSearchParams({ rome: romes.join(','), citycode: town.code, distance: '10', page: String(page) });
+      try {
+        const res = await fetchFn('/api/entreprises?' + p.toString(), { headers: { Authorization: 'Bearer ' + token } });
+        if (res && res.ok) {
+          const body = await res.json();
+          const cards = lbbCards(body);
+          if (cards.length || page > 1) return { source: 'lbb', cards, page, totalPages: Math.ceil((body.hits || 0) / (body.pageSize || 25)), total: body.hits || 0, placeLabel };
+        }
+      } catch (e) { /* secours : annuaire */ }
+      if (page > 1) page = 1;
+    }
+    if (!naf.length && !q) throw fail('empty-query');
+    return annuaire({ naf, q, place, placeLabel, page }, fetchFn);
+  }
+
+
+  function lbbCards(body) {
+    return ((body && body.items) || []).filter(i => i.siret).map(i => {
+      const name = [i.company_name, i.office_name].filter(Boolean).join(' — ') || 'Entreprise';
+      const address = [i.postcode, i.city].filter(Boolean).join(' ');
+      const min = i.headcount_min, max = i.headcount_max;
+      const size = min != null && max != null ? `${min} à ${max} salariés` : 'Effectif non précisé';
+      return { siret: String(i.siret), name, address, mapQuery: `${name} ${address}`, activity: i.naf_label || 'Activité non précisée', size, sizeRank: max || 0, hiring: !!i.is_high_potential };
+    });
+  }
+
+  const cardHtml = (c, esc) => `<article class="company-card"><div><h3>${esc(c.name)}${c.hiring ? ' <span class="badge-hiring">Recrute souvent</span>' : ''}</h3><p>${esc(c.address)}</p><p class="hint">${esc(c.activity)} · ${esc(c.size)}</p></div><div class="company-card-actions"><button class="btn primary" type="button" data-letter="${esc(c.siret)}">Écrire ma lettre pour cette entreprise</button><a class="btn" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(c.mapQuery || c.address)}" target="_blank" rel="noopener noreferrer">Plan <span aria-hidden="true">↗</span></a></div></article>`;
+
+  window.XMS_COMPANIES = Object.freeze({ NAF_LABELS, nafFor, parseLocation, buildSearchUrl, toCards, sizeLabel, search, cardHtml, romeFor, lbbCards });
 })();

@@ -209,3 +209,4 @@ footer a{color:inherit}
 .company-card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #companyMore{margin:4px 0 12px}
 @media(max-width:720px){.company-card{flex-direction:column;align-items:stretch}.company-card-actions{display:grid}.company-card-actions .btn{width:100%;justify-content:center}}
+.badge-hiring{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--acc-ink);font-size:12px;font-weight:600;vertical-align:middle}

@@ -38,3 +38,24 @@ test('entreprises : service indisponible → message et lien de secours', async 
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('entreprises : La Bonne Boîte en premier, avec badge', async () => {
+  const seen = [];
+  const lbb = JSON.stringify({ hits: 1, page: 1, pageSize: 25, items: [{ siret: '40989907700245', company_name: 'INEO NUCLEAIRE', office_name: '', naf_label: 'Installation électrique', headcount_min: 50, headcount_max: 99, city: 'Lyon', postcode: '69007', is_high_potential: true }] });
+  const { browser, page, errors, go } = await openSite({ api: async u => { seen.push(u.href); if (u.hostname.startsWith('geo')) return json('[{"nom":"Lyon","code":"69123","codesPostaux":["69003"]}]'); if (u.pathname === '/api/entreprises') return json(lbb); return json(fixture); } });
+  try {
+    await page.addInitScript("if(window.__SESSION)window.__SESSION.access_token='jeton-test'");
+    await go('#entreprises');
+    await page.selectOption('#companySector', 'btp');
+    await page.fill('#companyProfession', 'Électricien / Électricienne');
+    await page.fill('#companyLocation', 'Lyon');
+    await page.click('#companySearchForm button[type=submit]');
+    await page.waitForSelector('.company-card');
+    assert.equal(await page.locator('.company-card').count(), 1);
+    assert.match(await page.textContent('.company-card'), /INEO NUCLEAIRE.*Recrute souvent/s);
+    assert.match(await page.textContent('#companySearchResults'), /La Bonne Boîte/);
+    assert.ok(seen.some(u => u.includes('/api/entreprises?') && u.includes('rome=F1602') && u.includes('citycode=69123')));
+    assert.ok(!seen.some(u => u.includes('recherche-entreprises')));
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
