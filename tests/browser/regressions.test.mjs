@@ -133,3 +133,34 @@ test('page CV lisible à 360 px', async () => {
     assert.ok(await s.page.evaluate(() => document.documentElement.scrollWidth <= 360));
   } finally { await s.browser.close(); }
 });
+
+test('admin : lien Admin, accès de test et liste des membres', async () => {
+  const posts = [];
+  const api = async (u) => {
+    if (u.pathname === '/api/mon-offre') return { body: JSON.stringify({ offer: null, ai: { used: 0, limit: 3 }, salesOpen: true }), contentType: 'application/json' };
+    if (u.pathname === '/api/admin/membres') return { body: JSON.stringify({ total: 1, page: 1, pageSize: 50, members: [{ id: '22222222-2222-4222-8222-222222222222', email: 'lea@x.fr', first_name: 'Léa', created_at: '2026-12-01T10:00:00Z', offer: null, ends_at: null, resumes: 2, letters: 1, ai: 3, banned_until: null }] }), contentType: 'application/json' };
+    if (u.pathname === '/api/admin/mon-acces') { posts.push(u.pathname); return { body: JSON.stringify({ offer: 'pro' }), contentType: 'application/json' }; }
+    return { status: 404, body: '{}' };
+  };
+  const s = await openSite({ session: { access_token: 't', user: { id: '11111111-1111-4111-8111-111111111111', email: 'admintech@xms-creat.fr', app_metadata: { role: 'admin' }, user_metadata: { first_name: 'Anthony' } } }, api });
+  try {
+    await s.go('#admin', 1200);
+    assert.equal(await s.page.locator('header a[href="#admin"]').count(), 1);
+    const text = await s.page.locator('#app').innerText();
+    assert.match(text, /Mon accès de test/); assert.match(text, /lea@x\.fr/);
+    await s.page.click('[data-test-plan="pro"]');
+    await wait(600);
+    assert.deepEqual(posts, ['/api/admin/mon-acces']);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});
+
+test('membre ordinaire sur #admin : accès réservé, pas de lien Admin', async () => {
+  const api = async () => ({ status: 403, body: JSON.stringify({ error: 'Accès réservé.' }), contentType: 'application/json' });
+  const s = await openSite({ api });
+  try {
+    await s.go('#admin', 1000);
+    assert.equal(await s.page.locator('header a[href="#admin"]').count(), 0);
+    assert.match(await s.page.locator('#app').innerText(), /Accès réservé/);
+  } finally { await s.browser.close(); }
+});

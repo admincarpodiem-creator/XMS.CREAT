@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeServer } from '../netlify/lib/server.mjs';
-import { adminGate, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember, seoState, publishSeo, restoreSeo, previewPage } from '../netlify/lib/admin.mjs';
+import { adminGate, setTestPlan, listMembers, getMember, givePass, refundOrder, setBlocked, deleteMember, seoState, publishSeo, restoreSeo, previewPage } from '../netlify/lib/admin.mjs';
 import { makeGitHub } from '../netlify/lib/github.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -63,6 +63,7 @@ function membersWorld({ member = memberRow, orders = [], passes = [] } = {}) {
     if (path.startsWith('orders?select=')) return res(200, st.orders);
     if (path.startsWith('passes?select=')) return res(200, st.passes);
     if (path === 'passes' && m === 'POST') { st.passes.push(body); return res(201, [body]); }
+    if (path.startsWith('passes?user_id=eq.') && path.includes('order_id=is.null') && m === 'DELETE') { const uid = path.match(/user_id=eq\.([^&]+)/)[1]; st.passes = st.passes.filter(p => !(p.user_id === uid && p.order_id == null)); return res(204); }
     if (path.startsWith('passes?order_id=eq.') && m === 'DELETE') { const id = path.split('eq.')[1]; st.passes = st.passes.filter(p => p.order_id !== id); return res(204); }
     if (path.startsWith('orders?id=eq.') && m === 'PATCH') {
       const id = path.match(/id=eq\.([^&]+)/)[1]; const o = st.orders.find(x => x.id === id && x.status === 'PAID');
@@ -277,4 +278,37 @@ test('route : actions membres reliées', async () => {
   const del = await route(req('admin', { method: 'DELETE', path: `/api/admin/membres/${UID}` }), { server: s, gh: null });
   assert.equal(del.status, 200);
   assert.deepEqual(st.log.map(l => l.action), ['pass_offert', 'commande_remboursee', 'membre_bloque', 'membre_supprime']);
+});
+
+/* ---------- Accès de test de l'administrateur ---------- */
+test('accès de test Pro : un pass offert à l’admin, d’un an, qui remplace l’ancien accès de test', async () => {
+  const { s, st } = membersWorld({ passes: [{ user_id: ADMIN.id, offer: 'plus', order_id: null }, { user_id: ADMIN.id, offer: 'plus', order_id: 'o9' }] });
+  const r = await setTestPlan(s, admin, 'pro');
+  assert.equal(r.status, 200);
+  const mine = st.passes.filter(p => p.user_id === ADMIN.id);
+  assert.deepEqual(mine.map(p => [p.offer, p.order_id]), [['plus', 'o9'], ['pro', null]]);
+  const p = mine[1];
+  assert.ok(Math.abs(new Date(p.starts_at) - Date.now()) < 60_000);
+  assert.equal(Math.round((new Date(p.ends_at) - new Date(p.starts_at)) / 86_400_000), 365);
+  assert.equal(st.log[0].action, 'acces_test'); assert.deepEqual(st.log[0].details, { offer: 'pro' });
+});
+
+test('accès de test Essentiel : retire seulement les pass offerts de l’admin', async () => {
+  const { s, st } = membersWorld({ passes: [{ user_id: ADMIN.id, offer: 'pro', order_id: null }, { user_id: UID, offer: 'pro', order_id: null }] });
+  assert.equal((await setTestPlan(s, admin, 'essentiel')).status, 200);
+  assert.deepEqual(st.passes.map(p => p.user_id), [UID]);
+});
+
+test('accès de test : offre inconnue → 400', async () => {
+  const { s, st } = membersWorld();
+  assert.equal((await setTestPlan(s, admin, 'constructor')).status, 400);
+  assert.equal(st.passes.length, 0);
+});
+
+test('route : POST /api/admin/mon-acces', async () => {
+  const { s, st } = membersWorld();
+  const r = await route(req('admin', { method: 'POST', path: '/api/admin/mon-acces', body: { offer: 'plus' } }), { server: s, gh: null });
+  assert.equal(r.status, 200); assert.equal(st.passes[0].offer, 'plus');
+  const no = await route(req('member', { method: 'POST', path: '/api/admin/mon-acces', body: { offer: 'pro' } }), { server: s, gh: null });
+  assert.equal(no.status, 403);
 });

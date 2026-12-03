@@ -256,3 +256,4 @@ footer a{color:inherit}
 .admin-section{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
 .admin-preview{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
 .admin-history li{margin:6px 0}
+.admin-test{margin:0 0 18px;padding:18px}.admin-test h2{margin:0 0 4px;font-size:18px}
