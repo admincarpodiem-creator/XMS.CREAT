@@ -72,6 +72,7 @@
     return `<div class="admin-field"><label for="${id}">${esc(label)} <small class="hint" data-count="${esc(path)}" data-max="${max || ''}">${String(v).length}${max ? ' / ' + max : ''}</small></label>${input}</div>`;
   }
 
+  const GUIDE_RUBRIQUES = [['cv', 'Réussir son CV'], ['lettre', 'Lettre de motivation'], ['candidature', 'Candidature et entretien'], ['emploi', 'Trouver un emploi']];
   const SEO_TABS = [['metiers', 'Métiers', 'seo/metiers.json'], ['familles', 'Secteurs', 'seo/familles.json'], ['bilan', 'Bilan', 'seo/bilan.json'], ['guides', 'Guides', 'seo/guides.json']];
 
   function seoFormHtml(tab, data, sel) {
@@ -92,7 +93,7 @@ ${field(data, `${id}.label`, 'Nom du secteur', { kind: 'input' })}${field(data, 
     if (!g) return { id: 0, path: '/guides/', html: pick };
     const sections = g.sections.map((s, k) => `<fieldset class="admin-section"><legend>Section ${k + 1}</legend>${field(data, `${i}.sections.${k}.h2`, 'Titre de la section', { kind: 'input' })}${field(data, `${i}.sections.${k}.paragraphs`, 'Paragraphes (une ligne vide entre deux paragraphes)', { kind: 'paras', rows: 6 })}<div class="row"><button class="btn ghost" data-sec="up" data-k="${k}" ${k === 0 ? 'disabled' : ''}>Monter</button><button class="btn ghost" data-sec="down" data-k="${k}" ${k === g.sections.length - 1 ? 'disabled' : ''}>Descendre</button><button class="btn ghost" data-sec="del" data-k="${k}">Retirer la section</button></div></fieldset>`).join('');
     return { id: i, path: `/guides/${g.slug}/`, html: `${pick}
-${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `${i}.slug`, 'Adresse (après /guides/)', { kind: 'input' })}${field(data, `${i}.description`, 'Description pour Google', { rows: 2, max: 155 })}${field(data, `${i}.intro`, 'Introduction', { rows: 4 })}
+${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}<div class="admin-field"><label for="f_cat">Rubrique de l’espace conseils</label><select id="f_cat" data-path="${i}.category" data-kind="input">${GUIDE_RUBRIQUES.map(([k, l]) => `<option value="${k}"${(g.category || 'emploi') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>${field(data, `${i}.slug`, 'Adresse (après /guides/)', { kind: 'input' })}${field(data, `${i}.description`, 'Description pour Google', { rows: 2, max: 155 })}${field(data, `${i}.intro`, 'Introduction', { rows: 4 })}
 <p class="hint">Lien vers une autre page : [texte du lien](/cv/vendeur/)</p>${sections}
 <div class="row"><button class="btn ghost" data-sec="add">Ajouter une section</button><button class="btn danger" data-guide="del">Retirer ce guide</button></div>` };
   }
@@ -209,7 +210,7 @@ ${field(data, `${i}.title`, 'Titre', { kind: 'input', max: 60 })}${field(data, `
         if (b.dataset.guide === 'new') {
           const title = prompt('Titre du nouveau guide ?'); if (!title) return;
           let slug = slugify(title); while (data.some(x => x.slug === slug)) slug += '-2';
-          data.push({ slug, title: title.trim(), description: 'Décrivez ce guide en une phrase pour Google.', intro: 'Introduction du guide.', sections: [{ h2: 'Première partie', paragraphs: ['Votre texte ici.'] }] });
+          data.push({ slug, category: 'emploi', title: title.trim(), description: 'Décrivez ce guide en une phrase pour Google.', intro: 'Introduction du guide.', sections: [{ h2: 'Première partie', paragraphs: ['Votre texte ici.'] }] });
           st.sel = data.length - 1; renderSeo('Guide ajouté au brouillon. Complétez-le, puis publiez.');
         } else if (confirm('Retirer ce guide du site ? Les liens vers lui dans les autres textes devront être retirés aussi.')) { data.splice(st.sel, 1); st.sel = 0; renderSeo('Guide retiré du brouillon. Publiez pour l’appliquer.'); }
       }; });

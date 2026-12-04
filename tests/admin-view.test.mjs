@@ -42,3 +42,12 @@ test('trafic : évolution en pourcentage', () => {
   assert.match(XMS_ADMIN.trafficHtml({ ...T, total: 150, previous: 100 }), /\+50\s?%/);
   assert.match(XMS_ADMIN.trafficHtml({ ...T, total: 50, previous: 100 }), /−50\s?%|-50\s?%/);
 });
+
+test('éditeur de guides : choix de la rubrique, « Trouver un emploi » par défaut', () => {
+  const A = XMS_ADMIN;
+  const data = [{ slug: 'a', category: 'lettre', title: 'A', description: 'd', intro: 'i', sections: [{ h2: 'h', paragraphs: ['p'] }] }, { slug: 'b', title: 'B', description: 'd', intro: 'i', sections: [{ h2: 'h', paragraphs: ['p'] }] }];
+  const h = JSON.parse(JSON.stringify(A.seoFormHtml('guides', data, 0))).html;
+  assert.match(h, /<select id="f_cat" data-path="0\.category" data-kind="input">/);
+  assert.match(h, /<option value="lettre" selected>Lettre de motivation<\/option>/);
+  assert.match(A.seoFormHtml('guides', data, 1).html, /<option value="emploi" selected>Trouver un emploi<\/option>/);
+});
