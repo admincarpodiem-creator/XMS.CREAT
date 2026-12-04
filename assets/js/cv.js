@@ -130,7 +130,7 @@ const ICONS={
 };
 const withIcon=(k,html)=>html.replace('<h4>',`<h4><i class="p-ico">${ICONS[k]||''}</i>`);
 const contactRows=id=>[['phone',id.phone],['mail',id.email],['pin',id.city]].filter(x=>x[1]).map(([k,v])=>`<div class="p-ct"><i class="p-ico">${ICONS[k]}</i><span>${esc(v)}</span></div>`).join('');
-const PREMIUM_LAYOUTS=new Set('D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG'.split(' '));
+const PREMIUM_LAYOUTS=new Set('D E F G H I J K L M N O P Q R S U V W X Y AA AB AC AD AE AF AG'.split(' '));
 function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
  const order=orderFor(r);
  const SIDE=['skills','qualities','languages','licence','interests'];
@@ -174,8 +174,6 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
   return wrap(L,`<header class="p-head"><div class="p-id">${idBlock(`<div class="p-contact">${ct()}</div>`)}</div><div class="p-ring">${photo||`<span>${ini}</span>`}</div></header>${cols(mainOf('line'),sideOf(lv))}`);
  if(L==='S') // Grille suisse : titres dans une colonne, filets noirs, carré de couleur
   return wrap(L,`<header class="p-head"><i class="p-sq" aria-hidden="true"></i><p class="name">${name}</p><div class="p-sub">${head()}<div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div></div></header><div class="p-grid">${all(k=>SIDE.includes(k)?lv(k):'line')}</div>`);
- if(L==='T') // Bandeau oblique
-  return wrap(L,`<header class="p-head"><div class="p-id">${idBlock()}</div>${photo?`<div class="p-av">${photo}</div>`:''}</header><div class="p-contact">${ct()}</div>${cols(mainOf('line'),sideOf(lv))}`);
  if(L==='U') // Carnet : en-tête quadrillé, titres surlignés
   return wrap(L,`<header class="p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${cols(mainOf('line'),sideOf(k=>k==='skills'?'stars':lv(k)),'side')}`);
  if(L==='V') // Monogramme : initiales géantes en filigrane
@@ -193,8 +191,6 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
   const sd=order.filter(k=>SIDE.includes(k)).map(k=>num(premiumSection(k,r,k==='skills'?'stars':lv(k)))).join('');
   return wrap(L,`<header class="p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${cols(m,sd)}`);
  }
- if(L==='Z') // Côté droit : colonne foncée à droite
-  return wrap(L,`<div class="p-main"><header class="p-head">${idBlock()}</header>${mainOf('line')}</div><aside class="p-side">${avatar}<section><h4>Contact</h4>${ct()}</section>${sideOf(lv)}</aside>`);
  if(L==='AA') // Étiquettes : titres verticaux dans la marge
   return wrap(L,`<header class="p-head"><div>${idBlock()}</div><div class="p-contact">${ct()}</div></header><div class="p-flow">${all(k=>SIDE.includes(k)?lv(k):'cols')}</div>`);
  if(L==='AB') // Nuit : page sombre, accent lumineux
