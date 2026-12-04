@@ -7,11 +7,11 @@ const { cvHtml, orderFor, themed, tint, TEMPLATES } = { ...w.XMS_CV, TEMPLATES: 
 const plain = x => JSON.parse(JSON.stringify(x));
 const sample = () => ({ ...w.XMS_EXAMPLES.resumeFromExample('confirme-management') });
 
-test('modèles premium : 6 par niveau, marqués premium, mises en page D à I', () => {
+test('modèles premium : 7 par niveau, marqués premium, mises en page D à J', () => {
   for (const lv of ['debutant', 'intermediaire', 'confirme']) {
     const p = TEMPLATES.filter(t => t.level === lv && t.premium);
-    assert.deepEqual(plain(p.map(t => t.layout).sort()), ['D', 'E', 'F', 'G', 'H', 'I']);
-    assert.deepEqual(plain(p.map(t => t.name).sort()), ['Angle', 'Atout', 'Mosaïque', 'Parcours', 'Signature', 'Vague'].sort());
+    assert.deepEqual(plain(p.map(t => t.layout).sort()), ['D', 'E', 'F', 'G', 'H', 'I', 'J']);
+    assert.deepEqual(plain(p.map(t => t.name).sort()), ['Angle', 'Atout', 'Clarté', 'Mosaïque', 'Parcours', 'Signature', 'Vague'].sort());
   }
   assert.equal(TEMPLATES.filter(t => !t.premium).length, 12);
   assert.ok(new Set(TEMPLATES.map(t => t.id)).size === TEMPLATES.length);
@@ -19,7 +19,7 @@ test('modèles premium : 6 par niveau, marqués premium, mises en page D à I', 
 
 test('rendu premium : chaque mise en page affiche nom, expériences et sections', () => {
   const r = sample(); r.identity.phone = '06 00 00 00 00';
-  for (const id of ['con-P1', 'con-P2', 'con-P3', 'con-P4', 'con-P5', 'con-P6']) {
+  for (const id of ['con-P1', 'con-P2', 'con-P3', 'con-P4', 'con-P5', 'con-P6', 'con-P7']) {
     const h = cvHtml(r, TEMPLATES.find(t => t.id === id));
     assert.match(h, /Maya Lefèvre/); assert.match(h, /Responsable de magasin/); assert.match(h, /Compétences/);
     assert.match(h, new RegExp(`L-${TEMPLATES.find(t => t.id === id).layout}`));
@@ -32,7 +32,7 @@ test('rendu premium : chaque mise en page affiche nom, expériences et sections'
 
 test('rendu premium : texte du CV échappé', () => {
   const r = sample(); r.identity.firstName = '<b>X'; r.summary = '<script>'; r.achievements = ['<i>y</i>'];
-  for (const id of ['con-P1', 'con-P2', 'con-P3', 'con-P4', 'con-P5', 'con-P6']) {
+  for (const id of ['con-P1', 'con-P2', 'con-P3', 'con-P4', 'con-P5', 'con-P6', 'con-P7']) {
     const h = cvHtml(r, TEMPLATES.find(t => t.id === id));
     assert.ok(!h.includes('<b>X') && !h.includes('<script>') && !h.includes('<i>y'), id);
   }
@@ -81,4 +81,13 @@ test('Angle, Mosaïque, Vague : icônes, avatar, coordonnées et niveaux de comp
   assert.equal(w.XMS_CV.skillLevel({ skillLevels: { a: 3 } }, 'a'), 3);
   assert.equal(w.XMS_CV.skillLevel({ skillLevels: { a: '3' } }, 'a'), 0);
   assert.equal(w.XMS_CV.skillLevel({}, 'a'), 0);
+});
+
+test('Clarté : présentation encadrée, formation à droite, expériences sur une ligne', () => {
+  const r = sample(); r.identity.phone = '06 00 00 00 00';
+  const h = cvHtml(r, TEMPLATES.find(t => t.id === 'con-P7'));
+  assert.match(h, /class="p-about"><h4>À propos de moi<\/h4><p>Manager de terrain/);
+  assert.match(h, /<strong>Responsable de magasin<\/strong>, Maison &amp; Vie, Toulouse — 02\/2019 – aujourd’hui/);
+  assert.ok(h.indexOf('class="p-side"') < h.indexOf('Formation'));
+  assert.match(h, /p-ph p-ph-ini">ML</);
 });

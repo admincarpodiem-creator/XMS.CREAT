@@ -10,7 +10,7 @@
   const FEATURES = [
     ['CV et lettres illimités, PDF sans filigrane', true, true, true],
     ['12 modèles classiques et tous les exemples', true, true, true],
-    ['6 modèles premium : Signature, Parcours, Atout, Angle, Mosaïque, Vague', false, true, true],
+    ['7 modèles premium : Signature, Parcours, Atout, Angle, Mosaïque, Vague, Clarté', false, true, true],
     ['Personnalisation des CV : couleur, police, ordre des rubriques', false, false, true],
     ['Bilan métier', true, true, true],
     ['Recherche d’entreprises qui recrutent (La Bonne Boîte) et entreprises gardées', false, true, true],

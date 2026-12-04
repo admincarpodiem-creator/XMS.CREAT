@@ -442,3 +442,24 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 /* Assistant : niveau des compétences */
 .skill-levels{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}.skill-levels summary{cursor:pointer;font-weight:600}
 .skill-levels-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:10px}.skill-levels-list label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-weight:500;font-size:14px}.skill-levels-list select{width:auto;min-width:130px;padding:6px 8px}
+/* Clarté : bande de couleur, présentation encadrée, titres soulignés */
+.cv.L-J{padding:0 0 12mm}
+.cv.L-J .p-top{display:grid;grid-template-columns:1fr 62mm;align-items:stretch}
+.cv.L-J .p-id{padding:11mm 9mm 0 13mm}
+.cv.L-J .name{font-size:25pt;font-weight:800;letter-spacing:-.01em;color:#1f1f1f}
+.cv.L-J .job{font-size:13pt;font-weight:700;color:#2b2b2b;margin-top:4px;line-height:1.3}
+.cv.L-J .p-about{background:#eeeeee;margin:7mm 0 0 -13mm;padding:5mm 9mm 6mm 13mm}
+.cv.L-J .p-about p{margin:0;line-height:1.5}
+.cv.L-J .p-band{background:var(--c2);padding:9mm 7mm 8mm;display:flex;flex-direction:column;gap:6mm}
+.cv.L-J .p-contact .p-ct{font-size:8.6pt}.cv.L-J .p-contact .p-ico{color:#333}
+.cv.L-J .p-ph{width:42mm;height:48mm;margin:0 auto;overflow:hidden;border:1.2mm solid #fff;background:#fff}
+.cv.L-J .p-ph .photo{width:100%;height:100%;border-radius:0;border:0;object-fit:cover}
+.cv.L-J .p-ph-ini{display:grid;place-items:center;font-size:24pt;font-weight:800;color:var(--c1);background:#fff}
+.cv.L-J .p-body{display:grid;grid-template-columns:1fr 62mm;gap:9mm;padding:8mm 9mm 0 13mm}
+.cv.L-J h4{border:0;border-bottom:2px solid var(--c1);padding-bottom:4px;margin:12px 0 8px;font-size:12pt;font-weight:700;color:#1f1f1f;text-transform:none;letter-spacing:0}
+.cv.L-J .p-about h4{margin-top:0}
+.cv.L-J .p-line{margin-bottom:2px}
+.cv.L-J .p-side ul{padding-left:15px}
+.cv.L-J .p-side .tags span{background:var(--c2)}
+.cv.dense.L-J .name{font-size:23pt}
+.cv.L-J .p-id{display:flex;flex-direction:column}.cv.L-J .p-about{flex:1}

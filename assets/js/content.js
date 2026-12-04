@@ -105,7 +105,10 @@ const TEMPLATES = [
  {id:'int-P6',level:'intermediaire',name:'Vague',layout:'I',c1:'#4a3f7a',c2:'#e9e6f5',cls:'',maxPages:1,premium:true},
  {id:'con-P4',level:'confirme',name:'Angle',layout:'G',c1:'#2bb3a3',c2:'#d9f3ef',cls:'dense',maxPages:2,premium:true},
  {id:'con-P5',level:'confirme',name:'Mosaïque',layout:'H',c1:'#3c4f8c',c2:'#e4e8f5',cls:'dense',maxPages:2,premium:true},
- {id:'con-P6',level:'confirme',name:'Vague',layout:'I',c1:'#7a3b2e',c2:'#f4e6e2',cls:'dense',maxPages:2,premium:true}];
+ {id:'con-P6',level:'confirme',name:'Vague',layout:'I',c1:'#7a3b2e',c2:'#f4e6e2',cls:'dense',maxPages:2,premium:true},
+ {id:'deb-P7',level:'debutant',name:'Clarté',layout:'J',c1:'#d9773f',c2:'#f4d7c3',cls:'airy',maxPages:1,premium:true},
+ {id:'int-P7',level:'intermediaire',name:'Clarté',layout:'J',c1:'#2f7fa8',c2:'#d4e7f2',cls:'',maxPages:1,premium:true},
+ {id:'con-P7',level:'confirme',name:'Clarté',layout:'J',c1:'#c0603a',c2:'#efd2c2',cls:'dense',maxPages:2,premium:true}];
 const LEVELS = {debutant:{name:'Débutant',desc:'Premier emploi, études, stages ou petits boulots. CV d’une page, mis en avant : vos qualités et votre formation.'},
  intermediaire:{name:'Intermédiaire',desc:'2 à 7 ans d’expérience. CV d’une page, mis en avant : vos expériences et compétences.'},
  confirme:{name:'Confirmé',desc:'8 ans d’expérience ou plus. CV d’une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};return {JOBS, QUALITIES, REPHRASINGS, LETTERS, TEMPLATES, LEVELS};

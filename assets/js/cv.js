@@ -75,7 +75,7 @@ function cvHtml(r,t){
  const SIDE=['skills','qualities','languages','licence','interests'];
  const style=`--c1:${t.c1};--c2:${t.c2}${t.font?';font-family:'+t.font:''}`;
  const fixed=t.maxPages===1?' fixed':'';
- if('DEFGHI'.includes(t.layout)&&t.layout)return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
+ if('DEFGHIJ'.includes(t.layout)&&t.layout)return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
  if(t.layout==='A'){
   const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
@@ -88,7 +88,7 @@ function cvHtml(r,t){
  }
  return `<div class="page${fixed}"><div class="cv L-C ${t.cls}" style="${style}"><div class="head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div>${order.map(k=>sectionHtml(k,r)).join('')}</div></div>`;
 }
-/* ---------- Modèles premium (Signature, Parcours, Atout, Angle, Mosaïque, Vague) ---------- */
+/* ---------- Modèles premium (Signature, Parcours, Atout, Angle, Mosaïque, Vague, Clarté) ---------- */
 const period=e=>[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd’hui':'')].filter(Boolean).join(' – ');
 const LANG_DOTS=[[/natif|maternel|bilingue|\bc2\b/,5],[/courant|avance|\bc1\b/,4],[/intermediaire|professionnel|\bb2\b|\bb1\b/,3],[/scolaire|notions|debutant|base|\ba2\b|\ba1\b/,2]];
 const langDots=lv=>{const n=norm(lv);for(const [re,d] of LANG_DOTS)if(re.test(n))return d;return 0};
@@ -99,6 +99,8 @@ function premiumSection(key,r,variant){
  const item=(when,title,sub,missions)=>variant==='cols'
   ?`<div class="xp p-row"><div class="p-when">${esc(when)}</div><div><div class="t">${esc(title)}</div>${sub?`<div class="m">${esc(sub)}</div>`:''}${missions}</div></div>`
   :`<div class="xp p-item">${when?`<span class="p-when">${esc(when)}</span>`:''}<div class="t">${esc(title)}</div>${sub?`<div class="m">${esc(sub)}</div>`:''}${missions}</div>`;
+ if(key==='experiences'&&variant==='inline'){const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
+  return `<section class="p-xp">${h(r.level==='debutant'?'Expériences':'Expériences professionnelles')}${x.map(e=>`<div class="xp"><div class="p-line"><strong>${esc(e.title||e.employer)}</strong>${[e.title?e.employer:'',e.city].filter(Boolean).map(v=>', '+esc(v)).join('')}${period(e)?` — ${esc(period(e))}`:''}</div>${(e.missions||[]).filter(Boolean).length?`<ul>${e.missions.filter(Boolean).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}
  if(key==='experiences'&&variant!=='plain'){const x=r.experiences.filter(e=>e.title||e.employer);if(!x.length)return'';
   return `<section class="p-xp">${h(r.level==='debutant'?'Expériences':'Expérience professionnelle')}${x.map(e=>item(period(e),e.title||e.employer,[e.title?e.employer:'',e.city].filter(Boolean).join(' · '),(e.missions||[]).filter(Boolean).length?`<ul>${e.missions.filter(Boolean).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'')).join('')}</section>`}
  if(key==='education'&&variant!=='plain'){const x=r.education.filter(e=>e.title);if(!x.length)return'';
@@ -159,6 +161,13 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>premiumSection(k,r,'cols')).join('');
   return `<div class="page${fixed}"><div class="cv L-I ${t.cls}" style="${style}"><div class="p-main"><header class="p-head">${avatar}<div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="p-contact">${contactRows(r.identity)}</div></div></header>${main}</div><aside class="p-side">${side}</aside></div></div>`;
  }
+ if(t.layout==='J'){ // Clarté : bande de couleur avec coordonnées et photo, présentation encadrée, deux colonnes
+  const SIDEJ=['skills','qualities','education','languages','licence','interests'];
+  const sum=r.summary.trim()?`<section class="p-about"><h4>À propos de moi</h4><p>${esc(r.summary)}</p></section>`:'';
+  const main=order.filter(k=>!SIDEJ.includes(k)&&k!=='summary').map(k=>k==='experiences'?premiumSection(k,r,'inline'):premiumSection(k,r,'plain')).join('');
+  const side=order.filter(k=>SIDEJ.includes(k)).map(k=>premiumSection(k,r,k==='skills'||k==='languages'?'bars':'plain')).join('');
+  return `<div class="page${fixed}"><div class="cv L-J ${t.cls}" style="${style}"><header class="p-top"><div class="p-id"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}${sum}</div><div class="p-band"><div class="p-contact">${contactRows(r.identity)}</div>${photo?`<div class="p-ph">${photo}</div>`:`<div class="p-ph p-ph-ini">${ini}</div>`}</div></header><div class="p-body"><div class="p-main">${main}</div><aside class="p-side">${side}</aside></div></div></div>`;
+ }
  // F : Atout
  const pitch=r.summary.trim()?`<div class="p-pitch"><span aria-hidden="true">“</span><p>${esc(r.summary)}</p></div>`:'';
  const main=order.filter(k=>!SIDE.includes(k)&&k!=='summary').map(k=>premiumSection(k,r,'wins')).join('');
@@ -193,7 +202,7 @@ function viewHome(){
  const gen=++homeGen;
  app.innerHTML=head()+`<div class="ex-head"><div><h1 class="cv-h">Mes CV</h1><p class="hint">Reprenez un CV enregistré, partez d’un exemple ou créez-en un nouveau.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="examples">Voir des exemples</button><button class="btn primary" type="button" data-act="new-cv">Nouveau CV</button></div></div>
  ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="template">Choisir le modèle</button><button class="btn primary" type="button" data-act="resume">Reprendre</button></div></div>`:''}
- <div class="tpl-teaser"><div><strong>Nouveau : 6 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Parcours, Atout, Angle, Mosaïque et Vague, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
+ <div class="tpl-teaser"><div><strong>Nouveau : 7 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Parcours, Atout, Angle, Mosaïque, Vague et Clarté, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
  <h2 class="ws-title">Enregistrés dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
  ctx.list().then(res=>{if(gen!==homeGen||mode!=='home')return;const box=app.querySelector('#homeList');if(!box)return;
   if(res.error){box.innerHTML='<p class="note">Impossible de charger vos CV. Vérifiez votre connexion.</p>';return}
@@ -333,7 +342,7 @@ function bindWizard(s){
 /* Offre du compte (null, 'plus' ou 'pro'), lue une fois par visite de l'écran Modèle. */
 let PLAN,planAsked=false;
 const paid=()=>PLAN==='plus'||PLAN==='pro';
-const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(135deg,${c1} 22%,#24272c 0 34%,#fff 0)`:x.layout==='H'?`radial-gradient(circle at 80% 30%,${c2} 25%,transparent 26%),radial-gradient(circle at 70% 80%,${c1}55 22%,#fff 23%)`:x.layout==='I'?`linear-gradient(90deg,${c1} 64%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
+const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(135deg,${c1} 22%,#24272c 0 34%,#fff 0)`:x.layout==='H'?`radial-gradient(circle at 80% 30%,${c2} 25%,transparent 26%),radial-gradient(circle at 70% 80%,${c1}55 22%,#fff 23%)`:x.layout==='I'?`linear-gradient(90deg,${c1} 64%,#fff 0)`:x.layout==='J'?`linear-gradient(90deg,#fff 62%,${c2} 0),linear-gradient(180deg,#eee 30%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
 function customHtml(){
  if(PLAN!=='pro')return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2><p class="hint">Avec l’offre Pro, choisissez la couleur, la police et l’ordre des rubriques de n’importe quel modèle.</p><a class="btn" href="#offres">Voir l’offre Pro</a></section>`;
  const cu=R.custom||{},cur=isHex(cu.c1)?cu.c1.toLowerCase():'';
