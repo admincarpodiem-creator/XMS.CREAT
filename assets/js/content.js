@@ -96,7 +96,16 @@ const TEMPLATES = [
  {id:'int-P3',level:'intermediaire',name:'Atout',layout:'F',c1:'#6d3fa0',c2:'#eee6f7',cls:'',maxPages:1,premium:true},
  {id:'con-P1',level:'confirme',name:'Signature',layout:'D',c1:'#5b2a3c',c2:'#f1e4e9',cls:'dense',maxPages:2,premium:true},
  {id:'con-P2',level:'confirme',name:'Parcours',layout:'E',c1:'#2f3e46',c2:'#e3e8ea',cls:'dense',maxPages:2,premium:true},
- {id:'con-P3',level:'confirme',name:'Atout',layout:'F',c1:'#0f1b3d',c2:'#e5e8f0',cls:'dense',maxPages:2,premium:true}];
+ {id:'con-P3',level:'confirme',name:'Atout',layout:'F',c1:'#0f1b3d',c2:'#e5e8f0',cls:'dense',maxPages:2,premium:true},
+ {id:'deb-P4',level:'debutant',name:'Horizon',layout:'G',c1:'#1f3a5f',c2:'#dde6f1',cls:'airy',maxPages:1,premium:true},
+ {id:'deb-P5',level:'debutant',name:'Éclat',layout:'H',c1:'#0e8a8a',c2:'#d8f0ef',cls:'airy',maxPages:1,premium:true},
+ {id:'deb-P6',level:'debutant',name:'Épure',layout:'I',c1:'#b0703c',c2:'#f5ebe1',cls:'airy',maxPages:1,premium:true},
+ {id:'int-P4',level:'intermediaire',name:'Horizon',layout:'G',c1:'#23344d',c2:'#e1e7ef',cls:'',maxPages:1,premium:true},
+ {id:'int-P5',level:'intermediaire',name:'Éclat',layout:'H',c1:'#b03a48',c2:'#f6e2e5',cls:'',maxPages:1,premium:true},
+ {id:'int-P6',level:'intermediaire',name:'Épure',layout:'I',c1:'#3d5a40',c2:'#e5ede5',cls:'',maxPages:1,premium:true},
+ {id:'con-P4',level:'confirme',name:'Horizon',layout:'G',c1:'#1d2b36',c2:'#e2e7eb',cls:'dense',maxPages:2,premium:true},
+ {id:'con-P5',level:'confirme',name:'Éclat',layout:'H',c1:'#284b8c',c2:'#e1e8f5',cls:'dense',maxPages:2,premium:true},
+ {id:'con-P6',level:'confirme',name:'Épure',layout:'I',c1:'#7a2e3b',c2:'#f2e4e7',cls:'dense',maxPages:2,premium:true}];
 const LEVELS = {debutant:{name:'Débutant',desc:'Premier emploi, études, stages ou petits boulots. CV d’une page, mis en avant : vos qualités et votre formation.'},
  intermediaire:{name:'Intermédiaire',desc:'2 à 7 ans d’expérience. CV d’une page, mis en avant : vos expériences et compétences.'},
  confirme:{name:'Confirmé',desc:'8 ans d’expérience ou plus. CV d’une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};return {JOBS, QUALITIES, REPHRASINGS, LETTERS, TEMPLATES, LEVELS};

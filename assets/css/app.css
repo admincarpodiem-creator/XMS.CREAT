@@ -353,3 +353,60 @@ footer a{color:inherit}
 @media(max-width:720px){nav.main{scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:0 0 auto}}
 nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{display:none}
 @media(max-width:520px){.top-actions{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}.top-actions .btn{flex:0 0 auto}}
+/* Icônes et avatar communs aux modèles premium */
+.cv .p-ico{display:inline-grid;place-items:center;font-style:normal;flex:0 0 auto}
+.cv .p-ct{display:flex;align-items:center;gap:7px;margin:4px 0;font-size:8.8pt;word-break:break-word}
+.cv .p-av{width:34mm;height:34mm;border-radius:50%;overflow:hidden;flex:0 0 auto}
+.cv .p-av .photo{width:100%;height:100%;border-radius:0;object-fit:cover;border:0}
+.cv .p-av-ini{display:grid;place-items:center;font-weight:800;font-size:22pt;letter-spacing:.02em}
+/* Horizon : colonne foncée pleine hauteur */
+.cv.L-G{display:grid;grid-template-columns:68mm 1fr;min-height:297mm}
+.cv.L-G .p-side{background:color-mix(in srgb,var(--c1) 88%,#000);color:#eef2f6;padding:12mm 7mm}
+.cv.L-G .p-av{margin:0 auto 7mm;box-shadow:0 0 0 2.5mm rgba(255,255,255,.12),0 0 0 3mm var(--c2)}
+.cv.L-G .p-av-ini{background:var(--c2);color:var(--c1)}
+.cv.L-G .p-side h4{color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:4px;font-size:9.5pt;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:7px}
+.cv.L-G .p-side .p-ico{color:var(--c2)}
+.cv.L-G .p-side .tags span{background:rgba(255,255,255,.12);color:#fff}
+.cv.L-G .p-side ul{padding-left:14px}
+.cv.L-G .p-side .p-dots i{background:rgba(255,255,255,.25)}.cv.L-G .p-side .p-dots i.on{background:var(--c2)}
+.cv.L-G .p-main{padding:14mm 11mm 12mm}
+.cv.L-G .p-head{margin-bottom:9mm;padding-bottom:6mm;border-bottom:3px solid var(--c1)}
+.cv.L-G .name{font-size:27pt;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.cv.L-G .job{font-size:11pt;letter-spacing:.06em}
+.cv.L-G .p-main h4{border:0;display:flex;align-items:center;gap:9px;font-size:11pt;text-transform:uppercase;letter-spacing:.08em;color:var(--c1);margin-bottom:8px}
+.cv.L-G .p-main h4 .p-ico{width:22px;height:22px;border-radius:50%;background:var(--c1);color:#fff;font-size:12px}
+.cv.L-G .p-item{position:relative;padding-left:6mm;margin-bottom:9px;border-left:1.5px solid var(--c2);margin-left:10px}
+.cv.L-G .p-item .p-when{display:block;font-size:8.5pt;font-weight:600;color:var(--c1);margin-bottom:1px}
+.cv.L-G .p-item::before{content:"";position:absolute;left:-5px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--c1)}
+/* Éclat : en-tête en biais, médaillon */
+.cv.L-H .p-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8mm;padding:12mm 14mm 16mm;background:var(--c1);color:#fff;clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+.cv.L-H .name{font-size:28pt;letter-spacing:-.01em}
+.cv.L-H .job{color:#fff;opacity:.9;font-weight:500;letter-spacing:.04em}
+.cv.L-H .p-av{width:36mm;height:36mm;border:2mm solid #fff;box-shadow:0 0 0 .6mm var(--c2)}
+.cv.L-H .p-av-ini{background:#fff;color:var(--c1)}
+.cv.L-H .p-body{display:grid;grid-template-columns:58mm 1fr;gap:9mm;padding:3mm 14mm 10mm}
+.cv.L-H .p-side{background:var(--c2);border-radius:0 0 18px 0;padding:6mm 5mm;align-self:start}
+.cv.L-H h4{border:0;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.1em;font-size:9.3pt;color:var(--c1);margin-bottom:7px}
+.cv.L-H .p-main h4{padding-bottom:5px;background:linear-gradient(var(--c1),var(--c1)) 0 100%/14mm 2px no-repeat}
+.cv.L-H .p-side .p-ico{color:var(--c1)}
+.cv.L-H .p-main h4 .p-ico{color:var(--c1);font-size:13px}
+.cv.L-H .p-side .tags span{background:#fff}
+.cv.L-H .p-side .p-dots i{background:#fff}.cv.L-H .p-side .p-dots i.on{background:var(--c1)}
+.cv.L-H .p-row{display:grid;grid-template-columns:22mm 1fr;gap:4mm}
+.cv.L-H .p-row .p-when{font-size:8.3pt;color:var(--c1);font-weight:600;white-space:normal;padding-top:1px}
+/* Épure : centré, lettres espacées, filets fins */
+.cv.L-I{padding:15mm 16mm 12mm}
+.cv.L-I .p-head{text-align:center;padding-bottom:7mm;margin-bottom:8mm;border-bottom:1px solid #d9d6d2}
+.cv.L-I .p-av{width:24mm;height:24mm;margin:0 auto 5mm;box-shadow:0 0 0 1px #d9d6d2,0 0 0 1.4mm #fff,0 0 0 1.8mm var(--c1)}
+.cv.L-I .name{font-weight:300;font-size:25pt;text-transform:uppercase;letter-spacing:.32em;line-height:1.15}
+.cv.L-I .job{font-size:9pt;font-weight:600;text-transform:uppercase;letter-spacing:.28em;color:var(--c1);margin-top:6px}
+.cv.L-I .p-contact{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px 0;margin-top:5mm;font-size:8.8pt;color:#555}
+.cv.L-I .p-contact b{width:4px;height:4px;border-radius:50%;background:var(--c1);margin:0 10px;display:inline-block}
+.cv.L-I .p-body{display:grid;grid-template-columns:50mm 1fr;gap:10mm}
+.cv.L-I .p-side{border-right:1px solid #e6e2dc;padding-right:7mm}
+.cv.L-I h4{border:0;font-size:8.3pt;font-weight:600;text-transform:uppercase;letter-spacing:.24em;color:#222;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.cv.L-I h4::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c1)}
+.cv.L-I .tags span{background:none;border:1px solid #ddd;border-radius:2px}
+.cv.L-I .p-row{display:grid;grid-template-columns:22mm 1fr;gap:4mm}
+.cv.L-I .p-row .p-when{font-size:8.3pt;color:#777;white-space:normal;padding-top:1px}
+.cv.dense.L-G .name,.cv.dense.L-H .name{font-size:24pt}.cv.dense.L-I .name{font-size:22pt}
