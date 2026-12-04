@@ -101,6 +101,8 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--m
 .letter .sign{margin-top:10mm;margin-left:auto;width:75mm}
 #print-area{display:none}
 @page{size:A4;margin:0}
+/* Les fonds de couleur des CV doivent s'imprimer même si « Graphiques d'arrière-plan » est décoché. */
+.page,.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{
   body{background:#fff}
   body>*:not(#print-area){display:none!important}

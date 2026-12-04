@@ -288,3 +288,12 @@ test('admin : la dernière offre de test connue s’affiche immédiatement, puis
     assert.deepEqual(s.errors, []);
   } finally { await s.browser.close(); }
 });
+
+test('PDF : les fonds de couleur des CV s’impriment même sans « Graphiques d’arrière-plan »', async () => {
+  const s = await openSite({ session: false });
+  try {
+    await s.go('#accueil', 600);
+    const v = await s.page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = XMS_CV.cvHtml(XMS_EXAMPLES.resumeFromExample('intermediaire-admin'), XMS_DATA.TEMPLATES.find(x => x.id === 'int-A')); document.body.appendChild(d); const el = d.querySelector('.cv'); const cs = getComputedStyle(el); return cs.printColorAdjust || cs.webkitPrintColorAdjust; });
+    assert.equal(v, 'exact');
+  } finally { await s.browser.close(); }
+});
