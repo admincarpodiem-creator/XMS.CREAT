@@ -809,3 +809,4 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 .cv.L-AF .p-head{margin-bottom:14mm}
 .cv.L-V .p-mono{opacity:.25}
 .cv.L-R .p-side{padding-top:16mm}
+.cv.L-Y{min-height:297mm}.page.fixed .cv.L-Y{height:100%}
