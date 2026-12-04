@@ -27,6 +27,9 @@ const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 /* ---------- Personnalisation (offre Pro) : couleur, police, ordre et rubriques masquées ---------- */
 const FONTS={moderne:{label:'Moderne',css:"Inter,Arial,sans-serif"},classique:{label:'Classique',css:"'Source Serif 4',Georgia,serif"},douce:{label:'Douce',css:"Nunito,Arial,sans-serif"}};
 const PALETTE=['#0f1b3d','#1f4e79','#3a5ba0','#0e7c66','#2d6a4f','#6d3fa0','#7a1f2b','#a34f36','#d9483a','#37474f'];
+const SKILL_LEVELS=['Sans niveau','Notions','Bases','Bon niveau','Très bon niveau','Expert'];
+/** Niveau 1 à 5 d'une compétence, ou 0. */
+const skillLevel=(r,sk)=>{const n=(r.skillLevels||{})[sk];return Number.isInteger(n)&&n>=1&&n<=5?n:0};
 const SECTION_LABELS={summary:'Présentation',achievements:'Réalisations clés',experiences:'Expériences',skills:'Compétences',education:'Formation',qualities:'Qualités',languages:'Langues',licence:'Permis et mobilité',interests:'Centres d’intérêt'};
 const isHex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
 /** Teinte claire assortie : la couleur mélangée à 86 % de blanc. */
@@ -85,7 +88,7 @@ function cvHtml(r,t){
  }
  return `<div class="page${fixed}"><div class="cv L-C ${t.cls}" style="${style}"><div class="head"><div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="contact">${contact.join(' · ')}</div></div>${photo}</div>${order.map(k=>sectionHtml(k,r)).join('')}</div></div>`;
 }
-/* ---------- Modèles premium (Signature, Parcours, Atout, Horizon, Éclat, Épure) ---------- */
+/* ---------- Modèles premium (Signature, Parcours, Atout, Angle, Mosaïque, Vague) ---------- */
 const period=e=>[fmtDate(e.start),e.end?fmtDate(e.end):(e.start?'aujourd’hui':'')].filter(Boolean).join(' – ');
 const LANG_DOTS=[[/natif|maternel|bilingue|\bc2\b/,5],[/courant|avance|\bc1\b/,4],[/intermediaire|professionnel|\bb2\b|\bb1\b/,3],[/scolaire|notions|debutant|base|\ba2\b|\ba1\b/,2]];
 const langDots=lv=>{const n=norm(lv);for(const [re,d] of LANG_DOTS)if(re.test(n))return d;return 0};
@@ -101,7 +104,8 @@ function premiumSection(key,r,variant){
  if(key==='education'&&variant!=='plain'){const x=r.education.filter(e=>e.title);if(!x.length)return'';
   return `<section class="p-xp">${h('Formation')}${x.map(e=>item(e.year||'',e.title,e.school||'','')).join('')}</section>`}
  if(key==='languages'){const x=r.languages.filter(l=>l.name);if(!x.length)return'';
-  return `<section>${h('Langues')}<div class="p-langs">${x.map(l=>{const d=langDots(l.level);return `<div><span>${esc(l.name)}</span>${d?`<span class="p-dots" aria-label="${esc(l.level)}">${'<i class="on"></i>'.repeat(d)}${'<i></i>'.repeat(5-d)}</span>`:`<span class="m">${esc(l.level||'')}</span>`}</div>`}).join('')}</div></section>`}
+  return `<section>${h('Langues')}<div class="p-langs">${x.map(l=>{const d=langDots(l.level);return `<div><span>${esc(l.name)}</span>${d?(variant==='bars'?`<span class="p-bar" aria-label="${esc(l.level)}"><b style="width:${d*20}%"></b></span>`:`<span class="p-dots${variant==='squares'?' sq':''}" aria-label="${esc(l.level)}">${'<i class="on"></i>'.repeat(d)}${'<i></i>'.repeat(5-d)}</span>`):`<span class="m">${esc(l.level||'')}</span>`}</div>`}).join('')}</div></section>`}
+ if(key==='skills'&&r.skills.length&&(variant==='bars'||variant==='stars')&&r.skills.some(x=>skillLevel(r,x)))return `<section>${h('Compétences')}<div class="p-levels">${r.skills.map(x=>{const n=skillLevel(r,x);return `<div><span>${esc(x)}</span>${n?(variant==='stars'?`<span class="p-stars" aria-label="${SKILL_LEVELS[n]}">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`:`<span class="p-bar" aria-label="${SKILL_LEVELS[n]}"><b style="width:${n*20}%"></b></span>`):''}</div>`}).join('')}</div></section>`;
  if(key==='skills'&&r.skills.length)return `<section>${h('Compétences')}<div class="tags p-skills">${r.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>`;
  if(key==='achievements'&&variant==='wins'){const a=r.achievements.filter(x=>x.trim());return a.length?`<section>${h('Réalisations clés')}<div class="p-wins">${a.map(x=>`<div><b aria-hidden="true">✓</b><span>${esc(x)}</span></div>`).join('')}</div></section>`:''}
  return sectionHtml(key,r);
@@ -140,21 +144,20 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
  }
  const ini=esc(initials(r.identity).toUpperCase())||'·';
  const avatar=photo?`<div class="p-av">${photo}</div>`:`<div class="p-av p-av-ini">${ini}</div>`;
- if(t.layout==='G'){ // Horizon : colonne foncée pleine hauteur, photo ronde cerclée, icônes
-  const side=order.filter(k=>SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'plain'))).join('');
+ if(t.layout==='G'){ // Angle : colonne foncée, angles de couleur, barres de niveau
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'bars'))).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'line'))).join('');
-  return `<div class="page${fixed}"><div class="cv L-G ${t.cls}" style="${style}"><aside class="p-side">${avatar}<section><h4>Contact</h4>${contactRows(r.identity)}</section>${side}</aside><div class="p-main"><header class="p-head"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</header>${main}</div></div></div>`;
+  return `<div class="page${fixed}"><div class="cv L-G ${t.cls}" style="${style}"><i class="p-corner p-c1" aria-hidden="true"></i><i class="p-corner p-c2" aria-hidden="true"></i><aside class="p-side">${avatar}<section><h4><i class="p-ico">${ICONS.phone}</i>Contact</h4>${contactRows(r.identity)}</section>${side}</aside><div class="p-main"><header class="p-head"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</header>${main}</div></div></div>`;
  }
- if(t.layout==='H'){ // Éclat : en-tête en biais, photo en médaillon, deux colonnes
-  const side=order.filter(k=>SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'plain'))).join('');
-  const main=order.filter(k=>!SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'cols'))).join('');
-  return `<div class="page${fixed}"><div class="cv L-H ${t.cls}" style="${style}"><header class="p-head"><div class="p-id"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</div>${avatar}</header><div class="p-body"><aside class="p-side"><section><h4><i class="p-ico">${ICONS.pin}</i>Contact</h4>${contactRows(r.identity)}</section>${side}</aside><div class="p-main">${main}</div></div></div></div>`;
+ if(t.layout==='H'){ // Mosaïque : formes douces en fond, une colonne, coordonnées en ligne
+  const body=order.map(k=>premiumSection(k,r,k==='skills'?'stars':'line')).join('');
+  const ct=[['E-mail',r.identity.email],['Téléphone',r.identity.phone],['Ville',r.identity.city]].filter(x=>x[1]).map(([l,v])=>`<div><small>${l}</small><span>${esc(v)}</span></div>`).join('');
+  return `<div class="page${fixed}"><div class="cv L-H ${t.cls}" style="${style}"><div class="p-shapes" aria-hidden="true">${'<i></i>'.repeat(18)}</div><header class="p-head"><div class="p-id"><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}</div>${photo?`<div class="p-ph">${photo}</div>`:''}</header>${ct?`<div class="p-contact">${ct}</div>`:''}<div class="p-main">${body}</div></div></div>`;
  }
- if(t.layout==='I'){ // Épure : en-tête centré, lettres espacées, filets fins
-  const side=order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,'plain')).join('');
+ if(t.layout==='I'){ // Vague : grand panneau de couleur, colonne claire à séparateurs arrondis
+  const side=order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,k==='languages'?'squares':'bars')).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>premiumSection(k,r,'cols')).join('');
-  const ct=[r.identity.phone,r.identity.email,r.identity.city].filter(Boolean).map(esc).join('<b aria-hidden="true"></b>');
-  return `<div class="page${fixed}"><div class="cv L-I ${t.cls}" style="${style}"><header class="p-head">${photo?`<div class="p-av">${photo}</div>`:''}<p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}${ct?`<div class="p-contact">${ct}</div>`:''}</header><div class="p-body"><aside class="p-side">${side}</aside><div class="p-main">${main}</div></div></div></div>`;
+  return `<div class="page${fixed}"><div class="cv L-I ${t.cls}" style="${style}"><div class="p-main"><header class="p-head">${avatar}<div><p class="name">${name}</p>${job?`<p class="job">${job}</p>`:''}<div class="p-contact">${contactRows(r.identity)}</div></div></header>${main}</div><aside class="p-side">${side}</aside></div></div>`;
  }
  // F : Atout
  const pitch=r.summary.trim()?`<div class="p-pitch"><span aria-hidden="true">“</span><p>${esc(r.summary)}</p></div>`:'';
@@ -190,7 +193,7 @@ function viewHome(){
  const gen=++homeGen;
  app.innerHTML=head()+`<div class="ex-head"><div><h1 class="cv-h">Mes CV</h1><p class="hint">Reprenez un CV enregistré, partez d’un exemple ou créez-en un nouveau.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="examples">Voir des exemples</button><button class="btn primary" type="button" data-act="new-cv">Nouveau CV</button></div></div>
  ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="template">Choisir le modèle</button><button class="btn primary" type="button" data-act="resume">Reprendre</button></div></div>`:''}
- <div class="tpl-teaser"><div><strong>Nouveau : 6 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Parcours, Atout, Horizon, Éclat et Épure, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
+ <div class="tpl-teaser"><div><strong>Nouveau : 6 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Parcours, Atout, Angle, Mosaïque et Vague, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
  <h2 class="ws-title">Enregistrés dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
  ctx.list().then(res=>{if(gen!==homeGen||mode!=='home')return;const box=app.querySelector('#homeList');if(!box)return;
   if(res.error){box.innerHTML='<p class="note">Impossible de charger vos CV. Vérifiez votre connexion.</p>';return}
@@ -254,6 +257,7 @@ function stepBody(s){
   return `<h3>Ce que vous savez faire</h3>${job?'':'<p class="hint">Choisissez un métier à l’étape précédente pour avoir des suggestions.</p>'}
   <div class="chips">${pool.map(s=>`<label class="chip ${R.skills.includes(s)?'on':''}"><input type="checkbox" data-skill="${esc(s)}" ${R.skills.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>
   <div class="row" style="margin-top:10px"><input type="text" id="newskill" placeholder="Ajouter une compétence" style="max-width:320px" aria-label="Ajouter une compétence"><button class="btn" id="addskill">Ajouter</button></div>
+  ${R.skills.length?`<details class="skill-levels"${Object.keys(R.skillLevels||{}).length?' open':''}><summary>Indiquer un niveau pour chaque compétence <span class="hint">(facultatif, affiché en barres dans certains modèles premium)</span></summary><div class="skill-levels-list">${R.skills.map(sk=>`<label><span>${esc(sk)}</span><select data-level="${esc(sk)}" aria-label="Niveau en ${esc(sk)}">${SKILL_LEVELS.map((l,i)=>`<option value="${i}"${(R.skillLevels||{})[sk]===i?' selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div></details>`:''}
   <h3 style="margin-top:22px">Vos qualités <span class="hint">(3 à 5 conseillées)</span></h3>
   <div class="chips">${QUALITIES.map(s=>`<label class="chip ${R.qualities.includes(s)?'on':''}"><input type="checkbox" data-qual="${esc(s)}" ${R.qualities.includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`}
  case 'languages':return `${R.languages.map((l,i)=>`<div class="two item">${field(`languages.${i}.name`,'Langue')}<div><label for="lv${i}">Niveau</label><select id="lv${i}" data-bind="languages.${i}.level">${['','Notions','Je me débrouille','Courant','Langue maternelle'].map(o=>`<option ${l.level===o?'selected':''}>${o}</option>`).join('')}</select></div><button class="btn ghost" data-dellang="${i}">Supprimer</button></div>`).join('')}<button class="btn" id="addlang">+ Ajouter une langue</button>`;
@@ -287,7 +291,8 @@ function bindWizard(s){
   else if(el.dataset.csv){R[el.dataset.csv]=el.value.split(',').map(x=>x.trim()).filter(Boolean);changed()}});
  f.addEventListener('change',e=>{const el=e.target;
   const tog=(arr,v)=>{const i=arr.indexOf(v);el.checked?(i<0&&arr.push(v)):(i>=0&&arr.splice(i,1));el.closest('.chip')?.classList.toggle('on',el.checked);changed()};
-  if(el.dataset.skill)tog(R.skills,el.dataset.skill);
+  if(el.dataset.skill){tog(R.skills,el.dataset.skill);if(!el.checked&&R.skillLevels)delete R.skillLevels[el.dataset.skill];changed(true)}
+  if(el.dataset.level!==undefined){const n=Number(el.value);R.skillLevels={...(R.skillLevels||{})};if(n>=1&&n<=5)R.skillLevels[el.dataset.level]=n;else delete R.skillLevels[el.dataset.level];changed()}
   if(el.dataset.qual)tog(R.qualities,el.dataset.qual);
   if(el.dataset.lic)tog(R.drivingLicence,el.dataset.lic);
   if(el.dataset.bind&&el.tagName==='SELECT'){setP(R,el.dataset.bind,el.value);changed()}
@@ -328,7 +333,7 @@ function bindWizard(s){
 /* Offre du compte (null, 'plus' ou 'pro'), lue une fois par visite de l'écran Modèle. */
 let PLAN,planAsked=false;
 const paid=()=>PLAN==='plus'||PLAN==='pro';
-const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(90deg,${c1} 30%,#fff 0)`:x.layout==='H'?`linear-gradient(160deg,${c1} 45%,${c2} 46%)`:x.layout==='I'?`linear-gradient(180deg,#fff 40%,${c1} 0 44%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
+const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(135deg,${c1} 22%,#24272c 0 34%,#fff 0)`:x.layout==='H'?`radial-gradient(circle at 80% 30%,${c2} 25%,transparent 26%),radial-gradient(circle at 70% 80%,${c1}55 22%,#fff 23%)`:x.layout==='I'?`linear-gradient(90deg,${c1} 64%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
 function customHtml(){
  if(PLAN!=='pro')return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2><p class="hint">Avec l’offre Pro, choisissez la couleur, la police et l’ordre des rubriques de n’importe quel modèle.</p><a class="btn" href="#offres">Voir l’offre Pro</a></section>`;
  const cu=R.custom||{},cur=isHex(cu.c1)?cu.c1.toLowerCase():'';
@@ -386,5 +391,5 @@ function mount(c){
  render0();window.scrollTo(0,0);
 }
 const setMode=m=>{pending=m;stepIdx=0};
-window.XMS_CV=Object.freeze({cvHtml,orderFor,themed,tint,FONTS,PALETTE,SECTION_LABELS,sectionHtml,tplFor,measure,mount,setMode,scalePreview,emptyResume,suggestLevel,searchJobs,getJob,STEPS,SECTION_ORDER});
+window.XMS_CV=Object.freeze({cvHtml,skillLevel,SKILL_LEVELS,orderFor,themed,tint,FONTS,PALETTE,SECTION_LABELS,sectionHtml,tplFor,measure,mount,setMode,scalePreview,emptyResume,suggestLevel,searchJobs,getJob,STEPS,SECTION_ORDER});
 })();

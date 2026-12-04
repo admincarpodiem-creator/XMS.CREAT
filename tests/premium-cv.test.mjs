@@ -11,7 +11,7 @@ test('modèles premium : 6 par niveau, marqués premium, mises en page D à I', 
   for (const lv of ['debutant', 'intermediaire', 'confirme']) {
     const p = TEMPLATES.filter(t => t.level === lv && t.premium);
     assert.deepEqual(plain(p.map(t => t.layout).sort()), ['D', 'E', 'F', 'G', 'H', 'I']);
-    assert.deepEqual(plain(p.map(t => t.name).sort()), ['Atout', 'Horizon', 'Parcours', 'Signature', 'Éclat', 'Épure'].sort());
+    assert.deepEqual(plain(p.map(t => t.name).sort()), ['Angle', 'Atout', 'Mosaïque', 'Parcours', 'Signature', 'Vague'].sort());
   }
   assert.equal(TEMPLATES.filter(t => !t.premium).length, 12);
   assert.ok(new Set(TEMPLATES.map(t => t.id)).size === TEMPLATES.length);
@@ -63,12 +63,22 @@ test('personnalisation : valeurs invalides ignorées', () => {
   assert.doesNotMatch(cvHtml(r, t), /url\(x\)/);
 });
 
-test('nouveaux modèles : icônes de contact et de rubrique, initiales sans photo, photo ronde avec photo', () => {
+test('Angle, Mosaïque, Vague : icônes, avatar, coordonnées et niveaux de compétences', () => {
   const r = sample(); r.identity.phone = '06 00 00 00 00'; r.identity.email = 'm@x.fr';
   const g = cvHtml(r, TEMPLATES.find(t => t.id === 'con-P4'));
-  assert.match(g, /class="p-ct"><i class="p-ico"><svg/); assert.match(g, /<h4><i class="p-ico"><svg/); assert.match(g, /p-av-ini">ML</);
-  const h = cvHtml({ ...r, identity: { ...r.identity, showPhoto: true, photoDataUrl: 'data:image/png;base64,AAAA' } }, TEMPLATES.find(t => t.id === 'con-P5'));
-  assert.match(h, /class="p-av"><img class="photo"/); assert.doesNotMatch(h, /p-av-ini/);
-  const i = cvHtml(r, TEMPLATES.find(t => t.id === 'con-P6'));
-  assert.match(i, /L-I/); assert.match(i, /06 00 00 00 00<b aria-hidden="true"><\/b>m@x\.fr/);
+  assert.match(g, /class="p-ct"><i class="p-ico"><svg/); assert.match(g, /<h4><i class="p-ico"><svg/); assert.match(g, /p-av-ini">ML</); assert.match(g, /p-corner/);
+  assert.doesNotMatch(g, /p-levels/);                               // compétences sans niveau : pas de barres
+  r.skillLevels = { [r.skills[0]]: 4, [r.skills[1]]: 9 };           // 9 : niveau invalide ignoré
+  const g2 = cvHtml(r, TEMPLATES.find(t => t.id === 'con-P4'));
+  assert.match(g2, /class="p-bar" aria-label="Très bon niveau"><b style="width:80%"/);
+  assert.match(g2, /p-levels/); assert.equal((g2.match(/<b style="width:/g) || []).length, 1 + 2); // 1 compétence notée + 2 langues
+  const h = cvHtml(r, TEMPLATES.find(t => t.id === 'con-P5'));
+  assert.match(h, /p-shapes/); assert.match(h, /<small>E-mail<\/small><span>m@x\.fr/); assert.match(h, /class="p-stars" aria-label="Très bon niveau">★★★★<i>★<\/i>/);
+  const withPhoto = { ...r, identity: { ...r.identity, showPhoto: true, photoDataUrl: 'data:image/png;base64,AAAA' } };
+  assert.match(cvHtml(withPhoto, TEMPLATES.find(t => t.id === 'con-P5')), /class="p-ph"><img class="photo"/);
+  const i = cvHtml(withPhoto, TEMPLATES.find(t => t.id === 'con-P6'));
+  assert.match(i, /class="p-av"><img class="photo"/); assert.match(i, /p-dots sq/);
+  assert.equal(w.XMS_CV.skillLevel({ skillLevels: { a: 3 } }, 'a'), 3);
+  assert.equal(w.XMS_CV.skillLevel({ skillLevels: { a: '3' } }, 'a'), 0);
+  assert.equal(w.XMS_CV.skillLevel({}, 'a'), 0);
 });

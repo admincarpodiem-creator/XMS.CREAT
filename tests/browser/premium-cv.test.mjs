@@ -79,3 +79,20 @@ test('modèles faciles à trouver : bandeau sur Mes CV, raccourci depuis le brou
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('assistant : niveau facultatif par compétence, enregistré et affiché en barres', async () => {
+  const { browser, page, errors, go } = await site('pro');
+  try {
+    await go('#espace-cv', 600);
+    await page.evaluate(c => localStorage.setItem('xms.creat.draft', JSON.stringify({ ...c, templateId: 'int-P4' })), cv.content);
+    await page.reload(); await wait(900);
+    await page.click('[data-act="resume"]'); await wait(300);
+    for (let i = 0; i < 6 && !(await page.locator('.skill-levels').count()); i++) { await page.click('#next').catch(() => {}); await wait(200); }
+    await page.click('.skill-levels summary');
+    await page.selectOption('[data-level="Encaissement"]', '4'); await wait(150);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).skillLevels.Encaissement), 4);
+    await page.click('.cv-meta [data-mode="template"]'); await page.waitForSelector('#pv .L-G');
+    assert.equal(await page.locator('#pv .p-bar').count() >= 1, true);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
