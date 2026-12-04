@@ -516,3 +516,86 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 .cv.L-M .p-row{display:grid;grid-template-columns:22mm 1fr;gap:4mm}
 .cv.L-M .p-row .p-when{font-size:8.3pt;color:#777;white-space:normal;padding-top:1px}
 .cv.dense.L-K .name,.cv.dense.L-L .name{font-size:24pt}.cv.dense.L-M .name{font-size:22pt}
+/* ---------- Catalogue Pro : bases N à Q ---------- */
+/* Manifeste : couverture de magazine */
+.cv.L-N{padding:14mm 15mm 12mm;--fd:"Fraunces",Georgia,serif}
+.cv.L-N .p-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name av" "meta av";column-gap:8mm;border-bottom:3px solid #141414;padding-bottom:5mm;margin-bottom:7mm}
+.cv.L-N .name{grid-area:name;font-family:var(--fd);line-height:.86;margin:0;letter-spacing:-.035em}
+.cv.L-N .p-first{display:block;font-weight:300;font-style:italic;font-size:30pt;color:var(--c1)}
+.cv.L-N .p-last{display:block;font-weight:900;font-size:56pt;text-transform:uppercase;color:#141414}
+.cv.L-N .p-meta{grid-area:meta;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin-top:5mm}
+.cv.L-N .job{font-size:9pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0}
+.cv.L-N .p-contact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;font-size:8.5pt;color:#444}
+.cv.L-N .p-av{grid-area:av;width:30mm;height:40mm;border-radius:0;align-self:end;filter:grayscale(1) contrast(1.05)}
+.cv.L-N .p-body{display:grid;grid-template-columns:1fr 50mm;gap:9mm}
+.cv.L-N .p-main h4{border:0;padding:0;margin:0 0 8px;font-family:var(--fd);font-size:17pt;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:9px}
+.cv.L-N .p-num{font-family:Inter,sans-serif;font-size:8pt;font-weight:800;color:#fff;background:var(--c1);padding:3px 5px;letter-spacing:.06em;transform:translateY(-3px)}
+.cv.L-N .p-main section{margin-bottom:7mm}
+.cv.L-N .p-row{display:grid;grid-template-columns:21mm 1fr;gap:4mm;padding-top:5px;border-top:1px solid #e4e0da;margin-bottom:8px}
+.cv.L-N .p-row .p-when{font-size:8.2pt;color:#666;white-space:normal}
+.cv.L-N .p-side{border-left:1px solid #141414;padding-left:6mm}
+.cv.L-N .p-side h4{border:0;padding:0;font-size:7.8pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c1);margin:0 0 6px}
+.cv.L-N .p-side section{margin-bottom:7mm}
+.cv.L-N .p-side ul{list-style:none;padding:0}.cv.L-N .p-side li{padding:3px 0;border-bottom:1px dotted #bbb}
+.cv.L-N .tags span{background:none;border:1px solid #141414;border-radius:0;font-size:8.3pt}
+/* Ligne de vie : colonne vertébrale */
+.cv.L-O{padding:13mm 14mm 11mm;--fd:"Space Grotesk",Inter,sans-serif;font-family:var(--fd)}
+.cv.L-O .p-head{display:flex;align-items:center;gap:7mm;margin-bottom:8mm}
+.cv.L-O .p-av{width:28mm;height:28mm;background:var(--c1);color:#fff;box-shadow:0 0 0 2mm var(--c2)}
+.cv.L-O .name{font-size:28pt;font-weight:700;letter-spacing:-.03em;line-height:1;margin:0}
+.cv.L-O .job{font-size:11pt;color:var(--c1);font-weight:500;margin:4px 0 6px}
+.cv.L-O .p-contact{display:flex;flex-wrap:wrap;gap:0 14px}.cv.L-O .p-ct{font-size:8.5pt}.cv.L-O .p-ct .p-ico{color:var(--c1)}
+.cv.L-O .p-spine{position:relative;padding-left:0}
+.cv.L-O .p-spine::before{content:"";position:absolute;left:31mm;top:2mm;bottom:2mm;width:2px;background:linear-gradient(var(--c1),var(--c2))}
+.cv.L-O .p-spine section{margin-bottom:5mm}
+.cv.L-O .p-spine h4{border:0;padding:0;margin:0 0 6px 26mm;display:inline-block;background:var(--c1);color:#fff;font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:20px;position:relative}
+.cv.L-O .p-spine section>p{margin:0 0 0 37mm!important}
+.cv.L-O .p-spine section>ul{margin-left:37mm}
+.cv.L-O .p-row{display:grid;grid-template-columns:27mm 1fr;gap:10mm;position:relative;margin-bottom:8px}
+.cv.L-O .p-row::before{content:"";position:absolute;left:calc(31mm - 4px);top:3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--c1);box-sizing:border-box}
+.cv.L-O .p-row .p-when{text-align:right;font-size:8.3pt;font-weight:600;color:var(--c1);white-space:normal;padding-top:1px}
+.cv.L-O .p-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 7mm;background:var(--c2);border-radius:4mm;padding:6mm 7mm;margin-top:4mm}
+.cv.L-O .p-foot h4{border:0;padding:0;font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+.cv.L-O .p-foot ul{padding-left:13px}.cv.L-O .p-foot .p-bar{flex-basis:18mm;background:rgba(255,255,255,.9)}
+.cv.L-O .p-foot .tags span{background:#fff}
+/* Relief : feuilles superposées */
+.cv.L-P{padding:0 0 11mm;--fd:"DM Serif Display",Georgia,serif;--c3:#f3efe8}
+.cv.L-P .p-layers{position:absolute;inset:0 0 auto 0;height:66mm}
+.cv.L-P .p-layers i{position:absolute;display:block;border-radius:0 0 14mm 0}
+.cv.L-P .p-layers i:nth-child(1){inset:0 0 0 0;background:var(--c3);border-radius:0 0 0 22mm}
+.cv.L-P .p-layers i:nth-child(2){inset:0 28mm 8mm 0;background:var(--c2);box-shadow:0 2mm 4mm rgba(0,0,0,.08)}
+.cv.L-P .p-layers i:nth-child(3){inset:0 70mm 18mm 0;background:var(--c1);box-shadow:0 2mm 5mm rgba(0,0,0,.14)}
+.cv.L-P .p-head{position:relative;display:flex;align-items:center;gap:6mm;padding:13mm 14mm 0;height:66mm}
+.cv.L-P .p-av{width:34mm;height:34mm;background:#fff;color:var(--c1);box-shadow:0 0 0 2mm rgba(255,255,255,.6),0 3mm 6mm rgba(0,0,0,.18)}
+.cv.L-P .p-card{background:#fff;padding:6mm 7mm;border-radius:3mm;box-shadow:0 3mm 8mm rgba(0,0,0,.12);flex:1}
+.cv.L-P .name{font-family:var(--fd);font-size:27pt;line-height:1;margin:0;color:#1b1f2a}
+.cv.L-P .job{font-size:9.5pt;font-weight:600;color:var(--c1);margin:4px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+.cv.L-P .p-contact{display:flex;flex-wrap:wrap;gap:0 12px}.cv.L-P .p-ct{font-size:8.3pt}.cv.L-P .p-ct .p-ico{color:var(--c1)}
+.cv.L-P .p-body{display:grid;grid-template-columns:58mm 1fr;gap:7mm;padding:6mm 14mm 0}
+.cv.L-P .p-side section{background:var(--c3);border-radius:3mm;padding:4mm 4.5mm;margin-bottom:4mm}
+.cv.L-P h4{border:0;padding:0;font-family:var(--fd);font-weight:400;font-size:14pt;color:#1b1f2a;margin:0 0 6px}
+.cv.L-P .p-main h4{display:flex;align-items:center;gap:8px}.cv.L-P .p-main h4::after{content:"";flex:1;height:1px;background:var(--c2)}
+.cv.L-P .p-main section{margin-bottom:6mm}
+.cv.L-P .p-item{border-left:2px solid var(--c2);padding-left:4mm;margin-bottom:9px}
+.cv.L-P .p-item .p-when{float:right;font-size:8.2pt;color:#666;margin-left:8px}
+.cv.L-P .p-side .tags span{background:#fff}
+/* Ruban : nom vertical */
+.cv.L-Q{display:grid;grid-template-columns:27mm 1fr 55mm;min-height:297mm;--fd:"Syne",Inter,sans-serif}
+.page.fixed .cv.L-Q{height:100%}
+.cv.L-Q .p-ribbon{background:var(--c1);position:relative;overflow:hidden}
+.cv.L-Q .p-ribbon .name{position:absolute;left:50%;bottom:14mm;transform:rotate(-90deg) translateY(-50%);transform-origin:0 0;white-space:nowrap;margin:0;font-family:var(--fd);font-size:40pt;line-height:1;color:#fff;letter-spacing:-.02em}
+.cv.L-Q .p-ribbon .name span{font-weight:500;opacity:.75}.cv.L-Q .p-ribbon .name b{font-weight:800;text-transform:uppercase}
+.cv.L-Q .p-main{padding:14mm 8mm 10mm 9mm}
+.cv.L-Q .p-head{display:flex;align-items:center;gap:5mm;padding-bottom:6mm;margin-bottom:6mm;border-bottom:1px solid #e3e3e3}
+.cv.L-Q .p-av{width:24mm;height:24mm;border-radius:6mm}
+.cv.L-Q .job{font-family:var(--fd);font-size:19pt;font-weight:700;line-height:1.05;margin:0 0 5px;color:#141414}
+.cv.L-Q .p-ct{font-size:8.4pt;margin:2px 0}.cv.L-Q .p-ct .p-ico{color:var(--c1)}
+.cv.L-Q h4{border:0;padding:0;font-family:var(--fd);font-size:11pt;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 7px;color:var(--c1)}
+.cv.L-Q .p-main section{margin-bottom:6mm}
+.cv.L-Q .p-item{margin-bottom:9px}.cv.L-Q .p-item .p-when{display:block;font-size:8.2pt;color:#777;margin-bottom:1px}
+.cv.L-Q .p-side{background:var(--c2);padding:14mm 6mm 10mm}
+.cv.L-Q .p-side section{margin-bottom:6mm}
+.cv.L-Q .p-side h4{color:#141414;font-size:9.5pt}
+.cv.L-Q .p-side .tags span{background:#fff}.cv.L-Q .p-side .p-bar{flex-basis:20mm;background:rgba(255,255,255,.85)}
+.cv.L-O .p-foot .p-levels span:first-child{text-align:left}
+.cv.L-Q h4{font-size:9.6pt;letter-spacing:0;font-weight:700}

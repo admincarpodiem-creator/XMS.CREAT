@@ -73,9 +73,9 @@ function cvHtml(r,t){
  const photo=id.showPhoto&&id.photoDataUrl?`<img class="photo" src="${id.photoDataUrl}" alt="">`:'';
  const order=orderFor(r);
  const SIDE=['skills','qualities','languages','licence','interests'];
- const style=`--c1:${t.c1};--c2:${t.c2}${t.font?';font-family:'+t.font:''}`;
+ const style=`--c1:${t.c1};--c2:${t.c2}${t.c3?';--c3:'+t.c3:''}${t.fd?';--fd:'+t.fd:''}${t.font?';font-family:'+t.font:''}`;
  const fixed=t.maxPages===1?' fixed':'';
- if('DEFGHIJKLM'.includes(t.layout)&&t.layout)return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
+ if('DEFGHIJKLMNOPQ'.includes(t.layout)&&t.layout)return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
  if(t.layout==='A'){
   const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
@@ -146,6 +146,26 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
  }
  const ini=esc(initials(r.identity).toUpperCase())||'·';
  const avatar=photo?`<div class="p-av">${photo}</div>`:`<div class="p-av p-av-ini">${ini}</div>`;
+ const nameParts=()=>{const f=esc((r.identity.firstName||'').trim()),l=esc((r.identity.lastName||'').trim());return f||l?{f:f||'Prénom',l:l||'Nom'}:{f:'Prénom',l:'Nom'}};
+ const sideOf=v=>order.filter(k=>SIDE.includes(k)).map(k=>premiumSection(k,r,typeof v==='function'?v(k):v)).join('');
+ const mainOf=v=>order.filter(k=>!SIDE.includes(k)).map(k=>premiumSection(k,r,v)).join('');
+ const head=()=>`${job?`<p class="job">${job}</p>`:''}`;
+ if(t.layout==='N'){ // Manifeste : nom géant façon couverture de magazine, rubriques numérotées
+  const n=nameParts();let i=0;
+  const main=mainOf('cols').replace(/<h4>/g,()=>`<h4><b class="p-num">${String(++i).padStart(2,'0')}</b>`);
+  return `<div class="page${fixed}"><div class="cv L-N ${t.cls}" style="${style}"><header class="p-head"><p class="name"><span class="p-first">${n.f}</span><span class="p-last">${n.l}</span></p><div class="p-meta">${head()}<div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div></div>${photo?`<div class="p-av">${photo}</div>`:''}</header><div class="p-body"><div class="p-main">${main}</div><aside class="p-side">${sideOf(k=>k==='languages'?'squares':'plain')}</aside></div></div></div>`;
+ }
+ if(t.layout==='O'){ // Ligne de vie : une colonne vertébrale traverse la page, chaque étape est un jalon
+  const main=mainOf('cols');
+  return `<div class="page${fixed}"><div class="cv L-O ${t.cls}" style="${style}"><header class="p-head">${avatar}<div class="p-id"><p class="name">${name}</p>${head()}<div class="p-contact">${contactRows(r.identity)}</div></div></header><div class="p-spine">${main}</div><footer class="p-foot">${sideOf(k=>k==='skills'?'bars':k==='languages'?'bars':'plain')}</footer></div></div>`;
+ }
+ if(t.layout==='P'){ // Relief : en-tête en feuilles de papier superposées, encadrés doux
+  return `<div class="page${fixed}"><div class="cv L-P ${t.cls}" style="${style}"><div class="p-layers" aria-hidden="true"><i></i><i></i><i></i></div><header class="p-head">${avatar}<div class="p-card"><p class="name">${name}</p>${head()}<div class="p-contact">${contactRows(r.identity)}</div></div></header><div class="p-body"><aside class="p-side">${sideOf(k=>k==='skills'?'stars':k==='languages'?'squares':'plain')}</aside><div class="p-main">${mainOf('line')}</div></div></div></div>`;
+ }
+ if(t.layout==='Q'){ // Ruban : le nom court à la verticale sur un ruban de couleur
+  const n=nameParts();
+  return `<div class="page${fixed}"><div class="cv L-Q ${t.cls}" style="${style}"><div class="p-ribbon"><p class="name" aria-label="${name}"><span>${n.f}</span> <b>${n.l}</b></p></div><div class="p-main"><header class="p-head">${photo?`<div class="p-av">${photo}</div>`:''}<div>${head()}<div class="p-contact">${contactRows(r.identity)}</div></div></header>${mainOf('line')}</div><aside class="p-side">${sideOf(k=>k==='skills'?'bars':k==='languages'?'squares':'plain')}</aside></div></div>`;
+ }
  if(t.layout==='G'){ // Angle : colonne foncée, angles de couleur, barres de niveau
   const side=order.filter(k=>SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'bars'))).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>withIcon(k,premiumSection(k,r,'line'))).join('');
