@@ -44,7 +44,7 @@ test('suppression refusée par le serveur : un message, et le document reste', a
   try {
     await s.go('#espace');
     await s.page.evaluate(() => { window.__FAIL = 'delete'; });
-    await s.page.click('[data-id=a] [data-act=del]'); await s.page.click('[data-id=a] [data-act=delok]'); await wait(300);
+    await s.page.click('[data-id=a] .ws-more summary'); await s.page.click('[data-id=a] [data-act=del]'); await s.page.click('[data-id=a] [data-act=delok]'); await wait(300);
     assert.match(await s.page.evaluate(() => document.querySelector('#app').innerText), /impossible/i);
   } finally { await s.browser.close(); }
 });
@@ -55,7 +55,7 @@ test('un CV ouvert puis renommé : le brouillon prend le nouveau nom', async () 
     await s.go('#espace');
     await s.page.click('[data-id=a] [data-act=open]'); await wait(400);
     await s.go('#espace');
-    await s.page.click('[data-id=a] [data-act=ren]'); await s.page.fill('[data-id=a] input', 'Nouveau nom'); await s.page.click('[data-id=a] [data-act=renok]'); await wait(300);
+    await s.page.click('[data-id=a] .ws-more summary'); await s.page.click('[data-id=a] [data-act=ren]'); await s.page.fill('[data-id=a] input', 'Nouveau nom'); await s.page.click('[data-id=a] [data-act=renok]'); await wait(300);
     assert.equal(await s.page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).title), 'Nouveau nom');
   } finally { await s.browser.close(); }
 });
@@ -64,7 +64,7 @@ test('une lettre renommée garde son nom après un nouvel enregistrement', async
   const s = await openSite({ db: { resumes: [], cover_letters: [letter('l1', 'Ancien nom')] } });
   try {
     await s.go('#espace');
-    await s.page.click('[data-id=l1] [data-act=ren]'); await s.page.fill('[data-id=l1] input', 'Ma lettre ACME'); await s.page.click('[data-id=l1] [data-act=renok]'); await wait(300);
+    await s.page.click('[data-id=l1] .ws-more summary'); await s.page.click('[data-id=l1] [data-act=ren]'); await s.page.fill('[data-id=l1] input', 'Ma lettre ACME'); await s.page.click('[data-id=l1] [data-act=renok]'); await wait(300);
     await s.page.click('[data-id=l1] [data-act=open]'); await wait(400);
     await s.page.click('#saveL'); await wait(300);
     assert.equal(await s.page.evaluate(() => __DB.cover_letters[0].title), 'Ma lettre ACME');

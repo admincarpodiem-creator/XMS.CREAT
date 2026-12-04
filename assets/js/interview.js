@@ -48,6 +48,7 @@
   async function mount(app, { sb, isPro, loggedIn }) {
     const pro = loggedIn && isPro ? await isPro().catch(() => false) : false;
     app.innerHTML = pageHtml({ pro, loggedIn });
+    app.querySelectorAll('video.iv-video').forEach(v => v.addEventListener('play', () => { try { localStorage.setItem('xms.iv.started', '1'); } catch (e) { /* stockage indisponible */ } }, { once: true }));
     if (pro && sb) await attachPro(app, sb);
   }
 

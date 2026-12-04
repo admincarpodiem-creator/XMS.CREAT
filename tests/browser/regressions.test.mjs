@@ -81,7 +81,7 @@ test('renommer deux documents : chacun garde son nouveau titre', async () => {
   const s = await openSite({ db: { resumes: [cvRow('a', 'A', 'X'), cvRow('b', 'B', 'Y')], cover_letters: [] } });
   try {
     await s.go('#espace');
-    await s.page.click('[data-id=a] [data-act=ren]'); await s.page.click('[data-id=b] [data-act=ren]');
+    await s.page.click('[data-id=a] .ws-more summary'); await s.page.click('[data-id=a] [data-act=ren]'); await s.page.click('[data-id=b] .ws-more summary'); await s.page.click('[data-id=b] [data-act=ren]');
     await s.page.fill('[data-id=b] input', 'NEWB'); await s.page.click('[data-id=b] [data-act=renok]'); await wait(300);
     assert.deepEqual(await s.page.evaluate(() => __DB.resumes.map(r => r.title).sort()), ['A', 'NEWB']);
   } finally { await s.browser.close(); }

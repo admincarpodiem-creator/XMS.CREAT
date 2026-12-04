@@ -263,16 +263,20 @@ async function viewWorkspace(){
  if(!sb||!user){afterLogin='#espace';location.hash='#connexion';return}
  const gen=renderGen;
  app.innerHTML='<div class="wrap"><p>Chargement…</p></div>';
- const [a,b]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at,content').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at,content').order('updated_at',{ascending:false})]);
+ const getToken=async()=>{const {data}=await sb.auth.getSession();return data?.session?.access_token||''};
+ const [a,b,c,plan]=await Promise.all([sb.from('resumes').select('id,title,level,template_id,updated_at,content').order('updated_at',{ascending:false}),sb.from('cover_letters').select('id,title,updated_at,content').order('updated_at',{ascending:false}),Promise.resolve(sb.from('applications').select('id,company,job_title,status,follow_up_on,applied_on,created_at').order('created_at',{ascending:false})).catch(()=>({error:true})),XMS_OFFERS.fetchPlan(getToken).catch(()=>null)]);
  if(gen!==renderGen)return; // l’utilisateur est parti ailleurs pendant le chargement
  if(a.error||b.error){app.innerHTML='<div class="wrap"><div class="note">Impossible de charger votre espace. Vérifiez votre connexion puis rechargez la page.</div></div>';return}
  const resumes=a.data||[],letters=b.data||[],thumbs={};
  for(const r of resumes){try{const c={...r.content,templateId:r.template_id||r.content?.templateId};thumbs[r.id]=XMS_CV.cvHtml(c,XMS_CV.tplFor(c))}catch(e){}}
  for(const l of letters){try{thumbs[l.id]=XMS_LETTER.letterHtml(l.content,null)}catch(e){}}
  const name=user.user_metadata?.first_name||user.user_metadata?.full_name||user.user_metadata?.name||'';
- app.innerHTML=XMS_VIEWS.workspace({name,resumes,letters,thumbs});
+ let interviewStarted=false;try{interviewStarted=localStorage.getItem('xms.iv.started')==='1'}catch(e){}
+ const t=new Date(),today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+ app.innerHTML=XMS_VIEWS.workspace({name,resumes,letters,thumbs,applications:c&&!c.error?(c.data||[]):null,plan,interviewStarted,today});
+ app.querySelectorAll('details.ws-more').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)app.querySelectorAll('details.ws-more[open]').forEach(o=>{if(o!==d)o.open=false})}));
  scaleThumbs();
- app.onclick=async e=>{const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
+ app.onclick=async e=>{if(!e.target.closest('details.ws-more')||e.target.closest('.ws-menu'))app.querySelectorAll('details.ws-more[open]').forEach(o=>{o.open=false});const btn=e.target.closest('button[data-act]');if(!btn)return;const act=btn.dataset.act;
   if(act==='new-cv'){XMS_CV.setMode('level');R=null;L=null;try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.hash='#espace-cv';return}
   if(act==='new-letter'){XMS_LETTER.setMode('edit');L=XMS_LETTER.blankLetter('intermediaire');save(LKEY,L);location.hash='#espace-lettres';return}
   const it=btn.closest('[data-id]');if(!it)return;const id=it.dataset.id,kind=it.dataset.kind;const table=kind==='cv'?'resumes':'cover_letters';const actions=it.querySelector('.doc-actions');
