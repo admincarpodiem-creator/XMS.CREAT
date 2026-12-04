@@ -181,11 +181,11 @@ test('page d’entrée CV : libellés de secteur', () => {
 
 import { guidesPages, inlineLinks } from '../scripts/seo/guides.mjs';
 
-test('6 guides, page d’entrée et bilan', () => {
+test('16 guides, page d’entrée et bilan', () => {
   const pages = guidesPages(DATA, TEXTS);
-  assert.equal(pages.length, 8);
+  assert.equal(pages.length, 18);
   const guides = pages.filter((p) => p.path.startsWith('/guides/') && p.path !== '/guides/');
-  assert.equal(guides.length, 6);
+  assert.equal(guides.length, 16);
   for (const g of guides) {
     assert.equal(g.kind, 'article');
     assert.ok(renderPage(g, BASE).includes('"@type":"Article"'), g.path);
@@ -204,9 +204,9 @@ test('bilan : univers et métiers, bouton vers #bilan', () => {
   assert.ok(p.body.includes('href="/#bilan"'));
 });
 
-test('site complet : 82 pages valides', () => {
+test('site complet : 92 pages valides', () => {
   const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS), ...entreprisesPages(DATA, TEXTS), ...guidesPages(DATA, TEXTS)];
-  assert.equal(pages.length, 82);
+  assert.equal(pages.length, 92);
   assert.doesNotThrow(() => checkSite(pages));
 });
 
@@ -233,4 +233,14 @@ test('aperçu de CV : intitulé accordé à la personne de l’exemple', () => {
 test('pages entreprises : réservé aux offres Plus et Pro, dit clairement', () => {
   const p = byPath(entreprisesPages(DATA, TEXTS), '/entreprises-qui-recrutent/btp/');
   assert.match(p.body, /offres Plus et Pro/);
+});
+
+test('espace conseils : 4 rubriques, chaque guide rangé, liens « même rubrique »', () => {
+  const pages = guidesPages(DATA, TEXTS);
+  const hub = byPath(pages, '/guides/');
+  for (const id of ['cv', 'lettre', 'candidature', 'emploi']) assert.match(hub.body, new RegExp(`id="${id}"`));
+  for (const g of TEXTS.guides) assert.ok(['cv', 'lettre', 'candidature', 'emploi'].includes(g.category), g.slug);
+  for (const g of TEXTS.guides) assert.ok(hub.body.includes(`/guides/${g.slug}/`), g.slug);
+  const cv = byPath(pages, '/guides/comment-faire-un-cv/');
+  assert.match(cv.body, /Dans la même rubrique/); assert.match(cv.body, /\/guides\/mise-en-page-cv\//);
 });

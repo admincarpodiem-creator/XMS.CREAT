@@ -3,15 +3,25 @@ import { esc, pageTitle, cta, builders } from './lib.mjs';
 import { families, familyLabel, linkList } from './cv.mjs';
 
 const HOME = { name: 'Accueil', path: '/' };
-const HUB = { name: 'Guides', path: '/guides/' };
+const HUB = { name: 'Conseils', path: '/guides/' };
+
+/** Rubriques de l'espace conseils, dans l'ordre d'affichage. Un guide sans rubrique connue va dans « Trouver un emploi ». */
+export const RUBRIQUES = [
+  { id: 'cv', title: 'Réussir son CV', intro: 'Les bonnes rubriques, la mise en page et les compétences qui donnent envie de vous rencontrer.', links: [{ href: '/cv/', label: 'Exemples de CV par métier', note: 'Un modèle rédigé pour chaque métier, à adapter.' }, { href: '/#espace-cv', label: 'Créer mon CV en ligne', note: '12 modèles gratuits, téléchargement en PDF.' }] },
+  { id: 'lettre', title: 'Lettre de motivation', intro: 'Une méthode simple, des idées pour sortir du lot et la bonne présentation.', links: [{ href: '/lettre-de-motivation/', label: 'Exemples de lettres de motivation', note: 'Une lettre d’exemple par métier et par secteur.' }, { href: '/#espace-lettres', label: 'Écrire ma lettre en ligne', note: 'Guidée pas à pas, avec l’aide de l’IA.' }] },
+  { id: 'candidature', title: 'Candidature et entretien', intro: 'Envoyer, relancer, préparer l’entretien : les étapes après le CV.', links: [{ href: '/entreprises-qui-recrutent/', label: 'Entreprises qui recrutent', note: 'Les secteurs qui embauchent et où postuler.' }] },
+  { id: 'emploi', title: 'Trouver un emploi', intro: 'Premier emploi, reconversion, choix du métier : des repères pour avancer.', links: [{ href: '/bilan-metier/', label: 'Bilan métier gratuit', note: 'Cinq questions pour trouver des pistes de métiers.' }] }
+];
+const rubriqueOf = (g) => (RUBRIQUES.some((r) => r.id === g.category) ? g.category : 'emploi');
 
 /** Échappe le texte puis transforme `[texte](/chemin/)` en lien interne. */
 export const inlineLinks = (s) => esc(s).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (m, label, href) => `<a href="${href}">${label}</a>`);
 
-function guidePage(g) {
+function guidePage(g, all = []) {
   for (const f of ['slug', 'title', 'description', 'intro', 'sections']) if (!g[f] || (Array.isArray(g[f]) && !g[f].length)) throw new Error(`Champ « ${f} » manquant dans un guide (seo/guides.json) : ${g.slug ?? '?'}`);
   const body = `<p class="seo-lead">${inlineLinks(g.intro)}</p>
 ${g.sections.map((s) => `<h2>${esc(s.h2)}</h2>\n${s.paragraphs.map((p) => `<p>${inlineLinks(p)}</p>`).join('\n')}`).join('\n')}
+${(() => { const rel = all.filter((x) => x.slug !== g.slug && rubriqueOf(x) === rubriqueOf(g)).slice(0, 4); return rel.length ? `<h2>Dans la même rubrique</h2>\n${linkList(rel.map((x) => ({ href: `/guides/${x.slug}/`, label: x.title, note: x.description })))}` : ''; })()}
 <section class="seo-box"><h2>Passez à l’action</h2><p>Créez votre CV et votre lettre en quelques minutes, puis trouvez les entreprises qui recrutent près de chez vous.</p>${cta('Créer mon CV gratuitement', '/#inscription')}</section>`;
   return {
     path: `/guides/${g.slug}/`,
@@ -25,14 +35,22 @@ ${g.sections.map((s) => `<h2>${esc(s.h2)}</h2>\n${s.paragraphs.map((p) => `<p>${
 }
 
 function guidesHub(guides) {
+  const groups = RUBRIQUES.map((r) => {
+    const list = guides.filter((g) => rubriqueOf(g) === r.id);
+    return `<section class="seo-group seo-rubrique" id="${r.id}"><h2>${esc(r.title)}</h2><p>${esc(r.intro)}</p>
+${linkList(list.map((g) => ({ href: `/guides/${g.slug}/`, label: g.title, note: g.description })))}
+<p class="seo-tools">${r.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('<span aria-hidden="true"> · </span>')}</p></section>`;
+  }).join('\n');
   return {
     path: '/guides/',
-    title: pageTitle('Guides de la recherche d’emploi'),
-    description: 'Premier emploi, reconversion, candidature spontanée, entretien, relance : nos guides simples pour trouver un emploi.',
-    h1: 'Guides de la recherche d’emploi',
+    title: pageTitle('Guides et conseils pour CV, lettre et emploi'),
+    description: 'CV, lettre de motivation, candidature, entretien, premier emploi : nos guides et conseils simples et gratuits pour trouver un emploi.',
+    h1: 'Guides et conseils',
     crumbs: [HOME, HUB],
-    body: `<p class="seo-lead">Des conseils simples et concrets pour chaque étape de votre recherche, que vous cherchiez un premier emploi ou que vous changiez de métier.</p>
-${linkList(guides.map((g) => ({ href: `/guides/${g.slug}/`, label: g.title, note: g.description })))}`,
+    body: `<p class="seo-lead">Des conseils simples et concrets pour chaque étape de votre recherche : écrire votre CV, rédiger votre lettre, postuler, réussir l’entretien.</p>
+<nav class="seo-chips" aria-label="Rubriques">${RUBRIQUES.map((r) => `<a href="#${r.id}">${esc(r.title)}</a>`).join('')}</nav>
+${groups}
+<section class="seo-box"><h2>Passez à l’action</h2><p>Créez votre CV et votre lettre en quelques minutes, gratuitement.</p>${cta('Créer mon CV gratuitement', '/#inscription')}</section>`,
     kind: 'page'
   };
 }
@@ -63,7 +81,7 @@ ${univers}
 }
 
 export const guidesPages = (data, texts) => {
-  const guides = texts.guides.map(guidePage);
+  const guides = texts.guides.map((g) => guidePage(g, texts.guides));
   return [guidesHub(texts.guides), ...guides, bilanPage(data, texts)];
 };
 

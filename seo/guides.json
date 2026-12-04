@@ -1,6 +1,569 @@
 [
  {
+  "slug": "comment-faire-un-cv",
+  "category": "cv",
+  "title": "Comment faire un CV : la méthode pas à pas",
+  "description": "Les rubriques à prévoir, l’ordre à suivre et les bons réflexes pour écrire un CV clair, même si vous partez de zéro.",
+  "intro": "Un CV n’a qu’un objectif : donner envie au recruteur de vous appeler. Il le parcourt souvent en moins d’une minute, il doit donc comprendre très vite qui vous êtes, quel poste vous visez et pourquoi vous pouvez le tenir. Voici une méthode simple, étape par étape.",
+  "sections": [
+   {
+    "h2": "Commencez par le poste visé",
+    "paragraphs": [
+     "Avant d’écrire la moindre ligne, choisissez le métier ou le poste que vous visez. Tout le reste en découle : les expériences que vous mettez en avant, les compétences que vous citez, les mots que vous employez.",
+     "Placez ce titre juste sous votre nom, en gros : « Vendeuse polyvalente », « Électricien en bâtiment », « Assistante administrative ». Le recruteur sait tout de suite s’il a le bon CV entre les mains. Si vous postulez à plusieurs types de postes, faites une version du CV pour chacun."
+    ]
+   },
+   {
+    "h2": "Les rubriques indispensables",
+    "paragraphs": [
+     "Un CV complet contient vos coordonnées (nom, téléphone, e-mail, ville), une courte présentation de deux ou trois lignes, vos expériences, votre formation et vos compétences. Selon votre profil, ajoutez les langues, le permis de conduire et quelques centres d’intérêt.",
+     "Inutile d’indiquer votre adresse complète, votre date de naissance ou votre situation familiale : la ville suffit. La photo n’est pas obligatoire en France ; si vous en mettez une, choisissez une photo récente, nette, sur un fond neutre."
+    ]
+   },
+   {
+    "h2": "Dans quel ordre ?",
+    "paragraphs": [
+     "Mettez en premier ce qui vous valorise le plus. Si vous avez de l’expérience dans le métier visé, commencez par vos expériences, de la plus récente à la plus ancienne. Si vous débutez, commencez par votre formation et vos compétences, puis vos stages et petits boulots. Notre guide [premier emploi sans expérience](/guides/premier-emploi-sans-experience/) détaille ce cas.",
+     "Pour chaque expérience, indiquez le poste, l’entreprise, la ville et les dates (mois et année), puis deux à quatre missions concrètes. Commencez chaque ligne par un verbe d’action : « Accueillir et conseiller les clients », « Préparer les commandes », « Tenir la caisse »."
+    ]
+   },
+   {
+    "h2": "Des faits plutôt que des adjectifs",
+    "paragraphs": [
+     "« Dynamique et motivé » ne prouve rien ; « 120 clients servis par jour en période de soldes » parle tout seul. Dès que vous le pouvez, ajoutez un chiffre, un résultat ou un outil utilisé.",
+     "Reprenez aussi les mots de l’annonce : si l’offre parle de « mise en rayon » et de « gestion des stocks », utilisez ces mêmes termes s’ils correspondent à ce que vous savez faire. Les recruteurs, et certains logiciels de tri, cherchent ces mots-là. Pour choisir les bonnes, voyez notre guide sur les [compétences à mettre dans un CV](/guides/competences-cv/)."
+    ]
+   },
+   {
+    "h2": "Relire avant d’envoyer",
+    "paragraphs": [
+     "Une faute d’orthographe peut suffire à écarter un CV. Relisez à voix haute, faites relire par un proche et vérifiez votre numéro de téléphone et votre adresse e-mail : un chiffre faux, et le recruteur ne peut plus vous joindre.",
+     "Enregistrez enfin votre CV en PDF, avec un nom clair comme « CV-Prenom-Nom.pdf ». Le PDF garde votre mise en page intacte sur tous les ordinateurs. Pour éviter les pièges les plus courants, lisez aussi [les erreurs qui coûtent un entretien](/guides/erreurs-cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mise-en-page-cv",
+  "category": "cv",
+  "title": "Mise en page d’un CV : les règles pour être lu",
+  "description": "Longueur, police, marges, couleurs, photo : les règles de mise en page qui rendent un CV agréable à lire, et les excès à éviter.",
+  "intro": "Un bon contenu mal présenté passe souvent à la trappe. La mise en page n’est pas là pour décorer : elle guide l’œil du recruteur vers l’essentiel. Voici les règles qui marchent, quel que soit votre métier.",
+  "sections": [
+   {
+    "h2": "Une page, deux au maximum",
+    "paragraphs": [
+     "Pour la grande majorité des candidats, une page suffit. Au-delà de dix ans d’expérience, deux pages sont acceptées, à condition que la seconde soit vraiment utile. Si votre CV déborde, raccourcissez les missions des postes anciens plutôt que de réduire la taille du texte.",
+     "Gardez de l’air : des marges d’au moins 1,5 cm, un espace entre les rubriques, des listes à puces plutôt que des paragraphes compacts. Un CV aéré se lit plus vite et paraît plus professionnel."
+    ]
+   },
+   {
+    "h2": "Une police lisible et une hiérarchie claire",
+    "paragraphs": [
+     "Choisissez une police simple et répandue, en taille 10 à 12 pour le texte. Votre nom peut être bien plus grand, les titres de rubriques un peu plus grands et en gras. N’utilisez pas plus de deux polices différentes.",
+     "La hiérarchie doit sauter aux yeux : nom, poste visé, titres de rubriques, puis le détail. Si tout est en gras, plus rien ne ressort."
+    ]
+   },
+   {
+    "h2": "Les couleurs avec modération",
+    "paragraphs": [
+     "Une couleur d’accent, utilisée pour les titres ou une colonne, suffit à donner du caractère à un CV. Évitez les couleurs fluo et les textes clairs sur fond clair, qui deviennent illisibles une fois imprimés.",
+     "Les métiers créatifs autorisent plus de fantaisie ; pour un poste administratif, comptable ou dans la santé, une mise en page sobre rassure. Dans le doute, restez simple."
+    ]
+   },
+   {
+    "h2": "Photo, colonnes et icônes",
+    "paragraphs": [
+     "La photo est facultative en France. Si vous en mettez une, elle doit être nette, récente, cadrée sur le visage, avec une tenue adaptée au métier. Une mauvaise photo dessert plus qu’une absence de photo.",
+     "Les mises en page à deux colonnes permettent de ranger les coordonnées, les compétences et les langues sur le côté, et de garder la place principale pour les expériences. Les petites icônes (téléphone, e-mail) aident à repérer l’information, à condition de rester discrètes."
+    ]
+   },
+   {
+    "h2": "Gagner du temps avec un modèle",
+    "paragraphs": [
+     "Partir d’un modèle bien construit évite la plupart des erreurs de mise en page : les marges, les tailles et les espacements sont déjà réglés. Sur XMS.CREAT, chaque modèle est pensé pour votre niveau d’expérience et vous prévient si votre CV dépasse une page.",
+     "Quel que soit le modèle, envoyez toujours votre CV en PDF : c’est le seul format qui garantit que le recruteur verra exactement ce que vous voyez. Pour le fond, suivez notre guide [comment faire un CV](/guides/comment-faire-un-cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "competences-cv",
+  "category": "cv",
+  "title": "Les compétences à mettre dans un CV",
+  "description": "Savoir-faire, savoir-être, langues, outils : comment choisir les compétences à mettre dans votre CV et comment les prouver.",
+  "intro": "La rubrique compétences est souvent la plus mal remplie : une liste de mots vagues que tout le monde met. Pourtant, bien choisie, elle permet au recruteur de vérifier en quelques secondes que vous savez faire le travail.",
+  "sections": [
+   {
+    "h2": "Deux familles de compétences",
+    "paragraphs": [
+     "Les compétences techniques, ou [hard skills](/guides/hard-skills/), sont les savoir-faire propres au métier : encaisser, préparer une commande, poser un tableau électrique, utiliser un logiciel de comptabilité. Elles s’apprennent et se vérifient.",
+     "Les compétences comportementales, ou [soft skills](/guides/soft-skills/), décrivent votre façon de travailler : sens du contact, rigueur, travail en équipe, gestion du stress. Elles font souvent la différence entre deux candidats au profil technique proche."
+    ]
+   },
+   {
+    "h2": "Partir de l’annonce",
+    "paragraphs": [
+     "Relisez l’offre et soulignez les compétences demandées. Gardez celles que vous possédez vraiment et placez-les en tête, avec les mêmes mots que l’annonce. N’inventez rien : vous risquez d’être mis à l’épreuve dès l’entretien.",
+     "Six à dix compétences suffisent. Au-delà, la liste se dilue et le recruteur ne retient plus rien."
+    ]
+   },
+   {
+    "h2": "Prouver plutôt qu’affirmer",
+    "paragraphs": [
+     "Une compétence citée dans la rubrique gagne à être illustrée dans vos expériences. Si vous écrivez « gestion des stocks », une de vos missions peut dire « Suivi des stocks et commandes auprès de trois fournisseurs ».",
+     "Vous pouvez aussi indiquer un niveau, surtout pour les langues et les logiciels : notions, bon niveau, maîtrise. Restez honnête : un recruteur préfère un « bon niveau » réel à un « expert » qui ne tient pas."
+    ]
+   },
+   {
+    "h2": "Les compétences recherchées dans presque tous les métiers",
+    "paragraphs": [
+     "Certaines compétences sont appréciées partout : savoir s’organiser, communiquer clairement, s’adapter à un changement, être fiable et ponctuel, utiliser les outils numériques courants.",
+     "Pour trouver celles qui comptent dans votre métier, regardez nos [exemples de CV par métier](/cv/) : chaque page propose les compétences les plus demandées."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "soft-skills",
+  "category": "cv",
+  "title": "Soft skills : les qualités qui font la différence",
+  "description": "Ce que sont les soft skills, lesquelles les recruteurs recherchent, et comment les montrer dans votre CV, votre lettre et en entretien.",
+  "intro": "À compétences techniques égales, un recruteur choisit souvent la personne avec qui il a envie de travailler. Ce sont les soft skills, ou savoir-être : votre manière d’agir avec les autres et face aux situations.",
+  "sections": [
+   {
+    "h2": "De quoi parle-t-on ?",
+    "paragraphs": [
+     "Les soft skills regroupent les qualités humaines et relationnelles : écoute, sens du contact, autonomie, esprit d’équipe, adaptabilité, gestion du stress, curiosité, sens des responsabilités. Contrairement aux [hard skills](/guides/hard-skills/), elles ne s’apprennent pas dans un manuel, mais se développent avec l’expérience.",
+     "Elles comptent dans tous les métiers : un cuisinier doit rester calme pendant le coup de feu, une aide à domicile doit savoir écouter, un vendeur doit aller vers les clients."
+    ]
+   },
+   {
+    "h2": "Choisir les bonnes",
+    "paragraphs": [
+     "Ne listez pas toutes les qualités du dictionnaire. Retenez trois à cinq soft skills qui correspondent vraiment à votre personnalité et au poste visé. Pour un poste d’accueil : sens du contact, patience, sourire. Pour un poste en logistique : rigueur, fiabilité, esprit d’équipe.",
+     "Si vous hésitez, demandez à vos proches ou à d’anciens collègues comment ils vous décriraient : leurs réponses sont souvent les plus justes."
+    ]
+   },
+   {
+    "h2": "Les prouver avec des exemples",
+    "paragraphs": [
+     "Écrire « autonome » ne suffit pas. Montrez-le : « Gestion seule de la boutique le samedi », « Formation de deux nouveaux saisonniers ». Dans la lettre de motivation, une phrase concrète vaut mieux que trois adjectifs.",
+     "En entretien, préparez une courte histoire pour chaque qualité citée : la situation, ce que vous avez fait, le résultat. C’est ce qui rend vos qualités crédibles. Notre guide [préparer un entretien](/guides/preparer-un-entretien/) vous aide à le faire."
+    ]
+   },
+   {
+    "h2": "Où les placer dans le CV ?",
+    "paragraphs": [
+     "La plupart des modèles prévoient une rubrique « Qualités » à côté des compétences. Vous pouvez aussi en glisser une ou deux dans votre présentation, en haut du CV : « Vendeuse souriante et organisée, je… ».",
+     "Pour l’ensemble de vos compétences, techniques et humaines, voyez notre guide [les compétences à mettre dans un CV](/guides/competences-cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hard-skills",
+  "category": "cv",
+  "title": "Hard skills : vos compétences techniques",
+  "description": "Les hard skills, ce sont vos savoir-faire techniques. Comment les repérer, les présenter et les prouver pour convaincre un recruteur.",
+  "intro": "Les hard skills sont les compétences techniques qui permettent de faire le travail : utiliser une machine, appliquer une technique, maîtriser un logiciel, parler une langue. Ce sont souvent elles que le recruteur vérifie en premier.",
+  "sections": [
+   {
+    "h2": "Les repérer",
+    "paragraphs": [
+     "Faites la liste de tout ce que vous savez faire concrètement dans votre métier : les tâches, les outils, les logiciels, les normes que vous appliquez. Un électricien citera la lecture de schémas et la mise en conformité ; une comptable, la saisie des écritures et un logiciel précis.",
+     "Les diplômes, certificats et habilitations entrent aussi dans cette famille : CACES pour un cariste, permis, certification en langue, habilitation électrique."
+    ]
+   },
+   {
+    "h2": "Les adapter à l’offre",
+    "paragraphs": [
+     "Comparez votre liste avec l’annonce et gardez les compétences demandées que vous maîtrisez, en employant les mêmes mots. Si l’offre cite un logiciel que vous connaissez, nommez-le précisément.",
+     "Classez-les de la plus importante pour le poste à la moins importante. Le recruteur lit souvent les premières lignes seulement."
+    ]
+   },
+   {
+    "h2": "Indiquer un niveau",
+    "paragraphs": [
+     "Pour les langues et les logiciels, un niveau aide le recruteur : notions, bon niveau, maîtrise, ou les niveaux européens de A1 à C2 pour les langues. Restez honnête, car ces compétences se vérifient facilement.",
+     "Sur XMS.CREAT, vous pouvez indiquer un niveau pour chaque compétence ; certains modèles l’affichent sous forme de barres ou d’étoiles."
+    ]
+   },
+   {
+    "h2": "Les prouver",
+    "paragraphs": [
+     "Une compétence technique devient crédible quand elle apparaît dans vos expériences : « Préparation de 200 commandes par jour avec un scanner », « Réalisation de la paie de 15 salariés ».",
+     "Pour équilibrer votre profil, pensez aussi à vos [soft skills](/guides/soft-skills/), et suivez notre guide sur [les compétences à mettre dans un CV](/guides/competences-cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "cv-gratuit",
+  "category": "cv",
+  "title": "Faire un CV gratuit en ligne, sans piège",
+  "description": "Créer un CV gratuitement est possible : ce qu’il faut vérifier avant de commencer, et ce que propose XMS.CREAT sans payer.",
+  "intro": "Beaucoup de sites promettent un CV gratuit, puis demandent de payer au moment du téléchargement. Avant de passer une heure à remplir un formulaire, quelques vérifications simples évitent les mauvaises surprises.",
+  "sections": [
+   {
+    "h2": "Les pièges à éviter",
+    "paragraphs": [
+     "Le plus courant : l’abonnement caché. On vous propose un essai à quelques centimes, qui se transforme en abonnement mensuel si vous oubliez de résilier. Lisez toujours les conditions avant de donner votre carte bancaire.",
+     "Autre piège : le CV téléchargeable seulement dans un format modifié, avec un filigrane, ou seulement en texte brut. Vérifiez dès le début que le téléchargement en PDF est bien inclus gratuitement."
+    ]
+   },
+   {
+    "h2": "Ce qui est gratuit sur XMS.CREAT",
+    "paragraphs": [
+     "Avec l’offre Essentiel, gratuite et sans limite de durée, vous créez vos CV et vos lettres de motivation, vous choisissez parmi 12 modèles adaptés à votre niveau, vous les enregistrez dans votre espace et vous les téléchargez en PDF, sans filigrane.",
+     "Vous disposez aussi de 3 aides de l’IA pour reformuler votre présentation ou vos missions, et du [bilan métier](/bilan-metier/) pour trouver des pistes si vous hésitez sur votre orientation."
+    ]
+   },
+   {
+    "h2": "Et si vous voulez aller plus loin ?",
+    "paragraphs": [
+     "Les offres Plus et Pro sont des pass de 30 jours, payés une seule fois et jamais renouvelés automatiquement. Elles ajoutent des modèles premium, davantage d’aides de l’IA, la recherche d’entreprises qui recrutent près de chez vous et, avec Pro, le suivi de vos candidatures.",
+     "Rien ne vous oblige à les prendre : un CV gratuit bien écrit vaut mieux qu’un CV joliment décoré mais vide. Le contenu reste ce qui compte le plus."
+    ]
+   },
+   {
+    "h2": "Bien remplir son CV gratuit",
+    "paragraphs": [
+     "Prenez le temps de bien choisir le métier visé : il sert à vous proposer des compétences adaptées. Décrivez vos missions avec des verbes d’action, ajoutez un chiffre quand vous le pouvez, et relisez-vous.",
+     "Pour la méthode complète, suivez notre guide [comment faire un CV](/guides/comment-faire-un-cv/), puis inspirez-vous de nos [exemples de CV par métier](/cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "erreurs-cv",
+  "category": "cv",
+  "title": "CV : les erreurs qui coûtent un entretien",
+  "description": "Fautes, CV trop long, informations floues : les erreurs les plus fréquentes sur un CV, et comment les corriger en quelques minutes.",
+  "intro": "Un recruteur passe souvent moins d’une minute sur un CV. Quelques erreurs suffisent pour qu’il passe au suivant, même si votre profil correspond. La bonne nouvelle : elles se corrigent facilement. Voici les plus fréquentes.",
+  "sections": [
+   {
+    "h2": "Des fautes d’orthographe",
+    "paragraphs": [
+     "C’est l’erreur la plus éliminatoire. Relisez votre CV à voix haute, puis faites-le relire par quelqu’un d’autre. Méfiez-vous des noms d’entreprises, des accents et des majuscules.",
+     "Faites aussi attention à votre adresse e-mail : choisissez une adresse simple avec votre prénom et votre nom."
+    ]
+   },
+   {
+    "h2": "Un CV trop long ou trop chargé",
+    "paragraphs": [
+     "Pour un débutant ou un profil avec quelques années d’expérience, une page suffit. Supprimez les informations qui n’apportent rien pour le poste visé et laissez de l’espace : un CV aéré se lit plus vite.",
+     "Évitez les couleurs criardes, les polices fantaisie et les barres de niveau pour les compétences, qui ne veulent rien dire pour un recruteur."
+    ]
+   },
+   {
+    "h2": "Des expériences floues",
+    "paragraphs": [
+     "« Divers travaux en magasin » ne dit rien. Décrivez vos missions avec des verbes d’action : accueillir, conseiller, encaisser, préparer, livrer. Ajoutez un chiffre quand c’est possible : nombre de clients, de couverts, de colis.",
+     "Nos exemples, comme le [CV de vendeur](/cv/vendeur/) ou le [CV de cariste](/cv/cariste/), montrent comment formuler vos missions."
+    ]
+   },
+   {
+    "h2": "Le même CV pour toutes les offres",
+    "paragraphs": [
+     "Un CV doit être adapté au poste. Mettez en tête les compétences qui correspondent à l’annonce, et reprenez ses mots clés quand ils décrivent vraiment ce que vous savez faire.",
+     "Avec XMS.CREAT, vous pouvez dupliquer votre CV et en garder une version par métier visé, sans tout recommencer."
+    ]
+   },
+   {
+    "h2": "Des informations manquantes ou inutiles",
+    "paragraphs": [
+     "Vérifiez que votre téléphone et votre ville figurent bien en haut du CV. Pour les métiers concernés, n’oubliez pas permis, CACES, habilitations ou diplômes obligatoires.",
+     "À l’inverse, inutile d’indiquer votre numéro de sécurité sociale, votre situation familiale ou une photo si elle n’apporte rien : en France, la photo est facultative.",
+     "Une fois votre CV corrigé, soignez la suite : une [lettre de motivation](/lettre-de-motivation/) adaptée et une bonne [préparation à l’entretien](/guides/preparer-un-entretien/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "lettre-de-motivation-simple",
+  "category": "lettre",
+  "title": "Écrire une lettre de motivation simple et efficace",
+  "description": "Une structure en trois paragraphes, des phrases courtes et des exemples concrets : la méthode pour écrire une lettre de motivation simple.",
+  "intro": "Une lettre de motivation n’a pas besoin d’être longue ni compliquée. Le recruteur veut comprendre trois choses : pourquoi son entreprise, ce que vous lui apportez, et ce que vous proposez pour la suite. Une page, trois paragraphes, et c’est gagné.",
+  "sections": [
+   {
+    "h2": "La structure en trois temps",
+    "paragraphs": [
+     "Premier paragraphe : l’entreprise. Montrez que vous savez à qui vous écrivez et pourquoi elle vous attire : son activité, ses produits, sa réputation, sa proximité. Deux ou trois phrases suffisent.",
+     "Deuxième paragraphe : vous. Expliquez ce que vous savez faire, avec un ou deux exemples concrets liés au poste. Troisième paragraphe : la suite. Proposez un rendez-vous ou un échange, puis terminez par une formule de politesse."
+    ]
+   },
+   {
+    "h2": "Des phrases simples",
+    "paragraphs": [
+     "Écrivez comme vous parleriez à un futur employeur poli : des phrases courtes, des mots simples, pas de formules toutes faites. « Je souhaite rejoindre votre équipe de vente » est plus clair que « Je me permets de vous adresser ma candidature afin de… ».",
+     "Évitez de répéter votre CV ligne par ligne. La lettre sert à faire le lien entre votre parcours et ce poste précis."
+    ]
+   },
+   {
+    "h2": "Une lettre pour chaque candidature",
+    "paragraphs": [
+     "Une lettre envoyée à dix entreprises se repère tout de suite. Adaptez au moins le premier paragraphe et le nom du poste à chaque fois. C’est ce qui montre votre motivation réelle.",
+     "Si vous écrivez sans répondre à une annonce, la logique change un peu : voyez notre guide [la candidature spontanée](/guides/candidature-spontanee/)."
+    ]
+   },
+   {
+    "h2": "La formule de politesse",
+    "paragraphs": [
+     "Une formule classique fonctionne toujours : « Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées. » Si vous connaissez le nom du destinataire, reprenez-le : « Madame Martin ».",
+     "Signez avec votre prénom et votre nom. Pour présenter correctement l’ensemble, suivez notre guide sur [la mise en page d’une lettre de motivation](/guides/mise-en-page-lettre-de-motivation/), et inspirez-vous de nos [exemples de lettres](/lettre-de-motivation/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "lettre-de-motivation-originale",
+  "category": "lettre",
+  "title": "Lettre de motivation originale : oser sans en faire trop",
+  "description": "Comment sortir du lot avec une lettre de motivation originale, dans quels métiers c’est un atout, et les limites à ne pas dépasser.",
+  "intro": "Les recruteurs lisent des dizaines de lettres qui commencent toutes de la même façon. Une accroche différente peut vous faire remarquer. Mais l’originalité est un outil, pas un but : elle doit servir votre candidature, pas la détourner.",
+  "sections": [
+   {
+    "h2": "Une accroche qui donne envie de lire",
+    "paragraphs": [
+     "Remplacez la phrase d’introduction habituelle par quelque chose de personnel et concret : un souvenir lié à l’entreprise, un chiffre qui vous a marqué, une situation vécue dans le métier. « Il y a deux ans, c’est dans votre magasin que j’ai acheté mon premier vélo » attire plus l’attention qu’une formule générale.",
+     "L’accroche doit rester liée au poste et à l’entreprise. Une anecdote sans rapport fait perdre du temps au lecteur."
+    ]
+   },
+   {
+    "h2": "Dans quels métiers ?",
+    "paragraphs": [
+     "Communication, marketing, métiers créatifs, commerce, restauration, startups : une lettre plus vivante y est souvent bien reçue. Pour un poste dans la banque, l’administration publique ou la santé, mieux vaut une lettre classique, soignée et précise.",
+     "Regardez comment l’entreprise s’exprime sur son site et ses réseaux : son ton vous indique jusqu’où vous pouvez aller."
+    ]
+   },
+   {
+    "h2": "Les formats différents",
+    "paragraphs": [
+     "Certains candidats remplacent la lettre par une courte vidéo, une infographie ou une présentation en questions-réponses. Ces formats peuvent marquer les esprits, à condition d’être impeccables et de respecter ce que demande l’annonce.",
+     "Si l’offre demande un CV et une lettre, envoyez-les : un format original vient en plus, pas à la place."
+    ]
+   },
+   {
+    "h2": "Les limites à respecter",
+    "paragraphs": [
+     "Pas d’humour douteux, pas de familiarité, pas d’exagération sur vos compétences. Une lettre originale reste une lettre professionnelle, sans faute et d’une page au maximum.",
+     "Si vous doutez, partez de la méthode de la [lettre de motivation simple](/guides/lettre-de-motivation-simple/) et ajoutez seulement une accroche personnelle : c’est souvent le meilleur équilibre."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mise-en-page-lettre-de-motivation",
+  "category": "lettre",
+  "title": "Mise en page d’une lettre de motivation",
+  "description": "Coordonnées, destinataire, date, objet, paragraphes, signature : la présentation d’une lettre de motivation, élément par élément.",
+  "intro": "Avant même de lire votre lettre, le recruteur voit sa présentation. Une mise en page propre montre que vous êtes soigneux. Voici où placer chaque élément, que vous l’envoyiez par e-mail ou sur papier.",
+  "sections": [
+   {
+    "h2": "L’en-tête",
+    "paragraphs": [
+     "En haut à gauche, vos coordonnées : prénom et nom, téléphone, e-mail, ville. En dessous et à droite, celles du destinataire : nom de l’entreprise, nom de la personne si vous le connaissez, adresse.",
+     "Sous le bloc du destinataire, indiquez le lieu et la date : « Lyon, le 4 décembre 2026 »."
+    ]
+   },
+   {
+    "h2": "L’objet et l’appel",
+    "paragraphs": [
+     "L’objet tient sur une ligne et dit tout de suite de quoi il s’agit : « Candidature au poste de vendeuse (référence 1234) » ou « Candidature spontanée : poste d’électricien ».",
+     "Commencez ensuite par « Madame, Monsieur, » ou par le nom de la personne si vous le connaissez : « Madame Durand, ». Évitez « Cher Monsieur » dans un premier courrier."
+    ]
+   },
+   {
+    "h2": "Le corps de la lettre",
+    "paragraphs": [
+     "Trois ou quatre paragraphes courts, séparés par une ligne vide, justifiés ou alignés à gauche. Utilisez la même police que votre CV, en taille 11 ou 12, avec des marges confortables.",
+     "L’ensemble ne doit pas dépasser une page. Pour le contenu de chaque paragraphe, suivez notre guide [écrire une lettre de motivation simple](/guides/lettre-de-motivation-simple/)."
+    ]
+   },
+   {
+    "h2": "La fin et l’envoi",
+    "paragraphs": [
+     "Terminez par une formule de politesse, puis votre prénom et votre nom en bas à droite. Sur papier, ajoutez votre signature manuscrite au-dessus du nom.",
+     "Par e-mail, joignez la lettre en PDF avec un nom de fichier clair, et soignez aussi le message lui-même : voyez notre guide [l’e-mail de candidature](/guides/email-de-candidature/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "email-de-candidature",
+  "category": "candidature",
+  "title": "L’e-mail de candidature : objet, message et pièces jointes",
+  "description": "Comment rédiger l’e-mail qui accompagne votre CV : adresse, objet, message court, pièces jointes et erreurs à éviter.",
+  "intro": "Aujourd’hui, la plupart des candidatures partent par e-mail. Ce message est le premier contact avec le recruteur : il doit être court, poli et donner envie d’ouvrir vos pièces jointes.",
+  "sections": [
+   {
+    "h2": "Une adresse e-mail professionnelle",
+    "paragraphs": [
+     "Utilisez une adresse simple, à votre nom : prenom.nom@… Une adresse fantaisiste ou un ancien pseudonyme fait mauvaise impression avant même la lecture.",
+     "Vérifiez aussi le nom qui s’affiche comme expéditeur : il doit être votre prénom et votre nom."
+    ]
+   },
+   {
+    "h2": "Un objet clair",
+    "paragraphs": [
+     "L’objet doit permettre au recruteur de retrouver votre candidature : « Candidature – Vendeuse – Réf. 1234 – Prénom Nom ». Pour une candidature spontanée : « Candidature spontanée – Électricien – Prénom Nom ».",
+     "Un e-mail sans objet risque d’être ignoré, voire classé en indésirable."
+    ]
+   },
+   {
+    "h2": "Un message court",
+    "paragraphs": [
+     "Le corps de l’e-mail tient en quelques lignes : une salutation, une phrase qui présente le poste visé, une phrase sur ce que vous apportez, la mention des pièces jointes, une formule de politesse et votre signature avec votre numéro de téléphone.",
+     "Ne collez pas toute votre lettre de motivation dans le message, sauf si l’annonce le demande : joignez-la plutôt en PDF."
+    ]
+   },
+   {
+    "h2": "Les pièces jointes",
+    "paragraphs": [
+     "Joignez votre CV et votre lettre en PDF, avec des noms clairs : « CV-Prenom-Nom.pdf », « Lettre-Prenom-Nom.pdf ». Vérifiez qu’ils s’ouvrent bien avant d’envoyer, et qu’ils ne sont pas trop lourds.",
+     "Avant de cliquer sur « Envoyer », relisez tout et testez en vous envoyant le message à vous-même. Puis notez la date : sans réponse au bout d’une semaine environ, il sera temps de [relancer votre candidature](/guides/relancer-apres-une-candidature/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "candidature-spontanee",
+  "category": "candidature",
+  "title": "La candidature spontanée : mode d’emploi",
+  "description": "Beaucoup d’embauches se font sans annonce. Comment cibler les bonnes entreprises, écrire une lettre qui accroche et relancer au bon moment.",
+  "intro": "Une candidature spontanée, c’est proposer vos services à une entreprise qui n’a pas publié d’annonce. Beaucoup de recrutements se font ainsi, en particulier dans les petites entreprises, le commerce, la restauration et le bâtiment. Bien faite, elle vous place en tête de liste avant même que le poste soit ouvert.",
+  "sections": [
+   {
+    "h2": "Pourquoi ça marche",
+    "paragraphs": [
+     "Publier une annonce prend du temps et coûte de l’argent. Quand un poste se libère, beaucoup d’employeurs regardent d’abord les candidatures reçues récemment. Si la vôtre est dans le lot, vous avez une longueur d’avance.",
+     "La candidature spontanée montre aussi votre motivation : vous avez choisi cette entreprise, et non l’inverse. C’est un signal positif pour un recruteur."
+    ]
+   },
+   {
+    "h2": "Cibler les bonnes entreprises",
+    "paragraphs": [
+     "Envoyer le même mail à cent entreprises ne fonctionne pas. Mieux vaut viser dix ou vingt entreprises bien choisies : proches de chez vous, dans votre métier, et qui recrutent régulièrement.",
+     "Avec les offres Plus et Pro, XMS.CREAT utilise les données de La Bonne Boîte (France Travail) pour repérer les entreprises qui ont le plus de chances d’embaucher dans votre métier. Parcourez les secteurs sur notre page [entreprises qui recrutent](/entreprises-qui-recrutent/)."
+    ]
+   },
+   {
+    "h2": "Écrire une lettre adaptée",
+    "paragraphs": [
+     "Votre lettre doit être courte et personnalisée. En une phrase, montrez que vous connaissez l’entreprise. En deux ou trois phrases, dites ce que vous savez faire et ce que vous apporterez. Terminez en proposant une rencontre.",
+     "Ne parlez pas d’un « poste » qui n’existe pas : proposez plutôt vos compétences pour un type de mission. Vous trouverez des modèles dans nos [exemples de lettres de motivation](/lettre-de-motivation/), par exemple pour un [serveur](/lettre-de-motivation/serveur/) ou un [maçon](/lettre-de-motivation/macon/)."
+    ]
+   },
+   {
+    "h2": "Envoyer au bon interlocuteur",
+    "paragraphs": [
+     "Dans une petite entreprise, adressez-vous directement au gérant ou au responsable. Dans une plus grande structure, cherchez le nom du responsable du service qui vous intéresse ou du service recrutement.",
+     "Dans le commerce et la restauration, déposer votre CV en personne, en dehors des heures de pointe, reste très efficace. Soignez votre tenue et prévoyez une phrase de présentation."
+    ]
+   },
+   {
+    "h2": "Relancer sans insister",
+    "paragraphs": [
+     "Une semaine après l’envoi, relancez par téléphone ou par mail. Rappelez votre candidature, redites votre intérêt et demandez s’il serait possible d’échanger. Restez bref et courtois.",
+     "Une absence de réponse n’est pas un refus définitif : votre CV peut ressortir dans quelques semaines. Notre guide pour [relancer après une candidature](/guides/relancer-apres-une-candidature/) vous donne des exemples de messages."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "preparer-un-entretien",
+  "category": "candidature",
+  "title": "Préparer un entretien d’embauche",
+  "description": "Les questions fréquentes, comment parler de vous, quoi demander au recruteur : tout pour aborder votre entretien d’embauche plus sereinement.",
+  "intro": "Être convoqué en entretien, c’est déjà une victoire : votre CV a convaincu. Il reste à confirmer en face à face, ou au téléphone. Le stress est normal, et la meilleure façon de le réduire est de se préparer. Voici les étapes essentielles.",
+  "sections": [
+   {
+    "h2": "Se renseigner sur l’entreprise",
+    "paragraphs": [
+     "Avant l’entretien, prenez le temps de comprendre ce que fait l’entreprise : ses produits ou services, ses clients, sa taille. Regardez son site, ses réseaux sociaux, et si possible passez devant le magasin ou le restaurant.",
+     "Relisez aussi l’annonce et votre propre CV. Le recruteur posera des questions à partir de ce que vous avez écrit : vous devez pouvoir raconter chaque expérience."
+    ]
+   },
+   {
+    "h2": "Préparer votre présentation",
+    "paragraphs": [
+     "La première question est souvent « Parlez-moi de vous ». Préparez une réponse d’une à deux minutes : qui vous êtes, ce que vous avez fait d’important, et pourquoi ce poste vous intéresse. Entraînez-vous à voix haute.",
+     "Préparez aussi deux ou trois exemples concrets où vous avez montré une qualité utile pour le poste : un client difficile apaisé, un rush bien géré, un problème résolu. Les recruteurs retiennent les histoires, pas les adjectifs."
+    ]
+   },
+   {
+    "h2": "Les questions fréquentes",
+    "paragraphs": [
+     "« Pourquoi voulez-vous travailler chez nous ? » : montrez que vous connaissez l’entreprise. « Quels sont vos défauts ? » : citez un vrai point d’amélioration et ce que vous faites pour progresser. « Où vous voyez-vous dans quelques années ? » : montrez une envie d’évoluer, en restant réaliste.",
+     "Pour les postes de terrain, on vous demandera souvent vos disponibilités, votre mode de transport et votre capacité à travailler le week-end. Ayez des réponses claires. Si vous changez de métier, préparez aussi la question sur votre [reconversion](/guides/reconversion-professionnelle/)."
+    ]
+   },
+   {
+    "h2": "Le jour J",
+    "paragraphs": [
+     "Arrivez cinq à dix minutes en avance, avec une tenue adaptée au métier : propre et soignée, sans forcément être formelle. Emportez votre CV en version papier, de quoi noter et vos documents utiles (diplômes, CACES, permis).",
+     "Écoutez bien les questions, prenez le temps de réfléchir avant de répondre et regardez votre interlocuteur. Si vous ne savez pas, dites-le simplement : l’honnêteté est appréciée."
+    ]
+   },
+   {
+    "h2": "Poser vos questions et conclure",
+    "paragraphs": [
+     "À la fin, on vous demandera si vous avez des questions. Préparez-en deux ou trois : le déroulement d’une journée type, l’équipe, la formation prévue, les prochaines étapes du recrutement.",
+     "Remerciez votre interlocuteur et redites votre motivation. Si vous n’avez pas de nouvelles dans le délai annoncé, relancez poliment : notre guide pour [relancer après une candidature](/guides/relancer-apres-une-candidature/) vous montre comment faire.",
+     "Et si l’entretien ne débouche pas, ne vous découragez pas : chaque entretien vous entraîne pour le suivant. Pensez à mettre à jour votre CV avec ce que vous avez appris, par exemple à partir de nos [exemples de CV](/cv/)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "relancer-apres-une-candidature",
+  "category": "candidature",
+  "title": "Relancer après une candidature",
+  "description": "Quand relancer, par téléphone ou par mail, et quoi dire : nos exemples de messages pour relancer un recruteur sans être insistant.",
+  "intro": "Vous avez envoyé votre candidature et vous n’avez pas de réponse ? C’est fréquent : les recruteurs reçoivent beaucoup de candidatures et manquent de temps. Une relance bien faite montre votre motivation et peut remettre votre dossier sur le dessus de la pile.",
+  "sections": [
+   {
+    "h2": "Quand relancer",
+    "paragraphs": [
+     "Pour une candidature, attendez environ une semaine à dix jours après l’envoi. Pour un entretien, respectez le délai annoncé par le recruteur ; s’il n’en a pas donné, attendez une semaine.",
+     "Une seule relance suffit en général, deux au maximum, espacées de quelques jours. Au-delà, mieux vaut passer à autre chose, sans vous fâcher : la porte peut se rouvrir plus tard."
+    ]
+   },
+   {
+    "h2": "Par téléphone ou par mail ?",
+    "paragraphs": [
+     "Le téléphone est souvent plus efficace dans le commerce, la restauration, le bâtiment et les petites entreprises : vous parlez directement à la bonne personne. Appelez en dehors des heures de pointe, par exemple en milieu de matinée.",
+     "Le mail convient mieux aux grandes entreprises et aux postes de bureau. Il laisse une trace et permet au recruteur de répondre quand il le peut."
+    ]
+   },
+   {
+    "h2": "Exemple de relance par mail",
+    "paragraphs": [
+     "Objet : Candidature au poste de vendeur – Emma Martin. « Bonjour Madame, je vous ai adressé ma candidature le 2 décembre pour le poste de vendeuse. Ce poste m’intéresse toujours beaucoup et je reste disponible pour vous rencontrer à votre convenance. Je vous remercie de votre attention et vous souhaite une bonne journée. »",
+     "Court, poli, précis : rappelez la date, le poste, votre motivation et votre disponibilité. Joignez à nouveau votre CV pour éviter au recruteur de le chercher."
+    ]
+   },
+   {
+    "h2": "Exemple de relance par téléphone",
+    "paragraphs": [
+     "« Bonjour, je suis Sami Benali. Je vous ai envoyé ma candidature la semaine dernière pour un poste de commis de cuisine. Je voulais savoir si vous aviez pu la regarder, et vous redire que je suis très motivé. »",
+     "Préparez votre phrase à l’avance, ayez votre CV sous les yeux et notez le nom de votre interlocuteur. Si la personne n’est pas disponible, demandez quand rappeler."
+    ]
+   },
+   {
+    "h2": "Après la relance",
+    "paragraphs": [
+     "Si la réponse est négative, remerciez et demandez, si vous le souhaitez, ce qui pourrait améliorer votre candidature. Ces retours sont précieux.",
+     "Gardez une trace de chaque candidature et de chaque relance. Pendant ce temps, continuez à envoyer des [candidatures spontanées](/guides/candidature-spontanee/) et à améliorer votre CV : nos [erreurs de CV à éviter](/guides/erreurs-cv/) et nos [exemples de lettres](/lettre-de-motivation/) peuvent vous aider."
+    ]
+   }
+  ]
+ },
+ {
   "slug": "premier-emploi-sans-experience",
+  "category": "emploi",
   "title": "Trouver un premier emploi sans expérience",
   "description": "Pas d’expérience ? Voici comment valoriser vos atouts, choisir les bons métiers et faire un CV qui donne envie de vous rencontrer.",
   "intro": "Chercher un premier emploi sans expérience donne souvent l’impression de tourner en rond : on vous demande de l’expérience pour vous embaucher, mais il faut être embauché pour en avoir. Bonne nouvelle : beaucoup d’employeurs recrutent d’abord une attitude, puis forment eux-mêmes. Ce guide vous montre comment vous présenter quand votre CV vous semble vide.",
@@ -47,6 +610,7 @@
  },
  {
   "slug": "reconversion-professionnelle",
+  "category": "emploi",
   "title": "Réussir sa reconversion professionnelle",
   "description": "Changer de métier se prépare. Les étapes pour choisir une nouvelle voie, vous former et présenter votre parcours à un recruteur.",
   "intro": "Envie de changer de métier ? Vous n’êtes pas seul. Une reconversion peut répondre à un besoin de sens, à une usure physique, à un licenciement ou simplement à une envie de nouveauté. Elle se réussit rarement sur un coup de tête : elle se prépare en quelques étapes simples.",
@@ -86,180 +650,6 @@
      "Sur votre CV, commencez par un profil de deux ou trois lignes qui explique votre projet : votre nouveau métier, ce qui vous y amène et ce que vous apportez de votre parcours précédent.",
      "Mettez en avant les compétences utiles pour le nouveau métier, puis votre formation récente, et résumez vos anciennes expériences en insistant sur ce qui est transférable. Dans votre lettre, expliquez votre choix avec sincérité : les recruteurs apprécient les reconversions réfléchies.",
      "Pendant l’entretien, attendez-vous à la question « Pourquoi ce changement ? ». Préparez une réponse positive, tournée vers l’avenir plutôt que vers ce que vous quittez. Notre guide pour [préparer un entretien](/guides/preparer-un-entretien/) vous y aide."
-    ]
-   }
-  ]
- },
- {
-  "slug": "candidature-spontanee",
-  "title": "La candidature spontanée : mode d’emploi",
-  "description": "Beaucoup d’embauches se font sans annonce. Comment cibler les bonnes entreprises, écrire une lettre qui accroche et relancer au bon moment.",
-  "intro": "Une candidature spontanée, c’est proposer vos services à une entreprise qui n’a pas publié d’annonce. Beaucoup de recrutements se font ainsi, en particulier dans les petites entreprises, le commerce, la restauration et le bâtiment. Bien faite, elle vous place en tête de liste avant même que le poste soit ouvert.",
-  "sections": [
-   {
-    "h2": "Pourquoi ça marche",
-    "paragraphs": [
-     "Publier une annonce prend du temps et coûte de l’argent. Quand un poste se libère, beaucoup d’employeurs regardent d’abord les candidatures reçues récemment. Si la vôtre est dans le lot, vous avez une longueur d’avance.",
-     "La candidature spontanée montre aussi votre motivation : vous avez choisi cette entreprise, et non l’inverse. C’est un signal positif pour un recruteur."
-    ]
-   },
-   {
-    "h2": "Cibler les bonnes entreprises",
-    "paragraphs": [
-     "Envoyer le même mail à cent entreprises ne fonctionne pas. Mieux vaut viser dix ou vingt entreprises bien choisies : proches de chez vous, dans votre métier, et qui recrutent régulièrement.",
-     "Avec les offres Plus et Pro, XMS.CREAT utilise les données de La Bonne Boîte (France Travail) pour repérer les entreprises qui ont le plus de chances d’embaucher dans votre métier. Parcourez les secteurs sur notre page [entreprises qui recrutent](/entreprises-qui-recrutent/)."
-    ]
-   },
-   {
-    "h2": "Écrire une lettre adaptée",
-    "paragraphs": [
-     "Votre lettre doit être courte et personnalisée. En une phrase, montrez que vous connaissez l’entreprise. En deux ou trois phrases, dites ce que vous savez faire et ce que vous apporterez. Terminez en proposant une rencontre.",
-     "Ne parlez pas d’un « poste » qui n’existe pas : proposez plutôt vos compétences pour un type de mission. Vous trouverez des modèles dans nos [exemples de lettres de motivation](/lettre-de-motivation/), par exemple pour un [serveur](/lettre-de-motivation/serveur/) ou un [maçon](/lettre-de-motivation/macon/)."
-    ]
-   },
-   {
-    "h2": "Envoyer au bon interlocuteur",
-    "paragraphs": [
-     "Dans une petite entreprise, adressez-vous directement au gérant ou au responsable. Dans une plus grande structure, cherchez le nom du responsable du service qui vous intéresse ou du service recrutement.",
-     "Dans le commerce et la restauration, déposer votre CV en personne, en dehors des heures de pointe, reste très efficace. Soignez votre tenue et prévoyez une phrase de présentation."
-    ]
-   },
-   {
-    "h2": "Relancer sans insister",
-    "paragraphs": [
-     "Une semaine après l’envoi, relancez par téléphone ou par mail. Rappelez votre candidature, redites votre intérêt et demandez s’il serait possible d’échanger. Restez bref et courtois.",
-     "Une absence de réponse n’est pas un refus définitif : votre CV peut ressortir dans quelques semaines. Notre guide pour [relancer après une candidature](/guides/relancer-apres-une-candidature/) vous donne des exemples de messages."
-    ]
-   }
-  ]
- },
- {
-  "slug": "preparer-un-entretien",
-  "title": "Préparer un entretien d’embauche",
-  "description": "Les questions fréquentes, comment parler de vous, quoi demander au recruteur : tout pour aborder votre entretien d’embauche plus sereinement.",
-  "intro": "Être convoqué en entretien, c’est déjà une victoire : votre CV a convaincu. Il reste à confirmer en face à face, ou au téléphone. Le stress est normal, et la meilleure façon de le réduire est de se préparer. Voici les étapes essentielles.",
-  "sections": [
-   {
-    "h2": "Se renseigner sur l’entreprise",
-    "paragraphs": [
-     "Avant l’entretien, prenez le temps de comprendre ce que fait l’entreprise : ses produits ou services, ses clients, sa taille. Regardez son site, ses réseaux sociaux, et si possible passez devant le magasin ou le restaurant.",
-     "Relisez aussi l’annonce et votre propre CV. Le recruteur posera des questions à partir de ce que vous avez écrit : vous devez pouvoir raconter chaque expérience."
-    ]
-   },
-   {
-    "h2": "Préparer votre présentation",
-    "paragraphs": [
-     "La première question est souvent « Parlez-moi de vous ». Préparez une réponse d’une à deux minutes : qui vous êtes, ce que vous avez fait d’important, et pourquoi ce poste vous intéresse. Entraînez-vous à voix haute.",
-     "Préparez aussi deux ou trois exemples concrets où vous avez montré une qualité utile pour le poste : un client difficile apaisé, un rush bien géré, un problème résolu. Les recruteurs retiennent les histoires, pas les adjectifs."
-    ]
-   },
-   {
-    "h2": "Les questions fréquentes",
-    "paragraphs": [
-     "« Pourquoi voulez-vous travailler chez nous ? » : montrez que vous connaissez l’entreprise. « Quels sont vos défauts ? » : citez un vrai point d’amélioration et ce que vous faites pour progresser. « Où vous voyez-vous dans quelques années ? » : montrez une envie d’évoluer, en restant réaliste.",
-     "Pour les postes de terrain, on vous demandera souvent vos disponibilités, votre mode de transport et votre capacité à travailler le week-end. Ayez des réponses claires. Si vous changez de métier, préparez aussi la question sur votre [reconversion](/guides/reconversion-professionnelle/)."
-    ]
-   },
-   {
-    "h2": "Le jour J",
-    "paragraphs": [
-     "Arrivez cinq à dix minutes en avance, avec une tenue adaptée au métier : propre et soignée, sans forcément être formelle. Emportez votre CV en version papier, de quoi noter et vos documents utiles (diplômes, CACES, permis).",
-     "Écoutez bien les questions, prenez le temps de réfléchir avant de répondre et regardez votre interlocuteur. Si vous ne savez pas, dites-le simplement : l’honnêteté est appréciée."
-    ]
-   },
-   {
-    "h2": "Poser vos questions et conclure",
-    "paragraphs": [
-     "À la fin, on vous demandera si vous avez des questions. Préparez-en deux ou trois : le déroulement d’une journée type, l’équipe, la formation prévue, les prochaines étapes du recrutement.",
-     "Remerciez votre interlocuteur et redites votre motivation. Si vous n’avez pas de nouvelles dans le délai annoncé, relancez poliment : notre guide pour [relancer après une candidature](/guides/relancer-apres-une-candidature/) vous montre comment faire.",
-     "Et si l’entretien ne débouche pas, ne vous découragez pas : chaque entretien vous entraîne pour le suivant. Pensez à mettre à jour votre CV avec ce que vous avez appris, par exemple à partir de nos [exemples de CV](/cv/)."
-    ]
-   }
-  ]
- },
- {
-  "slug": "relancer-apres-une-candidature",
-  "title": "Relancer après une candidature",
-  "description": "Quand relancer, par téléphone ou par mail, et quoi dire : nos exemples de messages pour relancer un recruteur sans être insistant.",
-  "intro": "Vous avez envoyé votre candidature et vous n’avez pas de réponse ? C’est fréquent : les recruteurs reçoivent beaucoup de candidatures et manquent de temps. Une relance bien faite montre votre motivation et peut remettre votre dossier sur le dessus de la pile.",
-  "sections": [
-   {
-    "h2": "Quand relancer",
-    "paragraphs": [
-     "Pour une candidature, attendez environ une semaine à dix jours après l’envoi. Pour un entretien, respectez le délai annoncé par le recruteur ; s’il n’en a pas donné, attendez une semaine.",
-     "Une seule relance suffit en général, deux au maximum, espacées de quelques jours. Au-delà, mieux vaut passer à autre chose, sans vous fâcher : la porte peut se rouvrir plus tard."
-    ]
-   },
-   {
-    "h2": "Par téléphone ou par mail ?",
-    "paragraphs": [
-     "Le téléphone est souvent plus efficace dans le commerce, la restauration, le bâtiment et les petites entreprises : vous parlez directement à la bonne personne. Appelez en dehors des heures de pointe, par exemple en milieu de matinée.",
-     "Le mail convient mieux aux grandes entreprises et aux postes de bureau. Il laisse une trace et permet au recruteur de répondre quand il le peut."
-    ]
-   },
-   {
-    "h2": "Exemple de relance par mail",
-    "paragraphs": [
-     "Objet : Candidature au poste de vendeur – Emma Martin. « Bonjour Madame, je vous ai adressé ma candidature le 2 décembre pour le poste de vendeuse. Ce poste m’intéresse toujours beaucoup et je reste disponible pour vous rencontrer à votre convenance. Je vous remercie de votre attention et vous souhaite une bonne journée. »",
-     "Court, poli, précis : rappelez la date, le poste, votre motivation et votre disponibilité. Joignez à nouveau votre CV pour éviter au recruteur de le chercher."
-    ]
-   },
-   {
-    "h2": "Exemple de relance par téléphone",
-    "paragraphs": [
-     "« Bonjour, je suis Sami Benali. Je vous ai envoyé ma candidature la semaine dernière pour un poste de commis de cuisine. Je voulais savoir si vous aviez pu la regarder, et vous redire que je suis très motivé. »",
-     "Préparez votre phrase à l’avance, ayez votre CV sous les yeux et notez le nom de votre interlocuteur. Si la personne n’est pas disponible, demandez quand rappeler."
-    ]
-   },
-   {
-    "h2": "Après la relance",
-    "paragraphs": [
-     "Si la réponse est négative, remerciez et demandez, si vous le souhaitez, ce qui pourrait améliorer votre candidature. Ces retours sont précieux.",
-     "Gardez une trace de chaque candidature et de chaque relance. Pendant ce temps, continuez à envoyer des [candidatures spontanées](/guides/candidature-spontanee/) et à améliorer votre CV : nos [erreurs de CV à éviter](/guides/erreurs-cv/) et nos [exemples de lettres](/lettre-de-motivation/) peuvent vous aider."
-    ]
-   }
-  ]
- },
- {
-  "slug": "erreurs-cv",
-  "title": "CV : les erreurs qui coûtent un entretien",
-  "description": "Fautes, CV trop long, informations floues : les erreurs les plus fréquentes sur un CV, et comment les corriger en quelques minutes.",
-  "intro": "Un recruteur passe souvent moins d’une minute sur un CV. Quelques erreurs suffisent pour qu’il passe au suivant, même si votre profil correspond. La bonne nouvelle : elles se corrigent facilement. Voici les plus fréquentes.",
-  "sections": [
-   {
-    "h2": "Des fautes d’orthographe",
-    "paragraphs": [
-     "C’est l’erreur la plus éliminatoire. Relisez votre CV à voix haute, puis faites-le relire par quelqu’un d’autre. Méfiez-vous des noms d’entreprises, des accents et des majuscules.",
-     "Faites aussi attention à votre adresse e-mail : choisissez une adresse simple avec votre prénom et votre nom."
-    ]
-   },
-   {
-    "h2": "Un CV trop long ou trop chargé",
-    "paragraphs": [
-     "Pour un débutant ou un profil avec quelques années d’expérience, une page suffit. Supprimez les informations qui n’apportent rien pour le poste visé et laissez de l’espace : un CV aéré se lit plus vite.",
-     "Évitez les couleurs criardes, les polices fantaisie et les barres de niveau pour les compétences, qui ne veulent rien dire pour un recruteur."
-    ]
-   },
-   {
-    "h2": "Des expériences floues",
-    "paragraphs": [
-     "« Divers travaux en magasin » ne dit rien. Décrivez vos missions avec des verbes d’action : accueillir, conseiller, encaisser, préparer, livrer. Ajoutez un chiffre quand c’est possible : nombre de clients, de couverts, de colis.",
-     "Nos exemples, comme le [CV de vendeur](/cv/vendeur/) ou le [CV de cariste](/cv/cariste/), montrent comment formuler vos missions."
-    ]
-   },
-   {
-    "h2": "Le même CV pour toutes les offres",
-    "paragraphs": [
-     "Un CV doit être adapté au poste. Mettez en tête les compétences qui correspondent à l’annonce, et reprenez ses mots clés quand ils décrivent vraiment ce que vous savez faire.",
-     "Avec XMS.CREAT, vous pouvez dupliquer votre CV et en garder une version par métier visé, sans tout recommencer."
-    ]
-   },
-   {
-    "h2": "Des informations manquantes ou inutiles",
-    "paragraphs": [
-     "Vérifiez que votre téléphone et votre ville figurent bien en haut du CV. Pour les métiers concernés, n’oubliez pas permis, CACES, habilitations ou diplômes obligatoires.",
-     "À l’inverse, inutile d’indiquer votre numéro de sécurité sociale, votre situation familiale ou une photo si elle n’apporte rien : en France, la photo est facultative.",
-     "Une fois votre CV corrigé, soignez la suite : une [lettre de motivation](/lettre-de-motivation/) adaptée et une bonne [préparation à l’entretien](/guides/preparer-un-entretien/)."
     ]
    }
   ]

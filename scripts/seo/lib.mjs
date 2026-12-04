@@ -61,9 +61,9 @@ export function checkSite(pages) {
   }
 }
 
-const header = () => `<header class="top"><a class="logo" href="/" aria-label="XMS.CREAT, accueil"><img src="/assets/img/xms-creat-logo.svg" alt="" width="164" height="32"></a><div class="top-actions"><a class="btn ghost" href="/#bilan">Bilan métier</a><a class="btn ghost" href="/#offres">Offres</a><a class="btn ghost" href="/#connexion">Se connecter</a><a class="btn primary" href="/#inscription">Créer un compte</a></div></header>`;
+const header = () => `<header class="top"><a class="logo" href="/" aria-label="XMS.CREAT, accueil"><img src="/assets/img/xms-creat-logo.svg" alt="" width="164" height="32"></a><div class="top-actions"><a class="btn ghost" href="/guides/">Conseils</a><a class="btn ghost" href="/#bilan">Bilan métier</a><a class="btn ghost" href="/#offres">Offres</a><a class="btn ghost" href="/#connexion">Se connecter</a><a class="btn primary" href="/#inscription">Créer un compte</a></div></header>`;
 
-const footer = () => `<footer class="seo-footer"><nav aria-label="Pages utiles"><a href="/cv/">Exemples de CV</a><a href="/lettre-de-motivation/">Lettres de motivation</a><a href="/entreprises-qui-recrutent/">Entreprises qui recrutent</a><a href="/guides/">Guides</a><a href="/bilan-metier/">Bilan métier</a><a href="/#offres">Offres</a><a href="/#mentions">Mentions légales</a><a href="/#confidentialite">Confidentialité</a><a href="/#cgv">CGV</a></nav><p>© XMS.CREAT</p></footer>`;
+const footer = () => `<footer class="seo-footer"><nav aria-label="Pages utiles"><a href="/cv/">Exemples de CV</a><a href="/lettre-de-motivation/">Lettres de motivation</a><a href="/entreprises-qui-recrutent/">Entreprises qui recrutent</a><a href="/guides/">Conseils</a><a href="/bilan-metier/">Bilan métier</a><a href="/#offres">Offres</a><a href="/#mentions">Mentions légales</a><a href="/#confidentialite">Confidentialité</a><a href="/#cgv">CGV</a></nav><p>© XMS.CREAT</p></footer>`;
 
 const crumbsHtml = (crumbs) => `<nav class="seo-crumbs" aria-label="Fil d’Ariane"><ol>${crumbs.map((c, i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${esc(c.path)}">${esc(c.name)}</a></li>`)).join('')}</ol></nav>`;
 
