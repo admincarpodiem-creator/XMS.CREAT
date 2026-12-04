@@ -13,7 +13,7 @@ test('modèles premium sans pass : visibles, essayables, téléchargement verrou
   const { browser, page, errors, go } = await site(null);
   try {
     await openTemplate(page, go);
-    assert.equal(await page.locator('[data-tpl]').count(), 14);
+    assert.equal(await page.locator('[data-tpl]').count(), 32); // 4 classiques + 10 premium + 18 exclusifs Pro
     assert.match(await page.textContent('#app'), /Modèles premium/);
     assert.equal(await page.locator('#dl').count(), 1);
     await page.click('[data-tpl="int-P2"]'); await wait(200);
@@ -38,6 +38,27 @@ test('modèles premium avec Plus : téléchargeables, personnalisation réservé
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).unlockedTpl), 'int-P1');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
+});
+
+test('modèles exclusifs Pro : verrouillés pour Plus, téléchargeables avec Pro', async () => {
+  for (const offer of ['plus', 'pro']) {
+    const { browser, page, errors, go } = await site(offer);
+    try {
+      await openTemplate(page, go);
+      assert.match(await page.textContent('#app'), /Modèles exclusifs/);
+      await page.click('[data-tpl="int-X4"]'); await wait(200);
+      assert.equal(await page.locator('#pv .L-Q').count(), 1);
+      if (offer === 'plus') {
+        assert.equal(await page.locator('#dl').count(), 0);
+        assert.match(await page.textContent('#app'), /Disponible avec Pro/);
+        assert.equal(await page.locator('[data-tpl="int-X4"] .badge-pro').count(), 1);
+      } else {
+        assert.equal(await page.locator('#dl').count(), 1);
+        assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('xms.creat.draft')).unlockedTpl), 'int-X4');
+      }
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  }
 });
 
 test('personnalisation Pro : couleur, police, ordre, rubrique masquée, retour au modèle', async () => {
@@ -68,7 +89,7 @@ test('modèles faciles à trouver : bandeau sur Mes CV, raccourci depuis le brou
   const { browser, page, errors, go } = await site(null);
   try {
     await go('#espace-cv', 700);
-    assert.match(await page.textContent('.tpl-teaser'), /10 modèles premium/);
+    assert.match(await page.textContent('.tpl-teaser'), /18 modèles exclusifs/);
     await page.evaluate(c => localStorage.setItem('xms.creat.draft', JSON.stringify(c)), cv.content);
     await page.reload(); await wait(900);
     await page.click('.resume-card [data-mode="template"]');

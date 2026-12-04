@@ -283,7 +283,7 @@ function viewHome(){
  const gen=++homeGen;
  app.innerHTML=head()+`<div class="ex-head"><div><h1 class="cv-h">Mes CV</h1><p class="hint">Reprenez un CV enregistré, partez d’un exemple ou créez-en un nouveau.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="examples">Voir des exemples</button><button class="btn primary" type="button" data-act="new-cv">Nouveau CV</button></div></div>
  ${R?`<div class="card resume-card"><div><strong>${esc(R.title||(R.targetJob?.title?'CV '+R.targetJob.title:'CV en cours'))}</strong><p class="hint">${R.remoteId?'Dernier CV ouvert':'Brouillon non enregistré'} sur cet appareil.</p></div><div class="row"><button class="btn ghost" type="button" data-mode="template">Choisir le modèle</button><button class="btn primary" type="button" data-act="resume">Reprendre</button></div></div>`:''}
- <div class="tpl-teaser"><div><strong>Nouveau : 10 modèles premium</strong> <span class="badge-plus">Plus</span><p class="hint">Signature, Atout, Angle, Mosaïque, Vague, Clarté, Horizon et d’autres, avec en plus la personnalisation des couleurs, polices et rubriques pour l’offre Pro.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
+ <div class="tpl-teaser"><div><strong>Nouveau : 18 modèles exclusifs</strong> <span class="badge-pro">Pro</span><p class="hint">Manifeste, Ruban, Cadran, Billet, Nuit, Arc et d’autres, en plus des 10 modèles premium <span class="badge-plus">Plus</span> et de la personnalisation des couleurs, polices et rubriques.</p></div><button class="btn" type="button" ${R?'data-mode="template"':'data-act="new-cv"'}>Voir les modèles</button></div>
  <h2 class="ws-title">Enregistrés dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
  ctx.list().then(res=>{if(gen!==homeGen||mode!=='home')return;const box=app.querySelector('#homeList');if(!box)return;
   if(res.error){box.innerHTML='<p class="note">Impossible de charger vos CV. Vérifiez votre connexion.</p>';return}
@@ -423,6 +423,9 @@ function bindWizard(s){
 /* Offre du compte (null, 'plus' ou 'pro'), lue une fois par visite de l'écran Modèle. */
 let PLAN,planAsked=false;
 const paid=()=>PLAN==='plus'||PLAN==='pro';
+/** Le pass permet-il ce modèle ? Classique : toujours ; premium : Plus ou Pro ; exclusif Pro : Pro. */
+const allowed=x=>x.pro?PLAN==='pro':x.premium?paid():true;
+const needs=x=>x.pro?'pro':x.premium?'plus':'';
 const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(135deg,${c1} 22%,#24272c 0 34%,#fff 0)`:x.layout==='H'?`radial-gradient(circle at 80% 30%,${c2} 25%,transparent 26%),radial-gradient(circle at 70% 80%,${c1}55 22%,#fff 23%)`:x.layout==='I'?`linear-gradient(90deg,${c1} 64%,#fff 0)`:x.layout==='K'?`linear-gradient(90deg,${c1} 30%,#fff 0)`:x.layout==='L'?`linear-gradient(160deg,${c1} 45%,${c2} 46%)`:x.layout==='M'?`linear-gradient(180deg,#fff 40%,${c1} 0 44%,#fff 0)`:x.layout==='J'?`linear-gradient(90deg,#fff 62%,${c2} 0),linear-gradient(180deg,#eee 30%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
 function customHtml(){
  if(PLAN!=='pro')return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2><p class="hint">Avec l’offre Pro, choisissez la couleur, la police et l’ordre des rubriques de n’importe quel modèle.</p><a class="btn" href="#offres">Voir l’offre Pro</a></section>`;
@@ -452,17 +455,18 @@ function viewTemplate(){
  if(!planAsked){planAsked=true;Promise.resolve(ctx.plan?ctx.plan():null).then(p=>{PLAN=p||null}).catch(()=>{PLAN=null}).then(()=>{if(mode==='template')viewTemplate()})}
  const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
  // Un modèle premium choisi pendant un pass reste utilisable ensuite pour ce CV.
- if(t.premium&&paid()&&R.unlockedTpl!==t.id){R.unlockedTpl=t.id;persist()}
- const locked=t.premium&&!paid()&&R.unlockedTpl!==t.id;
+ if(needs(t)&&allowed(t)&&R.unlockedTpl!==t.id){R.unlockedTpl=t.id;persist()}
+ const locked=!!needs(t)&&!allowed(t)&&R.unlockedTpl!==t.id;
  const html=cvHtml(R,t);const pages=measure(html);const tooLong=pages>t.maxPages;
- const btn=x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}">${swatch(x)}${esc(x.name)}${x.premium&&!paid()?' <span class="badge-plus">Plus</span>':''}</button>`;
+ const btn=x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}">${swatch(x)}${esc(x.name)}${needs(x)&&!allowed(x)?(x.pro?' <span class="badge-pro">Pro</span>':' <span class="badge-plus">Plus</span>'):''}</button>`;
  app.innerHTML=head()+`<div class="studio"><div><h1 class="cv-h">Choisissez votre modèle</h1>
  <p class="lead">Des modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
- <h2 class="tpl-group">Modèles classiques</h2><div class="tplpick" role="group" aria-label="Modèles classiques">${list.filter(x=>!x.premium).map(btn).join('')}</div>
+ <h2 class="tpl-group">Modèles classiques</h2><div class="tplpick" role="group" aria-label="Modèles classiques">${list.filter(x=>!needs(x)).map(btn).join('')}</div>
  ${list.some(x=>x.premium)?`<h2 class="tpl-group">Modèles premium <span class="badge-plus">Plus</span></h2><div class="tplpick" role="group" aria-label="Modèles premium">${list.filter(x=>x.premium).map(btn).join('')}</div>`:''}
+ ${list.some(x=>x.pro)?`<h2 class="tpl-group">Modèles exclusifs <span class="badge-pro">Pro</span></h2><div class="tplpick" role="group" aria-label="Modèles exclusifs Pro">${list.filter(x=>x.pro).map(btn).join('')}</div>`:''}
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <button class="btn link" type="button" data-mode="wizard">Modifier mon CV</button></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}
- ${locked?`<div class="note">Le modèle ${esc(t.name)} est inclus dans les offres Plus et Pro. Vous pouvez le regarder avec votre CV ; pour le télécharger, il faut un pass.</div>`:''}
- <div class="row" style="margin-top:14px">${locked?'<a class="btn primary" href="#offres">Disponible avec Plus · Voir les offres</a>':'<button class="btn primary" id="dl">Télécharger en PDF</button>'}<button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><button class="btn ghost" type="button" data-act="make-letter">Faire ma lettre</button></div>
+ ${locked?`<div class="note">Le modèle ${esc(t.name)} est inclus ${t.pro?'dans l’offre Pro':'dans les offres Plus et Pro'}. Vous pouvez le regarder avec votre CV ; pour le télécharger, il faut ${t.pro?'le pass Pro':'un pass'}.</div>`:''}
+ <div class="row" style="margin-top:14px">${locked?`<a class="btn primary" href="#offres">Disponible avec ${t.pro?'Pro':'Plus'} · Voir les offres</a>`:'<button class="btn primary" id="dl">Télécharger en PDF</button>'}<button class="btn ghost" id="saveCv">Enregistrer</button><button class="btn ghost" type="button" data-mode="wizard">Modifier mon CV</button><button class="btn ghost" type="button" data-act="make-letter">Faire ma lettre</button></div>
  <p id="saveMsg" aria-live="polite"></p>
  <p class="hint">Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : Partager → Imprimer → pincer l’aperçu pour obtenir le PDF.</p>
  ${PLAN===undefined?'':customHtml()}

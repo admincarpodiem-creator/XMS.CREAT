@@ -13,7 +13,7 @@ test('modèles premium : 10 par niveau, marqués premium, mises en page D à M',
     assert.deepEqual(plain(p.map(t => t.layout).sort()), ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M']);
     assert.deepEqual(plain(p.map(t => t.name).sort()), ['Angle', 'Atout', 'Clarté', 'Horizon', 'Mosaïque', 'Parcours', 'Signature', 'Vague', 'Éclat', 'Épure'].sort());
   }
-  assert.equal(TEMPLATES.filter(t => !t.premium).length, 12);
+  assert.equal(TEMPLATES.filter(t => !t.premium && !t.pro).length, 12);
   assert.ok(new Set(TEMPLATES.map(t => t.id)).size === TEMPLATES.length);
 });
 
@@ -28,6 +28,29 @@ test('rendu premium : chaque mise en page affiche nom, expériences et sections'
   assert.match(cvHtml(r, TEMPLATES.find(t => t.id === 'con-P2')), /class="p-mono">ML</);      // monogramme
   assert.match(cvHtml(r, TEMPLATES.find(t => t.id === 'con-P3')), /class="p-wins"/);          // réalisations en cartes
   assert.match(cvHtml(r, TEMPLATES.find(t => t.id === 'con-P2')), /class="p-dots"/);          // langues en pastilles
+});
+
+const PRO_LAYOUTS = ['N', 'O', 'P', 'Q', 'R', 'S', 'U', 'V', 'W', 'X', 'Y', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG'];
+test('modèles exclusifs Pro : 18 par niveau, non premium, mises en page distinctes', () => {
+  for (const lv of ['debutant', 'intermediaire', 'confirme']) {
+    const p = TEMPLATES.filter(t => t.level === lv && t.pro);
+    assert.equal(p.length, 18);
+    assert.deepEqual(plain(p.map(t => t.layout).sort()), [...PRO_LAYOUTS].sort());
+    assert.ok(p.every(t => !t.premium && /^#[0-9a-f]{6}$/.test(t.c1) && /^#[0-9a-f]{6}$/.test(t.c2)));
+  }
+});
+
+test('modèles exclusifs Pro : chaque mise en page affiche le CV complet, texte échappé', () => {
+  const r = sample(); r.identity.phone = '06 00 00 00 00';
+  const bad = sample(); bad.identity.firstName = '<b>X'; bad.summary = '<script>'; bad.achievements = ['<i>y</i>'];
+  for (const t of TEMPLATES.filter(x => x.pro && x.level === 'confirme')) {
+    const h = cvHtml(r, t);
+    assert.match(h, new RegExp(`cv L-${t.layout} `), t.name);
+    assert.match(h, /Lefèvre/, t.name); assert.match(h, /Responsable de magasin/, t.name);
+    assert.match(h, /Adjointe de magasin/, t.name); assert.match(h, /Espagnol/, t.name); assert.match(h, /06 00 00 00 00/, t.name);
+    const hb = cvHtml(bad, t);
+    assert.ok(!hb.includes('<b>X') && !hb.includes('<script>') && !hb.includes('<i>y'), t.name);
+  }
 });
 
 test('rendu premium : texte du CV échappé', () => {

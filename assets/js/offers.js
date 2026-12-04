@@ -11,6 +11,7 @@
     ['CV et lettres illimités, PDF sans filigrane', true, true, true],
     ['12 modèles classiques et tous les exemples', true, true, true],
     ['10 modèles premium (Signature, Angle, Mosaïque, Vague, Clarté…)', false, true, true],
+    ['18 modèles exclusifs (Manifeste, Ruban, Cadran, Billet, Nuit…)', false, false, true],
     ['Personnalisation des CV : couleur, police, ordre des rubriques', false, false, true],
     ['Bilan métier', true, true, true],
     ['Recherche d’entreprises qui recrutent (La Bonne Boîte) et entreprises gardées', false, true, true],
