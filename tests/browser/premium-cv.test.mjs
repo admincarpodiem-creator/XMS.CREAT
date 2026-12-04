@@ -13,7 +13,7 @@ test('modèles premium sans pass : visibles, essayables, téléchargement verrou
   const { browser, page, errors, go } = await site(null);
   try {
     await openTemplate(page, go);
-    assert.equal(await page.locator('[data-tpl]').count(), 11);
+    assert.equal(await page.locator('[data-tpl]').count(), 14);
     assert.match(await page.textContent('#app'), /Modèles premium/);
     assert.equal(await page.locator('#dl').count(), 1);
     await page.click('[data-tpl="int-P2"]'); await wait(200);
@@ -68,7 +68,7 @@ test('modèles faciles à trouver : bandeau sur Mes CV, raccourci depuis le brou
   const { browser, page, errors, go } = await site(null);
   try {
     await go('#espace-cv', 700);
-    assert.match(await page.textContent('.tpl-teaser'), /7 modèles premium/);
+    assert.match(await page.textContent('.tpl-teaser'), /10 modèles premium/);
     await page.evaluate(c => localStorage.setItem('xms.creat.draft', JSON.stringify(c)), cv.content);
     await page.reload(); await wait(900);
     await page.click('.resume-card [data-mode="template"]');
