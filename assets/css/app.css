@@ -786,3 +786,9 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 .cv.L-V .p-mono{opacity:.25}
 .cv.L-R .p-side{padding-top:16mm}
 .cv.L-Y{min-height:297mm}.page.fixed .cv.L-Y{height:100%}
+/* Entraînement à l'entretien */
+.iv-page{max-width:1080px;margin:28px auto 0}.iv-page h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;margin:8px 0 12px}.iv-lead{max-width:760px;color:var(--muted);line-height:1.6}.iv-tips{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:14px 0 22px;list-style:none;color:var(--ink);font-size:14px}.iv-tips li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.iv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.iv-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.iv-video,.iv-locked{display:block;width:100%;aspect-ratio:16/9;background:#0f1b3d}.iv-locked{position:relative}.iv-locked img{width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.6)}.iv-locked span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 22px Inter,system-ui,sans-serif;letter-spacing:.04em}
+.iv-body{padding:16px 18px 18px}.iv-body h2{font-size:21px;margin:6px 0 2px}.iv-body .hint{margin:0 0 8px;font-size:13px}.iv-body p{margin:6px 0;line-height:1.5}.iv-lock{font-weight:600}.iv-msg:empty{display:none}.iv-msg{color:var(--acc);font-size:14px}.iv-note{margin-top:22px}
+@media(max-width:900px){.iv-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.top-actions .top-iv{display:none}}

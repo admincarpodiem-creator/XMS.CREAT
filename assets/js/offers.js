@@ -18,7 +18,8 @@
     ['Aide IA pour reformuler votre CV', '3 au total', '50 par pass', '200 par pass'],
     ['Lettre adaptée à une annonce par l’IA', false, true, true],
     ['Analyse de votre CV face à une offre, avec historique', false, false, true],
-    ['Suivi de vos candidatures et rappels de relance par e-mail', false, false, true]
+    ['Suivi de vos candidatures et rappels de relance par e-mail', false, false, true],
+    ['Vidéos d’entraînement à l’entretien avec un recruteur', '1 sur 3', '1 sur 3', '3 sur 3']
   ];
   const cell = v => v === true ? '<span class="ok" aria-label="Inclus">✓</span>' : v === false ? '<span class="no" aria-label="Non inclus">—</span>' : esc(v);
   const dateFr = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });

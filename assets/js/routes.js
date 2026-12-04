@@ -1,6 +1,6 @@
 /* Routage : quelle vue afficher pour une adresse, et qui peut la voir. */
 (() => {
-  const PUBLIC = ['accueil', 'connexion', 'inscription', 'recuperation', 'confidentialite', 'mentions', 'offres', 'cgv', 'bilan'];
+  const PUBLIC = ['accueil', 'connexion', 'inscription', 'recuperation', 'confidentialite', 'mentions', 'offres', 'cgv', 'bilan', 'entretien'];
   const PRIVATE = ['espace', 'espace-cv', 'espace-lettres', 'espace-analyse', 'entreprises', 'candidatures', 'compte', 'paiement-plus', 'paiement-pro', 'admin'];
   const LEGACY = {
     tableau: 'espace', niveau: 'espace-cv', assistant: 'espace-cv', modele: 'espace-cv', exemples: 'espace-cv',
