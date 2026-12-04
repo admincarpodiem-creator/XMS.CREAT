@@ -47,9 +47,9 @@
 
   function viewHome() {
     const gen = ++homeGen, L = ctx.getL();
-    app.innerHTML = `${XMS_LAYOUT.subTabs('espace-lettres')}<div class="ex-head"><div><h1 class="cv-h">Mes lettres</h1><p class="hint">Reprenez une lettre enregistrée, partez d’un exemple ou écrivez-en une nouvelle.</p></div><div class="row"><button class="btn ghost" type="button" data-act="examples">Partir d’un exemple</button><button class="btn primary" type="button" data-act="new-letter">Nouvelle lettre</button></div></div>
- ${L ? `<div class="card resume-card"><div><strong>${esc(L.title || 'Lettre ' + (L.target?.jobTitle || '') + (L.target?.company ? ' — ' + L.target.company : ''))}</strong><p class="hint">${L.remoteId ? 'Dernière lettre ouverte' : 'Brouillon non enregistré'} sur cet appareil.</p></div><button class="btn primary" type="button" data-act="resume">Reprendre</button></div>` : ''}
- <h2 class="ws-title">Enregistrées dans votre espace</h2><div class="ws-grid" id="homeList"><p class="hint">Chargement…</p></div>`;
+    app.innerHTML = `${XMS_LAYOUT.subTabs('espace-lettres')}<div class="ex-head ws-hero list-hero"><div><p class="ws-eyebrow">Espace de travail</p><h1 class="cv-h">Mes lettres</h1><p>Reprenez une lettre enregistrée, partez d’un exemple ou écrivez-en une nouvelle.</p></div><div class="row"><button class="btn ghost" type="button" data-act="examples">Partir d’un exemple</button><button class="btn primary" type="button" data-act="new-letter">Nouvelle lettre</button></div></div>
+ ${L ? `<div class="card resume-card ws-resume"><div><span class="ws-resume-tag">Reprendre là où vous en étiez</span><strong>${esc(L.title || 'Lettre ' + (L.target?.jobTitle || '') + (L.target?.company ? ' — ' + L.target.company : ''))}</strong><p class="hint">${L.remoteId ? 'Dernière lettre ouverte' : 'Brouillon non enregistré'} sur cet appareil.</p></div><button class="btn primary" type="button" data-act="resume">Reprendre</button></div>` : ''}
+ <div class="ws-section-head"><h2 class="ws-title">Enregistrées dans votre espace</h2><span id="homeCount" hidden></span></div><div class="ws-grid ws-docs" id="homeList"><p class="hint">Chargement…</p></div>`;
     app.onclick = e => {
       const b = e.target.closest('button[data-act]'); if (!b) return; const act = b.dataset.act;
       if (act === 'resume') { mode = 'edit'; view(); }
@@ -61,7 +61,8 @@
     ctx.list().then(res => {
       if (gen !== homeGen || mode !== 'home') return; const box = app.querySelector('#homeList'); if (!box) return;
       if (res.error) { box.innerHTML = '<p class="note">Impossible de charger vos lettres. Vérifiez votre connexion.</p>'; return; }
-      box.innerHTML = res.rows.length ? XMS_VIEWS.docCards(res.rows, 'letter', res.thumbs) : '<p class="hint">Aucune lettre enregistrée pour l’instant.</p>';
+      box.innerHTML = res.rows.length ? XMS_VIEWS.docCards(res.rows, 'letter', res.thumbs) + XMS_VIEWS.newTile('new-letter', 'Nouvelle lettre') : XMS_VIEWS.emptyDocs('letter');
+      const cnt = app.querySelector('#homeCount'); if (cnt && res.rows.length) { cnt.textContent = res.rows.length; cnt.hidden = false; }
       requestAnimationFrame(() => box.querySelectorAll('.ws-thumb').forEach(f => { const p = f.querySelector('.page'); if (p) p.style.transform = `scale(${f.clientWidth / p.offsetWidth})`; }));
     });
   }

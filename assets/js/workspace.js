@@ -27,6 +27,11 @@
   const tile = (act, label) => `<button class="ws-new" data-act="${act}"><span aria-hidden="true">+</span>${label}</button>`;
 
   /* Grille de documents d’un seul type, pour les onglets CV et Lettres (ouverture seulement). */
+  window.XMS_VIEWS.newTile = (act, label) => tile(act, label);
+  window.XMS_VIEWS.emptyDocs = kind => {
+    const cv = kind === 'cv';
+    return `<div class="card ws-empty"><span class="ws-ico ${cv ? 'ico-bilan' : 'ico-entretien'}" aria-hidden="true">${icon(cv ? 'conseils' : 'candidatures')}</span><div><strong>${cv ? 'Aucun CV enregistré pour l’instant.' : 'Aucune lettre enregistrée pour l’instant.'}</strong><p class="hint">${cv ? 'L’assistant vous guide pas à pas, comptez une dizaine de minutes.' : 'Partez d’un exemple ou laissez l’assistant vous proposer un texte adapté à l’offre.'}</p></div><button class="btn primary" type="button" data-act="${cv ? 'new-cv' : 'new-letter'}">${cv ? 'Créer mon premier CV' : 'Écrire ma première lettre'}</button></div>`;
+  };
   window.XMS_VIEWS.docCards = (rows, kind, thumbs) => rows.map(r => doc(r, kind, thumbs[r.id], false)).join('');
 
   function steps({ resumes, letters, applications, interviewStarted }) {

@@ -827,3 +827,10 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 .ws-badge{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--ink);color:#fff;vertical-align:1px;margin-left:4px}
 @media(max-width:980px){.ws-layout{grid-template-columns:1fr}.ws-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ws-hero{padding:22px 18px;border-radius:14px}.ws-hero .row{width:100%}.ws-hero .row .btn{flex:1}.ws-steps{grid-template-columns:1fr}.ws-main .ws-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+/* Onglets CV et Lettres : même habillage que la vue d'ensemble */
+.list-hero{padding:24px 28px;margin:18px 0 18px}.list-hero h1.cv-h{color:#fff;margin:0 0 6px}.list-hero p:not(.ws-eyebrow){margin:0}
+.ws-resume{border-left:4px solid var(--acc);background:linear-gradient(90deg,#fff6f3 0,#fff 60%)}.ws-resume-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.ws-docs{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:24px}
+.ws-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:22px 24px}.ws-empty>div{flex:1;min-width:220px}.ws-empty strong{display:block;font-size:16px}.ws-empty .hint{margin:4px 0 0}
+@media(max-width:560px){.list-hero{padding:20px 18px}.ws-docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.ws-grid .ws-empty,.ws-empty>div{text-align:left;color:var(--ink)}.ws-empty .hint{color:var(--muted)}
