@@ -75,7 +75,7 @@ function cvHtml(r,t){
  const SIDE=['skills','qualities','languages','licence','interests'];
  const style=`--c1:${t.c1};--c2:${t.c2}${t.c3?';--c3:'+t.c3:''}${t.fd?';--fd:'+t.fd:''}${t.font?';font-family:'+t.font:''}`;
  const fixed=t.maxPages===1?' fixed':'';
- if('DEFGHIJKLMNOPQ'.includes(t.layout)&&t.layout)return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
+ if(PREMIUM_LAYOUTS.has(t.layout))return premiumHtml(r,t,{name,job,contact,photo,style,fixed});
  if(t.layout==='A'){
   const side=order.filter(k=>SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
   const main=order.filter(k=>!SIDE.includes(k)).map(k=>sectionHtml(k,r)).join('');
@@ -130,6 +130,7 @@ const ICONS={
 };
 const withIcon=(k,html)=>html.replace('<h4>',`<h4><i class="p-ico">${ICONS[k]||''}</i>`);
 const contactRows=id=>[['phone',id.phone],['mail',id.email],['pin',id.city]].filter(x=>x[1]).map(([k,v])=>`<div class="p-ct"><i class="p-ico">${ICONS[k]}</i><span>${esc(v)}</span></div>`).join('');
+const PREMIUM_LAYOUTS=new Set('D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG'.split(' '));
 function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
  const order=orderFor(r);
  const SIDE=['skills','qualities','languages','licence','interests'];
@@ -162,6 +163,54 @@ function premiumHtml(r,t,{name,job,contact,photo,style,fixed}){
  if(t.layout==='P'){ // Relief : en-tête en feuilles de papier superposées, encadrés doux
   return `<div class="page${fixed}"><div class="cv L-P ${t.cls}" style="${style}"><div class="p-layers" aria-hidden="true"><i></i><i></i><i></i></div><header class="p-head">${avatar}<div class="p-card"><p class="name">${name}</p>${head()}<div class="p-contact">${contactRows(r.identity)}</div></div></header><div class="p-body"><aside class="p-side">${sideOf(k=>k==='skills'?'stars':k==='languages'?'squares':'plain')}</aside><div class="p-main">${mainOf('line')}</div></div></div></div>`;
  }
+ const wrap=(L,inner)=>`<div class="page${fixed}"><div class="cv L-${L} ${t.cls}" style="${style}">${inner}</div></div>`;
+ const ct=()=>contactRows(r.identity);
+ const idBlock=(extra='')=>`<p class="name">${name}</p>${head()}${extra}`;
+ const cols=(m,s,first='main')=>first==='main'?`<div class="p-body"><div class="p-main">${m}</div><aside class="p-side">${s}</aside></div>`:`<div class="p-body"><aside class="p-side">${s}</aside><div class="p-main">${m}</div></div>`;
+ const lv=k=>k==='skills'?'bars':k==='languages'?'squares':'plain';
+ const all=v=>order.map(k=>premiumSection(k,r,SIDE.includes(k)?(typeof v==='function'?v(k):'plain'):(typeof v==='function'?v(k):v))).join('');
+ const L=t.layout;
+ if(L==='R') // Cadran : grand anneau qui déborde de la page
+  return wrap(L,`<header class="p-head"><div class="p-id">${idBlock(`<div class="p-contact">${ct()}</div>`)}</div><div class="p-ring">${photo||`<span>${ini}</span>`}</div></header>${cols(mainOf('line'),sideOf(lv))}`);
+ if(L==='S') // Grille suisse : titres dans une colonne, filets noirs, carré de couleur
+  return wrap(L,`<header class="p-head"><i class="p-sq" aria-hidden="true"></i><p class="name">${name}</p><div class="p-sub">${head()}<div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div></div></header><div class="p-grid">${all(k=>SIDE.includes(k)?lv(k):'line')}</div>`);
+ if(L==='T') // Bandeau oblique
+  return wrap(L,`<header class="p-head"><div class="p-id">${idBlock()}</div>${photo?`<div class="p-av">${photo}</div>`:''}</header><div class="p-contact">${ct()}</div>${cols(mainOf('line'),sideOf(lv))}`);
+ if(L==='U') // Carnet : en-tête quadrillé, titres surlignés
+  return wrap(L,`<header class="p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${cols(mainOf('line'),sideOf(k=>k==='skills'?'stars':lv(k)),'side')}`);
+ if(L==='V') // Monogramme : initiales géantes en filigrane
+  return wrap(L,`<div class="p-mono" aria-hidden="true">${ini}</div><header class="p-head">${idBlock(`<div class="p-contact">${ct()}</div>`)}</header>${cols(mainOf('cols'),sideOf(lv))}`);
+ if(L==='W'){ // Duo : moitié haute en couleur avec la présentation
+  const sum=r.summary.trim()?`<p class="p-sum">${esc(r.summary)}</p>`:'';
+  const m=order.filter(k=>!SIDE.includes(k)&&k!=='summary').map(k=>premiumSection(k,r,'line')).join('');
+  return wrap(L,`<header class="p-head"><div class="p-top">${avatar}<div>${idBlock()}</div></div>${sum}<div class="p-contact">${ct()}</div></header>${cols(m,sideOf(lv))}`);
+ }
+ if(L==='X') // Cartouche : double cadre, en-tête centré, ornements
+  return wrap(L,`<div class="p-frame"><header class="p-head">${photo?`<div class="p-av">${photo}</div>`:''}<p class="name">${name}</p>${head()}<div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div></header>${mainOf('cols')}<div class="p-tri">${sideOf(lv)}</div></div>`);
+ if(L==='Y'){ // Pastilles : encadrés arrondis numérotés
+  let i=0;const num=h=>h.replace('<h4>',()=>`<h4><b class="p-pill">${++i}</b>`);
+  const m=order.filter(k=>!SIDE.includes(k)).map(k=>num(premiumSection(k,r,'line'))).join('');
+  const sd=order.filter(k=>SIDE.includes(k)).map(k=>num(premiumSection(k,r,k==='skills'?'stars':lv(k)))).join('');
+  return wrap(L,`<header class="p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${cols(m,sd)}`);
+ }
+ if(L==='Z') // Côté droit : colonne foncée à droite
+  return wrap(L,`<div class="p-main"><header class="p-head">${idBlock()}</header>${mainOf('line')}</div><aside class="p-side">${avatar}<section><h4>Contact</h4>${ct()}</section>${sideOf(lv)}</aside>`);
+ if(L==='AA') // Étiquettes : titres verticaux dans la marge
+  return wrap(L,`<header class="p-head"><div>${idBlock()}</div><div class="p-contact">${ct()}</div></header><div class="p-flow">${all(k=>SIDE.includes(k)?lv(k):'cols')}</div>`);
+ if(L==='AB') // Nuit : page sombre, accent lumineux
+  return wrap(L,`<header class="p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${cols(mainOf('line'),sideOf(lv))}`);
+ if(L==='AC') // Billet : en-tête façon billet détachable
+  return wrap(L,`<header class="p-ticket"><div class="p-id">${photo?`<div class="p-av">${photo}</div>`:''}<div>${idBlock()}</div></div><div class="p-stub">${ct()}</div></header>${cols(mainOf('line'),sideOf(lv))}`);
+ if(L==='AD'){ // Bento : tuiles de tailles variées
+  const tiles=order.map(k=>{const h=premiumSection(k,r,SIDE.includes(k)?lv(k):'line');return h?`<div class="p-tile k-${k}">${h}</div>`:''}).join('');
+  return wrap(L,`<div class="p-bento"><header class="p-tile p-head">${avatar}<div>${idBlock(`<div class="p-contact">${ct()}</div>`)}</div></header>${tiles}</div>`);
+ }
+ if(L==='AE') // Grandes dates : années en grand, beaucoup d'air
+  return wrap(L,`<header class="p-head"><p class="name">${name}</p><div class="p-sub">${head()}<div class="p-contact">${ct()}</div></div></header>${mainOf('cols')}<div class="p-tri">${sideOf(lv)}</div>`);
+ if(L==='AF') // Arc : grande arche en haut, photo au centre
+  return wrap(L,`<div class="p-arc" aria-hidden="true"></div><header class="p-head">${avatar}${idBlock(`<div class="p-contact">${ct()}</div>`)}</header>${cols(mainOf('line'),sideOf(lv),'side')}`);
+ if(L==='AG') // Marginalia : notes dans la marge, lettrine
+  return wrap(L,`<header class="p-head"><p class="name">${name}</p>${head()}<div class="p-contact">${contact.map(c=>`<span>${c}</span>`).join('')}</div></header>${mainOf('cols')}<div class="p-tri">${sideOf(lv)}</div>`);
  if(t.layout==='Q'){ // Ruban : le nom court à la verticale sur un ruban de couleur
   const n=nameParts();
   return `<div class="page${fixed}"><div class="cv L-Q ${t.cls}" style="${style}"><div class="p-ribbon"><p class="name" aria-label="${name}"><span>${n.f}</span> <b>${n.l}</b></p></div><div class="p-main"><header class="p-head">${photo?`<div class="p-av">${photo}</div>`:''}<div>${head()}<div class="p-contact">${contactRows(r.identity)}</div></div></header>${mainOf('line')}</div><aside class="p-side">${sideOf(k=>k==='skills'?'bars':k==='languages'?'squares':'plain')}</aside></div></div>`;
