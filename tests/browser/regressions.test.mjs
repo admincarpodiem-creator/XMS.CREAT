@@ -109,8 +109,17 @@ test('choix du niveau : lien vers les exemples de CV', async () => {
   } finally { await s.browser.close(); }
 });
 
-test('bilan sans compte de bout en bout', async () => {
+test('bilan sans compte : renvoyé vers la connexion', async () => {
   const s = await openSite({ session: false });
+  try {
+    await s.go('#bilan', 800);
+    assert.equal(await s.page.evaluate(() => location.hash), '#connexion');
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});
+
+test('bilan avec un compte de bout en bout', async () => {
+  const s = await openSite();
   try {
     await s.go('#bilan', 800);
     assert.equal(await s.page.evaluate(() => location.hash), '#bilan');
@@ -172,10 +181,10 @@ test('mesure anonyme : un signal par page vue, une seule par redirection', async
   try {
     await s.go('', 600);
     await s.go('#offres', 600);
-    await s.go('#bilan', 600);
+    await s.go('#cgv', 600);
     await s.go('#admin', 600);
     // Visiteur sur #admin : renvoyé vers la connexion, une seule page vue comptée pour cet écran.
-    assert.deepEqual(hits.slice(-3), ['#offres', '#bilan', '#connexion']);
+    assert.deepEqual(hits.slice(-3), ['#offres', '#cgv', '#connexion']);
     assert.deepEqual(s.errors, []);
   } finally { await s.browser.close(); }
 });

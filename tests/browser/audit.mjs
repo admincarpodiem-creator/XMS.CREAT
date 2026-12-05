@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { openSite, wait } from './harness.mjs';
 const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
 const seo = [...sitemap.matchAll(/<loc>https:\/\/xms-creat\.fr\/([^<]*)<\/loc>/g)].map(m => m[1]).filter(Boolean);
-const guest = ['', '#offres', '#bilan', '#cgv', '#mentions', '#confidentialite', '#connexion', '#inscription'];
+const guest = ['', '#offres', '#cgv', '#mentions', '#confidentialite', '#connexion', '#inscription'];
 const member = ['#espace', '#espace-cv', '#espace-lettres', '#espace-analyse', '#entreprises', '#candidatures', '#compte', '#offres', '#bilan'];
 const api = async (u) => {
   if (u.pathname === '/api/mon-offre') return { body: JSON.stringify({ offer: process.env.OFFER || null, ai: { used: 0, limit: 3 }, salesOpen: true }), contentType: 'application/json' };

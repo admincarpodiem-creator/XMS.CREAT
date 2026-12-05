@@ -198,10 +198,11 @@ test('lien de guide converti et vérifié', () => {
   assert.throws(() => checkSite([page({ body: inlineLinks('[x](/cv/inexistant/)') })]), /\/cv\/inexistant\//);
 });
 
-test('bilan : univers et métiers, bouton vers #bilan', () => {
+test('bilan : univers et métiers, bouton vers la création de compte', () => {
   const p = byPath(guidesPages(DATA, TEXTS), '/bilan-metier/');
   for (const f of Object.values(TEXTS.familles)) assert.ok(p.body.includes(esc(f.label)), f.label);
-  assert.ok(p.body.includes('href="/#bilan"'));
+  assert.ok(p.body.includes('href="/#inscription"'));
+  assert.ok(!p.body.includes('href="/#bilan"'));
 });
 
 test('site complet : 92 pages valides', () => {

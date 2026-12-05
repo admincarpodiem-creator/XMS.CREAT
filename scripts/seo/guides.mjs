@@ -62,20 +62,20 @@ function bilanPage(data, texts) {
   return {
     path: '/bilan-metier/',
     title: pageTitle('Bilan métier gratuit : quel métier pour moi ?'),
-    description: 'Cinq questions, deux minutes : notre bilan métier gratuit vous propose des pistes de métiers selon vos goûts. Sans inscription.',
+    description: 'Cinq questions, deux minutes : notre bilan métier gratuit vous propose des pistes de métiers selon vos goûts. Gratuit avec votre compte.',
     h1: 'Quel métier pourrait vous correspondre ?',
     crumbs: [HOME, { name: 'Bilan métier', path: '/bilan-metier/' }],
     body: `<p class="seo-lead">${esc(b.intro)}</p>
-${cta('Faire mon bilan gratuitement', '/#bilan')}
+${cta('Créer mon compte gratuit', '/#inscription')}
 <h2>5 questions, environ 2 minutes</h2>
-<p>Vous répondez spontanément à cinq questions sur ce que vous aimez faire. Le bilan fait ressortir les univers de métiers qui vous correspondent le mieux, avec des exemples de métiers à explorer. Pas besoin de créer un compte.</p>
+<p>Vous répondez spontanément à cinq questions sur ce que vous aimez faire. Le bilan fait ressortir les univers de métiers qui vous correspondent le mieux, avec des exemples de métiers à explorer. Le bilan est gratuit : il suffit de créer votre compte.</p>
 <h2>Pour qui ?</h2>
 <p>${esc(b.pourQui)}</p>
 <h2>Ce que le bilan ne fait pas</h2>
 <p>${esc(b.limites)}</p>
 <h2>Des métiers à explorer, par secteur</h2>
 ${univers}
-<section class="seo-box"><h2>Découvrez vos pistes</h2><p>Faites le bilan, puis créez le CV adapté au métier qui vous attire.</p>${cta('Faire mon bilan', '/#bilan')}</section>`,
+<section class="seo-box"><h2>Découvrez vos pistes</h2><p>Créez votre compte gratuit, faites le bilan, puis créez le CV adapté au métier qui vous attire.</p>${cta('Créer mon compte gratuit', '/#inscription')}</section>`,
     kind: 'page'
   };
 }

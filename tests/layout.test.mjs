@@ -20,8 +20,13 @@ test('visiteur : connexion et création de compte, pas de menu privé', () => {
   assert.ok(hrefs(h).includes('#connexion'));
   assert.ok(hrefs(h).includes('#inscription'));
 });
-test('visiteur : lien Bilan métier', () => {
-  assert.ok(hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' })).includes('#bilan'));
+test('visiteur : pas de lien Conseils, Entretien ni Bilan métier', () => {
+  const h = hrefs(XMS_LAYOUT.header({ loggedIn: false, current: 'accueil' }));
+  for (const x of ['/guides/', '#entretien', '#bilan']) assert.ok(!h.includes(x), x);
+});
+test('connecté : liens Conseils, Entretien et Bilan métier', () => {
+  const h = hrefs(XMS_LAYOUT.header({ loggedIn: true, current: 'espace' }));
+  for (const x of ['/guides/', '#entretien', '#bilan']) assert.ok(h.includes(x), x);
 });
 test('onglets de l’espace : seul l’onglet Lettres est actif', () => {
   const h = XMS_LAYOUT.subTabs('espace-lettres');

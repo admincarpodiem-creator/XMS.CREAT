@@ -8,7 +8,12 @@ const r = (h, l) => ({ ...XMS_ROUTES.resolve(h, l) });
 test('visiteur sans adresse : page publique', () => assert.deepEqual(r('', false), { view: 'accueil' }));
 test('connecté sur l’accueil : renvoyé vers l’espace', () => assert.deepEqual(r('#accueil', true), { view: 'espace', redirect: '#espace' }));
 test('visiteur sur l’onglet CV : connexion puis retour', () => assert.deepEqual(r('#espace-cv', false), { view: 'connexion', redirect: '#connexion', after: '#espace-cv' }));
-test('Bilan ouvert aux visiteurs', () => assert.deepEqual(r('#bilan', false), { view: 'bilan' }));
+test('Bilan et Entretien réservés aux comptes', () => {
+  for (const p of ['bilan', 'entretien']) {
+    assert.deepEqual(r('#' + p, false), { view: 'connexion', redirect: '#connexion', after: '#' + p });
+    assert.deepEqual(r('#' + p, true), { view: p });
+  }
+});
 test('Entreprises réservées aux comptes', () => {
   assert.deepEqual(r('#entreprises', false), { view: 'connexion', redirect: '#connexion', after: '#entreprises' });
 });
