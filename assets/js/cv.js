@@ -263,7 +263,9 @@ function measure(html){
  const cv=p.firstElementChild;const h=Math.max(cv.scrollHeight,p.scrollHeight);box.remove();
  return Math.max(1,Math.ceil(h/(297*mm)-0.01));
 }
-const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&t.level===r.level)||TEMPLATES.find(t=>t.level===r.level);
+/** Modèle classique (ni premium ni exclusif) : Essentiel n'a que ceux de son niveau, Plus et Pro les 12. */
+const classic=t=>!t.premium&&!t.pro;
+const tplFor=r=>TEMPLATES.find(t=>t.id===r.templateId&&(t.level===r.level||classic(t)))||TEMPLATES.find(t=>t.level===r.level);
 
 /* ---------- Éditeur ---------- */
 let ctx=null,app=null,R=null,stepIdx=0,mode='home',pending=null,homeGen=0;
@@ -423,9 +425,10 @@ function bindWizard(s){
 /* Offre du compte (null, 'plus' ou 'pro'), lue une fois par visite de l'écran Modèle. */
 let PLAN,planAsked=false;
 const paid=()=>PLAN==='plus'||PLAN==='pro';
-/** Le pass permet-il ce modèle ? Classique : toujours ; premium : Plus ou Pro ; exclusif Pro : Pro. */
-const allowed=x=>x.pro?PLAN==='pro':x.premium?paid():true;
-const needs=x=>x.pro?'pro':x.premium?'plus':'';
+/** Le pass permet-il ce modèle ? Classique de son niveau : toujours ; classique d'un autre niveau ou premium : Plus ou Pro ; exclusif Pro : Pro. */
+const otherLevel=x=>!!R&&x.level!==R.level;
+const allowed=x=>x.pro?PLAN==='pro':(x.premium||otherLevel(x))?paid():true;
+const needs=x=>x.pro?'pro':(x.premium||otherLevel(x))?'plus':'';
 const swatch=x=>{const c1=x.c1,c2=x.c2;const g=x.layout==='A'?`linear-gradient(90deg,${c1} 32%,${c2} 0)`:x.layout==='D'?`linear-gradient(180deg,#fff 55%,${c1} 0 62%,#fff 0)`:x.layout==='E'?`radial-gradient(circle at 30% 50%,${c1} 28%,${c2} 30%)`:x.layout==='F'?`linear-gradient(180deg,${c1} 45%,${c2} 0)`:x.layout==='G'?`linear-gradient(135deg,${c1} 22%,#24272c 0 34%,#fff 0)`:x.layout==='H'?`radial-gradient(circle at 80% 30%,${c2} 25%,transparent 26%),radial-gradient(circle at 70% 80%,${c1}55 22%,#fff 23%)`:x.layout==='I'?`linear-gradient(90deg,${c1} 64%,#fff 0)`:x.layout==='K'?`linear-gradient(90deg,${c1} 30%,#fff 0)`:x.layout==='L'?`linear-gradient(160deg,${c1} 45%,${c2} 46%)`:x.layout==='M'?`linear-gradient(180deg,#fff 40%,${c1} 0 44%,#fff 0)`:x.layout==='J'?`linear-gradient(90deg,#fff 62%,${c2} 0),linear-gradient(180deg,#eee 30%,#fff 0)`:c1;return `<span class="sw" style="background:${g}"></span>`};
 function customHtml(){
  if(PLAN!=='pro')return `<section class="cust"><h2>Personnaliser <span class="badge-pro">Pro</span></h2><p class="hint">Avec l’offre Pro, choisissez la couleur, la police et l’ordre des rubriques de n’importe quel modèle.</p><a class="btn" href="#offres">Voir l’offre Pro</a></section>`;
@@ -453,7 +456,7 @@ function bindCustom(){
 function viewTemplate(){
  if(!R){show('level');return}
  if(!planAsked){planAsked=true;Promise.resolve(ctx.plan?ctx.plan():null).then(p=>{PLAN=p||null}).catch(()=>{PLAN=null}).then(()=>{if(mode==='template')viewTemplate()})}
- const list=TEMPLATES.filter(t=>t.level===R.level);const t=tplFor(R);
+ const list=TEMPLATES.filter(t=>t.level===R.level);const others=TEMPLATES.filter(t=>t.level!==R.level&&classic(t));const t=tplFor(R);
  // Un modèle premium choisi pendant un pass reste utilisable ensuite pour ce CV.
  if(needs(t)&&allowed(t)&&R.unlockedTpl!==t.id){R.unlockedTpl=t.id;persist()}
  const locked=!!needs(t)&&!allowed(t)&&R.unlockedTpl!==t.id;
@@ -461,7 +464,8 @@ function viewTemplate(){
  const btn=x=>`<button class="choice" data-tpl="${x.id}" aria-pressed="${x.id===t.id}">${swatch(x)}${esc(x.name)}${needs(x)&&!allowed(x)?(x.pro?' <span class="badge-pro">Pro</span>':' <span class="badge-plus">Plus</span>'):''}</button>`;
  app.innerHTML=head()+`<div class="studio"><div><h1 class="cv-h">Choisissez votre modèle</h1>
  <p class="lead">Des modèles pensés pour le niveau ${LEVELS[R.level].name}. ${t.maxPages===1?'Votre CV tient sur une page.':'Votre CV peut faire une ou deux pages.'}</p>
- <h2 class="tpl-group">Modèles classiques</h2><div class="tplpick" role="group" aria-label="Modèles classiques">${list.filter(x=>!needs(x)).map(btn).join('')}</div>
+ <h2 class="tpl-group">Modèles classiques</h2><div class="tplpick" role="group" aria-label="Modèles classiques">${list.filter(classic).map(btn).join('')}</div>
+ <h2 class="tpl-group">Autres modèles classiques${paid()?'':' <span class="badge-plus">Plus</span>'}</h2><div class="tplpick" role="group" aria-label="Modèles classiques des autres niveaux">${others.map(btn).join('')}</div>
  ${list.some(x=>x.premium)?`<h2 class="tpl-group">Modèles premium <span class="badge-plus">Plus</span></h2><div class="tplpick" role="group" aria-label="Modèles premium">${list.filter(x=>x.premium).map(btn).join('')}</div>`:''}
  ${list.some(x=>x.pro)?`<h2 class="tpl-group">Modèles exclusifs <span class="badge-pro">Pro</span></h2><div class="tplpick" role="group" aria-label="Modèles exclusifs Pro">${list.filter(x=>x.pro).map(btn).join('')}</div>`:''}
  ${tooLong?`<div class="note" role="alert"><strong>Votre CV dépasse ${t.maxPages===1?'une page':'deux pages'}.</strong> Raccourcissez votre présentation, gardez 3 à 4 missions par expérience ou retirez les expériences les plus anciennes. <button class="btn link" type="button" data-mode="wizard">Modifier mon CV</button></div>`:`<div class="okmsg">Tout tient sur ${pages} page${pages>1?'s':''}.</div>`}

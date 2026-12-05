@@ -13,7 +13,7 @@ test('modèles premium sans pass : visibles, essayables, téléchargement verrou
   const { browser, page, errors, go } = await site(null);
   try {
     await openTemplate(page, go);
-    assert.equal(await page.locator('[data-tpl]').count(), 32); // 4 classiques + 10 premium + 18 exclusifs Pro
+    assert.equal(await page.locator('[data-tpl]').count(), 40); // 4 classiques du niveau + 8 des autres niveaux + 10 premium + 18 exclusifs Pro
     assert.match(await page.textContent('#app'), /Modèles premium/);
     assert.equal(await page.locator('#dl').count(), 1);
     await page.click('[data-tpl="int-P2"]'); await wait(200);
@@ -116,4 +116,28 @@ test('assistant : niveau facultatif par compétence, enregistré et affiché en 
     assert.equal(await page.locator('#pv .p-bar').count() >= 1, true);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
+});
+
+test('classiques des autres niveaux : verrouillés avec Essentiel, téléchargeables avec Plus et Pro', async () => {
+  for (const offer of [null, 'plus', 'pro']) {
+    const { browser, page, errors, go } = await site(offer);
+    try {
+      await openTemplate(page, go);
+      assert.match(await page.textContent('#app'), /Autres modèles classiques/);
+      assert.equal(await page.locator('[aria-label="Modèles classiques des autres niveaux"] [data-tpl]').count(), 8);
+      await page.click('[data-tpl="con-A"]'); await wait(200);
+      assert.equal(await page.locator('[data-tpl="con-A"][aria-pressed="true"]').count(), 1);
+      if (offer) {
+        assert.equal(await page.locator('#dl').count(), 1);
+        assert.equal(await page.locator('[data-tpl="con-A"] .badge-plus').count(), 0);
+      } else {
+        assert.equal(await page.locator('#dl').count(), 0);
+        assert.match(await page.textContent('#app'), /Disponible avec Plus/);
+        assert.equal(await page.locator('[data-tpl="con-A"] .badge-plus').count(), 1);
+        await page.click('[data-tpl="int-B"]'); await wait(200);
+        assert.equal(await page.locator('#dl').count(), 1);
+      }
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  }
 });

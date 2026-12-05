@@ -24,7 +24,7 @@ Le site reste statique et ne demande aucune compilation front-end. Netlify const
 
 ## Fonctionnalités actuelles
 
-- Parcours guidé par niveau d’expérience, aperçu en direct et 12 modèles de CV (4 par niveau)
+- Parcours guidé par niveau d’expérience, aperçu en direct et 12 modèles classiques de CV (4 par niveau pour Essentiel, les 12 avec Plus et Pro)
 - Suggestions de compétences et de missions pour plus de 30 métiers
 - Création de lettres de motivation et export PDF par impression navigateur
 - Brouillons conservés localement jusqu’à leur enregistrement volontaire
