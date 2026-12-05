@@ -41,22 +41,33 @@ const LETTERS=[
   'Infirmier diplômé d’État depuis dix ans, je souhaite rejoindre la Clinique des Lilas au sein de votre service de chirurgie.',
   'J’ai exercé six ans en chirurgie orthopédique puis quatre ans en soins de suite. J’y ai acquis une solide expérience des soins postopératoires, de la gestion de la douleur et de l’éducation thérapeutique des patients. J’assure aussi l’accueil et le tutorat des étudiants en soins infirmiers.',
   'Attentif aux patients et à l’équipe, je reste calme dans les situations d’urgence et je veille à la qualité des transmissions. Votre projet de développement de la chirurgie ambulatoire m’intéresse particulièrement.',
-  'Je serais heureux d’en parler avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.']}
+  'Je serais heureux d’en parler avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.']},
+ {id:'stage-vente',level:'debutant',kind:'stage',period:'du 6 janvier au 14 février 2027',jobId:'vendeur',role:'Vendeuse',company:'Librairie des Quais',sender:{firstName:'Camille',lastName:'Petit',city:'Nantes'},paragraphs:[
+  'Actuellement en première année de BTS Management commercial opérationnel, je recherche un stage de six semaines, du 6 janvier au 14 février 2027. Je souhaite vivement le réaliser au sein de la Librairie des Quais, sur un poste de vendeuse.',
+  'Lectrice depuis toujours, je viens souvent dans votre librairie et j’apprécie les conseils de votre équipe. Ma formation m’apprend l’accueil, la vente et la gestion d’un rayon ; ce stage me permettrait de mettre ces bases en pratique dans un commerce que je connais bien.',
+  'Souriante, organisée et à l’aise avec le public, je saurai aussi bien conseiller les clients que participer à la mise en rayon et aux vitrines.',
+  'Une convention de stage sera signée avec mon lycée. Je serais heureuse de vous rencontrer pour vous présenter ma motivation. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.']},
+ {id:'stage-aide-soignant',level:'intermediaire',kind:'stage',period:'du 3 au 21 mars 2027',jobId:'aide-soignant',role:'Aide-soignant',company:'EHPAD Les Tilleuls',sender:{firstName:'Mehdi',lastName:'Garnier',city:'Dijon'},paragraphs:[
+  'Après six ans comme agent de logistique, je souhaite me reconvertir dans le métier d’aide-soignant et je me permets de vous solliciter pour un stage du 3 au 21 mars 2027 au sein de l’EHPAD Les Tilleuls.',
+  'Bénévole depuis deux ans auprès d’une association d’aide aux personnes âgées, j’y rends visite à des résidents isolés. Cette expérience m’a donné envie de faire de l’accompagnement mon métier. Un stage dans votre établissement me permettrait de confirmer ce choix avant d’entrer en formation.',
+  'Patient, attentif et fiable, j’ai l’habitude du travail en équipe et des horaires décalés. Je peux aussi vous proposer une période de mise en situation en milieu professionnel (PMSMP) avec France Travail.',
+  'Je reste à votre disposition pour en parler lors d’un rendez-vous. Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.']}
 ];
 function resumeFromExample(id){const ex=CV.find(x=>x.id===id);if(!ex)return null;const r=XMS_CV.emptyResume(ex.level),v=ex.resume;
  r.identity={...r.identity,firstName:v.firstName,lastName:v.lastName,city:v.city};r.targetJob={jobId:'',title:ex.role};r.summary=v.summary;
  r.experiences=v.experiences;r.education=v.education;r.skills=v.skills;r.qualities=v.qualities;r.languages=v.languages;r.achievements=v.achievements||[];r.templateId=ex.templateId;
  return JSON.parse(JSON.stringify(r));}
 function letterFromExample(id){const ex=LETTERS.find(x=>x.id===id);if(!ex)return null;
- return {schemaVersion:1,level:ex.level,target:{jobTitle:ex.role,company:ex.company,adText:''},templateId:'exemple-'+ex.id,paragraphs:[...ex.paragraphs],sender:{firstName:'',lastName:'',city:'',phone:'',email:''}};}
+ return {schemaVersion:1,level:ex.level,...(ex.kind==='stage'?{kind:'stage'}:{}),target:{jobTitle:ex.role,company:ex.company,adText:'',...(ex.kind==='stage'?{period:ex.period||''}:{})},templateId:'exemple-'+ex.id,paragraphs:[...ex.paragraphs],sender:{firstName:'',lastName:'',city:'',phone:'',email:''}};}
 const FILTERS=[['all','Tous'],['debutant','Débutant'],['intermediaire','Intermédiaire'],['confirme','Confirmé']];
 function card(kind,ex){
  const sheet=kind==='cv'?XMS_CV.cvHtml(resumeFromExample(ex.id),TEMPLATES.find(t=>t.id===ex.templateId)):XMS_LETTER.letterHtml({...letterFromExample(ex.id),sender:ex.sender},null);
  const title=kind==='cv'?ex.title:ex.role+' · '+ex.company;
- return `<article class="ex-card"><div class="ws-thumb ex-thumb" aria-hidden="true"><div class="ws-scale">${sheet}</div></div><div class="ws-meta"><strong>${esc(title)}</strong><span>${esc(LEVELS[ex.level].name)}${kind==='cv'?' · '+esc(ex.role):''}</span></div><button class="btn ghost" type="button" data-use-example="${ex.id}">Utiliser cet exemple</button></article>`;}
+ return `<article class="ex-card"><div class="ws-thumb ex-thumb" aria-hidden="true"><div class="ws-scale">${sheet}</div></div><div class="ws-meta"><strong>${esc(title)}</strong><span>${ex.kind==='stage'?'Lettre de stage · ':''}${esc(LEVELS[ex.level].name)}${kind==='cv'?' · '+esc(ex.role):''}</span></div><button class="btn ghost" type="button" data-use-example="${ex.id}">Utiliser cet exemple</button></article>`;}
 function gallery(kind,level){
- const list=(kind==='cv'?CV:LETTERS).filter(x=>!level||level==='all'||x.level===level);
- return `<div class="row ex-filters" role="group" aria-label="Filtrer par niveau">${FILTERS.map(([k,l])=>`<button type="button" class="chip ${(level||'all')===k?'on':''}" data-ex-filter="${k}" aria-pressed="${(level||'all')===k}">${l}</button>`).join('')}</div><div class="ws-grid ex-grid">${list.map(ex=>card(kind,ex)).join('')}</div>`;}
+ const list=(kind==='cv'?CV:LETTERS).filter(x=>!level||level==='all'||(level==='stage'?x.kind==='stage':x.level===level));
+ const filters=kind==='cv'?FILTERS:[...FILTERS,['stage','Stage']];
+ return `<div class="row ex-filters" role="group" aria-label="Filtrer par niveau">${filters.map(([k,l])=>`<button type="button" class="chip ${(level||'all')===k?'on':''}" data-ex-filter="${k}" aria-pressed="${(level||'all')===k}">${l}</button>`).join('')}</div><div class="ws-grid ex-grid">${list.map(ex=>card(kind,ex)).join('')}</div>`;}
 function galleryPage(kind,level){
  return `<div class="ex-head"><div><h1 class="cv-h">${kind==='cv'?'Exemples de CV':'Exemples de lettres de motivation'}</h1><p class="hint">Les personnes et les entreprises sont fictives. Choisissez un exemple : il s’ouvre prérempli, prêt à être adapté à votre parcours.</p></div><button class="btn ghost" type="button" data-ex-back>← Retour</button></div><div id="exg">${gallery(kind,level||'all')}</div><div id="exconfirm" aria-live="polite"></div>`;}
 function scale(app){requestAnimationFrame(()=>app.querySelectorAll('.ex-thumb').forEach(f=>{const p=f.querySelector('.page');if(p)p.style.transform=`scale(${f.clientWidth/p.offsetWidth})`}))}

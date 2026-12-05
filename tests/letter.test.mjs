@@ -40,3 +40,30 @@ test('lettre préparée pour une entreprise trouvée', () => {
   assert.ok(letterHtml(noCv, null).includes('ELEC 69'));
   assert.equal(freshLetter(resume()).target.company, '');
 });
+
+test('lettre de stage construite à partir du CV : formation, période, objet', () => {
+  const r = resume();
+  for (const id of ['s1', 's2']) {
+    const l = buildLetter(r, { jobTitle: 'Assistante de gestion', company: 'Cabinet Durand', period: 'du 6 janvier au 28 février 2027' }, id, 'stage');
+    const text = l.paragraphs.join(' ');
+    assert.equal(l.kind, 'stage'); assert.equal(l.templateId, id);
+    assert.ok(!text.includes('{'), id); assert.ok(text.includes('Cabinet Durand'), id);
+    assert.ok(text.includes('stage du 6 janvier au 28 février 2027'), id);
+    assert.match(letterHtml(l, r), /demande de stage – Assistante de gestion \(du 6 janvier au 28 février 2027\)/);
+  }
+});
+test('lettre de stage sans période : pas d’espace en trop', () => {
+  const l = buildLetter(resume(), { jobTitle: 'Vendeur', company: 'ACME' }, 's1', 'stage');
+  assert.match(l.paragraphs[0], /un stage\. /);
+  assert.match(letterHtml(l, null), /<div class="obj">Objet.: demande de stage – Vendeur<\/div>/);
+  assert.ok(l.paragraphs.join(' ').includes('mon expérience d’assistante'));
+});
+test('lettre d’emploi : inchangée (pas de type, objet « candidature »)', () => {
+  const l = buildLetter(resume(), { jobTitle: 'Vendeur', company: 'ACME' }, 'i1');
+  assert.equal(l.kind, undefined);
+  assert.match(letterHtml(l, null), /candidature au poste de Vendeur/);
+});
+test('nouvelle lettre de stage sans CV', () => {
+  const l = w.XMS_LETTER.freshLetter(null, {}, 'stage');
+  assert.equal(l.kind, 'stage'); assert.equal(l.templateId, 's1'); assert.equal(l.target.period, '');
+});

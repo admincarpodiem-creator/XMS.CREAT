@@ -182,7 +182,7 @@ async function saveResume(){
 }
 async function saveLetter(){
  if(!sb||!user||!L)return false;
- const row={title:L.title||('Lettre '+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:'')),job_title:L.target.jobTitle,company:L.target.company,resume_id:L.fromCv?(R?.remoteId||null):null,content:L};
+ const row={title:L.title||((L.kind==='stage'?'Lettre de stage ':'Lettre ')+(L.target.jobTitle||'')+(L.target.company?' — '+L.target.company:'')),job_title:L.target.jobTitle,company:L.target.company,resume_id:L.fromCv?(R?.remoteId||null):null,content:L};
  const q=L.remoteId?sb.from('cover_letters').update(row).eq('id',L.remoteId).select().single():sb.from('cover_letters').insert(row).select().single();
  const {data,error}=await q;if(error||!data)return false;
  L.remoteId=data.id;L.title=data.title;save(LKEY,L);return true;

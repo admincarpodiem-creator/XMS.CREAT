@@ -84,3 +84,19 @@ test('une mission déjà présente (ancienne apostrophe) n’est pas reproposée
     assert.ok(!sugg.some(v => v.replace(/’/g, "'") === "Aller chercher les enfants à l'école"));
   } finally { await s.browser.close(); }
 });
+
+test('lettre de stage : bouton dédié, période dans l’objet, retour à une lettre d’emploi', async () => {
+  const s = await openSite({ db: { resumes: [], cover_letters: [] } });
+  try {
+    await s.go('#espace-lettres', 600);
+    await s.page.click('[data-act="new-stage"]'); await wait(300);
+    assert.match(await s.page.textContent('h1.cv-h'), /demande de stage/);
+    assert.equal(await s.page.locator('[data-kind="stage"][aria-pressed="true"]').count(), 1);
+    await s.page.fill('#lj', 'Vendeuse'); await s.page.fill('#lp', 'du 6 janvier au 14 février 2027'); await wait(200);
+    assert.match(await s.page.textContent('#lpv .obj'), /demande de stage – Vendeuse \(du 6 janvier au 14 février 2027\)/);
+    await s.page.click('[data-kind="emploi"]'); await wait(300);
+    assert.equal(await s.page.locator('#lp').count(), 0);
+    assert.match(await s.page.textContent('#lpv .obj'), /candidature au poste de Vendeuse/);
+    assert.deepEqual(s.errors, []);
+  } finally { await s.browser.close(); }
+});

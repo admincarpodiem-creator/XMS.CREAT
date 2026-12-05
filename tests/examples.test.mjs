@@ -5,9 +5,18 @@ import { loadScripts } from './helpers/load.mjs';
 const w = loadScripts(['assets/js/content.js', 'assets/js/layout.js', 'assets/js/cv.js', 'assets/js/letter.js', 'assets/js/examples.js']);
 const X = w.XMS_EXAMPLES, JOBS = w.XMS_DATA.JOBS;
 
-test('6 lettres d’exemple, 2 par niveau', () => {
-  assert.equal(X.LETTERS.length, 6);
-  for (const lv of ['debutant', 'intermediaire', 'confirme']) assert.equal(X.LETTERS.filter(l => l.level === lv).length, 2, lv);
+test('6 lettres d’emploi (2 par niveau) et 2 lettres de stage', () => {
+  const emploi = X.LETTERS.filter(l => l.kind !== 'stage');
+  assert.equal(emploi.length, 6);
+  for (const lv of ['debutant', 'intermediaire', 'confirme']) assert.equal(emploi.filter(l => l.level === lv).length, 2, lv);
+  assert.equal(X.LETTERS.filter(l => l.kind === 'stage').length, 2);
+});
+test('exemple de lettre de stage : type, période et objet', () => {
+  const l = X.letterFromExample('stage-vente');
+  assert.equal(l.kind, 'stage'); assert.match(l.target.period, /janvier/);
+  assert.match(w.XMS_LETTER.letterHtml({ ...l, sender: { firstName: 'Camille' } }, null), /demande de stage – Vendeuse \(du 6 janvier/);
+  assert.match(X.gallery('letter', 'stage'), /stage-vente/);
+  assert.doesNotMatch(X.gallery('letter', 'stage'), /confirme-comptable/);
 });
 test('chaque lettre vise un métier du catalogue et n’a aucune variable restante', () => {
   for (const l of X.LETTERS) {

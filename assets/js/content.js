@@ -74,6 +74,19 @@ const LETTERS = {
    "En tant que {experienceCle}, j’ai piloté des missions variées et contribué à l’amélioration des résultats de mon équipe.",
    "Mes qualités — {qualites} — me permettront de m’intégrer rapidement et d’apporter une vraie valeur ajoutée.",
    "Je serais heureux(se) de vous exposer ma vision lors d’un entretien. Veuillez agréer, Madame, Monsieur, mes salutations distinguées."]}]};
+/* Lettres de demande de stage (tous niveaux). Variables en plus : {formation} et {periode} (« du … au … », précédée d’une espace si elle existe). */
+const STAGE_LETTERS = [
+ {id:'s1',name:'Stage de formation',paragraphs:[
+  "Actuellement en {formation}, je recherche un stage{periode}. Je souhaite vivement le réaliser au sein de {entreprise}, sur un poste de {poste}.",
+  "Au cours de {experienceCle}, j’ai découvert les bases du métier et l’importance d’un travail soigné. Ce stage me permettrait de mettre en pratique ce que j’apprends et de progresser aux côtés de professionnels.",
+  "Je peux compter sur mes qualités : {qualites}. Curieux(se) et volontaire, je saurai respecter votre organisation et me rendre utile auprès de votre équipe.",
+  "Une convention de stage sera signée avec mon établissement. Je serais heureux(se) de vous rencontrer pour vous présenter ma motivation. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."]},
+ {id:'s2',name:'Découverte du métier',paragraphs:[
+  "Je souhaite découvrir le métier de {poste} et je me permets de vous solliciter pour un stage{periode} au sein de {entreprise}.",
+  "Mon parcours, notamment {experienceCle}, m’a donné envie de me tourner vers ce métier. Un stage dans votre structure serait l’occasion de confirmer ce choix sur le terrain.",
+  "J’apporterai mes qualités : {qualites}. Si cela vous convient mieux, je peux aussi vous proposer une période de mise en situation en milieu professionnel (PMSMP) avec France Travail.",
+  "Je reste à votre disposition pour en parler lors d’un rendez-vous. Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées."]}];
+
 const TEMPLATES = [
  {id:'deb-A',level:'debutant',name:'Lumière',layout:'A',c1:'#e5533d',c2:'#fde3dd',cls:'airy',maxPages:1},
  {id:'deb-B',level:'debutant',name:'Lagon',layout:'B',c1:'#0f8b8d',c2:'#d7f0ef',cls:'airy',maxPages:1},
@@ -175,6 +188,6 @@ const TEMPLATES = [
  {id:'con-X18',level:'confirme',name:'Marginalia',layout:'AG',c1:'#14532d',c2:'#e1efe5',cls:'dense',maxPages:2,pro:true}];
 const LEVELS = {debutant:{name:'Débutant',desc:'Premier emploi, études, stages ou petits boulots. CV d’une page, mis en avant : vos qualités et votre formation.'},
  intermediaire:{name:'Intermédiaire',desc:'2 à 7 ans d’expérience. CV d’une page, mis en avant : vos expériences et compétences.'},
- confirme:{name:'Confirmé',desc:'8 ans d’expérience ou plus. CV d’une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};return {JOBS, QUALITIES, REPHRASINGS, LETTERS, TEMPLATES, LEVELS};
+ confirme:{name:'Confirmé',desc:'8 ans d’expérience ou plus. CV d’une ou deux pages, mis en avant : vos réalisations et responsabilités.'}};return {JOBS, QUALITIES, REPHRASINGS, LETTERS, STAGE_LETTERS, TEMPLATES, LEVELS};
 })();
 
