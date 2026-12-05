@@ -84,7 +84,7 @@ ${soon.length ? `<h3>Cette semaine</h3><ul class="ws-list">${soon.map(a => item(
     const has = need => need === 'all' || (need === 'plus' ? offer === 'plus' || offer === 'pro' : offer === 'pro');
     const list = [
       ['bilan', '#bilan', 'Bilan métier', 'Trouver les métiers faits pour vous', 'all'],
-      ['entretien', '#entretien', 'Entretien vidéo', 'S’entraîner avec un recruteur', 'plus'],
+      ['entretien', '#entretien', 'Entretien vidéo', 'S’entraîner avec un recruteur', 'all'],
       ['entreprises', '#entreprises', 'Entreprises', 'Celles qui recrutent près de chez vous', 'plus'],
       ['analyse', '#espace-analyse', 'Analyse d’offre', 'Comparer une offre à votre CV', 'pro'],
       ['candidatures', '#candidatures', 'Candidatures', 'Suivi et rappels de relance', 'pro'],

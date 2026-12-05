@@ -20,20 +20,23 @@ for (const offer of ['Plus', 'Pro']) {
       await go('#entretien', 900);
       const srcs = await page.$$eval('video.iv-video', vs => vs.map(v => v.getAttribute('src')));
       assert.equal(srcs.length, 3);
-      srcs.forEach((s, i) => assert.match(s, new RegExp(`^https://stockage\\.test/entretiens/niveau-${i + 1}\\.mp4`)));
+      assert.match(srcs[0], /entretiens-public\/niveau-1\.mp4$/);
+      assert.match(srcs[1], /^https:\/\/stockage\.test\/entretiens\/niveau-2\.mp4/);
+      assert.match(srcs[2], /^https:\/\/stockage\.test\/entretiens\/niveau-3\.mp4/);
       assert.equal(await page.locator('.iv-locked').count(), 0);
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }
 
-test('entretien : compte gratuit → trois vidéos verrouillées, invité à voir les offres', async () => {
+test('entretien : compte gratuit → niveau 1 lisible, niveaux 2 et 3 verrouillés', async () => {
   const { browser, page, errors, go } = await openSite();
   try {
     await go('#entretien', 900);
-    assert.equal(await page.locator('video.iv-video').count(), 0);
-    assert.equal(await page.locator('.iv-locked').count(), 3);
-    assert.equal(await page.locator('.iv-lock a[href="#offres"]').count(), 3);
+    assert.equal(await page.locator('video.iv-video').count(), 1);
+    assert.match(await page.getAttribute('video.iv-video', 'src'), /entretiens-public\/niveau-1\.mp4$/);
+    assert.equal(await page.locator('.iv-locked').count(), 2);
+    assert.equal(await page.locator('.iv-lock a[href="#offres"]').count(), 2);
     assert.match(await page.textContent('nav.main'), /Entretien/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

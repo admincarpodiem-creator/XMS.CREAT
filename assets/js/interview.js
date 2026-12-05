@@ -1,8 +1,8 @@
-/* Entraînement à l'entretien : 3 vidéos de recruteurs, réservées aux pass Plus et Pro (page visible après connexion). */
+/* Entraînement à l'entretien (page visible après connexion) : niveau 1 pour tous les comptes, niveaux 2 et 3 réservés aux pass Plus et Pro. */
 (() => {
   const STORAGE = 'https://nuovivnmfngkghbwhoqr.supabase.co/storage/v1/object/public/entretiens-public/';
   const VIDEOS = Object.freeze([
-    { level: 1, name: 'Claire Martin', role: 'Chargée de recrutement', tone: 'Bienveillante', minutes: 7, questions: 6, seconds: 60,
+    { level: 1, name: 'Claire Martin', role: 'Chargée de recrutement', tone: 'Bienveillante', minutes: 7, questions: 6, seconds: 60, free: true,
       file: 'niveau-1.mp4', blurb: 'Les questions classiques, posées avec douceur : idéal pour prendre confiance.' },
     { level: 2, name: 'Philippe Durand', role: 'Responsable de service', tone: 'Formel', minutes: 8, questions: 7, seconds: 60,
       file: 'niveau-2.mp4', blurb: 'Un entretien sérieux, comme en entreprise : défaut, salaire, projet à 5 ans.' },
@@ -13,14 +13,14 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function cardHtml(v, { paid }) {
-    const open = !!paid;
+    const open = v.free || !!paid;
     const meta = `${v.questions} questions · ${v.seconds} s pour répondre · ${v.minutes} min environ`;
     const lock = `<p class="iv-lock">Réservé aux offres Plus et Pro. <a href="#offres">Voir les offres</a></p>`;
     const media = open
-      ? `<video class="iv-video" controls preload="none" playsinline poster="${poster(v)}" data-level="${v.level}"></video>`
+      ? `<video class="iv-video" controls preload="none" playsinline poster="${poster(v)}"${v.free ? ` src="${STORAGE}${v.file}"` : ''} data-level="${v.level}"></video>`
       : `<div class="iv-locked"><img src="${poster(v)}" alt="" loading="lazy"><span>Plus · Pro</span></div>`;
     return `<article class="card iv-card" data-level="${v.level}">${media}
-<div class="iv-body"><div class="eyebrow">Niveau ${v.level} · ${esc(v.tone)} · Offres Plus et Pro</div>
+<div class="iv-body"><div class="eyebrow">Niveau ${v.level} · ${esc(v.tone)}${v.free ? '' : ' · Offres Plus et Pro'}</div>
 <h2>${esc(v.name)}</h2><p class="hint">${esc(v.role)} · ${meta}</p><p>${esc(v.blurb)}</p>${open ? '' : lock}<p class="iv-msg" aria-live="polite"></p></div></article>`;
   }
 
@@ -32,7 +32,7 @@
 <p class="hint iv-note">Les recruteurs sont des personnages fictifs : visages et voix créés par intelligence artificielle. Pour préparer vos réponses, lisez aussi notre guide <a href="/guides/preparer-un-entretien/">Préparer un entretien d’embauche</a>.</p></section>`;
   }
 
-  /** Les vidéos sont lues par un lien signé, valable 2 heures, que Supabase ne donne qu'avec un pass Plus ou Pro en cours. */
+  /** Les vidéos 2 et 3 sont lues par un lien signé, valable 2 heures, que Supabase ne donne qu'avec un pass Plus ou Pro en cours. */
   async function attachVideos(app, sb) {
     for (const el of app.querySelectorAll('video.iv-video:not([src])')) {
       const v = VIDEOS.find(x => String(x.level) === el.dataset.level);

@@ -51,7 +51,7 @@ test('à faire sans Pro et sans candidature : invitation à découvrir Pro', () 
 });
 test('outils : badge selon l’offre, offre affichée dans le bandeau', () => {
   const ess = w({ name: '', resumes, letters, thumbs: {}, plan: { offer: null, ai: { used: 1, limit: 3 } } });
-  assert.equal((ess.match(/class="ws-badge"/g) || []).length, 4);
+  assert.equal((ess.match(/class="ws-badge"/g) || []).length, 3);
   assert.match(ess, /Offre Essentiel · aide IA 1\/3/);
   const pro = w({ name: '', resumes, letters, thumbs: {}, plan: { offer: 'pro', ends_at: '2026-12-25T00:00:00Z', ai: { used: 12, limit: 200 } } });
   assert.equal((pro.match(/class="ws-badge"/g) || []).length, 0);
