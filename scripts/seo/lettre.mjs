@@ -24,6 +24,52 @@ export function exampleLetter(job, data, texts) {
   }));
 }
 
+/** Remplit le modèle « Stage de formation » du site avec un exemple fictif. */
+export function exampleStageLetter(data) {
+  const values = {
+    formation: 'première année de BTS Management commercial opérationnel', periode: ' de six semaines, du 6 janvier au 14 février 2027',
+    entreprise: 'votre magasin', poste: 'vendeur ou vendeuse', experienceCle: 'ma formation', qualites: 'sens du contact, ponctualité et envie d’apprendre'
+  };
+  const t = (data.STAGE_LETTERS || []).find((x) => x.id === 's1');
+  if (!t) throw new Error('Modèle de lettre de stage « s1 » manquant (content.js)');
+  return t.paragraphs.map((p) => p.replace(/\{(\w+)\}/g, (m, k) => {
+    if (!(k in values)) throw new Error(`Emplacement {${k}} inconnu dans le modèle de lettre de stage`);
+    return values[k];
+  }));
+}
+
+const STAGE_PATH = '/lettre-de-motivation/stage/';
+
+function stagePage(data) {
+  const body = `<p class="seo-lead">Pour décrocher un stage, la lettre compte autant que le CV : l’entreprise n’a aucune obligation de vous accueillir, elle doit donc comprendre en quelques lignes ce que vous cherchez, quand, et pourquoi chez elle.</p>
+${cta('Écrire ma lettre de stage gratuitement', '/#inscription')}
+<h2>Exemple de lettre de demande de stage</h2>
+<div class="seo-letter">${exampleStageLetter(data).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<p>Sur XMS.CREAT, choisissez « Lettre de stage » : votre formation et votre expérience sont reprises de votre CV, et les dates du stage apparaissent dans l’objet.</p>
+<h2>Les informations à ne pas oublier</h2>
+<ul><li>Votre formation et votre établissement, en une phrase.</li><li>Les dates et la durée du stage, et s’il est obligatoire.</li><li>Le poste ou le service où vous aimeriez apprendre.</li><li>La raison de votre choix : un produit, un savoir-faire, une équipe que vous connaissez.</li><li>La convention de stage signée avec votre école, qui rassure l’entreprise.</li></ul>
+<h2>Stage de découverte ou reconversion</h2>
+<p>Vous changez de métier ? Présentez ce qui vous attire dans ce nouveau métier et ce que votre parcours vous apporte déjà. Si vous êtes inscrit à France Travail, vous pouvez aussi proposer une période de mise en situation en milieu professionnel (PMSMP), qui permet de découvrir un métier quelques jours ou quelques semaines.</p>
+<h2>Les erreurs fréquentes</h2>
+<ul><li>Envoyer la même lettre à toutes les entreprises sans changer une ligne.</li><li>Oublier les dates : l’entreprise ne peut pas répondre sans elles.</li><li>Parler uniquement de ce que le stage vous apporte, sans dire ce que vous pouvez faire pour l’équipe.</li></ul>
+<section class="seo-box"><h2>Votre lettre de stage, prête en quelques minutes</h2><p>Deux modèles : stage de formation et découverte du métier. Vous les modifiez librement, puis vous les téléchargez en PDF.</p>${cta('Écrire ma lettre de stage', '/#inscription')}</section>
+<h2>Pour aller plus loin</h2>
+${linkList([
+  { href: '/lettre-de-motivation/', label: 'Exemples de lettre de motivation par métier' },
+  { href: '/cv/', label: 'Exemples de CV par métier' },
+  { href: '/guides/candidature-spontanee/', label: 'Réussir une candidature spontanée' }
+])}`;
+  return {
+    path: STAGE_PATH,
+    title: pageTitle('Lettre de motivation pour un stage'),
+    description: 'Exemple de lettre de demande de stage, informations à indiquer et erreurs à éviter. Écrivez la vôtre gratuitement avec XMS.CREAT.',
+    h1: 'Lettre de motivation pour un stage',
+    crumbs: [HOME, HUB, { name: 'Lettre de stage', path: STAGE_PATH }],
+    body,
+    kind: 'page'
+  };
+}
+
 function lettrePage(job, data, texts) {
   const t = metierTexts(texts, job.id, ['lettreIntro', 'lettreRecruteur', 'lettreExperimente']);
   const name = metierName(job);
@@ -66,11 +112,15 @@ function lettreHub(data, texts) {
     crumbs: [HOME, HUB],
     body: `<p class="seo-lead">Une bonne lettre de motivation est courte, précise et écrite pour une entreprise en particulier. Choisissez votre métier pour voir un exemple et savoir ce que le recruteur attend.</p>
 ${cta('Écrire ma lettre gratuitement', '/#inscription')}
+<p>Vous cherchez un stage ? Voir notre <a href="${STAGE_PATH}">exemple de lettre de motivation pour un stage</a>.</p>
 ${groups}`,
     kind: 'page'
   };
 }
 
-export const lettrePages = (data, texts) => [lettreHub(data, texts), ...data.JOBS.map((j) => lettrePage(j, data, texts))];
+export const lettrePages = (data, texts) => {
+  if (data.JOBS.some((j) => j.id === 'stage')) throw new Error('Un métier ne peut pas s’appeler « stage » : adresse réservée à la lettre de stage');
+  return [lettreHub(data, texts), stagePage(data), ...data.JOBS.map((j) => lettrePage(j, data, texts))];
+};
 
 builders.push(lettrePages);

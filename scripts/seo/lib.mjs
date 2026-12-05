@@ -18,8 +18,8 @@ export function siteDataFromSource(src) {
   const ctx = vm.createContext({});
   ctx.window = ctx;
   vm.runInContext(src, ctx, { filename: 'content.js' });
-  const { JOBS, LETTERS, LEVELS } = ctx.XMS_DATA;
-  return { JOBS, LETTERS, LEVELS };
+  const { JOBS, LETTERS, STAGE_LETTERS, LEVELS } = ctx.XMS_DATA;
+  return { JOBS, LETTERS, STAGE_LETTERS, LEVELS };
 }
 
 /** Lit les textes rédigés dans `seo/`. */

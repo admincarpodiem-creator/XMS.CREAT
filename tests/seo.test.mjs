@@ -123,9 +123,12 @@ test('titres CV dans la limite', () => {
 
 import { lettrePages } from '../scripts/seo/lettre.mjs';
 
-test('une page lettre par métier, plus la page d’entrée', () => {
+test('une page lettre par métier, plus la page d’entrée et la lettre de stage', () => {
   const pages = lettrePages(DATA, TEXTS);
-  assert.equal(pages.length, DATA.JOBS.length + 1);
+  assert.equal(pages.length, DATA.JOBS.length + 2);
+  const stage = byPath(pages, '/lettre-de-motivation/stage/');
+  assert.ok(stage); assert.ok(!stage.body.includes('{')); assert.match(stage.body, /demande de stage|un stage de six semaines/);
+  assert.ok(byPath(pages, '/lettre-de-motivation/').body.includes('href="/lettre-de-motivation/stage/"'));
   assert.ok(byPath(pages, '/lettre-de-motivation/'));
   assert.ok(byPath(pages, '/lettre-de-motivation/serveur/'));
 });
@@ -205,9 +208,9 @@ test('bilan : univers et métiers, bouton vers la création de compte', () => {
   assert.ok(!p.body.includes('href="/#bilan"'));
 });
 
-test('site complet : 92 pages valides', () => {
+test('site complet : 93 pages valides', () => {
   const pages = [...cvPages(DATA, TEXTS), ...lettrePages(DATA, TEXTS), ...entreprisesPages(DATA, TEXTS), ...guidesPages(DATA, TEXTS)];
-  assert.equal(pages.length, 92);
+  assert.equal(pages.length, 93);
   assert.doesNotThrow(() => checkSite(pages));
 });
 
