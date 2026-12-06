@@ -34,6 +34,9 @@ export const pageTitle = (main) => (main.length + SUFFIX.length <= TITLE_MAX ? m
 
 export const cta = (label, href) => `<p class="seo-cta-row"><a class="btn primary seo-cta" href="${esc(href)}">${esc(label)} <span aria-hidden="true">→</span></a></p>`;
 
+/** Questions fréquentes : liste de questions-réponses rédigées, ouvertes au clic. */
+export const faqHtml = (faq) => `<div class="seo-faq">${faq.map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div>`;
+
 /** Constructeurs de pages : chaque famille de pages s'ajoute ici. */
 export const builders = [];
 

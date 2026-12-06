@@ -8,7 +8,22 @@
    "Centres d’appels et services clients",
    "Commerces de proximité : boulangeries, primeurs, boutiques de quartier"
   ],
-  "qualites": "le sens du contact et la rigueur"
+  "qualites": "le sens du contact et la rigueur",
+  "conseils": [
+   "Postulez tôt pour les renforts : dès septembre pour les fêtes de fin d’année, dès novembre pour les soldes d’hiver.",
+   "Déposez votre candidature en magasin en dehors des heures d’affluence, en milieu de matinée ou en début d’après-midi, et demandez le ou la responsable.",
+   "Visitez le magasin avant de postuler et citez un rayon ou une marque dans votre lettre : c’est la preuve que vous connaissez l’enseigne."
+  ],
+  "faq": [
+   {
+    "q": "Peut-on travailler dans le commerce sans diplôme ?",
+    "a": "Oui. La plupart des postes de vendeur, caissier ou employé de libre-service sont accessibles sans diplôme. Le sens du contact, la ponctualité et la disponibilité comptent davantage."
+   },
+   {
+    "q": "Les contrats saisonniers mènent-ils à un CDI ?",
+    "a": "Souvent, oui. Un renfort de fin d’année ou de soldes bien réalisé est l’un des moyens les plus simples d’être rappelé, puis embauché durablement."
+   }
+  ]
  },
  "restauration": {
   "label": "Restauration",
@@ -19,7 +34,22 @@
    "Restauration collective : cantines, hôpitaux, entreprises",
    "Hôtels, campings et stations en saison"
   ],
-  "qualites": "la rapidité et l’esprit d’équipe"
+  "qualites": "la rapidité et l’esprit d’équipe",
+  "conseils": [
+   "Pour la saison d’été, envoyez vos candidatures dès février ou mars ; pour la saison d’hiver en station, dès septembre.",
+   "Passez au restaurant entre 15 h et 17 h, quand l’équipe a le temps de vous recevoir, avec CV et lettre imprimés.",
+   "Proposez un essai : en restauration, une journée en cuisine ou en salle convainc souvent plus qu’un entretien."
+  ],
+  "faq": [
+   {
+    "q": "Les postes de saison sont-ils logés ?",
+    "a": "Souvent en station de ski et sur le littoral, parfois en échange d’une petite retenue sur le salaire. Demandez-le à l’employeur et précisez dans votre lettre si vous avez besoin d’un logement."
+   },
+   {
+    "q": "Peut-on travailler en restauration en étant étudiant ?",
+    "a": "Oui, c’est très courant, surtout en restauration rapide et en extra le week-end. Indiquez clairement vos jours et horaires disponibles."
+   }
+  ]
  },
  "aide-personne": {
   "label": "Aide à la personne",
@@ -30,7 +60,22 @@
    "Résidences pour personnes âgées",
    "Crèches, micro-crèches et familles pour la garde d’enfants"
   ],
-  "qualites": "la patience et la discrétion"
+  "qualites": "la patience et la discrétion",
+  "conseils": [
+   "Précisez les communes où vous pouvez intervenir et si vous êtes véhiculé : les interventions se font chez plusieurs personnes dans la même journée.",
+   "Racontez une situation vécue auprès d’une personne âgée, d’un enfant ou d’un proche : elle en dit plus qu’une liste de qualités.",
+   "Contactez aussi les particuliers employeurs : beaucoup de familles recrutent directement, avec le chèque emploi service universel (CESU)."
+  ],
+  "faq": [
+   {
+    "q": "Faut-il un diplôme pour travailler dans l’aide à la personne ?",
+    "a": "Pas pour la plupart des postes d’aide à domicile ou de garde d’enfants. Le DEAES ou le titre d’assistant de vie aux familles permettent ensuite d’accompagner des personnes plus dépendantes."
+   },
+   {
+    "q": "Les horaires sont-ils réguliers ?",
+    "a": "Ils sont souvent découpés : matin, midi et soir, parfois le week-end. Dire dans votre lettre sur quels créneaux vous êtes disponible aide beaucoup l’employeur."
+   }
+  ]
  },
  "proprete": {
   "label": "Propreté et entretien",
@@ -41,7 +86,22 @@
    "Hôpitaux, cliniques et maisons de retraite",
    "Syndics et gestionnaires d’immeubles"
   ],
-  "qualites": "l’autonomie et le souci du détail"
+  "qualites": "l’autonomie et le souci du détail",
+  "conseils": [
+   "Indiquez vos horaires possibles : la propreté recrute surtout tôt le matin et en soirée, en dehors des heures d’ouverture des bureaux.",
+   "Mentionnez les machines que vous savez utiliser (autolaveuse, monobrosse) : l’entreprise gagne du temps de formation.",
+   "Pensez aux contrats à temps partiel cumulables : beaucoup d’agents travaillent pour deux sites ou deux employeurs."
+  ],
+  "faq": [
+   {
+    "q": "La propreté est-elle un secteur qui recrute toute l’année ?",
+    "a": "Oui. Les besoins sont réguliers, avec des renforts pour les remises en état et les grands ménages, souvent l’été dans les écoles."
+   },
+   {
+    "q": "Peut-on évoluer dans la propreté ?",
+    "a": "Oui : chef d’équipe, puis responsable de site ou chef de secteur. Les entreprises promeuvent souvent leurs agents fiables et organisés."
+   }
+  ]
  },
  "btp": {
   "label": "Bâtiment et travaux publics",
@@ -52,7 +112,22 @@
    "Agences d’intérim spécialisées dans le BTP",
    "Entreprises de rénovation énergétique"
   ],
-  "qualites": "le sérieux et le respect de la sécurité"
+  "qualites": "le sérieux et le respect de la sécurité",
+  "conseils": [
+   "Faites du porte-à-porte sur les chantiers et chez les artisans de votre secteur : beaucoup d’embauches se font sans annonce.",
+   "Indiquez votre permis et votre mobilité : les chantiers changent régulièrement de lieu.",
+   "Les débutants peuvent entrer comme manœuvre ou en alternance, puis se qualifier avec un CAP ou un titre professionnel."
+  ],
+  "faq": [
+   {
+    "q": "Quels métiers du bâtiment recrutent le plus ?",
+    "a": "Les électriciens, plombiers chauffagistes et métiers de la rénovation énergétique (isolation, pompes à chaleur) sont particulièrement recherchés, tout comme les maçons et les conducteurs d’engins."
+   },
+   {
+    "q": "L’intérim est-il une bonne porte d’entrée ?",
+    "a": "Oui. Les agences spécialisées dans le BTP placent beaucoup de débutants, et de nombreux intérimaires sont ensuite embauchés par l’entreprise."
+   }
+  ]
  },
  "logistique": {
   "label": "Logistique et transport",
@@ -63,7 +138,22 @@
    "Transporteurs routiers",
    "Agences d’intérim spécialisées en logistique"
   ],
-  "qualites": "la précision et la ponctualité"
+  "qualites": "la précision et la ponctualité",
+  "conseils": [
+   "Inscrivez-vous dans plusieurs agences d’intérim spécialisées : la majorité des embauches en entrepôt passent par elles.",
+   "Postulez dès septembre pour les pics de fin d’année (Black Friday, Noël), qui ouvrent souvent la porte à un contrat plus long.",
+   "Précisez vos CACES et leur date de validité, ainsi que vos horaires possibles : équipe du matin, d’après-midi ou de nuit."
+  ],
+  "faq": [
+   {
+    "q": "Faut-il un CACES pour travailler en entrepôt ?",
+    "a": "Pas pour tous les postes, mais il est souvent demandé. Certaines entreprises et agences d’intérim le financent aux candidats qu’elles recrutent."
+   },
+   {
+    "q": "Les entrepôts sont-ils accessibles sans voiture ?",
+    "a": "Pas toujours : beaucoup sont en zone d’activité, loin des transports. Indiquez dans votre candidature comment vous comptez venir, notamment pour les horaires de nuit."
+   }
+  ]
  },
  "administratif": {
   "label": "Administratif et accueil",
@@ -74,7 +164,22 @@
    "Mairies, administrations et services publics",
    "Agences d’intérim spécialisées dans le tertiaire"
   ],
-  "qualites": "l’organisation et la discrétion"
+  "qualites": "l’organisation et la discrétion",
+  "conseils": [
+   "Soignez l’orthographe et la présentation de votre lettre : c’est la première preuve de vos compétences.",
+   "Citez précisément les logiciels que vous maîtrisez et ce que vous en faites (tableaux de suivi, facturation, agendas).",
+   "Pensez aux agences d’intérim tertiaires : les missions de remplacement sont un bon moyen d’entrer dans une entreprise."
+  ],
+  "faq": [
+   {
+    "q": "Le secteur administratif recrute-t-il encore ?",
+    "a": "Oui, surtout les profils polyvalents : assistants qui gèrent à la fois l’accueil, la facturation et le suivi de dossiers, et les comptables, très recherchés par les cabinets."
+   },
+   {
+    "q": "Une alternance est-elle utile pour entrer dans l’administratif ?",
+    "a": "Oui. Un BTS en alternance (gestion de la PME, comptabilité et gestion, support à l’action managériale) donne une vraie expérience et débouche souvent sur une embauche."
+   }
+  ]
  },
  "sante": {
   "label": "Santé",
@@ -85,7 +190,22 @@
    "Services de soins infirmiers à domicile",
    "Centres de santé et de rééducation"
   ],
-  "qualites": "l’écoute et la rigueur"
+  "qualites": "l’écoute et la rigueur",
+  "conseils": [
+   "Proposez votre candidature au service des ressources humaines et, si possible, au cadre de santé du service qui vous intéresse.",
+   "Précisez vos disponibilités : 12 heures, nuit, week-end et remplacements d’été sont des besoins constants.",
+   "Si vous êtes ASH, dites que vous souhaitez devenir aide-soignant : beaucoup d’établissements financent la formation."
+  ],
+  "faq": [
+   {
+    "q": "Les établissements de santé recrutent-ils toute l’année ?",
+    "a": "Oui, et encore plus avant l’été, pour remplacer les congés. Les remplacements sont souvent le premier pas vers un poste fixe."
+   },
+   {
+    "q": "Public ou privé : faut-il adapter sa lettre ?",
+    "a": "Le contenu reste proche. À l’hôpital public, mentionnez votre intérêt pour le service public ; en clinique ou en EHPAD privé, montrez que vous connaissez la spécialité ou le projet de l’établissement."
+   }
+  ]
  },
  "informatique": {
   "label": "Informatique",
@@ -96,6 +216,21 @@
    "Start-up et éditeurs de logiciels",
    "Magasins et ateliers de dépannage informatique"
   ],
-  "qualites": "la curiosité et la pédagogie"
+  "qualites": "la curiosité et la pédagogie",
+  "conseils": [
+   "Joignez un lien vers vos projets (GitHub, portfolio, site en ligne) : pour un premier poste, ils comptent autant qu’un diplôme.",
+   "Adaptez votre lettre aux technologies de l’annonce et montrez ce que vous avez construit avec.",
+   "Visez aussi les services informatiques des entreprises et des collectivités, pas seulement les start-up et les ESN."
+  ],
+  "faq": [
+   {
+    "q": "Peut-on travailler dans l’informatique sans diplôme d’ingénieur ?",
+    "a": "Oui. Le support, l’administration de postes et le développement web sont accessibles avec un BTS, un titre professionnel ou une formation courte, surtout avec des projets à montrer."
+   },
+   {
+    "q": "Les certifications sont-elles utiles ?",
+    "a": "Pour le support et les systèmes, oui : elles rassurent l’employeur. Pour le développement, des projets concrets et en ligne pèsent généralement plus lourd."
+   }
+  ]
  }
 }

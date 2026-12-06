@@ -248,3 +248,63 @@ test('espace conseils : 4 rubriques, chaque guide rangé, liens « même rubriqu
   const cv = byPath(pages, '/guides/comment-faire-un-cv/');
   assert.match(cv.body, /Dans la même rubrique/); assert.match(cv.body, /\/guides\/mise-en-page-cv\//);
 });
+
+import { shortName } from '../scripts/seo/lettre.mjs';
+
+test('page lettre : deuxième exemple, phrases et questions propres au métier', () => {
+  const p = byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/auxiliaire-vie/');
+  const t = TEXTS.metiers['auxiliaire-vie'];
+  for (const para of t.lettreExemple) assert.ok(p.body.includes(esc(para)), para);
+  for (const x of t.lettrePhrases) assert.ok(p.body.includes(esc(x)), x);
+  for (const x of t.lettreFaq) { assert.ok(p.body.includes(esc(x.q))); assert.ok(p.body.includes(esc(x.a))); }
+  assert.ok(p.body.includes('class="seo-faq"'));
+  assert.equal(p.title, 'Lettre de motivation auxiliaire de vie : 2 exemples');
+});
+
+test('chaque métier a son exemple de lettre, ses phrases et ses questions, sans doublon (hors formule de politesse)', () => {
+  const seen = new Set();
+  for (const j of DATA.JOBS) {
+    const t = TEXTS.metiers[j.id];
+    assert.ok(t.lettreExemple.length >= 3, j.id);
+    assert.ok(t.lettrePhrases.length >= 3, j.id);
+    assert.ok(t.lettreFaq.length >= 2 && t.cvFaq.length >= 2, j.id);
+    for (const x of [...t.lettreExemple.slice(0, -1), ...t.lettrePhrases, ...t.lettreFaq.map((f) => f.q), ...t.cvFaq.map((f) => f.q)]) {
+      assert.ok(!seen.has(x), `Texte en double (${j.id}) : ${x}`);
+      seen.add(x);
+    }
+  }
+});
+
+test('lettre : question sans réponse ou champ manquant → erreur qui nomme le métier', () => {
+  const t = structuredClone(TEXTS);
+  t.metiers.cariste.lettreFaq[0].a = '';
+  assert.throws(() => lettrePages(DATA, t), /cariste/);
+  const u = structuredClone(TEXTS);
+  delete u.metiers.plombier.lettreExemple;
+  assert.throws(() => lettrePages(DATA, u), /plombier/);
+});
+
+test('forme courte du métier : seulement pour masculin / féminin', () => {
+  assert.equal(shortName('vendeur / vendeuse'), 'vendeur');
+  assert.equal(shortName('préparateur / préparatrice de commandes'), 'préparateur de commandes');
+  assert.equal(shortName('chauffeur livreur / chauffeuse livreuse'), 'chauffeur livreur');
+  assert.equal(shortName('manœuvre / ouvrier polyvalent'), 'manœuvre / ouvrier polyvalent');
+  assert.match(byPath(lettrePages(DATA, TEXTS), '/lettre-de-motivation/manoeuvre/').title, /ouvrier polyvalent/);
+});
+
+test('page CV : questions fréquentes du métier', () => {
+  const p = byPath(cvPages(DATA, TEXTS), '/cv/cariste/');
+  for (const x of TEXTS.metiers.cariste.cvFaq) assert.ok(p.body.includes(esc(x.q)));
+  const t = structuredClone(TEXTS);
+  delete t.metiers.cariste.cvFaq;
+  assert.throws(() => cvPages(DATA, t), /cariste/);
+});
+
+test('page secteur : conseils et questions propres au secteur', () => {
+  const p = byPath(entreprisesPages(DATA, TEXTS), '/entreprises-qui-recrutent/logistique/');
+  for (const x of TEXTS.familles.logistique.conseils) assert.ok(p.body.includes(esc(x)));
+  for (const x of TEXTS.familles.logistique.faq) assert.ok(p.body.includes(esc(x.q)));
+  const t = structuredClone(TEXTS);
+  delete t.familles.sante.conseils;
+  assert.throws(() => entreprisesPages(DATA, t), /sante/);
+});
