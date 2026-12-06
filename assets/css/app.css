@@ -834,3 +834,4 @@ nav.sub a{flex:0 0 auto}nav.sub{scrollbar-width:none}nav.sub::-webkit-scrollbar{
 .ws-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:22px 24px}.ws-empty>div{flex:1;min-width:220px}.ws-empty strong{display:block;font-size:16px}.ws-empty .hint{margin:4px 0 0}
 @media(max-width:560px){.list-hero{padding:20px 18px}.ws-docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .ws-grid .ws-empty,.ws-empty>div{text-align:left;color:var(--ink)}.ws-empty .hint{color:var(--muted)}
+footer p.foot-popular{margin-bottom:8px;line-height:1.7}

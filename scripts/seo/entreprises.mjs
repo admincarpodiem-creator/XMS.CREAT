@@ -1,5 +1,5 @@
 /* Pages « Entreprises qui recrutent » : une par secteur (famille de métiers), plus la page d'entrée. */
-import { esc, pageTitle, cta, builders } from './lib.mjs';
+import { esc, pageTitle, cta, builders, faqHtml } from './lib.mjs';
 import { families, linkList } from './cv.mjs';
 
 const HOME = { name: 'Accueil', path: '/' };
@@ -17,7 +17,7 @@ const SPONTANEE = `<h2>La candidature spontanée, simplement</h2>
 
 function familyTexts(texts, f) {
   const t = texts.familles[f];
-  if (!t || !t.label || !t.intro || !t.ouRecruter?.length) throw new Error(`Texte manquant pour le secteur ${f} (seo/familles.json)`);
+  if (!t || !t.label || !t.intro || !t.ouRecruter?.length || !t.conseils?.length || !t.faq?.length || t.faq.some((x) => !x.q || !x.a)) throw new Error(`Texte manquant pour le secteur ${f} (seo/familles.json)`);
   return t;
 }
 
@@ -29,7 +29,11 @@ function secteurPage(f, data, texts) {
 ${cta('Voir les entreprises près de chez moi', '/#entreprises')}
 <h2>Où recrutent les entreprises du secteur</h2>
 <ul>${t.ouRecruter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2>Nos conseils pour être recruté</h2>
+<ol>${t.conseils.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 ${SPONTANEE}
+<h2>Questions fréquentes</h2>
+${faqHtml(t.faq)}
 <h2>Les métiers du secteur</h2>
 <ul class="seo-links">${jobs.map((j) => `<li><a href="/cv/${esc(j.id)}/">${esc(j.label)}<small>Exemple de CV</small></a></li><li><a href="/lettre-de-motivation/${esc(j.id)}/">${esc(j.label)}<small>Lettre de motivation</small></a></li>`).join('')}</ul>
 <section class="seo-box"><h2>Trouvez les entreprises qui recrutent autour de vous</h2><p>Indiquez votre métier et votre ville : vous voyez les entreprises qui embauchent le plus, et vous pouvez leur écrire directement. Inclus dans les offres Plus et Pro, dès 2,90 € pour 30 jours.</p>${cta('Voir les entreprises', '/#entreprises')}</section>`;

@@ -1,5 +1,5 @@
 /* Pages « Exemple de CV » : une par métier, plus la page d'entrée /cv/. */
-import { esc, pageTitle, cta, builders } from './lib.mjs';
+import { esc, pageTitle, cta, builders, faqHtml } from './lib.mjs';
 
 const HOME = { name: 'Accueil', path: '/' };
 const HUB = { name: 'Exemples de CV', path: '/cv/' };
@@ -34,7 +34,8 @@ function cvPreview(job, t) {
 }
 
 function cvPage(job, data, texts) {
-  const t = metierTexts(texts, job.id, ['cvIntro', 'cvResume', 'cvTips', 'exemple']);
+  const t = metierTexts(texts, job.id, ['cvIntro', 'cvResume', 'cvTips', 'exemple', 'cvFaq']);
+  if (t.cvFaq.some((x) => !x.q || !x.a)) throw new Error(`Question ou réponse vide dans « cvFaq » pour le métier ${job.id} (seo/metiers.json)`);
   if (!t.exemple.prenom || !t.exemple.ville || !t.exemple.poste) throw new Error(`Exemple incomplet (prénom, ville, intitulé du poste) pour le métier ${job.id} (seo/metiers.json)`);
   const name = metierName(job);
   const neighbours = data.JOBS.filter((j) => j.family === job.family && j.id !== job.id);
@@ -51,11 +52,15 @@ ${list(job.missions)}
 ${job.achievementsExamples?.length ? `<h2>Des exemples de réalisations</h2><p>Un chiffre rend une expérience concrète. Par exemple :</p>${list(job.achievementsExamples)}` : ''}
 <h2>Nos 3 conseils pour un CV ${esc(name)}</h2>
 <ol>${t.cvTips.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+<h2>Questions fréquentes</h2>
+${faqHtml(t.cvFaq)}
 <section class="seo-box"><h2>Faites votre CV en quelques minutes</h2><p>Répondez à des questions simples, choisissez un modèle et téléchargez votre CV en PDF. C’est gratuit.</p>${cta('Créer mon CV', '/#inscription')}</section>
 <h2>Pour aller plus loin</h2>
 ${linkList([
   { href: `/lettre-de-motivation/${job.id}/`, label: `Lettre de motivation ${name}` },
   { href: `/entreprises-qui-recrutent/${job.family}/`, label: `Entreprises qui recrutent : ${familyLabel(texts, job.family).toLowerCase()}` },
+  { href: '/guides/comment-faire-un-cv/', label: 'Comment faire un CV, étape par étape' },
+  { href: '/guides/erreurs-cv/', label: 'Les erreurs à éviter sur un CV' },
   ...neighbours.map((j) => ({ href: `/cv/${j.id}/`, label: `Exemple de CV ${metierName(j)}` }))
 ])}`;
   return {

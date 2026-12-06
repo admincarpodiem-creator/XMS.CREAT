@@ -14,7 +14,42 @@
   ],
   "lettreIntro": "En magasin, la lettre de motivation est souvent lue en même temps que le CV, parfois directement en boutique. Elle doit montrer votre goût du contact et votre connaissance de l’enseigne en quelques lignes.",
   "lettreRecruteur": "Le responsable de magasin veut sentir que vous aimez conseiller, que vous connaissez ses produits et que vous serez disponible aux moments forts : samedis, soldes, fêtes. Citez un rayon ou une gamme de l’enseigne pour prouver votre intérêt.",
-  "lettreExperimente": "Mettez en avant un résultat : objectif dépassé, panier moyen, fidélisation. Expliquez ce que vous apporterez au magasin, par exemple la formation des nouveaux vendeurs ou l’animation d’un rayon."
+  "lettreExperimente": "Mettez en avant un résultat : objectif dépassé, panier moyen, fidélisation. Expliquez ce que vous apporterez au magasin, par exemple la formation des nouveaux vendeurs ou l’animation d’un rayon.",
+  "lettreExemple": [
+   "Vendeuse depuis trois ans dans un magasin de prêt-à-porter du centre de Lyon, je souhaite rejoindre votre boutique, dont j’apprécie le choix de marques et l’accueil soigné.",
+   "Chaque jour, je conseille une soixantaine de clients, je gère la caisse à l’ouverture et je participe aux changements de vitrine. L’an dernier, notre équipe a dépassé de 12 % son objectif des soldes d’hiver, notamment grâce à la vente complémentaire que je propose systématiquement en cabine.",
+   "J’aime faire vivre un rayon : réassort, mise en avant des nouveautés, étiquetage. Je suis disponible le samedi et pendant les périodes de fêtes, et je peux accompagner les nouveaux vendeurs à leur arrivée.",
+   "Je serais ravie de vous rencontrer en boutique pour vous présenter ma motivation. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Cliente de votre enseigne depuis plusieurs années, j’apprécie particulièrement la qualité du conseil en magasin.",
+   "Je sais accueillir un client pressé comme un client qui hésite, et trouver le produit qui lui convient.",
+   "Je suis disponible le samedi, pendant les soldes et en fin d’année, quand le magasin a le plus besoin de renfort."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Peut-on postuler comme vendeur sans expérience ?",
+    "a": "Oui. Beaucoup de magasins recrutent des débutants, surtout en renfort pour les soldes et les fêtes. Mettez en avant un job d’été, du bénévolat ou un stage où vous étiez en contact avec du public, et dites que vous apprenez vite."
+   },
+   {
+    "q": "Faut-il déposer sa lettre directement en magasin ?",
+    "a": "C’est souvent efficace dans le commerce. Venez en dehors des heures d’affluence, demandez le ou la responsable et remettez CV et lettre en main propre. Pour une grande enseigne, postulez aussi sur son site carrière."
+   },
+   {
+    "q": "Dois-je citer le nom de l’enseigne dans la lettre ?",
+    "a": "Oui, toujours. Une phrase sur un rayon, une marque ou l’ambiance du magasin montre que la lettre n’a pas été envoyée à tout le monde."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de vendeur sans expérience ?",
+    "a": "Vos expériences avec du public, même courtes : job d’été, stage, bénévolat, aide dans un commerce familial. Ajoutez vos qualités utiles en magasin (sourire, sens du contact, ponctualité) et vos disponibilités."
+   },
+   {
+    "q": "Faut-il une photo sur un CV de vendeur ?",
+    "a": "Elle n’est pas obligatoire, mais elle est courante dans le commerce, où la présentation compte. Si vous en mettez une, choisissez une photo récente, souriante, sur fond neutre."
+   }
+  ]
  },
  "caissier": {
   "exemple": {
@@ -31,7 +66,42 @@
   ],
   "lettreIntro": "Pour un poste en caisse, la lettre peut être très courte. Elle doit surtout rassurer : vous êtes rigoureux, ponctuel et aimable avec les clients.",
   "lettreRecruteur": "Le recruteur cherche une personne de confiance avec l’argent et souriante aux heures d’affluence. Dites que vous comptez juste, que vous restez calme quand la file s’allonge et précisez vos disponibilités.",
-  "lettreExperimente": "Citez votre ancienneté en caisse, l’absence d’écart et les responsabilités déjà prises : ouverture et fermeture de caisse, gestion du coffre, formation des nouveaux."
+  "lettreExperimente": "Citez votre ancienneté en caisse, l’absence d’écart et les responsabilités déjà prises : ouverture et fermeture de caisse, gestion du coffre, formation des nouveaux.",
+  "lettreExemple": [
+   "Caissière depuis deux ans dans un supermarché de 40 caisses à Nantes, je souhaite rejoindre votre magasin, connu dans le quartier pour l’accueil de ses équipes.",
+   "Je passe en moyenne 300 clients par jour, j’ouvre et je clôture ma caisse sans écart et je tiens régulièrement l’accueil : retours produits, cartes de fidélité, réclamations. Je suis aussi formée aux caisses automatiques et j’aide les clients qui les utilisent pour la première fois.",
+   "Je reste calme et souriante aux heures de pointe, et je sais signaler rapidement un problème à mon responsable. Mes horaires sont flexibles, y compris le dimanche matin.",
+   "Je serais heureuse d’échanger avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je tiens ma caisse avec rigueur : aucun écart de caisse depuis mon arrivée dans le magasin.",
+   "Je garde le sourire et la même attention pour chaque client, même aux heures d’affluence.",
+   "Je suis disponible en soirée, le week-end et pendant les périodes de fêtes."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Que mettre dans une lettre de caissière sans expérience ?",
+    "a": "Parlez de votre aisance avec les chiffres, de votre ponctualité et de toute expérience avec du public : vente au club de sport, bénévolat, stage. Précisez vos disponibilités, c’est souvent ce qui décide."
+   },
+   {
+    "q": "Faut-il parler de ses disponibilités dans la lettre ?",
+    "a": "Oui. Les plannings en caisse sont la principale contrainte du magasin. Dire clairement si vous êtes disponible le soir, le week-end ou pendant les fêtes peut vous faire passer devant d’autres candidats."
+   },
+   {
+    "q": "La lettre est-elle vraiment lue pour un poste de caissier ?",
+    "a": "Elle est souvent survolée, d’où l’intérêt de la faire courte : quatre petits paragraphes suffisent. Elle sert surtout à montrer votre sérieux et votre envie de travailler dans ce magasin précis."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Quelles compétences mettre sur un CV de caissier ?",
+    "a": "L’encaissement et le rendu de monnaie, la tenue d’une caisse sans écart, l’accueil des clients, l’utilisation des caisses automatiques et, si vous l’avez fait, la tenue de l’accueil du magasin."
+   },
+   {
+    "q": "Faut-il indiquer ses disponibilités sur le CV ?",
+    "a": "Oui, en une ligne en haut ou en bas du CV : soirées, week-ends, vacances scolaires. C’est souvent le premier critère de tri pour les plannings de caisse."
+   }
+  ]
  },
  "conseiller-clientele": {
   "exemple": {
@@ -48,7 +118,42 @@
   ],
   "lettreIntro": "La lettre d’un conseiller clientèle est déjà un test : elle doit être claire, aimable et sans faute, comme une réponse à un client.",
   "lettreRecruteur": "Le recruteur veut lire votre sens de l’écoute et votre capacité à trouver une solution. Racontez en une phrase une situation où vous avez calmé un client mécontent.",
-  "lettreExperimente": "Donnez vos indicateurs (satisfaction, appels traités) et le secteur que vous connaissez. Proposez ce que vous apportez : vente additionnelle, tutorat des nouveaux, suivi des dossiers complexes."
+  "lettreExperimente": "Donnez vos indicateurs (satisfaction, appels traités) et le secteur que vous connaissez. Proposez ce que vous apportez : vente additionnelle, tutorat des nouveaux, suivi des dossiers complexes.",
+  "lettreExemple": [
+   "Conseiller clientèle depuis trois ans dans un centre de relation client d’un fournisseur d’énergie, je souhaite rejoindre votre service, dont je connais la réputation pour la qualité de sa prise en charge.",
+   "Je traite chaque jour entre 50 et 70 appels et une vingtaine de demandes écrites : facturation, déménagements, réclamations. Mon taux de satisfaction client se situe à 92 %, au-dessus de la moyenne de mon plateau, et je suis référent sur les dossiers les plus délicats.",
+   "Je sais garder mon calme face à un client mécontent, reformuler sa demande et lui proposer une solution concrète. Je maîtrise les outils de gestion client et je suis à l’aise pour proposer une offre adaptée au bon moment.",
+   "Je serais heureux de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je sais transformer une réclamation en occasion de fidéliser un client.",
+   "Je m’exprime clairement, à l’oral comme à l’écrit, et j’adapte mon discours à chaque interlocuteur.",
+   "Mes résultats en satisfaction client et en ventes additionnelles sont régulièrement au-dessus des objectifs de l’équipe."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quelles qualités mettre en avant pour un poste de conseiller clientèle ?",
+    "a": "L’écoute, le calme et la clarté. Ajoutez un exemple concret : un client difficile que vous avez apaisé, un problème résolu dès le premier appel. Si vous avez des chiffres (satisfaction, ventes), citez-les."
+   },
+   {
+    "q": "Peut-on devenir conseiller clientèle sans diplôme ?",
+    "a": "Oui, de nombreux centres de relation client forment leurs nouveaux conseillers. Montrez dans votre lettre que vous êtes à l’aise au téléphone et avec l’informatique, et que vous aimez rendre service."
+   },
+   {
+    "q": "Faut-il parler de télétravail dans la lettre ?",
+    "a": "Mieux vaut ne pas en faire un argument principal. Si l’annonce le propose, vous pouvez simplement indiquer que vous êtes équipé et autonome à distance."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Quels chiffres mettre sur un CV de conseiller clientèle ?",
+    "a": "Le nombre d’appels ou de demandes traités par jour, votre taux de satisfaction client et, si vous vendez, vos résultats par rapport aux objectifs."
+   },
+   {
+    "q": "Faut-il citer les outils utilisés ?",
+    "a": "Oui : logiciel de gestion de la relation client, outil de tickets, téléphonie. Même si l’entreprise en utilise un autre, cela montre que vous êtes à l’aise avec ce type d’outil."
+   }
+  ]
  },
  "employe-libre-service": {
   "exemple": {
@@ -65,7 +170,42 @@
   ],
   "lettreIntro": "En grande surface, une lettre courte et directe suffit. Elle accompagne souvent une candidature spontanée déposée à l’accueil du magasin.",
   "lettreRecruteur": "Le chef de rayon cherche quelqu’un de ponctuel, qui travaille vite et proprement, tôt le matin. Dites que vous êtes à l’aise avec le port de charges et attentif aux dates.",
-  "lettreExperimente": "Citez les rayons tenus, les commandes que vous avez peut-être passées et les améliorations apportées à un rayon. Montrez que vous pouvez évoluer vers chef de rayon."
+  "lettreExperimente": "Citez les rayons tenus, les commandes que vous avez peut-être passées et les améliorations apportées à un rayon. Montrez que vous pouvez évoluer vers chef de rayon.",
+  "lettreExemple": [
+   "Employé de libre-service depuis quatre ans au rayon épicerie d’un hypermarché, je souhaite rejoindre votre magasin pour y mettre mon expérience au service de vos rayons.",
+   "Je prends en charge la réception des livraisons du matin, la mise en rayon et le réassort de près de 2 000 références. Je contrôle les dates de péremption, j’applique la rotation des produits et je mets à jour l’étiquetage lors des changements de prix. Mon rayon a réduit sa démarque de 15 % en un an.",
+   "Je suis à l’aise avec le transpalette, je respecte les consignes de sécurité et je prends le temps de renseigner les clients qui cherchent un produit. J’ai aussi formé deux nouveaux collègues à l’organisation du rayon.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je suis à l’aise avec les horaires du matin et la réception des livraisons.",
+   "Je veille à ce que mon rayon soit plein, propre et bien étiqueté à l’ouverture du magasin.",
+   "Je prends toujours le temps d’orienter un client, même en pleine mise en rayon."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Agent polyvalent ou employé de libre-service : est-ce la même chose ?",
+    "a": "Les intitulés varient selon les enseignes : employé de libre-service, employé commercial, agent polyvalent de magasin. Les missions se ressemblent (mise en rayon, réassort, caisse d’appoint). Reprenez l’intitulé exact de l’annonce dans votre lettre."
+   },
+   {
+    "q": "Que dire si l’on n’a jamais travaillé en magasin ?",
+    "a": "Insistez sur votre ponctualité, votre résistance physique et votre sens de l’organisation. Un job d’été en entrepôt, en cueillette ou en restauration montre que vous savez tenir un rythme."
+   },
+   {
+    "q": "Les horaires très matinaux posent-ils problème ?",
+    "a": "Dans la grande distribution, la mise en rayon commence souvent à 5 ou 6 heures. Si cela ne vous gêne pas, dites-le clairement : c’est un vrai atout pour le recruteur."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’employé de libre-service ?",
+    "a": "Les rayons tenus, la mise en rayon et le réassort, le contrôle des dates, l’étiquetage et l’utilisation du transpalette. Un chiffre comme la baisse de la démarque fait la différence."
+   },
+   {
+    "q": "Peut-on mettre une expérience de caisse ?",
+    "a": "Oui, elle montre que vous êtes polyvalent. Beaucoup de magasins cherchent des employés capables de passer du rayon à la caisse selon les besoins."
+   }
+  ]
  },
  "serveur": {
   "exemple": {
@@ -82,7 +222,42 @@
   ],
   "lettreIntro": "En restauration, beaucoup de recrutements se font en déposant son CV sur place. Une lettre courte, jointe au CV ou envoyée par mail, montre votre sérieux.",
   "lettreRecruteur": "Le restaurateur veut savoir si vous êtes à l’aise avec les clients, rapide et fiable en équipe. Parlez de son établissement : sa carte, son ambiance, sa clientèle.",
-  "lettreExperimente": "Indiquez le nombre de couverts tenus, le type d’établissement et vos atouts : service au vin, langues, gestion d’un rang. Proposez votre aide pour la saison ou la formation des extras."
+  "lettreExperimente": "Indiquez le nombre de couverts tenus, le type d’établissement et vos atouts : service au vin, langues, gestion d’un rang. Proposez votre aide pour la saison ou la formation des extras.",
+  "lettreExemple": [
+   "Serveur depuis trois ans dans une brasserie de 120 couverts à Bordeaux, je souhaite rejoindre votre restaurant, dont j’apprécie la carte de saison et l’ambiance.",
+   "Je prends en charge un rang de huit à dix tables, de l’accueil à l’encaissement, et je travaille en lien étroit avec la cuisine pour que chaque plat parte au bon moment. Je conseille les clients sur les vins et les desserts, ce qui m’a permis d’augmenter mon ticket moyen d’environ 10 %.",
+   "Je garde le sourire et l’organisation dans les services les plus chargés, je connais les règles d’hygiène et je sais m’occuper de la mise en place et de la fermeture. Je suis disponible le soir, le week-end et pour la saison d’été.",
+   "Je serais heureux de passer vous voir pour un essai ou un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je sais tenir un rang complet pendant un coup de feu, sans perdre le sourire.",
+   "J’aime conseiller les clients et leur faire découvrir la carte.",
+   "Je suis disponible le soir, le week-end et pendant toute la saison."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il une lettre de motivation pour être serveur ?",
+    "a": "Pas toujours : beaucoup de restaurants recrutent sur CV et après un essai. Une lettre courte fait pourtant la différence pour les établissements plus haut de gamme ou les postes de saison très demandés."
+   },
+   {
+    "q": "Comment postuler dans un restaurant ?",
+    "a": "Passez en personne entre 15 h et 17 h, quand l’équipe est disponible, avec votre CV et votre lettre. Pour les chaînes et les hôtels, postulez aussi en ligne."
+   },
+   {
+    "q": "Quoi écrire si l’on n’a jamais été serveur ?",
+    "a": "Parlez de votre aisance avec les gens, de votre énergie et de votre capacité à retenir des consignes. Une expérience en accueil, en vente ou en animation compte."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de serveur sans expérience ?",
+    "a": "Un job d’été, des extras lors d’événements, une expérience en accueil ou en vente. Insistez sur votre énergie, votre mémoire et votre aisance avec les clients."
+   },
+   {
+    "q": "Faut-il indiquer les langues sur un CV de serveur ?",
+    "a": "Oui, surtout dans les zones touristiques. Même un anglais simple pour prendre une commande est un atout à préciser."
+   }
+  ]
  },
  "commis-cuisine": {
   "exemple": {
@@ -99,7 +274,42 @@
   ],
   "lettreIntro": "Pour un premier poste en cuisine, la lettre compte autant que le CV : elle montre votre envie d’apprendre.",
   "lettreRecruteur": "Le chef cherche de la motivation, de la ponctualité et le respect des règles d’hygiène. Dites ce qui vous attire dans sa cuisine et que vous êtes prêt à apprendre vite.",
-  "lettreExperimente": "Si vous avez déjà travaillé en brigade, citez le nombre de couverts et les postes occupés. Montrez que vous visez le poste de cuisinier ou de chef de partie."
+  "lettreExperimente": "Si vous avez déjà travaillé en brigade, citez le nombre de couverts et les postes occupés. Montrez que vous visez le poste de cuisinier ou de chef de partie.",
+  "lettreExemple": [
+   "Titulaire d’un CAP Cuisine et commis depuis deux ans dans un restaurant traditionnel de Lille, je souhaite rejoindre votre brigade pour continuer à progresser à vos côtés.",
+   "Je prépare chaque jour la mise en place des entrées et des garnitures pour 80 couverts, je réceptionne les marchandises et je participe à l’envoi pendant le service. J’applique les règles HACCP au quotidien : traçabilité, relevés de températures, étiquetage des préparations.",
+   "Je suis rapide, je respecte les consignes du chef et je tiens mon poste propre et rangé. J’aimerais découvrir une cuisine qui travaille des produits frais et de saison comme la vôtre, et prendre progressivement en charge un poste.",
+   "Je serais heureux de faire un essai dans votre cuisine pour vous montrer ma motivation. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je tiens ma mise en place à l’heure et mon poste propre pendant tout le service.",
+   "J’applique les règles d’hygiène HACCP sans qu’on ait besoin de me les rappeler.",
+   "Je veux apprendre auprès d’un chef exigeant et évoluer vers un poste de chef de partie."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Peut-on être commis de cuisine sans CAP ?",
+    "a": "Oui, de nombreux restaurants embauchent des commis débutants et les forment. Mettez en avant votre motivation, votre rapidité et votre envie d’apprendre. Un CAP en alternance reste un bon moyen d’évoluer."
+   },
+   {
+    "q": "Faut-il parler des règles d’hygiène dans la lettre ?",
+    "a": "Une phrase suffit : dites que vous connaissez et appliquez les règles HACCP. C’est un point qui rassure tous les chefs."
+   },
+   {
+    "q": "Comment montrer sa motivation à un chef ?",
+    "a": "Citez un plat ou un produit de sa carte qui vous donne envie, et proposez un essai. En cuisine, un essai d’une journée compte souvent plus que la lettre."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de commis de cuisine ?",
+    "a": "Votre formation (CAP, stage, alternance), les postes tenus (froid, chaud, pâtisserie), le nombre de couverts et la connaissance des règles HACCP."
+   },
+   {
+    "q": "Le CV d’un commis doit-il tenir sur une page ?",
+    "a": "Oui. Le chef doit voir en quelques secondes où vous avez travaillé, sur quel poste et pour combien de couverts."
+   }
+  ]
  },
  "cuisinier": {
   "exemple": {
@@ -116,7 +326,42 @@
   ],
   "lettreIntro": "La lettre d’un cuisinier doit parler de cuisine : votre style, vos produits, votre organisation pendant le service.",
   "lettreRecruteur": "Le recruteur veut savoir si votre cuisine correspond à la sienne et si vous tenez un service seul. Évoquez sa carte et ce que vous aimeriez y apporter.",
-  "lettreExperimente": "Mettez en avant la gestion : coût matière, gaspillage réduit, commandes, encadrement des commis. Une carte créée ou un service réorganisé sont de bons exemples."
+  "lettreExperimente": "Mettez en avant la gestion : coût matière, gaspillage réduit, commandes, encadrement des commis. Une carte créée ou un service réorganisé sont de bons exemples.",
+  "lettreExemple": [
+   "Cuisinier depuis six ans, dont trois comme chef de partie dans un restaurant bistronomique de Marseille, je souhaite rejoindre votre équipe, dont la cuisine de produits locaux correspond à ma façon de travailler.",
+   "Je prends en charge le poste chaud pour 90 couverts midi et soir, je prépare les plats du jour et je participe à l’élaboration de la carte de saison avec le chef. Je gère les commandes de mon poste, ce qui nous a permis de réduire les pertes de près de 20 %.",
+   "J’applique rigoureusement les règles HACCP, je forme les commis qui arrivent et je garde mon calme pendant les coups de feu. Je serais heureux d’apporter mes idées à votre carte tout en respectant votre identité.",
+   "Je reste à votre disposition pour un entretien ou un essai en cuisine. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je travaille des produits frais et de saison, et je limite le gaspillage grâce à une bonne gestion des commandes.",
+   "Je sais encadrer un commis et garder une brigade organisée pendant le service.",
+   "Votre carte, qui met en avant les producteurs de la région, correspond exactement à la cuisine que j’aime faire."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Que mettre en avant dans une lettre de cuisinier ?",
+    "a": "Le type de cuisine que vous maîtrisez, le nombre de couverts, votre poste et un résultat concret (nouvelle carte, baisse des pertes, encadrement). Les chefs veulent savoir si vous tiendrez le rythme de leur maison."
+   },
+   {
+    "q": "Faut-il joindre des photos de ses plats ?",
+    "a": "Ce n’est pas obligatoire, mais un lien vers quelques photos de vos assiettes peut faire la différence pour un restaurant de cuisine créative. Mentionnez-le en une phrase à la fin de la lettre."
+   },
+   {
+    "q": "Comment parler d’une saison dans la lettre ?",
+    "a": "Une saison en station ou en bord de mer prouve que vous savez tenir un gros volume. Précisez le nombre de couverts et votre poste."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre en avant sur un CV de cuisinier ?",
+    "a": "Le type de cuisine, le poste occupé (commis, chef de partie, second), le nombre de couverts et vos responsabilités : commandes, carte, encadrement."
+   },
+   {
+    "q": "Faut-il préciser les établissements prestigieux ?",
+    "a": "Oui, citez le nom et le type d’établissement. Une saison dans une maison réputée ou un gros volume en brasserie sont deux arguments différents, mais tous deux utiles."
+   }
+  ]
  },
  "plongeur": {
   "exemple": {
@@ -133,7 +378,42 @@
   ],
   "lettreIntro": "Pour un poste de plongeur, quelques lignes suffisent. La lettre montre surtout que vous êtes fiable et disponible.",
   "lettreRecruteur": "Le restaurant cherche une personne rapide, propre et présente aux heures de service. Dites que vous êtes disponible le soir et le week-end, et que vous aimez le travail en équipe.",
-  "lettreExperimente": "Citez le volume de couverts et les autres tâches que vous prenez en charge : mise en place, épluchage, nettoyage de fin de service. Dites si vous souhaitez évoluer vers commis."
+  "lettreExperimente": "Citez le volume de couverts et les autres tâches que vous prenez en charge : mise en place, épluchage, nettoyage de fin de service. Dites si vous souhaitez évoluer vers commis.",
+  "lettreExemple": [
+   "Plongeur depuis deux ans dans un restaurant d’hôtel à Annecy, je souhaite rejoindre votre établissement pour la prochaine saison.",
+   "Je prends en charge la plonge de la batterie de cuisine et de la vaisselle pour environ 150 couverts par service. J’organise mon poste pour que le matériel revienne propre à temps en cuisine, je respecte les dosages des produits et j’assure le nettoyage des sols et des chambres froides en fin de service.",
+   "Je suis rapide, endurant et je m’entends bien avec toute l’équipe. J’aide aussi aux préparations simples quand le chef me le demande, et j’aimerais progresser vers un poste de commis.",
+   "Je serais heureux de vous rencontrer ou de faire un essai. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je fais en sorte que la cuisine ne manque jamais de matériel propre, même pendant le coup de feu.",
+   "Je respecte les dosages et les règles d’hygiène pour les produits de nettoyage.",
+   "Je suis prêt à donner un coup de main en préparation et j’aimerais apprendre le métier de commis."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il vraiment une lettre pour un poste de plongeur ?",
+    "a": "Souvent, un CV et un passage au restaurant suffisent. Une lettre courte reste utile pour les hôtels, la restauration collective et les postes de saison, où les candidatures arrivent nombreuses."
+   },
+   {
+    "q": "Plonge : est-ce un bon moyen d’entrer en cuisine ?",
+    "a": "Oui. Beaucoup de cuisiniers ont commencé à la plonge. Dites dans votre lettre que vous aimeriez évoluer : les chefs apprécient les plongeurs qui s’intéressent à la cuisine."
+   },
+   {
+    "q": "Que mettre si je n’ai aucune expérience ?",
+    "a": "Votre ponctualité, votre endurance et votre esprit d’équipe. Précisez vos disponibilités, surtout le soir et le week-end."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de plongeur ?",
+    "a": "Les établissements, le nombre de couverts, l’entretien des locaux et du matériel, le respect des produits et des règles d’hygiène. Ajoutez votre aide en préparation si vous en avez fait."
+   },
+   {
+    "q": "Un CV est-il nécessaire pour être plongeur ?",
+    "a": "C’est préférable, même court. Il permet au restaurant de vous rappeler et montre votre sérieux."
+   }
+  ]
  },
  "employe-restauration-rapide": {
   "exemple": {
@@ -150,7 +430,42 @@
   ],
   "lettreIntro": "En restauration rapide, la candidature se fait souvent en ligne ou au comptoir. Une lettre de quelques lignes vous démarque, surtout pour un premier emploi.",
   "lettreRecruteur": "Le manager cherche de l’énergie, le sourire et des disponibilités claires. Indiquez vos créneaux et que vous aimez le travail en équipe et le rythme soutenu.",
-  "lettreExperimente": "Citez les postes tenus et vos responsabilités : ouverture, fermeture, formation des nouveaux. Une évolution vers le poste de responsable d’équipe est un bon objectif à mentionner."
+  "lettreExperimente": "Citez les postes tenus et vos responsabilités : ouverture, fermeture, formation des nouveaux. Une évolution vers le poste de responsable d’équipe est un bon objectif à mentionner.",
+  "lettreExemple": [
+   "Équipière depuis 18 mois dans un restaurant rapide de 60 places à Toulouse, je souhaite rejoindre votre équipe, dont j’apprécie la qualité des produits.",
+   "J’ai été formée à tous les postes : prise de commande en caisse et au drive, préparation en cuisine, comptoir et nettoyage. Je respecte les temps de service et les règles d’hygiène, et j’ai été désignée équipière du mois à deux reprises. Je forme aujourd’hui les nouveaux arrivants à la caisse.",
+   "Je suis à l’aise avec le rythme des rushs du midi et du soir, je garde le sourire avec les clients et je sais m’adapter quand un poste manque de monde. Je peux travailler le soir et le week-end en parallèle de mes études.",
+   "Je serais ravie d’échanger avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je connais tous les postes, de la caisse à la cuisine, et je peux remplacer un collègue au pied levé.",
+   "Je garde le rythme et le sourire pendant les rushs du midi et du soir.",
+   "Mes horaires sont compatibles avec vos besoins : soirs, week-ends et vacances scolaires."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Peut-on travailler en restauration rapide en étant étudiant ?",
+    "a": "Oui, c’est même très courant. Indiquez vos jours et horaires disponibles dans la lettre : les managers construisent les plannings à partir de là."
+   },
+   {
+    "q": "Faut-il une lettre pour une grande chaîne de restauration rapide ?",
+    "a": "Les grandes chaînes recrutent souvent via un formulaire en ligne. Si une lettre est demandée, faites-la très courte : motivation, disponibilités, et une qualité illustrée par un exemple."
+   },
+   {
+    "q": "Dès 16 ans, peut-on postuler ?",
+    "a": "Certaines enseignes recrutent dès 16 ans avec une autorisation des parents et des horaires adaptés. Renseignez-vous auprès du restaurant."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’équipier en restauration rapide ?",
+    "a": "Les postes que vous connaissez (caisse, drive, cuisine, comptoir), le respect des temps de service et des règles d’hygiène, et toute responsabilité comme la formation des nouveaux."
+   },
+   {
+    "q": "Un premier CV pour un étudiant : que mettre ?",
+    "a": "Votre formation, vos jobs ou stages, vos activités (sport, association) et vos disponibilités. Une page suffit largement."
+   }
+  ]
  },
  "aide-domicile": {
   "exemple": {
@@ -167,7 +482,42 @@
   ],
   "lettreIntro": "Pour une aide à domicile, la lettre doit inspirer confiance. Les employeurs veulent sentir votre sens des autres et votre discrétion.",
   "lettreRecruteur": "Le recruteur cherche quelqu’un de fiable, autonome et respectueux de l’intimité des personnes. Expliquez pourquoi vous aimez aider et comment vous gérez votre organisation entre plusieurs domiciles.",
-  "lettreExperimente": "Donnez le nombre de personnes suivies et le type d’accompagnement. Mentionnez vos formations et votre lien avec les familles et les équipes."
+  "lettreExperimente": "Donnez le nombre de personnes suivies et le type d’accompagnement. Mentionnez vos formations et votre lien avec les familles et les équipes.",
+  "lettreExemple": [
+   "Aide à domicile depuis quatre ans auprès d’un service d’aide à la personne à Rennes, je souhaite rejoindre votre association, dont je partage les valeurs de respect et d’autonomie.",
+   "J’interviens chaque semaine chez une douzaine de bénéficiaires : entretien du logement, courses, préparation des repas, aide à la toilette simple. Je note chaque passage dans le cahier de liaison et j’alerte ma responsable dès que je remarque un changement dans l’état d’une personne.",
+   "Je sais adapter mon aide aux habitudes de chacun et laisser faire la personne autant que possible. Je suis titulaire du permis B et véhiculée, et je peux intervenir sur plusieurs communes.",
+   "Je serais heureuse de vous rencontrer pour échanger sur vos besoins. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je respecte les habitudes et le rythme de chaque personne que j’accompagne.",
+   "Je transmets chaque information importante à l’équipe et à la famille, par écrit.",
+   "Je suis véhiculée et disponible pour des interventions sur plusieurs communes."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il un diplôme pour être aide à domicile ?",
+    "a": "Non, beaucoup de structures recrutent sans diplôme. Une expérience auprès d’un proche, du bénévolat ou un titre d’assistant de vie aux familles sont des atouts à mentionner."
+   },
+   {
+    "q": "Le permis B est-il indispensable ?",
+    "a": "Pas toujours, mais il est très souvent demandé car les interventions se font chez plusieurs personnes. Si vous l’avez, écrivez-le dans la lettre et précisez si vous êtes véhiculé."
+   },
+   {
+    "q": "Comment parler d’une expérience auprès d’un proche ?",
+    "a": "Décrivez simplement ce que vous faisiez (repas, courses, aide aux déplacements) et ce que cela vous a appris. C’est une expérience réelle que les employeurs prennent en compte."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’aide à domicile ?",
+    "a": "Les tâches réalisées (entretien, repas, courses, aide à la toilette), le type de personnes accompagnées, votre permis et les communes où vous pouvez intervenir."
+   },
+   {
+    "q": "Peut-on mettre l’aide apportée à un proche sur son CV ?",
+    "a": "Oui, dans une rubrique « Expérience » ou « Expériences personnelles ». Décrivez ce que vous faisiez et pendant combien de temps."
+   }
+  ]
  },
  "auxiliaire-vie": {
   "exemple": {
@@ -184,7 +534,42 @@
   ],
   "lettreIntro": "La lettre d’une auxiliaire de vie doit montrer votre bienveillance, mais aussi votre professionnalisme.",
   "lettreRecruteur": "L’employeur veut lire votre respect des habitudes de chaque personne et votre rigueur dans les transmissions. Une phrase sur une situation vécue vaut mieux qu’une liste de qualités.",
-  "lettreExperimente": "Citez votre diplôme, les publics accompagnés et les situations délicates gérées. Proposez votre aide pour accueillir de nouveaux collègues."
+  "lettreExperimente": "Citez votre diplôme, les publics accompagnés et les situations délicates gérées. Proposez votre aide pour accueillir de nouveaux collègues.",
+  "lettreExemple": [
+   "Titulaire du DEAES et auxiliaire de vie depuis cinq ans, je souhaite rejoindre votre service d’accompagnement à domicile, reconnu pour la qualité de son suivi des personnes âgées.",
+   "J’accompagne chaque semaine sept personnes âgées ou en situation de handicap : aide au lever et au coucher, toilette, repas, sorties et activités. J’ai notamment suivi pendant deux ans une dame atteinte de la maladie d’Alzheimer, ce qui m’a appris à rassurer, à garder des repères et à travailler en lien avec l’infirmière et la famille.",
+   "Je suis attentive aux transmissions écrites, je connais les gestes et postures pour les transferts et je sais signaler une situation à risque. Je suis disponible en soirée et un week-end sur deux.",
+   "Je serais heureuse de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "J’aide chaque personne à faire elle-même tout ce qu’elle peut encore faire, pour préserver son autonomie.",
+   "Je travaille en lien avec l’infirmière, le médecin et la famille, et je soigne mes transmissions.",
+   "J’ai l’habitude d’accompagner des personnes atteintes de troubles de la mémoire."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quelle différence entre aide à domicile et auxiliaire de vie ?",
+    "a": "L’aide à domicile s’occupe surtout du logement et des tâches du quotidien. L’auxiliaire de vie accompagne aussi la personne elle-même : toilette, repas, déplacements, vie sociale. Reprenez l’intitulé de l’annonce dans votre lettre."
+   },
+   {
+    "q": "Le DEAES est-il obligatoire ?",
+    "a": "Non, mais il est très apprécié et permet d’intervenir auprès de publics plus dépendants. Sans diplôme, mettez en avant votre expérience, même auprès d’un proche, et votre envie de vous former."
+   },
+   {
+    "q": "Faut-il raconter une situation vécue dans la lettre ?",
+    "a": "Oui, en deux ou trois phrases, sans nommer la personne. Un exemple concret montre votre façon de travailler bien mieux qu’une liste de qualités."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’auxiliaire de vie ?",
+    "a": "Votre diplôme (DEAES, ADVF), les publics accompagnés (personnes âgées, handicap, maladie d’Alzheimer), les actes réalisés et les formations suivies (gestes et postures, premiers secours)."
+   },
+   {
+    "q": "Faut-il préciser les horaires possibles ?",
+    "a": "Oui : soirées, week-ends, nuits. C’est un critère important pour les services d’aide à domicile, qui doivent couvrir toute la semaine."
+   }
+  ]
  },
  "garde-enfants": {
   "exemple": {
@@ -201,7 +586,42 @@
   ],
   "lettreIntro": "Pour une garde d’enfants, la lettre s’adresse souvent directement aux parents. Elle doit être chaleureuse et rassurante.",
   "lettreRecruteur": "Les parents veulent savoir que leurs enfants seront en sécurité et qu’ils passeront de bons moments. Parlez de vos activités préférées avec les enfants et de vos disponibilités.",
-  "lettreExperimente": "Citez les âges gardés, la durée des gardes et vos formations (BAFA, premiers secours). Proposez des références joignables."
+  "lettreExperimente": "Citez les âges gardés, la durée des gardes et vos formations (BAFA, premiers secours). Proposez des références joignables.",
+  "lettreExemple": [
+   "Je garde des enfants depuis quatre ans, en sortie d’école et pendant les vacances, et je souhaite m’occuper de vos enfants à la rentrée prochaine.",
+   "J’ai gardé plusieurs familles à Paris, avec des enfants de 18 mois à 10 ans : sortie d’école, goûter, aide aux devoirs, bain et repas du soir. Je propose des activités adaptées à chaque âge, comme la lecture, les jeux de société ou des sorties au parc, et je fais un petit point chaque soir avec les parents.",
+   "Je suis titulaire du PSC1 (premiers secours), je ne fume pas et je peux vous communiquer les coordonnées de deux familles qui vous parleront de mon travail. Je suis disponible les lundis, mardis, jeudis et vendredis de 16 h 30 à 19 h 30.",
+   "Je serais ravie de vous rencontrer avec vos enfants. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je propose aux enfants des activités adaptées à leur âge, loin des écrans.",
+   "Je peux vous communiquer les coordonnées de familles pour lesquelles j’ai travaillé.",
+   "Je suis titulaire du PSC1 et je sais réagir en cas de petit accident."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il une lettre de motivation pour garder des enfants ?",
+    "a": "Pour un particulier, un message court suffit souvent. Pour une agence ou une crèche, préparez une vraie lettre. Dans les deux cas, citez votre expérience, l’âge des enfants gardés et vos disponibilités."
+   },
+   {
+    "q": "Les références sont-elles importantes ?",
+    "a": "Oui, c’est souvent ce qui rassure le plus les parents. Indiquez dans la lettre que vous pouvez donner les coordonnées de familles précédentes, avec leur accord."
+   },
+   {
+    "q": "Le PSC1 est-il obligatoire ?",
+    "a": "Non, mais cette formation aux premiers secours, courte et peu coûteuse, rassure beaucoup les familles. Si vous l’avez, mentionnez-la."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de garde d’enfants ?",
+    "a": "L’âge des enfants gardés, la durée de chaque garde, les tâches (sortie d’école, devoirs, repas, bain), le PSC1 et le BAFA si vous les avez."
+   },
+   {
+    "q": "Faut-il mettre des références sur le CV ?",
+    "a": "Vous pouvez écrire « Références disponibles sur demande » et préparer les coordonnées de familles qui acceptent d’être contactées."
+   }
+  ]
  },
  "agent-entretien": {
   "exemple": {
@@ -218,7 +638,42 @@
   ],
   "lettreIntro": "Pour un poste d’agent d’entretien, une lettre simple et claire suffit. Elle montre que vous êtes sérieux et autonome.",
   "lettreRecruteur": "Le recruteur cherche quelqu’un de ponctuel, soigneux et capable de travailler seul. Dites que vous connaissez les produits et que vous respectez les consignes de sécurité.",
-  "lettreExperimente": "Citez les surfaces entretenues, les machines utilisées et les lieux où vous avez travaillé. Montrez que vous pouvez encadrer une petite équipe si besoin."
+  "lettreExperimente": "Citez les surfaces entretenues, les machines utilisées et les lieux où vous avez travaillé. Montrez que vous pouvez encadrer une petite équipe si besoin.",
+  "lettreExemple": [
+   "Agent d’entretien depuis trois ans dans une entreprise de propreté, je souhaite rejoindre votre société pour intervenir sur vos sites de bureaux et de locaux professionnels.",
+   "J’entretiens chaque jour environ 1 500 m² de bureaux : aspiration, lavage des sols, sanitaires, vidage des poubelles et tri. J’utilise l’autolaveuse et la monobrosse, je respecte les dosages des produits et je remplis la fiche de suivi du site à chaque passage. Le client m’a confié les clés et l’alarme du bâtiment.",
+   "Je suis ponctuel, discret et je travaille aussi bien seul qu’en équipe. Je suis disponible tôt le matin et en soirée, en dehors des heures de bureau.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je travaille de façon autonome et je laisse chaque local propre et vérifié.",
+   "Je connais les produits, leurs dosages et les règles de sécurité qui vont avec.",
+   "Je suis disponible tôt le matin et en soirée, en dehors des heures d’ouverture."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Peut-on devenir agent d’entretien sans expérience ?",
+    "a": "Oui, c’est un métier accessible aux débutants. Mettez en avant votre sérieux, votre ponctualité et votre discrétion, qualités essentielles quand on travaille chez les clients."
+   },
+   {
+    "q": "Agent d’entretien, agent de propreté ou agent polyvalent : quel intitulé choisir ?",
+    "a": "Reprenez l’intitulé exact de l’annonce. Les missions sont proches ; seul le lieu change (bureaux, immeubles, écoles, hôpitaux, hôtels)."
+   },
+   {
+    "q": "Faut-il parler des machines dans la lettre ?",
+    "a": "Oui si vous savez les utiliser : autolaveuse, monobrosse, injecteur-extracteur. C’est un vrai plus pour l’employeur, qui n’aura pas à vous former."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’agent d’entretien ?",
+    "a": "Les types de locaux entretenus (bureaux, écoles, hôpitaux), les surfaces, les machines utilisées et le respect des protocoles. Précisez vos horaires possibles."
+   },
+   {
+    "q": "Faut-il un CV détaillé pour un poste d’agent d’entretien ?",
+    "a": "Non, une page claire suffit. L’essentiel : vos expériences, vos compétences techniques et votre disponibilité."
+   }
+  ]
  },
  "macon": {
   "exemple": {
@@ -235,7 +690,42 @@
   ],
   "lettreIntro": "Dans le bâtiment, la lettre est courte et concrète. Elle doit dire ce que vous savez faire sur un chantier.",
   "lettreRecruteur": "Le chef d’entreprise veut savoir si vous êtes autonome, sérieux sur la sécurité et disponible rapidement. Citez les types d’ouvrages que vous savez réaliser.",
-  "lettreExperimente": "Donnez des chantiers précis et votre niveau (compagnon, chef d’équipe). Montrez que vous savez guider un apprenti ou un manœuvre."
+  "lettreExperimente": "Donnez des chantiers précis et votre niveau (compagnon, chef d’équipe). Montrez que vous savez guider un apprenti ou un manœuvre.",
+  "lettreExemple": [
+   "Titulaire d’un CAP Maçon et maçon depuis cinq ans dans une entreprise de gros œuvre, je souhaite rejoindre votre entreprise pour participer à vos chantiers de maisons individuelles.",
+   "Je réalise les fondations, l’élévation des murs en parpaings et en briques, les chaînages et les dalles. Je lis les plans, j’implante les ouvrages et je travaille en binôme ou avec un apprenti. Sur mon dernier chantier, une maison de 120 m², nous avons tenu le planning malgré un mois de pluie.",
+   "Je respecte les règles de sécurité, je prends soin du matériel et je laisse un chantier propre. Je suis titulaire du permis B et prêt à me déplacer dans tout le département.",
+   "Je serais heureux de vous rencontrer pour vous présenter mon travail. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je lis les plans et j’implante les ouvrages de façon autonome.",
+   "Je respecte les règles de sécurité et je porte mes équipements de protection en permanence.",
+   "Je suis titulaire du permis B et mobile sur tout le département."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Que mettre en avant dans une lettre de maçon ?",
+    "a": "Le type de chantiers (neuf, rénovation, maison individuelle, collectif), les ouvrages que vous savez réaliser seul et votre respect de la sécurité. Un chantier précis vaut mieux qu’une longue liste."
+   },
+   {
+    "q": "Peut-on postuler sans CAP ?",
+    "a": "Oui, comme manœuvre ou aide-maçon, avec l’objectif de se former. Indiquez dans votre lettre que vous souhaitez passer un CAP ou un titre professionnel."
+   },
+   {
+    "q": "Le permis est-il important dans le bâtiment ?",
+    "a": "Très souvent, car les chantiers changent. Si vous avez le permis B, et encore plus le permis C ou une habilitation à conduire des engins, dites-le."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de maçon ?",
+    "a": "Votre diplôme, les types de chantiers (neuf, rénovation, collectif), les ouvrages réalisés seul, votre permis et vos habilitations (travail en hauteur, conduite d’engins)."
+   },
+   {
+    "q": "Faut-il détailler chaque chantier ?",
+    "a": "Non, regroupez par employeur et citez un ou deux chantiers représentatifs. Le recruteur veut surtout savoir ce que vous savez faire en autonomie."
+   }
+  ]
  },
  "electricien": {
   "exemple": {
@@ -252,7 +742,42 @@
   ],
   "lettreIntro": "La lettre d’un électricien doit rassurer sur la sécurité et la conformité de votre travail.",
   "lettreRecruteur": "Le recruteur veut lire votre habilitation, votre connaissance des normes et le type de chantiers que vous préférez. Citez une installation dont vous êtes fier.",
-  "lettreExperimente": "Mettez en avant les chantiers menés en autonomie, les mises aux normes et les nouvelles techniques maîtrisées : bornes de recharge, photovoltaïque, domotique."
+  "lettreExperimente": "Mettez en avant les chantiers menés en autonomie, les mises aux normes et les nouvelles techniques maîtrisées : bornes de recharge, photovoltaïque, domotique.",
+  "lettreExemple": [
+   "Électricien depuis quatre ans, titulaire d’un bac pro MELEC et de l’habilitation B2V-BR, je souhaite rejoindre votre entreprise pour intervenir sur vos chantiers de rénovation.",
+   "Je réalise des installations complètes dans des logements anciens et neufs : passage des gaines, câblage, tableaux électriques, prises et éclairages, mise en conformité. Je travaille seul sur les petits chantiers et j’explique au client le fonctionnement de son installation à la fin des travaux.",
+   "Je lis les schémas électriques, je respecte la norme NF C 15-100 et les règles de consignation. Je suis aussi formé à l’installation de bornes de recharge pour véhicules électriques. Je suis titulaire du permis B.",
+   "Je serais heureux de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je travaille dans le respect de la norme NF C 15-100 et des règles de consignation.",
+   "J’interviens seul sur un chantier et je rends compte de mon avancement chaque jour.",
+   "Je suis habilité B2V-BR et j’ai le permis B."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il préciser ses habilitations électriques dans la lettre ?",
+    "a": "Oui, c’est essentiel : l’employeur doit savoir quels travaux vous pouvez faire. Indiquez votre niveau d’habilitation (par exemple B1V, B2V, BR) et sa date de validité."
+   },
+   {
+    "q": "Quoi écrire pour un premier poste d’électricien ?",
+    "a": "Votre diplôme, vos stages ou votre alternance, et les travaux que vous savez réaliser. Montrez que vous connaissez les règles de sécurité et que vous voulez progresser."
+   },
+   {
+    "q": "Les nouvelles technologies sont-elles un plus ?",
+    "a": "Oui. Une formation sur les bornes de recharge, la domotique ou le photovoltaïque est un vrai argument, à mettre en avant dans la lettre."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’électricien ?",
+    "a": "Votre diplôme, vos habilitations électriques et leur validité, les types de travaux (neuf, rénovation, tertiaire, industriel) et vos compétences particulières (bornes de recharge, domotique)."
+   },
+   {
+    "q": "Les habilitations doivent-elles apparaître en haut du CV ?",
+    "a": "Oui, c’est l’une des premières choses que l’employeur cherche. Placez-les juste sous votre titre ou dans une rubrique bien visible."
+   }
+  ]
  },
  "plombier": {
   "exemple": {
@@ -269,7 +794,42 @@
   ],
   "lettreIntro": "Pour un plombier, la lettre doit montrer votre technique et votre aisance avec les clients.",
   "lettreRecruteur": "L’entreprise cherche quelqu’un d’autonome en dépannage et de soigneux chez les clients. Dites que vous savez expliquer une intervention simplement.",
-  "lettreExperimente": "Citez votre volume d’interventions, vos compétences en chauffage et en énergies renouvelables, et votre capacité à gérer un chantier seul."
+  "lettreExperimente": "Citez votre volume d’interventions, vos compétences en chauffage et en énergies renouvelables, et votre capacité à gérer un chantier seul.",
+  "lettreExemple": [
+   "Plombier chauffagiste depuis six ans, je souhaite rejoindre votre entreprise pour intervenir en dépannage et en installation chez vos clients particuliers.",
+   "J’installe et je remplace les équipements sanitaires, je réalise les réseaux d’eau en cuivre, PER et multicouche, et j’assure l’entretien et le dépannage des chaudières gaz. J’interviens seul chez les clients, je fais le diagnostic, je propose une solution claire et je laisse les lieux propres.",
+   "Je suis titulaire de l’attestation de capacité pour la manipulation des fluides frigorigènes, ce qui me permet aussi d’intervenir sur les pompes à chaleur. Je participe aux astreintes et je suis titulaire du permis B.",
+   "Je serais heureux d’échanger avec vous sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "J’explique simplement au client l’origine de la panne et la solution que je propose.",
+   "Je travaille de façon autonome en dépannage et je laisse toujours les lieux propres.",
+   "Je suis prêt à participer aux astreintes du soir et du week-end."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quoi mettre en avant dans une lettre de plombier ?",
+    "a": "Les matériaux et équipements que vous maîtrisez, votre autonomie chez le client et vos attestations. Le contact avec la clientèle est souvent aussi important que la technique."
+   },
+   {
+    "q": "Faut-il parler des pompes à chaleur ?",
+    "a": "Si vous avez l’attestation de capacité fluides frigorigènes ou une expérience sur les pompes à chaleur, oui : c’est un domaine où les entreprises recrutent beaucoup."
+   },
+   {
+    "q": "Comment postuler en tant qu’apprenti plombier ?",
+    "a": "Présentez votre formation, votre école et votre rythme d’alternance. Dites ce qui vous plaît dans le métier et que vous êtes prêt à commencer par les tâches simples."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de plombier ?",
+    "a": "Les installations et dépannages réalisés, les matériaux maîtrisés, les équipements de chauffage, vos attestations (fluides frigorigènes) et votre permis."
+   },
+   {
+    "q": "Faut-il parler du contact client ?",
+    "a": "Oui. En dépannage, l’employeur veut savoir que vous savez expliquer une intervention et rassurer un client."
+   }
+  ]
  },
  "peintre": {
   "exemple": {
@@ -286,7 +846,42 @@
   ],
   "lettreIntro": "Pour un peintre en bâtiment, la lettre doit parler de qualité de finition et de propreté.",
   "lettreRecruteur": "Le recruteur veut lire votre soin du détail et votre respect des délais. Citez les supports et les techniques que vous maîtrisez.",
-  "lettreExperimente": "Décrivez un chantier important et proposez des photos de vos réalisations. Indiquez si vous savez gérer un chantier seul ou encadrer."
+  "lettreExperimente": "Décrivez un chantier important et proposez des photos de vos réalisations. Indiquez si vous savez gérer un chantier seul ou encadrer.",
+  "lettreExemple": [
+   "Peintre en bâtiment depuis cinq ans, je souhaite rejoindre votre entreprise, reconnue pour la qualité de ses finitions sur les chantiers de rénovation.",
+   "Je réalise la préparation des supports (lessivage, rebouchage, enduits, ponçage), la mise en peinture des murs, plafonds et menuiseries, ainsi que la pose de revêtements muraux. Je travaille en logements occupés, ce qui demande d’organiser la protection des meubles et de laisser les pièces propres chaque soir.",
+   "Je suis soigneux, rapide et je respecte les délais annoncés au client. J’ai aussi l’habitude du ravalement de façade et du travail sur échafaudage, avec les équipements de sécurité adaptés.",
+   "Je serais heureux de vous rencontrer pour vous montrer des photos de mes chantiers. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je soigne la préparation des supports : c’est elle qui fait la qualité de la finition.",
+   "Je sais travailler dans un logement habité en protégeant le mobilier et en laissant les lieux propres.",
+   "Je peux vous montrer des photos de mes derniers chantiers."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il montrer des photos de ses chantiers ?",
+    "a": "C’est un vrai plus. Proposez-le dans la lettre et apportez quelques photos à l’entretien, avant et après travaux."
+   },
+   {
+    "q": "Quelles compétences citer pour un poste de peintre ?",
+    "a": "La préparation des supports, les finitions, la pose de revêtements, le travail en hauteur. Précisez si vous travaillez en neuf, en rénovation ou en façade."
+   },
+   {
+    "q": "Peut-on devenir peintre sans diplôme ?",
+    "a": "Oui, en commençant comme aide-peintre. Mettez en avant votre soin, votre patience et votre envie d’apprendre ; un CAP Peintre applicateur de revêtements peut se préparer en alternance."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de peintre en bâtiment ?",
+    "a": "La préparation des supports, les finitions, la pose de revêtements, le travail en hauteur et les types de chantiers (neuf, rénovation, façade)."
+   },
+   {
+    "q": "Peut-on joindre des photos de chantier au CV ?",
+    "a": "Oui, en ajoutant un lien vers quelques photos ou en les apportant à l’entretien. C’est un excellent moyen de montrer la qualité de votre travail."
+   }
+  ]
  },
  "manoeuvre": {
   "exemple": {
@@ -303,7 +898,42 @@
   ],
   "lettreIntro": "Pour un poste de manœuvre, la lettre montre surtout votre motivation et votre sérieux.",
   "lettreRecruteur": "L’entreprise cherche quelqu’un de ponctuel, en forme et attentif à la sécurité. Dites que vous êtes prêt à apprendre et quel métier du bâtiment vous intéresse.",
-  "lettreExperimente": "Citez les chantiers sur lesquels vous avez travaillé et les tâches que vous faites seul. Montrez votre envie de passer ouvrier qualifié."
+  "lettreExperimente": "Citez les chantiers sur lesquels vous avez travaillé et les tâches que vous faites seul. Montrez votre envie de passer ouvrier qualifié.",
+  "lettreExemple": [
+   "Ouvrier polyvalent depuis trois ans sur des chantiers de gros œuvre et de rénovation, je souhaite rejoindre votre entreprise pour vos chantiers de la région.",
+   "J’approvisionne les postes de travail, je prépare le mortier et le béton, je monte et démonte les échafaudages, je participe aux démolitions et je garde le chantier propre et sécurisé. Je travaille en appui des maçons et des coffreurs, et je réalise seul des petits travaux de maçonnerie et de pose de bordures.",
+   "Je suis ponctuel, résistant et attentif à la sécurité : je porte toujours mes équipements de protection et je signale tout risque au chef de chantier. Je souhaite me former pour devenir ouvrier qualifié en maçonnerie. Je suis titulaire du permis B.",
+   "Je serais heureux de vous rencontrer et de commencer rapidement. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je suis à l’heure sur le chantier chaque matin et prêt à travailler par tous les temps.",
+   "Je porte toujours mes équipements de protection et je signale immédiatement tout danger.",
+   "Je veux apprendre aux côtés de vos ouvriers qualifiés et évoluer dans le métier."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Manœuvre, ouvrier polyvalent, aide-maçon : quelle différence ?",
+    "a": "Ces intitulés désignent souvent des postes proches : aider les ouvriers qualifiés, approvisionner, préparer et nettoyer le chantier. Reprenez dans votre lettre le mot utilisé par l’annonce."
+   },
+   {
+    "q": "Faut-il une lettre de motivation pour un poste d’ouvrier ?",
+    "a": "Pas toujours, mais une lettre courte montre votre sérieux, surtout pour une candidature spontanée. Quatre paragraphes simples suffisent."
+   },
+   {
+    "q": "Comment évoluer après un poste de manœuvre ?",
+    "a": "En vous formant sur le chantier puis, si possible, avec un CAP ou un titre professionnel (maçon, coffreur, canalisateur). Dire que vous voulez évoluer rassure l’employeur sur votre motivation."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de manœuvre ou d’ouvrier polyvalent ?",
+    "a": "Les chantiers sur lesquels vous avez travaillé, les tâches réalisées (approvisionnement, préparation du mortier, démolition, échafaudage), votre permis et votre respect de la sécurité."
+   },
+   {
+    "q": "Comment faire un CV d’ouvrier sans expérience ?",
+    "a": "Mettez en avant vos travaux personnels ou familiaux, votre résistance physique, votre ponctualité et votre envie d’apprendre un métier du bâtiment."
+   }
+  ]
  },
  "preparateur-commandes": {
   "exemple": {
@@ -320,7 +950,42 @@
   ],
   "lettreIntro": "En logistique, la lettre est courte. Elle accompagne souvent une candidature en intérim ou en CDI.",
   "lettreRecruteur": "Le recruteur cherche de la rapidité, de la précision et de la fiabilité. Dites que vous êtes à l’aise avec le scanner et les horaires décalés.",
-  "lettreExperimente": "Citez votre productivité, votre taux d’erreur et les outils utilisés. Proposez votre aide pour former les intérimaires."
+  "lettreExperimente": "Citez votre productivité, votre taux d’erreur et les outils utilisés. Proposez votre aide pour former les intérimaires.",
+  "lettreExemple": [
+   "Préparateur de commandes depuis trois ans dans un entrepôt de la grande distribution, je souhaite rejoindre votre plateforme logistique.",
+   "Je prépare en moyenne 160 colis par heure en préparation vocale, avec un taux d’erreur inférieur à 0,5 %. Je filme et j’étiquette les palettes, je contrôle les quantités et je participe aux inventaires. Je suis titulaire du CACES R489 catégories 1A et 3, ce qui me permet d’utiliser le transpalette électrique et le chariot élévateur.",
+   "Je respecte les règles de sécurité et les gestes et postures, je tiens les cadences en période de pointe et je m’adapte aux horaires en équipe, y compris de nuit.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je tiens des cadences élevées sans sacrifier la qualité de mes préparations.",
+   "Je suis titulaire du CACES R489 et j’utilise le transpalette électrique au quotidien.",
+   "Je suis disponible en horaires d’équipe, de nuit et pendant les pics d’activité."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Le CACES est-il obligatoire pour être préparateur de commandes ?",
+    "a": "Pas toujours, mais il est souvent demandé pour conduire certains chariots. S’il est valide, indiquez les catégories ; sinon, dites que vous êtes prêt à le passer."
+   },
+   {
+    "q": "Quels chiffres citer dans la lettre ?",
+    "a": "Votre cadence (colis ou lignes par heure), votre taux d’erreur et le type de préparation (vocale, scanner, liste papier). Ce sont les indicateurs que suit l’entrepôt."
+   },
+   {
+    "q": "Comment postuler en intérim pour la logistique ?",
+    "a": "Beaucoup d’entrepôts recrutent par les agences d’intérim. Envoyez la même lettre en adaptant l’entreprise, et précisez vos horaires possibles et votre moyen de transport."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de préparateur de commandes ?",
+    "a": "Votre cadence, votre taux d’erreur, le type de préparation (vocale, scanner), vos CACES et leur validité, et les horaires d’équipe que vous acceptez."
+   },
+   {
+    "q": "Peut-on mettre des missions d’intérim sur le CV ?",
+    "a": "Oui, regroupées sous une même agence si elles sont nombreuses, en citant les entrepôts principaux. Elles montrent votre expérience du rythme en logistique."
+   }
+  ]
  },
  "cariste": {
   "exemple": {
@@ -337,7 +1002,42 @@
   ],
   "lettreIntro": "Pour un cariste, la lettre doit mentionner vos CACES dès les premières lignes.",
   "lettreRecruteur": "Le responsable d’entrepôt veut un cariste prudent et précis. Dites que la sécurité passe avant la vitesse, et que vous connaissez les logiciels d’entrepôt.",
-  "lettreExperimente": "Citez vos années de conduite, la hauteur de stockage et l’absence de casse. Montrez que vous pouvez évoluer vers chef d’équipe."
+  "lettreExperimente": "Citez vos années de conduite, la hauteur de stockage et l’absence de casse. Montrez que vous pouvez évoluer vers chef d’équipe.",
+  "lettreExemple": [
+   "Cariste depuis cinq ans, titulaire du CACES R489 catégories 1A, 3 et 5, je souhaite rejoindre votre entrepôt pour participer à son activité de stockage et d’expédition.",
+   "Je décharge et je charge les camions, je range les palettes en hauteur jusqu’à 10 mètres et j’approvisionne les zones de préparation. J’enregistre chaque mouvement au scanner, ce qui garantit des stocks justes lors des inventaires. En cinq ans, je n’ai eu aucun accident ni casse importante.",
+   "Je fais la vérification de mon chariot à chaque prise de poste, je respecte les plans de circulation et je travaille en lien étroit avec les préparateurs. Je suis disponible en horaires d’équipe, y compris de nuit.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je suis titulaire du CACES R489 catégories 1A, 3 et 5, valide jusqu’en 2029.",
+   "Je vérifie mon chariot à chaque prise de poste et je respecte strictement les plans de circulation.",
+   "Aucun accident ni casse importante en cinq ans de conduite."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Faut-il préciser les catégories de CACES ?",
+    "a": "Oui, toujours, avec la date de fin de validité. L’entrepôt sait ainsi immédiatement sur quels chariots vous pouvez travailler."
+   },
+   {
+    "q": "Que dire si mon CACES a expiré ?",
+    "a": "Indiquez-le honnêtement et proposez de le repasser. Mettez en avant votre expérience de conduite : un recyclage est plus rapide qu’une formation complète."
+   },
+   {
+    "q": "La sécurité doit-elle apparaître dans la lettre ?",
+    "a": "Oui. Pour un cariste, c’est le premier critère. Une phrase sur l’absence d’accident ou le respect des règles de circulation rassure beaucoup."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de cariste ?",
+    "a": "Vos catégories de CACES et leur date de validité, les chariots utilisés, la hauteur de stockage, l’utilisation du scanner et votre bilan sécurité."
+   },
+   {
+    "q": "Où placer le CACES sur le CV ?",
+    "a": "Tout en haut, sous votre titre. Le recruteur doit voir immédiatement sur quels engins vous pouvez travailler."
+   }
+  ]
  },
  "chauffeur-livreur": {
   "exemple": {
@@ -354,7 +1054,42 @@
   ],
   "lettreIntro": "La lettre d’un chauffeur livreur doit montrer votre fiabilité et votre sens du service.",
   "lettreRecruteur": "L’entreprise veut un chauffeur ponctuel, prudent et aimable avec les clients. Indiquez vos permis et votre connaissance du secteur géographique.",
-  "lettreExperimente": "Citez le nombre de livraisons par jour, le type de marchandises et l’absence d’incident. Proposez votre connaissance des tournées comme atout."
+  "lettreExperimente": "Citez le nombre de livraisons par jour, le type de marchandises et l’absence d’incident. Proposez votre connaissance des tournées comme atout.",
+  "lettreExemple": [
+   "Chauffeur livreur depuis quatre ans, titulaire du permis B et de la FIMO marchandises, je souhaite rejoindre votre société de livraison.",
+   "J’effectue chaque jour une tournée de 80 à 120 points de livraison en véhicule utilitaire de 20 m³, auprès de particuliers et de commerçants. Je charge mon véhicule dans l’ordre de la tournée, je fais signer les bons de livraison sur le terminal et je gère les retours. Mon taux de livraison réussie dépasse 98 %.",
+   "Je connais bien l’agglomération, je respecte le code de la route et je prends soin de mon véhicule. Je garde mon calme dans les embouteillages et je reste courtois avec chaque client, même pressé.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "J’organise mon chargement dans l’ordre de la tournée pour gagner du temps à chaque arrêt.",
+   "Je connais parfaitement l’agglomération et ses horaires de circulation.",
+   "Mon permis n’a aucun retrait de points et je prends soin du véhicule qui m’est confié."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quel permis indiquer dans la lettre ?",
+    "a": "Le permis B pour les utilitaires légers ; le permis C ou CE pour les poids lourds, avec la FIMO ou la FCO si vous les avez. Précisez si votre permis a tous ses points."
+   },
+   {
+    "q": "Peut-on être chauffeur livreur sans expérience ?",
+    "a": "Oui, beaucoup d’entreprises recrutent des débutants titulaires du permis B depuis au moins deux ou trois ans. Mettez en avant votre ponctualité, votre orientation et votre sens du service."
+   },
+   {
+    "q": "Faut-il parler de sa connaissance du secteur ?",
+    "a": "Oui, c’est un vrai atout : connaître les rues, les zones piétonnes et les horaires de circulation fait gagner du temps dès la première tournée."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de chauffeur livreur ?",
+    "a": "Vos permis et formations (FIMO, FCO), le type de véhicule, le nombre de points de livraison par tournée, votre connaissance du secteur et votre taux de livraison réussie."
+   },
+   {
+    "q": "Faut-il indiquer les points du permis ?",
+    "a": "Ce n’est pas obligatoire, mais préciser que votre permis a tous ses points est un argument rassurant pour l’employeur."
+   }
+  ]
  },
  "magasinier": {
   "exemple": {
@@ -371,7 +1106,42 @@
   ],
   "lettreIntro": "Pour un magasinier, la lettre doit montrer votre rigueur et votre sens de l’organisation.",
   "lettreRecruteur": "Le recruteur veut un stock juste et un entrepôt bien rangé. Dites que vous êtes méthodique et à l’aise avec le logiciel de stock.",
-  "lettreExperimente": "Citez une réorganisation réalisée, les inventaires menés et la fiabilité du stock obtenue."
+  "lettreExperimente": "Citez une réorganisation réalisée, les inventaires menés et la fiabilité du stock obtenue.",
+  "lettreExemple": [
+   "Magasinier depuis six ans dans une entreprise de distribution de matériel électrique, je souhaite rejoindre votre service logistique.",
+   "Je réceptionne les livraisons, je contrôle les quantités et l’état des marchandises, je range les produits et je prépare les commandes des clients professionnels au comptoir et pour l’expédition. Je saisis tous les mouvements dans l’ERP et je participe aux inventaires tournants : l’écart de stock de mon magasin est passé sous 1 %.",
+   "Je suis titulaire du CACES R489 catégories 1A et 3, je sais conseiller un client sur une référence et je garde un magasin propre et bien organisé.",
+   "Je serais heureux de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je contrôle chaque réception et je signale immédiatement tout écart au fournisseur.",
+   "Je saisis tous les mouvements de stock dans le logiciel, en temps réel.",
+   "Je garde un magasin rangé, où chaque article se trouve en quelques secondes."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Magasinier ou préparateur de commandes : que choisir dans la lettre ?",
+    "a": "Le magasinier gère plus largement le stock : réception, rangement, inventaire, parfois accueil des clients au comptoir. Reprenez l’intitulé de l’annonce et décrivez les missions qui correspondent."
+   },
+   {
+    "q": "Faut-il citer les logiciels utilisés ?",
+    "a": "Oui, si vous en connaissez un (logiciel de gestion d’entrepôt ou ERP). Même si l’entreprise utilise un autre outil, cela montre que vous apprendrez vite."
+   },
+   {
+    "q": "Comment valoriser des inventaires ?",
+    "a": "Donnez un résultat : un écart de stock réduit, un inventaire bouclé plus vite. C’est concret et facile à vérifier pour le recruteur."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de magasinier ?",
+    "a": "La réception, le rangement, la préparation, les inventaires, les logiciels utilisés, vos CACES et, si vous en faites, l’accueil des clients au comptoir."
+   },
+   {
+    "q": "Comment valoriser les inventaires sur un CV ?",
+    "a": "Avec un résultat : un écart de stock réduit ou un inventaire réalisé plus vite. Une ligne chiffrée suffit."
+   }
+  ]
  },
  "secretaire": {
   "exemple": {
@@ -388,7 +1158,42 @@
   ],
   "lettreIntro": "La lettre d’une secrétaire est un échantillon de son travail : elle doit être bien écrite, claire et sans faute.",
   "lettreRecruteur": "Le recruteur cherche de l’organisation, de la discrétion et une bonne présentation. Citez le secteur qui vous intéresse et les outils que vous maîtrisez.",
-  "lettreExperimente": "Mettez en avant une amélioration apportée : classement numérique, agenda partagé, délai de réponse. Indiquez le nombre de personnes que vous assistiez."
+  "lettreExperimente": "Mettez en avant une amélioration apportée : classement numérique, agenda partagé, délai de réponse. Indiquez le nombre de personnes que vous assistiez.",
+  "lettreExemple": [
+   "Secrétaire depuis cinq ans dans un cabinet d’architectes de 12 personnes, je souhaite rejoindre votre entreprise pour prendre en charge le secrétariat de votre équipe.",
+   "J’accueille les clients, je gère le standard et les agendas de trois associés, j’organise les réunions et les déplacements, et je mets en forme les courriers, comptes rendus et dossiers de permis de construire. J’ai mis en place un classement numérique partagé qui a fait gagner beaucoup de temps à toute l’équipe.",
+   "Je maîtrise Word, Excel et Outlook, je rédige sans faute et je sais traiter plusieurs demandes à la fois sans rien oublier. Je suis discrète sur les informations confidentielles.",
+   "Je serais heureuse de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je rédige des courriers clairs et sans faute, prêts à être signés.",
+   "Je sais gérer plusieurs agendas et plusieurs demandes en même temps sans rien laisser de côté.",
+   "Je suis discrète et je respecte la confidentialité des informations qui me sont confiées."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quelle orthographe pour une lettre de secrétaire ?",
+    "a": "Irréprochable : c’est la première chose que le recruteur vérifie. Relisez à voix haute et faites relire si possible. Une seule faute peut suffire à écarter votre candidature."
+   },
+   {
+    "q": "Faut-il préciser son niveau sur les logiciels ?",
+    "a": "Oui, simplement : Word, Excel, Outlook, et tout logiciel métier connu. Un exemple concret (tableau de suivi, publipostage) vaut mieux qu’un niveau sur 5."
+   },
+   {
+    "q": "Secrétaire médicale : faut-il une lettre différente ?",
+    "a": "Oui. Mettez en avant la gestion des rendez-vous, l’accueil des patients, le vocabulaire médical et le secret professionnel."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de secrétaire ?",
+    "a": "Les tâches (accueil, standard, agendas, courriers, classement), les logiciels maîtrisés, le secteur (médical, juridique, bâtiment) et une réalisation concrète."
+   },
+   {
+    "q": "Un CV de secrétaire doit-il être très soigné ?",
+    "a": "Oui : mise en page claire, aucune faute, alignements propres. Le CV est la première démonstration de votre rigueur."
+   }
+  ]
  },
  "assistant-administratif": {
   "exemple": {
@@ -405,7 +1210,42 @@
   ],
   "lettreIntro": "Pour un poste d’assistant administratif, la lettre doit être soignée et organisée, comme votre travail.",
   "lettreRecruteur": "Le recruteur veut lire votre rigueur et votre capacité à gérer plusieurs tâches. Citez un exemple concret de dossier mené de bout en bout.",
-  "lettreExperimente": "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis. Montrez votre autonomie et votre aisance avec les outils."
+  "lettreExperimente": "Chiffrez vos résultats : délais de paiement réduits, nombre de dossiers suivis. Montrez votre autonomie et votre aisance avec les outils.",
+  "lettreExemple": [
+   "Assistante administrative depuis quatre ans dans une PME du bâtiment de 30 salariés, je souhaite mettre mon expérience au service de votre entreprise.",
+   "Je gère le suivi des devis et des factures, la relance des paiements, la saisie des commandes fournisseurs et la préparation des éléments de paie. Je tiens aussi les tableaux de bord de l’activité pour la direction. En un an, j’ai réduit de moitié le nombre de factures en retard grâce à un suivi hebdomadaire des relances.",
+   "Je suis à l’aise avec Excel (tableaux croisés, formules de recherche) et j’apprends vite un nouveau logiciel. On me décrit comme organisée, fiable et disponible pour mes collègues.",
+   "Je serais heureuse d’échanger avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je mets en place des outils de suivi simples qui font gagner du temps à toute l’équipe.",
+   "Je maîtrise Excel et j’apprends rapidement un nouveau logiciel.",
+   "On peut compter sur moi pour qu’aucun dossier ne reste sans réponse."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Comment se démarquer pour un poste d’assistant administratif ?",
+    "a": "Avec un résultat concret : un délai réduit, un classement réorganisé, un outil créé. Les recruteurs reçoivent beaucoup de lettres qui listent des qualités sans exemple."
+   },
+   {
+    "q": "Faut-il citer ses logiciels ?",
+    "a": "Oui : pack Office, logiciel de gestion commerciale ou de paie, outils de gestion de documents. Indiquez ce que vous en faites concrètement."
+   },
+   {
+    "q": "Peut-on postuler avec une expérience dans un autre domaine ?",
+    "a": "Oui. Expliquez quelles tâches administratives vous faisiez déjà (plannings, commandes, factures) et pourquoi vous voulez vous y consacrer."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’assistant administratif ?",
+    "a": "Les dossiers gérés (facturation, commandes, paie, courrier), les outils utilisés, et un résultat chiffré : délai réduit, retard rattrapé, outil mis en place."
+   },
+   {
+    "q": "Comment présenter des compétences sur Excel ?",
+    "a": "Précisez ce que vous savez faire : tableaux de suivi, formules de recherche, tableaux croisés dynamiques. C’est plus parlant qu’un niveau sur 5."
+   }
+  ]
  },
  "comptable": {
   "exemple": {
@@ -422,7 +1262,42 @@
   ],
   "lettreIntro": "La lettre d’un comptable doit être précise : périmètre, logiciels, type d’entreprises suivies.",
   "lettreRecruteur": "Le recruteur veut savoir jusqu’où vous allez dans la comptabilité et si vous respectez les échéances. Dites ce qui vous intéresse dans son entreprise ou son cabinet.",
-  "lettreExperimente": "Citez votre portefeuille, les clôtures réalisées et une amélioration de processus. Montrez votre capacité à conseiller."
+  "lettreExperimente": "Citez votre portefeuille, les clôtures réalisées et une amélioration de processus. Montrez votre capacité à conseiller.",
+  "lettreExemple": [
+   "Titulaire d’un BTS Comptabilité et gestion et comptable depuis six ans dans un cabinet d’expertise comptable, je souhaite rejoindre votre service financier.",
+   "Je gère un portefeuille d’une quarantaine de dossiers de TPE et PME : saisie et révision des comptes, rapprochements bancaires, déclarations de TVA, préparation des bilans et des liasses fiscales. Je suis l’interlocuteur direct des dirigeants pour leurs questions courantes.",
+   "Je travaille avec rigueur, je respecte les échéances fiscales et je sais expliquer simplement un chiffre à quelqu’un qui n’est pas comptable. Je maîtrise Sage et Cegid, ainsi qu’Excel. Je souhaite aujourd’hui suivre la comptabilité d’une seule entreprise, de l’intérieur.",
+   "Je serais heureux de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je n’ai jamais manqué une échéance fiscale pour les dossiers dont j’ai la charge.",
+   "Je sais expliquer un résultat ou un écart à un dirigeant qui n’est pas comptable.",
+   "Je maîtrise Sage, Cegid et Excel, et je m’adapte rapidement à un nouvel outil."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Cabinet ou entreprise : faut-il adapter sa lettre ?",
+    "a": "Oui. En cabinet, mettez en avant le nombre et la variété des dossiers. En entreprise, insistez sur la connaissance d’une activité, le suivi de la trésorerie et le lien avec les autres services."
+   },
+   {
+    "q": "Quels logiciels citer ?",
+    "a": "Ceux que vous utilisez vraiment (Sage, Cegid, Quadra, EBP, ou un ERP), et Excel. Si l’annonce cite un logiciel que vous ne connaissez pas, dites que vous avez déjà appris d’autres outils rapidement."
+   },
+   {
+    "q": "Comment présenter un premier poste de comptable ?",
+    "a": "Parlez de votre diplôme, de votre alternance ou de vos stages, et des tâches que vous savez faire seul : saisie, rapprochements, TVA."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de comptable ?",
+    "a": "Votre diplôme, le type de structure (cabinet ou entreprise), le nombre de dossiers, les tâches maîtrisées (saisie, révision, TVA, bilan) et les logiciels utilisés."
+   },
+   {
+    "q": "Faut-il préciser les secteurs des dossiers suivis ?",
+    "a": "Oui si cela correspond à l’entreprise visée : commerce, bâtiment, associations, professions libérales. C’est un vrai atout pour être rapidement opérationnel."
+   }
+  ]
  },
  "agent-accueil": {
   "exemple": {
@@ -439,7 +1314,42 @@
   ],
   "lettreIntro": "Pour un agent d’accueil, la lettre doit refléter votre amabilité et votre sens du service.",
   "lettreRecruteur": "Le recruteur cherche une personne calme, souriante et organisée. Dites que vous aimez renseigner et que vous gardez votre calme face aux personnes pressées.",
-  "lettreExperimente": "Citez le volume d’accueil, les langues parlées et le type de lieu. Indiquez les tâches administratives que vous gérez aussi."
+  "lettreExperimente": "Citez le volume d’accueil, les langues parlées et le type de lieu. Indiquez les tâches administratives que vous gérez aussi.",
+  "lettreExemple": [
+   "Agent d’accueil depuis trois ans dans le hall d’un siège social de 600 salariés, je souhaite rejoindre votre établissement pour assurer l’accueil de vos visiteurs.",
+   "J’accueille chaque jour une centaine de visiteurs, je gère le standard, l’enregistrement des badges, la réservation des salles et la réception du courrier et des colis. Je traite aussi les demandes en anglais pour les visiteurs étrangers.",
+   "Je garde le sourire et le calme face aux personnes pressées ou mécontentes, je connais les consignes de sécurité du bâtiment et je sais orienter chacun vers la bonne personne. Ma présentation est soignée et je suis toujours ponctuelle.",
+   "Je serais heureuse de vous rencontrer pour échanger sur ce poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je suis la première image de l’entreprise et j’accueille chaque visiteur avec la même attention.",
+   "Je gère en même temps le standard, les visiteurs et les colis sans perdre le fil.",
+   "Je parle anglais et je peux accueillir des visiteurs étrangers."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Quelles qualités mettre en avant pour un poste d’accueil ?",
+    "a": "La présentation, le sourire, la patience et l’organisation. Illustrez-les par une situation : un visiteur mécontent apaisé, une journée très chargée bien gérée."
+   },
+   {
+    "q": "Les langues étrangères sont-elles importantes ?",
+    "a": "Souvent, surtout en entreprise, à l’hôtel ou dans les lieux touristiques. Indiquez votre niveau honnêtement, par exemple « anglais courant à l’oral »."
+   },
+   {
+    "q": "Peut-on travailler à l’accueil sans expérience ?",
+    "a": "Oui. Une expérience en vente, en restauration ou dans une association montre que vous savez accueillir du public."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’agent d’accueil ?",
+    "a": "Le lieu d’accueil (entreprise, hôtel, établissement public), le nombre de visiteurs, les tâches (standard, badges, colis, salles) et les langues parlées."
+   },
+   {
+    "q": "Peut-on mettre une photo sur un CV d’agent d’accueil ?",
+    "a": "Ce n’est pas obligatoire, mais c’est fréquent pour les postes en contact avec le public. Si vous en mettez une, choisissez une photo professionnelle."
+   }
+  ]
  },
  "aide-soignant": {
   "exemple": {
@@ -456,7 +1366,42 @@
   ],
   "lettreIntro": "Pour un poste d’aide-soignant, la lettre doit montrer votre attention aux patients et votre travail en équipe.",
   "lettreRecruteur": "L’établissement veut lire votre diplôme, votre service préféré et votre sens du soin. Dites pourquoi ce service ou cet établissement vous attire.",
-  "lettreExperimente": "Citez les services où vous avez travaillé, votre rythme (jour, nuit) et vos responsabilités : tutorat, référent. Montrez votre stabilité."
+  "lettreExperimente": "Citez les services où vous avez travaillé, votre rythme (jour, nuit) et vos responsabilités : tutorat, référent. Montrez votre stabilité.",
+  "lettreExemple": [
+   "Titulaire du diplôme d’État d’aide-soignant depuis quatre ans, je souhaite rejoindre votre service de médecine, dont j’ai découvert l’organisation pendant un remplacement.",
+   "Je travaille aujourd’hui en EHPAD auprès de 25 résidents : soins d’hygiène et de confort, aide aux repas, prévention des escarres et des chutes, prise des constantes et transmissions ciblées dans le dossier de soins. Je participe aussi à l’accueil des nouveaux résidents et de leurs familles.",
+   "Je travaille en binôme avec les infirmières, je signale sans attendre tout changement de l’état d’un patient et je respecte la pudeur et le rythme de chacun. Je suis disponible pour travailler en 12 heures, de jour comme de nuit.",
+   "Je serais heureuse de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je signale immédiatement à l’infirmière tout changement dans l’état d’un patient.",
+   "Je respecte la pudeur, les habitudes et le rythme de chaque personne soignée.",
+   "Je soigne mes transmissions pour assurer la continuité des soins entre les équipes."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Que mettre en avant dans une lettre d’aide-soignant ?",
+    "a": "Votre diplôme, les services ou établissements où vous avez travaillé, et votre façon de travailler en équipe avec les infirmiers. Une situation vécue, racontée en deux phrases, rend la lettre plus humaine."
+   },
+   {
+    "q": "Faut-il parler des horaires ?",
+    "a": "Oui, si vous êtes disponible en 12 heures, de nuit ou le week-end : c’est souvent un critère important pour l’établissement."
+   },
+   {
+    "q": "Comment postuler après le diplôme ?",
+    "a": "Citez vos stages, les services qui vous ont plu et ce que vous avez appris. Les établissements recrutent souvent leurs anciens stagiaires : mentionnez-le si c’est le cas."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’aide-soignant ?",
+    "a": "Votre diplôme d’État et sa date, les établissements et services, les soins réalisés, les publics pris en charge et vos formations complémentaires."
+   },
+   {
+    "q": "Comment présenter ses stages sur un CV de jeune diplômé ?",
+    "a": "Dans une rubrique « Stages », avec le service, l’établissement et la durée. Citez un ou deux soins ou situations marquants."
+   }
+  ]
  },
  "infirmier": {
   "exemple": {
@@ -473,7 +1418,42 @@
   ],
   "lettreIntro": "La lettre d’un infirmier doit rester sobre et précise : diplôme, services, projet.",
   "lettreRecruteur": "Le recruteur veut savoir pourquoi vous choisissez ce service et ce que vous y apporterez. Montrez votre rigueur et votre lien avec l’équipe médicale.",
-  "lettreExperimente": "Citez vos spécialités et un projet mené : protocole, éducation thérapeutique, tutorat. Indiquez si vous visez une spécialisation."
+  "lettreExperimente": "Citez vos spécialités et un projet mené : protocole, éducation thérapeutique, tutorat. Indiquez si vous visez une spécialisation.",
+  "lettreExemple": [
+   "Infirmier diplômé d’État depuis cinq ans, actuellement en service de chirurgie orthopédique, je souhaite rejoindre votre service de soins de suite et de réadaptation.",
+   "Je prends en charge chaque jour 12 à 15 patients : soins techniques, pansements complexes, gestion de la douleur, préparation et surveillance des traitements. J’assure l’éducation des patients à leur sortie et je travaille en lien étroit avec les kinésithérapeutes et l’assistante sociale pour préparer leur retour à domicile.",
+   "J’ai l’habitude d’encadrer les étudiants infirmiers en stage et de participer aux groupes de travail sur la qualité des soins. La réadaptation, où l’on accompagne le patient sur la durée, correspond à la façon dont je souhaite exercer.",
+   "Je serais heureux d’échanger avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "J’assure l’éducation thérapeutique des patients pour préparer leur retour à domicile.",
+   "J’encadre régulièrement les étudiants infirmiers en stage.",
+   "Je travaille en lien étroit avec toute l’équipe pluridisciplinaire."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Une lettre de motivation est-elle utile pour un infirmier ?",
+    "a": "Oui, surtout pour un changement de service ou d’établissement. Elle explique pourquoi ce service vous attire et ce que votre expérience lui apportera."
+   },
+   {
+    "q": "Que mettre dans une lettre d’infirmier jeune diplômé ?",
+    "a": "Vos stages, le service qui vous a le plus marqué et pourquoi, et votre envie de vous former. Mentionnez votre mémoire de fin d’études s’il est en lien avec le poste."
+   },
+   {
+    "q": "Faut-il citer ses formations complémentaires ?",
+    "a": "Oui : plaies et cicatrisation, douleur, soins palliatifs, gestes d’urgence. Elles montrent votre investissement et peuvent correspondre aux besoins du service."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’infirmier ?",
+    "a": "Votre diplôme d’État et votre numéro RPPS à jour, les services où vous avez exercé, les soins techniques maîtrisés et vos formations complémentaires."
+   },
+   {
+    "q": "Faut-il un CV différent pour l’hôpital et le libéral ?",
+    "a": "Le contenu change peu, mais pour un remplacement en libéral, mettez en avant votre autonomie, votre organisation et votre permis de conduire."
+   }
+  ]
  },
  "ash": {
   "exemple": {
@@ -490,7 +1470,42 @@
   ],
   "lettreIntro": "Pour un poste d’agent de service hospitalier, la lettre doit montrer votre rigueur sur l’hygiène et votre esprit d’équipe.",
   "lettreRecruteur": "L’établissement cherche une personne discrète, fiable et respectueuse des protocoles. Dites que vous comprenez l’importance de l’hygiène pour les patients.",
-  "lettreExperimente": "Citez les établissements où vous avez travaillé et votre connaissance des protocoles. Indiquez si vous souhaitez devenir aide-soignant."
+  "lettreExperimente": "Citez les établissements où vous avez travaillé et votre connaissance des protocoles. Indiquez si vous souhaitez devenir aide-soignant.",
+  "lettreExemple": [
+   "Agent de service hospitalier depuis trois ans dans un EHPAD de 80 lits, je souhaite rejoindre votre centre hospitalier.",
+   "J’assure l’entretien et la désinfection des chambres, des sanitaires et des espaces communs selon les protocoles de l’établissement, notamment lors des épidémies. Je participe à la distribution des repas et à l’aide à la prise des repas, et je réalise le bionettoyage des chambres après le départ des résidents.",
+   "Je respecte strictement les règles d’hygiène et le circuit du linge et des déchets. Je suis discrète, attentive aux résidents et je signale à l’équipe soignante tout ce qui me paraît inhabituel. Je souhaite à terme préparer le diplôme d’aide-soignant.",
+   "Je serais heureuse d’échanger avec vous lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je connais les protocoles de bionettoyage et je les applique à chaque intervention.",
+   "Je sais que l’hygiène des locaux protège directement les patients les plus fragiles.",
+   "Je souhaite évoluer vers le métier d’aide-soignante et me former au sein de votre établissement."
+  ],
+  "lettreFaq": [
+   {
+    "q": "ASH, agent d’entretien : quelle différence ?",
+    "a": "L’ASH travaille dans un établissement de santé (hôpital, clinique, EHPAD). En plus de l’entretien, il respecte des protocoles d’hygiène stricts et participe souvent aux repas des patients."
+   },
+   {
+    "q": "Peut-on devenir ASH sans diplôme ?",
+    "a": "Oui. Mettez en avant votre rigueur, votre respect des consignes et votre bienveillance. Une expérience en entretien ou auprès de personnes âgées est un vrai plus."
+   },
+   {
+    "q": "Faut-il parler de son envie de devenir aide-soignant ?",
+    "a": "Oui, c’est bien perçu : de nombreux établissements accompagnent leurs ASH vers ce diplôme."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV d’agent de service hospitalier ?",
+    "a": "Les établissements, le bionettoyage, le respect des protocoles d’hygiène, l’aide aux repas et votre connaissance du circuit du linge et des déchets."
+   },
+   {
+    "q": "Peut-on mettre une expérience de ménage classique ?",
+    "a": "Oui. Une expérience d’agent d’entretien ou d’aide à domicile montre votre rigueur ; ajoutez que vous connaissez ou souhaitez apprendre les protocoles hospitaliers."
+   }
+  ]
  },
  "developpeur-web": {
   "exemple": {
@@ -507,7 +1522,42 @@
   ],
   "lettreIntro": "La lettre d’un développeur web peut être courte, mais elle doit parler du produit de l’entreprise.",
   "lettreRecruteur": "Le recruteur veut savoir pourquoi son projet vous intéresse et ce que vous avez déjà construit. Mettez un lien vers vos projets.",
-  "lettreExperimente": "Citez un projet en production, son impact et votre rôle dans l’équipe. Montrez votre souci de la qualité : tests, accessibilité, performance."
+  "lettreExperimente": "Citez un projet en production, son impact et votre rôle dans l’équipe. Montrez votre souci de la qualité : tests, accessibilité, performance.",
+  "lettreExemple": [
+   "Développeur web depuis quatre ans, je souhaite rejoindre votre équipe produit, dont j’utilise moi-même l’application et dont j’apprécie la simplicité.",
+   "Je développe des interfaces en React et TypeScript et des API en Node.js pour une plateforme de réservation utilisée par 50 000 personnes par mois. J’ai mené la refonte du parcours de paiement, qui a réduit les abandons de 18 %, et mis en place des tests automatisés qui couvrent aujourd’hui la plupart du code critique.",
+   "Je participe aux revues de code, j’écris une documentation claire et j’aime échanger avec les équipes produit et design pour trouver la solution la plus simple. Mon code est visible sur mon profil GitHub, indiqué sur mon CV.",
+   "Je serais heureux d’échanger avec vous lors d’un entretien technique. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "Je cherche toujours la solution la plus simple qui répond vraiment au besoin des utilisateurs.",
+   "J’écris du code testé, relu et documenté, que l’équipe peut reprendre facilement.",
+   "Vous trouverez plusieurs de mes projets sur mon profil GitHub."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Une lettre de motivation est-elle utile pour un développeur ?",
+    "a": "Elle est parfois remplacée par un court message. Dans tous les cas, quelques lignes sur un projet réalisé et sur l’intérêt du produit de l’entreprise font la différence."
+   },
+   {
+    "q": "Faut-il lister toutes ses technologies ?",
+    "a": "Non, elles sont sur le CV. Dans la lettre, citez celles de l’annonce que vous maîtrisez et montrez ce que vous avez construit avec."
+   },
+   {
+    "q": "Comment postuler sans expérience en entreprise ?",
+    "a": "Mettez en avant vos projets personnels, votre formation et un lien vers votre code. Un projet terminé et en ligne compte beaucoup."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de développeur web ?",
+    "a": "Les technologies maîtrisées, les projets réalisés avec leur résultat, un lien vers votre code (GitHub) et vers un projet en ligne."
+   },
+   {
+    "q": "Comment faire un CV de développeur sans expérience ?",
+    "a": "Mettez vos projets au premier plan : ce que fait l’application, la technologie utilisée et un lien pour l’essayer. Ils remplacent l’expérience en entreprise."
+   }
+  ]
  },
  "technicien-support": {
   "exemple": {
@@ -524,6 +1574,41 @@
   ],
   "lettreIntro": "Pour un technicien support, la lettre doit montrer vos compétences techniques et votre sens du service.",
   "lettreRecruteur": "Le recruteur veut un technicien patient et pédagogue avec les utilisateurs. Citez les environnements que vous connaissez.",
-  "lettreExperimente": "Donnez vos indicateurs : tickets traités, temps de résolution, nombre de postes. Montrez votre autonomie et votre envie d’évoluer vers l’administration système."
+  "lettreExperimente": "Donnez vos indicateurs : tickets traités, temps de résolution, nombre de postes. Montrez votre autonomie et votre envie d’évoluer vers l’administration système.",
+  "lettreExemple": [
+   "Technicien support informatique depuis trois ans au sein d’un service informatique interne de 400 utilisateurs, je souhaite rejoindre votre équipe.",
+   "Je traite chaque jour une vingtaine de demandes de niveau 1 et 2 par téléphone, par ticket et sur site : comptes utilisateurs, messagerie, imprimantes, postes de travail et accès au réseau. Je prépare et je déploie les nouveaux postes, et j’ai rédigé une base de procédures qui a réduit de 25 % les appels sur les questions les plus fréquentes.",
+   "Je sais expliquer une manipulation simplement à un utilisateur pressé ou peu à l’aise avec l’informatique, et je documente chaque intervention dans l’outil de tickets. Je prépare actuellement une certification sur l’administration Microsoft 365.",
+   "Je serais heureux de vous présenter mon parcours lors d’un entretien. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+  ],
+  "lettrePhrases": [
+   "J’explique les manipulations simplement, sans jargon, à chaque utilisateur.",
+   "Je documente chaque intervention pour que l’équipe gagne du temps sur les cas suivants.",
+   "J’ai rédigé une base de procédures qui a réduit les appels sur les questions fréquentes."
+  ],
+  "lettreFaq": [
+   {
+    "q": "Que mettre en avant pour un poste de technicien support ?",
+    "a": "Le niveau de support (1 ou 2), le nombre d’utilisateurs, les outils et systèmes que vous connaissez, et surtout votre sens du service. Un résultat concret, comme une procédure qui fait baisser les appels, est un vrai plus."
+   },
+   {
+    "q": "Les certifications sont-elles importantes ?",
+    "a": "Elles rassurent, surtout en début de carrière : Microsoft, Cisco, ITIL. Citez celles que vous avez ou que vous préparez."
+   },
+   {
+    "q": "Comment débuter dans le support informatique ?",
+    "a": "Avec un BTS, un titre professionnel ou une alternance. Dans la lettre, parlez de vos stages, de votre goût pour la résolution de problèmes et de votre patience avec les utilisateurs."
+   }
+  ],
+  "cvFaq": [
+   {
+    "q": "Que mettre sur un CV de technicien support ?",
+    "a": "Le niveau de support, le nombre d’utilisateurs, les systèmes et outils connus, vos certifications et une réalisation concrète comme une procédure ou un déploiement."
+   },
+   {
+    "q": "Les certifications doivent-elles être en haut du CV ?",
+    "a": "Oui si elles correspondent à l’annonce (Microsoft, Cisco, ITIL). Elles rassurent rapidement le recruteur."
+   }
+  ]
  }
 }

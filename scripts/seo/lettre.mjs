@@ -1,5 +1,5 @@
 /* Pages « Lettre de motivation » : une par métier, plus la page d'entrée. */
-import { esc, pageTitle, cta, builders } from './lib.mjs';
+import { esc, pageTitle, cta, builders, faqHtml } from './lib.mjs';
 
 // Si le titre complet ne tient pas, on garde la forme courte (« équipier » au lieu de « équipier / équipière »).
 const fitTitle = (full, short) => (pageTitle(full).length <= 60 ? pageTitle(full) : pageTitle(short));
@@ -70,31 +70,56 @@ ${linkList([
   };
 }
 
+/**
+ * Forme masculine seule : « préparateur / préparatrice de commandes » → « préparateur de commandes ».
+ * Ne touche pas « manœuvre / ouvrier polyvalent », où les deux mots sont des métiers différents.
+ */
+export function shortName(name) {
+  const [left, right] = name.split(' / ');
+  if (!right) return name;
+  const lw = left.split(' '), rw = right.split(' ');
+  if (lw[0].slice(0, 4) !== rw[0].slice(0, 4)) return name;
+  return [...lw, ...rw.slice(lw.length)].join(' ');
+}
+
 function lettrePage(job, data, texts) {
-  const t = metierTexts(texts, job.id, ['lettreIntro', 'lettreRecruteur', 'lettreExperimente']);
+  const t = metierTexts(texts, job.id, ['lettreIntro', 'lettreRecruteur', 'lettreExperimente', 'lettreExemple', 'lettrePhrases', 'lettreFaq']);
+  if (t.lettreFaq.some((x) => !x.q || !x.a)) throw new Error(`Question ou réponse vide dans « lettreFaq » pour le métier ${job.id} (seo/metiers.json)`);
   const name = metierName(job);
   const neighbours = data.JOBS.filter((j) => j.family === job.family && j.id !== job.id);
   const body = `<p class="seo-lead">${esc(t.lettreIntro)}</p>
 ${cta('Écrire ma lettre gratuitement', '/#inscription')}
-<h2>Exemple de lettre de motivation ${esc(name)} (premier emploi)</h2>
+<h2>Exemple 1 : lettre de motivation ${esc(name)} pour un premier emploi</h2>
 <div class="seo-letter">${exampleLetter(job, data, texts).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <p>Sur XMS.CREAT, la lettre se remplit à partir de votre CV, du poste et de l’entreprise visés. Vous l’adaptez ensuite en quelques clics.</p>
 <h2>Ce que le recruteur veut lire</h2>
 <p>${esc(t.lettreRecruteur)}</p>
-<h2>Si vous avez déjà de l’expérience</h2>
+<h2>Exemple 2 : lettre de motivation ${esc(name)} avec de l’expérience</h2>
 <p>${esc(t.lettreExperimente)}</p>
+<div class="seo-letter">${t.lettreExemple.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<p>Exemple fictif : remplacez les noms, les lieux et les chiffres par les vôtres.</p>
+<h2>Des phrases à reprendre dans votre lettre</h2>
+<ul>${t.lettrePhrases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2>Questions fréquentes</h2>
+${faqHtml(t.lettreFaq)}
 <section class="seo-box"><h2>Votre lettre, prête en quelques minutes</h2><p>Indiquez le poste et l’entreprise : la lettre se construit à partir de votre profil. Vous la modifiez librement, puis vous la téléchargez en PDF.</p>${cta('Écrire ma lettre', '/#inscription')}</section>
 <h2>Pour aller plus loin</h2>
 ${linkList([
   { href: `/cv/${job.id}/`, label: `Exemple de CV ${name}` },
   { href: `/entreprises-qui-recrutent/${job.family}/`, label: `Entreprises qui recrutent : ${familyLabel(texts, job.family).toLowerCase()}` },
   { href: '/guides/candidature-spontanee/', label: 'Réussir une candidature spontanée' },
+  { href: '/guides/mise-en-page-lettre-de-motivation/', label: 'Bien présenter sa lettre de motivation' },
   ...neighbours.map((j) => ({ href: `/lettre-de-motivation/${j.id}/`, label: `Lettre de motivation ${metierName(j)}` }))
 ])}`;
+  const short = shortName(name);
+  const rich = pageTitle(`Lettre de motivation ${name} : 2 exemples`);
+  const richShort = pageTitle(`Lettre de motivation ${short} : 2 exemples`);
+  const title = rich.length <= 60 ? rich : richShort.length <= 60 ? richShort : fitTitle(`Lettre de motivation ${name}`, `Lettre de motivation ${short}`);
+  const longDesc = `2 exemples de lettre de motivation ${name} (premier emploi et avec expérience), phrases à reprendre et réponses à vos questions.`;
   return {
     path: `/lettre-de-motivation/${job.id}/`,
-    title: fitTitle(`Lettre de motivation ${name}`, `Lettre de motivation ${name.replace(/ \/ \S+/, '')}`),
-    description: `Exemple de lettre de motivation ${name}, ce que le recruteur attend et nos conseils. Écrivez la vôtre gratuitement.`,
+    title,
+    description: longDesc.length <= 155 ? longDesc : `2 exemples de lettre de motivation ${short}, débutant ou expérimenté, et nos conseils. Écrivez la vôtre gratuitement.`,
     h1: `Lettre de motivation ${job.label}`,
     crumbs: [HOME, HUB, { name: job.label, path: `/lettre-de-motivation/${job.id}/` }],
     body,
